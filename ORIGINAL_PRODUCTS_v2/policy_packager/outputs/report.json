@@ -1,0 +1,7 @@
+{
+  "type": "policy",
+  "checklist": [
+    "use 2FA",
+    "be reviewed quarterly"
+  ]
+}

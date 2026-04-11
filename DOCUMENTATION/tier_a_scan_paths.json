@@ -1,0 +1,16 @@
+{
+  "description": "Tier A directories for compare_master_vs_home.py --tier-a (frozen packaging queue)",
+  "updated": "2026-04-10",
+  "paths": [
+    "/Users/steven/scripts",
+    "/Users/steven/simplegallery",
+    "/Users/steven/pythons/projects/remove-bg-cli",
+    "/Users/steven/agent_forge",
+    "/Users/steven/mcPHooker",
+    "/Users/steven/ice-tracker",
+    "/Users/steven/claudemarketplaces.com",
+    "/Users/steven/ai_merge_auto",
+    "/Users/steven/upWork",
+    "/Users/steven/pythons/tools/advanced_toolkit"
+  ]
+}

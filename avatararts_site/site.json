@@ -1,0 +1,16 @@
+{
+  "name": "AvatarArts",
+  "domain": "avatararts.org",
+  "tagline": "Practical Python tools for real business outcomes.",
+  "brand": {
+    "primary": "#0B1220",
+    "accent": "#1EE4D3",
+    "highlight": "#F6C945",
+    "ink": "#E5ECF5"
+  },
+  "checkout": {
+    "gumroad": "https://gumroad.com/",
+    "sellfy": "https://sellfy.com/",
+    "stripe": "https://buy.stripe.com/"
+  }
+}

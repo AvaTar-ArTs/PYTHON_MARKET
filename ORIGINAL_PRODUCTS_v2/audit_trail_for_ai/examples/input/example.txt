@@ -1,0 +1,3 @@
+Prompt: Summarize Q1 results
+Output: Revenue up 12%
+Version: v1

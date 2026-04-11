@@ -1,0 +1,3 @@
+Step 1: collect data
+Step 2: validate
+TODO: alert on failure

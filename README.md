@@ -72,6 +72,9 @@ This is a comprehensive, production-ready package of 9,816 original Python scrip
 
 - **[DOCUMENTATION/USABLE_VERSUS_CATALOG.md](DOCUMENTATION/USABLE_VERSUS_CATALOG.md)** — What counts as **usable** (shippable/runnable) versus **everything else** (inventory, scans, bulk CSVs).
 - **[DOCUMENTATION/REPO_COMPONENTS_REANALYSIS.md](DOCUMENTATION/REPO_COMPONENTS_REANALYSIS.md)** — Reanalysis of scripts, CSVs, guides, and folders: roles, overlap, and selling priority.
+- **[DOCUMENTATION/HOME_MISSED_PRODUCTS_ANALYSIS.md](DOCUMENTATION/HOME_MISSED_PRODUCTS_ANALYSIS.md)** — What’s sellable under `~/` that isn’t covered by Tier A / `ORIGINAL_PRODUCTS_v2` (MarketMaster, AutoTagger, extra `pythons/projects`, lite tools, meta inventory scripts).
+- **[`SELLABLE_HOME_QUEUE/`](SELLABLE_HOME_QUEUE/README.md)** — Packaging tickets (README per SKU) cloned from that analysis; Tier B scan: `python3 ../python-marketplace-inventory/compare_master_vs_home.py --tier-b`.
+- **[DOCUMENTATION/NOTION_EMPIRE_EXTENDED_MASTER.md](DOCUMENTATION/NOTION_EMPIRE_EXTENDED_MASTER.md)** — **Notion-style extended master:** ontology, databases (tables), workflows, home queues, risks, glossary, import checklist.
 
 ## Search-volume gaps → built products
 
@@ -79,6 +82,8 @@ This is a comprehensive, production-ready package of 9,816 original Python scrip
 - **`GAP_PRODUCTS/`** — Runnable micro-products (CLI) that fill those gaps: CSV merge, LLM batch runner, media manifest, directory tree CSV.
 - **`niche-market/`** — Four niche playbooks (profile, listing starter, SEO keywords, package checklist per folder): e‑commerce CSV, podcast audio, LLM batch, SEO folder audits.
 - **[`UNIQUE_PRODUCTS/`](UNIQUE_PRODUCTS/README.md)** — Advanced sellable SKUs: token/cost estimator for batched LLM prompts, CSV schema diff, import-vs-requirements audit (see each folder’s README).
+- **[DOCUMENTATION/TIER_A_PACKAGE_QUEUE.md](DOCUMENTATION/TIER_A_PACKAGE_QUEUE.md)** — Next 30 days: 10 home folders to package (GAP_PRODUCTS bar); Tier A scan: `python3 ../python-marketplace-inventory/compare_master_vs_home.py --tier-a`.
+- **[avatararts_site/](avatararts_site/README.md)** — Static site source (Markdown → `dist/`); build: `python3 avatararts_site/build_site.py`.
 
 ## 📖 Extended HTML handbook (code & examples)
 

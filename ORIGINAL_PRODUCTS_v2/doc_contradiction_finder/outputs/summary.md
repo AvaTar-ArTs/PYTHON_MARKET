@@ -1,0 +1,3 @@
+# Contradictions
+
+Conflicts: 1

@@ -1,0 +1,18 @@
+{
+  "description": "Tier B: high-value home paths not in Tier A — for compare_master_vs_home.py --tier-b",
+  "updated": "2026-04-10",
+  "paths": [
+    "/Users/steven/MarketMaster",
+    "/Users/steven/MasterxEo",
+    "/Users/steven/AutoTagger",
+    "/Users/steven/pythons/projects",
+    "/Users/steven/userscripts",
+    "/Users/steven/zombot-simple-gallery",
+    "/Users/steven/my-simple",
+    "/Users/steven/mcphooker-lite",
+    "/Users/steven/autotagger-lite",
+    "/Users/steven/file-tracker",
+    "/Users/steven/sora-remover",
+    "/Users/steven/python-marketplace-inventory"
+  ]
+}

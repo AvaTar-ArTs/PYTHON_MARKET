@@ -1,0 +1,17 @@
+{
+  "type": "schedule",
+  "items": [
+    {
+      "item": "alert: billing failure high",
+      "score": 3
+    },
+    {
+      "item": "alert: server load high",
+      "score": 3
+    },
+    {
+      "item": "alert: new signup medium",
+      "score": 2
+    }
+  ]
+}

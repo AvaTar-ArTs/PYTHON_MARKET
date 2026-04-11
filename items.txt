@@ -1,0 +1,178 @@
+I should identify categories of sellable items:
+        - Python scripts/tools
+        - AI agents/prompts
+        - Templates
+        - Courses/tutorials
+        - Digital art/creative content
+        - Developer tools
+        - Automation scripts
+        - Documentation/guides
+        - Browser extensions
+        - CLI tools
+        - Web apps
+        - API integrations
+        - Database schemas
+        - Configuration files
+        - Shell scripts
+        - Markdown templates
+        - Documentation generators
+        - SEO tools
+        - Content creation tools
+        - Music/audio files
+        - Image generation prompts
+        - Video editing tools
+        - 3D models
+        - Game assets
+        - NFT collections
+        - Cryptocurrency tools
+        - Trading bots
+        - Financial analysis tools
+        - Data visualization
+        - Machine learning models
+        - NLP tools
+        - Computer vision tools
+        - Robotics tools
+        - IoT tools
+        - Blockchain tools
+        - Web3 tools
+        - Metaverse tools
+        - AR/VR tools
+        - Gaming tools
+        - Social media tools
+        - Marketing tools
+        - Analytics tools
+        - Monitoring tools
+        - Security tools
+        - Testing tools
+        - Documentation tools
+        - Project management tools
+        - Communication tools
+        - Collaboration tools
+        - Knowledge management tools
+        - Personal productivity tools
+        - Time management tools
+        - Habit tracking tools
+        - Goal setting tools
+        - Journaling tools
+        - Note-taking tools
+        - Task management tools
+        - Calendar tools
+        - Email management tools
+        - File management tools
+        - Backup tools
+        - Sync tools
+        - Cloud storage tools
+        - Remote access tools
+        - VPN tools
+        - Proxy tools
+        - Firewall tools
+        - Antivirus tools
+        - Malware protection tools
+        - Privacy tools
+        - Encryption tools
+        - Password managers
+        - Two-factor authentication tools
+        - Biometric tools
+        - Identity management tools
+        - Access control tools
+        - Single sign-on tools
+        - Multi-factor authentication tools
+        - Risk management tools
+        - Compliance tools
+        - Audit tools
+        - Forensics tools
+        - Incident response tools
+        - Disaster recovery tools
+        - Business continuity tools
+        - Crisis management tools
+        - Emergency response tools
+        - Public relations tools
+        - Marketing automation tools
+        - Content management tools
+        - Customer relationship management tools
+        - Sales tools
+        - Lead generation tools
+        - Email marketing tools
+        - Social media marketing tools
+        - Search engine optimization tools
+        - Pay-per-click advertising tools
+        - Affiliate marketing tools
+        - Influencer marketing tools
+        - Content marketing tools
+        - Video marketing tools
+        - Podcast marketing tools
+        - Webinar marketing tools
+        - Event marketing tools
+        - Conference marketing tools
+        - Trade show marketing tools
+        - Direct marketing tools
+        - Telemarketing tools
+        - Mail marketing tools
+        - SMS marketing tools
+        - Push notification tools
+        - Chat marketing tools
+        - Messenger marketing tools
+        - WhatsApp marketing tools
+        - WeChat marketing tools
+        - LINE marketing tools
+        - Telegram marketing tools
+        - Signal marketing tools
+        - Discord marketing tools
+        - Slack marketing tools
+        - Microsoft Teams marketing tools
+        - Zoom marketing tools
+        - Google Meet marketing tools
+        - Skype marketing tools
+        - FaceTime marketing tools
+        - Houseparty marketing tools
+        - Clubhouse marketing tools
+        - Twitter Spaces marketing tools
+        - Facebook Live marketing tools
+        - Instagram Live marketing tools
+        - YouTube Live marketing tools
+        - Twitch marketing tools
+        - Periscope marketing tools
+        - Meerkat marketing tools
+        - Snapchat marketing tools
+        - TikTok marketing tools
+        - Pinterest marketing tools
+        - LinkedIn marketing tools
+        - Reddit marketing tools
+        - Quora marketing tools
+        - Medium marketing tools
+        - Substack marketing tools
+        - Patreon marketing tools
+        - OnlyFans marketing tools
+        - Cameo marketing tools
+        - MasterClass marketing tools
+        - Skillshare marketing tools
+        - Udemy marketing tools
+        - Coursera marketing tools
+        - edX marketing tools
+        - Khan Academy marketing tools
+        - Codecademy marketing tools
+        - freeCodeCamp marketing tools
+        - The Odin Project marketing tools
+        - LeetCode marketing tools
+        - HackerRank marketing tools
+        - CodeSignal marketing tools
+        - Codewars marketing tools
+        - Exercism marketing tools
+        - TopCoder marketing tools
+        - CodeChef marketing tools
+        - AtCoder marketing tools
+        - Codeforces marketing tools
+        - Project Euler marketing tools
+        - Advent of Code marketing tools
+        - Kaggle marketing tools
+        - DataCamp marketing tools
+        - Dataquest marketing tools
+        - Mode Analytics marketing tools
+        - Looker marketing tools
+        - Tableau marketing tools
+        - Power BI marketing tools
+        - Google Data Studio marketing tools
+        - Grafana marketing tools
+        - Prometheus marketing tools
+        - Datadog marketing tools
+        - New Relic

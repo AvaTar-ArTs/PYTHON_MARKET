@@ -1,0 +1,4 @@
+item,score
+alert: billing failure high,3
+alert: server load high,3
+alert: new signup medium,2

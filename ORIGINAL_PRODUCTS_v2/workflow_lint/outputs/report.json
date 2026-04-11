@@ -1,0 +1,7 @@
+{
+  "type": "workflow_lint",
+  "issues": [
+    "unresolved_todos",
+    "no_error_handling_mentioned"
+  ]
+}

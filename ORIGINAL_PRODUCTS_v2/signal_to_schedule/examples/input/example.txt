@@ -1,0 +1,3 @@
+alert: billing failure high
+alert: new signup medium
+alert: server load high

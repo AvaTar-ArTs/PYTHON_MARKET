@@ -1,0 +1,2 @@
+We must encrypt backups.
+We must not encrypt backups.

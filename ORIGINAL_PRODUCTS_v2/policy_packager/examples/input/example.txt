@@ -1,0 +1,2 @@
+Employees shall use 2FA.
+Access must be reviewed quarterly.
