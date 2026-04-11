@@ -1,0 +1,198 @@
+project_path,title_or_summary,py_files_total,large_files_gt_200kb,has_readme,has_license
+/Users/steven,steven,10075,32,False,False
+/Users/steven/MasterxEo/DEVELOPMENT_TOOLS,DEVELOPMENT_TOOLS,7857,14,False,False
+/Users/steven/github/supabase-py,# `supabase-py`,4568,13,True,True
+/Users/steven/MasterxEo/BUSINESS_INTELLIGENCE/Products/assets/AI_Products/AI_Tools,# AI_Tools,2280,5,True,True
+/Users/steven/pythons/.worktrees/directory-unifier-agent,# 🐍 Python Projects Directory,1917,5,True,False
+/Users/steven/pythons,# 🐍 Python Projects Directory,1815,3,True,False
+/Users/steven/aider-env/lib/python3.12/site-packages/numpy/ma,==================================,15,2,True,True
+/Users/steven/MasterxEo/BUSINESS_INTELLIGENCE/Products/assets/AI_Products/Content_Generators,# Content_Generators,704,2,True,False
+/Users/steven/pythons/.worktrees/directory-unifier-agent/vibrant-chaplygin/pyt,pyt,976,2,False,False
+/Users/steven/pythons/apis,# Api Clients Scripts,309,1,True,False
+/Users/steven/pythons/media_processing,# Consolidated Media Processor,501,1,True,False
+/Users/steven/pythons/media_processing/audio,# Music Tools Scripts,92,1,True,False
+/Users/steven/pythons/projects/vibrant-chaplygin/pyt,pyt,248,1,False,False
+/Users/steven/uv-demo,uv-demo,80,1,True,False
+/Users/steven/.config/gcloud/virtenv/lib/python3.13/site-packages/pkg_resources/tests/data/my-test-package-source,my-test-package-source,1,0,False,False
+/Users/steven/.env.d,.env.d,5,0,False,False
+/Users/steven/.harbor,# Harbor Installation Guide,11,0,True,True
+/Users/steven/.harbor/agent,agent,13,0,False,False
+/Users/steven/.harbor/boost/src,src,58,0,False,False
+/Users/steven/.npm-global/lib/node_modules/@angular/cli/node_modules/node-gyp/gyp,gyp,58,0,False,True
+/Users/steven/.npm-global/lib/node_modules/gitbook-cli/node_modules/npm/node_modules/node-gyp/gyp,gyp,50,0,False,True
+/Users/steven/.npm-global/lib/node_modules/gitbook-cli/node_modules/npmi/node_modules/npm/node_modules/node-gyp/gyp,gyp,50,0,False,True
+/Users/steven/.npm-global/lib/node_modules/npm/node_modules/node-gyp/gyp,gyp,58,0,False,True
+/Users/steven/.npm/_npx/ba4f1959e38407b5/node_modules/firebase-tools/templates/init/functions/python,python,1,0,False,False
+/Users/steven/.npm/_npx/ba4f1959e38407b5/node_modules/node-gyp/gyp,gyp,58,0,False,True
+/Users/steven/.npm/_npx/ba4f1959e38407b5/node_modules/re2/vendor/re2/python,Building requires Python 3 and pybind11 to be installed on your system.,4,0,True,False
+/Users/steven/.nvm/versions/node/v20.17.0/lib/node_modules/npm/node_modules/node-gyp/gyp,gyp,57,0,False,True
+/Users/steven/.nvm/versions/node/v22.21.1/lib/node_modules/n8n/node_modules/node-gyp/gyp,GYP can Generate Your Projects.,48,0,True,True
+/Users/steven/.nvm/versions/node/v22.21.1/lib/node_modules/npm/node_modules/node-gyp/gyp,gyp,58,0,False,True
+/Users/steven/.oh-my-zsh/.github/workflows/dependencies,dependencies,1,0,False,False
+/Users/steven/.x-cmd.root/local/data/pkg/sphere/X/tree.darwin.x64.0/node/v22.11.0/lib/node_modules/npm/node_modules/node-gyp/gyp,gyp,58,0,False,True
+/Users/steven/.x-cmd.root/local/data/pkg/sphere/X/tree.darwin.x64.0/node/v22.14.0/lib/node_modules/@angular/cli/node_modules/node-gyp/gyp,gyp,58,0,False,True
+/Users/steven/.x-cmd.root/local/data/pkg/sphere/X/tree.darwin.x64.0/node/v22.14.0/lib/node_modules/npm/node_modules/node-gyp/gyp,gyp,58,0,False,True
+/Users/steven/aider-env/lib/python3.12/site-packages/numpy/_typing,_typing,11,0,False,False
+/Users/steven/aider-env/lib/python3.12/site-packages/numpy/array_api,array_api,27,0,False,False
+/Users/steven/aider-env/lib/python3.12/site-packages/numpy/compat,compat,5,0,False,False
+/Users/steven/aider-env/lib/python3.12/site-packages/numpy/core/tests/examples/cython,cython,1,0,False,False
+/Users/steven/aider-env/lib/python3.12/site-packages/numpy/core/tests/examples/limited_api,limited_api,1,0,False,False
+/Users/steven/aider-env/lib/python3.12/site-packages/numpy/f2py,f2py,56,0,False,False
+/Users/steven/aider-env/lib/python3.12/site-packages/numpy/lib,lib,51,0,False,False
+/Users/steven/aider-env/lib/python3.12/site-packages/numpy/matrixlib,matrixlib,11,0,False,False
+/Users/steven/aider-env/lib/python3.12/site-packages/numpy/polynomial,polynomial,21,0,False,False
+/Users/steven/aider-env/lib/python3.12/site-packages/numpy/testing,testing,9,0,False,False
+/Users/steven/aider-env/lib/python3.12/site-packages/numpy/typing,typing,38,0,False,False
+/Users/steven/backups/maintenance-v5-20260205-212845/harbor_backup_20260205-212845,# Harbor Installation Guide,11,0,True,True
+/Users/steven/backups/maintenance-v5-20260205-212845/harbor_backup_20260205-212845/agent,agent,13,0,False,False
+/Users/steven/backups/maintenance-v5-20260205-212845/harbor_backup_20260205-212845/boost/src,src,58,0,False,False
+/Users/steven/backups/maintenance-v5-20260205-213818/harbor_backup_20260205-213818,# Harbor Installation Guide,11,0,True,True
+/Users/steven/backups/maintenance-v5-20260205-213818/harbor_backup_20260205-213818/agent,agent,13,0,False,False
+/Users/steven/backups/maintenance-v5-20260205-213818/harbor_backup_20260205-213818/boost/src,src,58,0,False,False
+/Users/steven/backups/maintenance-v5-20260205-214054/harbor_backup_20260205-214054,# Harbor Installation Guide,11,0,True,True
+/Users/steven/backups/maintenance-v5-20260205-214054/harbor_backup_20260205-214054/agent,agent,13,0,False,False
+/Users/steven/backups/maintenance-v5-20260205-214054/harbor_backup_20260205-214054/boost/src,src,58,0,False,False
+/Users/steven/backups/maintenance-v5-20260206-222844/harbor_backup_20260206-222844,# Harbor Installation Guide,11,0,True,True
+/Users/steven/backups/maintenance-v5-20260206-222844/harbor_backup_20260206-222844/agent,agent,13,0,False,False
+/Users/steven/backups/maintenance-v5-20260206-222844/harbor_backup_20260206-222844/boost/src,src,58,0,False,False
+/Users/steven/backups/maintenance-v5-20260208-192831/harbor_backup_20260208-192831,# Harbor Installation Guide,11,0,True,True
+/Users/steven/backups/maintenance-v5-20260208-192831/harbor_backup_20260208-192831/agent,agent,13,0,False,False
+/Users/steven/backups/maintenance-v5-20260208-192831/harbor_backup_20260208-192831/boost/src,src,58,0,False,False
+/Users/steven/backups/maintenance-v5-20260210-062710/harbor_backup_20260210-062710,# Harbor Installation Guide,11,0,True,True
+/Users/steven/backups/maintenance-v5-20260210-062710/harbor_backup_20260210-062710/agent,agent,13,0,False,False
+/Users/steven/backups/maintenance-v5-20260210-062710/harbor_backup_20260210-062710/boost/src,src,58,0,False,False
+/Users/steven/backups/maintenance-v5-20260212-121502/harbor_backup_20260212-121502,# Harbor Installation Guide,11,0,True,True
+/Users/steven/backups/maintenance-v5-20260212-121502/harbor_backup_20260212-121502/agent,agent,13,0,False,False
+/Users/steven/backups/maintenance-v5-20260212-121502/harbor_backup_20260212-121502/boost/src,src,58,0,False,False
+/Users/steven/clean,clean,468,0,False,False
+/Users/steven/Development/active/eigent/backend,```bash,79,0,True,False
+/Users/steven/Development/active/eigent/node_modules/node-gyp/gyp,gyp,58,0,False,True
+/Users/steven/Development/active/eigent/server,server,66,0,False,False
+/Users/steven/Documents/whoosh-search-index,# Whoosh Document Search System - Alternative to Elasticsearch,7,0,True,False
+/Users/steven/Downloads,Downloads,0,0,False,False
+/Users/steven/Epstein/epstein-ai,# Epstein AI Archive,14,0,True,True
+/Users/steven/Epstein/epsteinarchivealchemist,# EpsteinArchiveAlchemist v2 — Intelligence Layer Upgrade,5,0,True,False
+/Users/steven/github,# AvaTar-ArTs.github.io-,33,0,True,False
+/Users/steven/github/02_media_processing,# 02 Media Processing,12,0,True,False
+/Users/steven/github/aider,"<p align=""center"">",142,0,True,True
+/Users/steven/github/aider/requirements,requirements,0,0,False,False
+/Users/steven/github/Comicfy.ai/server,server,0,0,False,False
+/Users/steven/github/deepgram-python-sdk,# Deepgram Python SDK,562,0,True,True
+/Users/steven/github/deepgram-python-sdk/examples,examples,32,0,False,False
+/Users/steven/github/Dir2md-main,# Dir2md +Spicy,13,0,True,True
+/Users/steven/github/Dir2md-main/demo,﻿---,1,0,True,False
+/Users/steven/github/gdown,"<div align=""center"">",14,0,True,True
+/Users/steven/github/gorilla/berkeley-function-call-leaderboard,# Berkeley Function Calling Leaderboard (BFCL),97,0,True,False
+/Users/steven/github/gorilla/goex,# 🦍 GoEx,37,0,True,False
+/Users/steven/github/gorilla/gorilla,gorilla,34,0,False,False
+/Users/steven/github/gorilla/gorilla/inference,# Gorilla Inference,5,0,True,False
+/Users/steven/github/gorilla/openfunctions,# Gorilla OpenFunctions v2,6,0,True,False
+/Users/steven/github/gorilla/raft,## RAFT,11,0,True,False
+/Users/steven/github/img,img,0,0,True,False
+/Users/steven/github/maigret,# Maigret,38,0,True,True
+/Users/steven/github/maigret/docs,docs,1,0,False,False
+/Users/steven/github/maigret/pyinstaller,pyinstaller,1,0,False,False
+/Users/steven/github/mkdocs-material,"<p align=""center"">",66,0,True,True
+/Users/steven/github/n8n,![Banner image](https://user-images.githubusercontent.com/10284570/173569848-c624317f-42b1-45a6-ab09-f0ea3c247648.png),1,0,True,True
+/Users/steven/github/n8n/.venv/lib/python3.11/site-packages/pkg_resources/tests/data/my-test-package-source,my-test-package-source,0,0,False,False
+/Users/steven/github/n8n/packages/@n8n/ai-workflow-builder.ee/evaluations/programmatic/python,# n8n Workflow Comparison,10,0,True,False
+/Users/steven/github/n8n/packages/@n8n/task-runner-python,# n8n Task Runner Python,50,0,True,False
+/Users/steven/github/supabase-py/.venv/lib/python3.13/site-packages/pkg_resources/tests/data/my-test-package-source,my-test-package-source,1,0,False,False
+/Users/steven/github/supabase-py/src/auth,# Auth-py,32,0,True,False
+/Users/steven/github/supabase-py/src/functions,# Functions-py,12,0,True,False
+/Users/steven/github/supabase-py/src/postgrest,# postgrest-py,25,0,True,True
+/Users/steven/github/supabase-py/src/postgrest/docs,docs,1,0,False,False
+/Users/steven/github/supabase-py/src/realtime,<br />,17,0,True,False
+/Users/steven/github/supabase-py/src/storage,# Storage-py,32,0,True,False
+/Users/steven/github/supabase-py/src/supabase,# `supabase-py`,17,0,True,True
+/Users/steven/github/whisper.cpp/tests/earnings21,# whisper.cpp/tests/earnings21,4,0,True,False
+/Users/steven/github/whisper.cpp/tests/librispeech,# whisper.cpp/tests/librispeech,1,0,True,False
+/Users/steven/ice-tracker/v8,# ICE Tracker v8 — Quantum Intelligence Platform,2,0,True,False
+/Users/steven/MarketMaster/automation/avatararts-packaged-scripts/advanced_code_analyzer,# advanced_code_analyzer,0,0,True,False
+/Users/steven/MarketMaster/automation/avatararts-packaged-scripts/advanced_content_aware_analyzer,# advanced_content_aware_analyzer,0,0,True,False
+/Users/steven/MarketMaster/automation/avatararts-packaged-scripts/advanced_file_deduplicator,# advanced_file_deduplicator,0,0,True,False
+/Users/steven/MarketMaster/automation/avatararts-packaged-scripts/enhanced_file_organizer,# enhanced_file_organizer,0,0,True,False
+/Users/steven/MarketMaster/automation/avatararts-packaged-scripts/intelligent_integration_plan,# intelligent_integration_plan,0,0,True,False
+/Users/steven/MarketMaster/Gumroad/listings/Other_Platforms,# Other_Platforms,0,0,True,True
+/Users/steven/MarketMaster/Products/assets/AI_Products/AI_Tools,# AI_Tools,0,0,True,True
+/Users/steven/MarketMaster/Products/assets/AI_Products/Automation_Tools,# Automation_Tools,0,0,True,False
+/Users/steven/MarketMaster/Products/assets/AI_Products/Content_Generators,# Content_Generators,0,0,True,False
+/Users/steven/MarketMaster/Products/assets/AI_Products/Development_Tools,# Development_Tools,0,0,True,True
+/Users/steven/MasterxEo/automation/avatararts-packaged-scripts/advanced_code_analyzer,# advanced_code_analyzer,2,0,True,False
+/Users/steven/MasterxEo/automation/avatararts-packaged-scripts/advanced_content_aware_analyzer,# advanced_content_aware_analyzer,2,0,True,False
+/Users/steven/MasterxEo/automation/avatararts-packaged-scripts/advanced_file_deduplicator,# advanced_file_deduplicator,2,0,True,False
+/Users/steven/MasterxEo/automation/avatararts-packaged-scripts/enhanced_file_organizer,# enhanced_file_organizer,2,0,True,False
+/Users/steven/MasterxEo/automation/avatararts-packaged-scripts/intelligent_integration_plan,# intelligent_integration_plan,2,0,True,False
+/Users/steven/MasterxEo/AVATARARTS/AwesomeCodeTools/ai_tools,# 🚀 AI Outputs Hub - Steven's Digital Command Center,25,0,True,True
+/Users/steven/MasterxEo/AVATARARTS/AwesomeCodeTools/automation,# 🐍 Mamba/Miniforge Environment Management,39,0,True,False
+/Users/steven/MasterxEo/AVATARARTS/AwesomeCodeTools/automation/automation_ecosystem,# Automation Ecosystem Database Consolidation System,10,0,True,False
+/Users/steven/MasterxEo/AVATARARTS/AwesomeCodeTools/search/enterprise,enterprise,8,0,False,True
+/Users/steven/MasterxEo/AVATARARTS/AwesomeCodeTools/search/enterprise/scripts,scripts,2,0,False,False
+/Users/steven/MasterxEo/BUSINESS_INTELLIGENCE/Products/assets/AI_Products/Automation_Tools,# Automation_Tools,381,0,True,False
+/Users/steven/MasterxEo/BUSINESS_INTELLIGENCE/Products/assets/AI_Products/Development_Tools,# Development_Tools,256,0,True,True
+/Users/steven/MasterxEo/BUSINESS_INTELLIGENCE/Products/assets/AI_Products/Marketing_Tools,# Marketing_Tools,289,0,True,False
+/Users/steven/MasterxEo/rag_self_hosted_project/agent_orchestration,# Agent Orchestration (RAG Agent),1,0,True,False
+/Users/steven/MasterxEo/rag_self_hosted_project/embedding_service,# Embedding Service,1,0,True,False
+/Users/steven/MasterxEo/rag_self_hosted_project/ingestion_pipeline,# Ingestion Pipeline,1,0,True,False
+/Users/steven/MasterxEo/REVENUE/Gumroad/listings/Other_Platforms,# Other_Platforms,0,0,True,True
+/Users/steven/MasterxEo/xRoad/costninja_backend,# CostNinja Backend,28,0,True,False
+/Users/steven/Movies/fdupes,fdupes,1,0,False,False
+/Users/steven/Music/nocturneMelodies,# 🚀 AvatarArts Platform - XeO Market Deployment System,192,0,True,False
+/Users/steven/Music/nocturneMelodies/00_Sites/V4/nocTurneMeLoDieS V4 - Advanced AI/nocTurneMeLoDieS v1-4/V4_SUNO_INTEGRATION_PLATFORM,# AvatarArts V4 - nocTurneMeLoDieS Integration Platform,10,0,True,False
+/Users/steven/Music/nocturneMelodies/00_Sites/V4/nocTurneMeLoDieS_v4_WEBSITE/CONFIG,CONFIG,1,0,False,False
+/Users/steven/Music/nocturneMelodies/MUSIC_DISTRIBUTION/DISTROKID_INTEGRATION,DISTROKID_INTEGRATION,3,0,False,False
+/Users/steven/Music/nocturneMelodies/MUSIC_DISTRIBUTION/fastapi_app,# nocTurneMeLoDieS FastAPI Application,3,0,True,False
+/Users/steven/Music/nocturneMelodies/MUSIC_DISTRIBUTION/SOUNDCLOUD_INTEGRATION,SOUNDCLOUD_INTEGRATION,2,0,False,False
+/Users/steven/Music/nocturneMelodies/MUSIC_DISTRIBUTION/SPOTIFY_INTEGRATION,SPOTIFY_INTEGRATION,2,0,False,False
+/Users/steven/Music/nocturneMelodies/nocTurneMeLoDieS V4 - Advanced AI/v1-4/V4_SUNO_INTEGRATION_PLATFORM,# AvatarArts V4 - nocTurneMeLoDieS Integration Platform,10,0,True,False
+/Users/steven/my-simple,# my-simple,2,0,True,False
+/Users/steven/my_crew,# MyCrew Crew,5,0,True,False
+/Users/steven/Pictures/etsy_store_exporter,# Etsy Store → CSV Exporter,0,0,True,False
+/Users/steven/Pictures/sora,sora,0,0,False,False
+/Users/steven/pythons/.worktrees/directory-unifier-agent/axolotl-main,"<p align=""center"">",387,0,True,True
+/Users/steven/pythons/.worktrees/directory-unifier-agent/axolotl-main/.runpod,"<h1>LLM Post Training- Full fine-tune, LoRA, QLoRa etc. Llama/Mistral/Gemma and more</h1>",3,0,True,False
+/Users/steven/pythons/.worktrees/directory-unifier-agent/botty,botty,0,0,False,True
+/Users/steven/pythons/.worktrees/directory-unifier-agent/clean,clean,18,0,False,False
+/Users/steven/pythons/.worktrees/directory-unifier-agent/documentation/LLM_Course_Engineers_Handbook_Cover,LLM_Course_Engineers_Handbook_Cover,3,0,False,True
+/Users/steven/pythons/.worktrees/directory-unifier-agent/LLM_Course_Engineers_Handbook_Cover,LLM_Course_Engineers_Handbook_Cover,10,0,True,True
+/Users/steven/pythons/.worktrees/directory-unifier-agent/MEDIA_PROCESSING/2T-Xx-python_image_upscaling,# 🖼️ Image Upscaling Toolkit,10,0,True,False
+/Users/steven/pythons/.worktrees/directory-unifier-agent/projects/BUSINESS_heavenlyHands_intelligent-organization-system,BUSINESS_heavenlyHands_intelligent-organization-system,22,0,False,False
+/Users/steven/pythons/.worktrees/directory-unifier-agent/Python Automation Arsenal,Python Automation Arsenal,0,0,False,False
+/Users/steven/pythons/.worktrees/directory-unifier-agent/simplegallery,# Simple Photo Gallery Documentation,146,0,True,True
+/Users/steven/pythons/.worktrees/directory-unifier-agent/simplegallery/2.0,# SimpleGallery 2.0 🚀,1,0,True,False
+/Users/steven/pythons/.worktrees/directory-unifier-agent/simplegallery/2.1,# SimpleGallery 2.1,7,0,True,False
+/Users/steven/pythons/.worktrees/directory-unifier-agent/simplegallery/galleries,galleries,0,0,False,True
+/Users/steven/pythons/.worktrees/directory-unifier-agent/suno-analytics-jupyter,suno-analytics-jupyter,0,0,False,False
+/Users/steven/pythons/.worktrees/directory-unifier-agent/suno-to-google-sheets,# Suno → Google Sheets Sync (macOS-ready),0,0,True,False
+/Users/steven/pythons/.worktrees/directory-unifier-agent/system-archive/advanced-systems,advanced-systems,12,0,False,False
+/Users/steven/pythons/.worktrees/directory-unifier-agent/tools,# Tools Directory,578,0,True,True
+/Users/steven/pythons/.worktrees/directory-unifier-agent/tools/AUTOMATION_BOTS,"# <p align=""center"">Twitch-Best-Of-Gen</p>",85,0,True,True
+/Users/steven/pythons/.worktrees/directory-unifier-agent/tools/DATA_UTILITIES,# reddit-text-extract,0,0,True,False
+/Users/steven/pythons/.worktrees/directory-unifier-agent/tools/DATA_UTILITIES_data-analyzer,# Data processing and analysis,0,0,True,False
+/Users/steven/pythons/.worktrees/directory-unifier-agent/tools/utilities,# Drive-image-link-converter,2,0,True,False
+/Users/steven/pythons/.worktrees/directory-unifier-agent/tools/web,web,30,0,False,False
+/Users/steven/pythons/.worktrees/directory-unifier-agent/transcribe,# ??? Transcription Scripts,35,0,True,False
+/Users/steven/pythons/.worktrees/directory-unifier-agent/vibrant-chaplygin,vibrant-chaplygin,0,0,False,False
+/Users/steven/pythons/.worktrees/directory-unifier-agent/vibrant-chaplygin/suno-to-google-sheets,# Suno → Google Sheets Sync (macOS-ready),0,0,True,False
+/Users/steven/pythons/.worktrees/directory-unifier-agent/YT-Comment-Bot-master,YT-Comment-Bot-master,2,0,False,False
+/Users/steven/pythons/adobe_style_analyzer,adobe_style_analyzer,2,0,False,False
+/Users/steven/pythons/archives/system-archive/advanced-systems,advanced-systems,11,0,False,False
+/Users/steven/pythons/clean,clean,7,0,False,False
+/Users/steven/pythons/data_processing/DATA_UTILITIES,# reddit-text-extract,0,0,True,False
+/Users/steven/pythons/data_processing/DATA_UTILITIES_data-analyzer,# Data processing and analysis,0,0,True,False
+/Users/steven/pythons/documentation/LLM_Course_Engineers_Handbook_Cover,LLM_Course_Engineers_Handbook_Cover,2,0,False,True
+/Users/steven/pythons/projects/botty,botty,0,0,False,True
+/Users/steven/pythons/projects/BUSINESS_heavenlyHands_intelligent-organization-system,BUSINESS_heavenlyHands_intelligent-organization-system,21,0,False,False
+/Users/steven/pythons/projects/frameworks/axolotl-main,"<p align=""center"">",337,0,True,True
+/Users/steven/pythons/projects/simplegallery,# Simple Photo Gallery Documentation,142,0,True,True
+/Users/steven/pythons/projects/simplegallery/2.0,# SimpleGallery 2.0 🚀,0,0,True,False
+/Users/steven/pythons/projects/simplegallery/2.1,# SimpleGallery 2.1,7,0,True,False
+/Users/steven/pythons/projects/simplegallery/galleries,galleries,0,0,False,True
+/Users/steven/pythons/projects/suno-analytics-jupyter,suno-analytics-jupyter,0,0,False,False
+/Users/steven/pythons/projects/suno-to-google-sheets,# Suno → Google Sheets Sync (macOS-ready),0,0,True,False
+/Users/steven/pythons/psd-tools,psd-tools,75,0,True,True
+/Users/steven/pythons/tools,# Tools Directory,433,0,True,True
+/Users/steven/pythons/tools/automation/AUTOMATION_BOTS,"# <p align=""center"">Twitch-Best-Of-Gen</p>",66,0,True,True
+/Users/steven/pythons/tools/utilities,# Drive-image-link-converter,0,0,True,False
+/Users/steven/test,# Test Crew,5,0,True,False
+/Users/steven/zombot-simple-gallery,zombot-simple-gallery,6,0,False,False

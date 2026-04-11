@@ -1,0 +1,3 @@
+enhanced_creative_automation
+logging
+python-dotenv

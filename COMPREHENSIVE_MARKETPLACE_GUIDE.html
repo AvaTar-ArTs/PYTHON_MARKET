@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Python Marketplace Master — Comprehensive Guide</title>
+  <meta name="description" content="Guide to PYTHON_MARKETPLACE_MASTER: categories, tools, workflows, marketplaces, examples, and best practices." />
+  <style>
+    :root {
+      --bg: #0f1419;
+      --panel: #1a2332;
+      --text: #e7edf4;
+      --muted: #9fb0c3;
+      --accent: #3d9eff;
+      --accent2: #6ee7b7;
+      --warn: #fbbf24;
+      --border: #2d3a4d;
+      --code-bg: #0d1117;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      font-size: 1.02rem;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    header {
+      background: linear-gradient(145deg, #15202b 0%, #0f1419 50%, #1a2332 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 2.5rem 1.5rem 3rem;
+    }
+    header h1 { margin: 0 0 0.5rem; font-size: clamp(1.6rem, 4vw, 2.2rem); font-weight: 700; }
+    header .path {
+      font-family: ui-monospace, monospace;
+      font-size: 0.9rem;
+      color: var(--accent2);
+      word-break: break-all;
+    }
+    header p.lead { max-width: 52rem; color: var(--muted); margin: 1rem 0 0; }
+    nav.toc {
+      max-width: 56rem;
+      margin: -1.5rem auto 0;
+      padding: 1rem 1.25rem;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      position: relative;
+      z-index: 2;
+    }
+    nav.toc strong { color: var(--accent2); display: block; margin-bottom: 0.75rem; }
+    nav.toc ol { margin: 0; padding-left: 1.25rem; columns: 2; column-gap: 2rem; }
+    @media (max-width: 700px) { nav.toc ol { columns: 1; } }
+    main { max-width: 56rem; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
+    section { margin-bottom: 3rem; }
+    section h2 {
+      font-size: 1.35rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.5rem;
+      margin-top: 0;
+      color: var(--accent2);
+    }
+    section h3 { font-size: 1.1rem; margin-top: 1.5rem; color: var(--text); }
+    .callout {
+      background: var(--panel);
+      border-left: 4px solid var(--accent);
+      padding: 1rem 1.25rem;
+      border-radius: 0 8px 8px 0;
+      margin: 1rem 0;
+    }
+    .callout.warn { border-left-color: var(--warn); }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.95rem;
+      margin: 1rem 0;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 0.6rem 0.75rem;
+      text-align: left;
+      vertical-align: top;
+    }
+    th { background: var(--panel); color: var(--accent2); }
+    tr:nth-child(even) td { background: rgba(26, 35, 50, 0.5); }
+    pre, code {
+      font-family: ui-monospace, "Cascadia Code", monospace;
+      font-size: 0.88rem;
+    }
+    pre {
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1rem 1.1rem;
+      overflow-x: auto;
+      margin: 0.75rem 0;
+      line-height: 1.45;
+    }
+    .grid {
+      display: grid;
+      gap: 1rem;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem 1.15rem;
+    }
+    .card h4 { margin: 0 0 0.5rem; font-size: 1rem; color: var(--accent); }
+    .card ul { margin: 0.5rem 0 0; padding-left: 1.1rem; color: var(--muted); font-size: 0.92rem; }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 2rem 1.5rem;
+      color: var(--muted);
+      font-size: 0.9rem;
+      text-align: center;
+    }
+    @media print {
+      body { background: #fff; color: #111; }
+      header { background: #f5f5f5; }
+      .callout, .card, th, pre { background: #f9f9f9 !important; color: #111 !important; border-color: #ccc !important; }
+      a { color: #06c; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Python Marketplace Master — Comprehensive Guide</h1>
+    <p class="path">/Users/steven/PYTHON_MARKETPLACE_MASTER</p>
+    <p class="lead">
+      This page is a <strong>single-file handbook</strong> for navigating your merged marketplace workspace:
+      eight product categories, inventory CSVs, per-platform upload helpers, listing automation, and practical
+      examples. Open companion Markdown files in the same folder for full detail.
+    </p>
+  </header>
+
+  <nav class="toc" aria-label="Table of contents">
+    <strong>Contents</strong>
+    <ol>
+      <li><a href="#overview">Overview &amp; statistics</a></li>
+      <li><a href="#categories">Eight category folders (01–08)</a></li>
+      <li><a href="#key-files">Key files &amp; data exports</a></li>
+      <li><a href="#automation">Automation &amp; Python tools</a></li>
+      <li><a href="#marketplaces">Marketplaces matrix</a></li>
+      <li><a href="#examples">Example workflows</a></li>
+      <li><a href="#listing-template">Sample listing copy (Gumroad)</a></li>
+      <li><a href="#pricing">Pricing cheat sheet</a></li>
+      <li><a href="#suggestions">Suggestions &amp; hygiene</a></li>
+      <li><a href="#disclaimer">Disclaimers</a></li>
+    </ol>
+  </nav>
+
+  <main>
+    <section id="overview">
+      <h2>1. Overview &amp; statistics</h2>
+      <p>
+        <strong>PYTHON_MARKETPLACE_MASTER</strong> consolidates scripts, README stubs per tool, inventory CSVs,
+        SEO listings, and marketplace-specific upload utilities. Your <code>MASTER_INDEX.md</code> (generated merge)
+        reports on the order of <strong>4,400+ files</strong> and <strong>hundreds of MB</strong>—mostly documentation
+        snippets, CSVs, and categorized script copies—not a single pip package unless you build one intentionally.
+      </p>
+      <div class="callout warn">
+        <strong>Heuristic “value” and revenue tables</strong> in <code>README.md</code>, <code>MONETIZATION_PLAN.md</code>,
+        and similar files are <strong>planning aids</strong>, not forecasts or appraisals. Treat dollar ranges as
+        brainstorming, not guaranteed income.
+      </div>
+      <p>
+        High-level pitch from <code>README.md</code>: organize thousands of Python assets into
+        <strong>eight categories</strong>, pair them with listing templates, and sell or service them on freelance
+        and digital marketplaces.
+      </p>
+    </section>
+
+    <section id="categories">
+      <h2>2. Eight category folders (01–08)</h2>
+      <p>
+        Each numbered folder groups scripts and generated <code>README_*.md</code> cards. You may also see
+        <code>* copy</code> duplicates from merges—dedupe when you are ready to shrink disk use.
+      </p>
+      <div class="grid">
+        <div class="card">
+          <h4>01_AI_LLM_TOOLS</h4>
+          <ul>
+            <li>Transcription, vision, multi-LLM orchestration, API helpers</li>
+            <li>Subfolders e.g. <code>multi_purpose_ai</code>, <code>llm_training_framework</code></li>
+          </ul>
+        </div>
+        <div class="card">
+          <h4>02_AUTOMATION_BOTS</h4>
+          <ul>
+            <li>Scrapers, social automation, extractors</li>
+            <li>Good for “done-for-you” gig packaging</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h4>03_MEDIA_PROCESSING</h4>
+          <ul>
+            <li>Audio/video/image pipelines, galleries, editing helpers</li>
+            <li>Includes e.g. Sora/watermark-related docs under <code>video_editing</code></li>
+          </ul>
+        </div>
+        <div class="card">
+          <h4>04_BUSINESS_TOOLS</h4>
+          <ul>
+            <li>Analytics, CRM-ish scripts, lead/revenue utilities</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h4>05_WEB_DEVELOPMENT</h4>
+          <ul>
+            <li>APIs, small apps, site generators</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h4>06_DATA_ANALYSIS</h4>
+          <ul>
+            <li>CSV tools, cleaners, reporting</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h4>07_MARKETING_SEO</h4>
+          <ul>
+            <li>SEO-oriented utilities; pairs with <code>SEO_OPTIMIZED_LISTINGS/</code></li>
+          </ul>
+        </div>
+        <div class="card">
+          <h4>08_UTILITIES_SCRIPTS</h4>
+          <ul>
+            <li>General file/OS helpers; high file count in summaries—filter before selling</li>
+          </ul>
+        </div>
+      </div>
+      <p>
+        Supporting trees: <code>DOCUMENTATION/</code>, <code>MARKETPLACE_LISTINGS/</code>,
+        <code>SEO_OPTIMIZED_LISTINGS/</code>, <code>AUTO_LISTINGS/</code>, and per-platform folders
+        <code>GUMROAD/</code>, <code>UPWORK/</code>, <code>FIVERR/</code>, <code>CODESTER/</code>, <code>SELLFY/</code>.
+      </p>
+    </section>
+
+    <section id="key-files">
+      <h2>3. Key files &amp; data exports</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>File</th>
+            <th>Purpose</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>README.md</code></td>
+            <td>Empire overview, category table, monetization bullets</td>
+          </tr>
+          <tr>
+            <td><code>QUICK_START.md</code></td>
+            <td>5-minute path: pick scripts, Gumroad template, pricing cheat sheet</td>
+          </tr>
+          <tr>
+            <td><code>MASTER_INDEX.md</code></td>
+            <td>Merged index: file counts, directory tree snapshot</td>
+          </tr>
+          <tr>
+            <td><code>MONETIZATION_PLAN.md</code></td>
+            <td>Timeline-style revenue model (treat as hypothetical)</td>
+          </tr>
+          <tr>
+            <td><code>TOP_MARKETABLE_SCRIPTS.csv</code></td>
+            <td>Ranked shortlist for packaging</td>
+          </tr>
+          <tr>
+            <td><code>YOUR_PYTHON_SCRIPTS.csv</code></td>
+            <td>Filtered “yours” set from inventory pipeline</td>
+          </tr>
+          <tr>
+            <td><code>marketplace_inventory*.csv</code></td>
+            <td>Raw / cleaned / removed rows from scans</td>
+          </tr>
+          <tr>
+            <td><code>python-portfolio-inventory.csv</code></td>
+            <td>Project-root metadata from portfolio scanner</td>
+          </tr>
+          <tr>
+            <td><code>build_portfolio_inventory.py</code></td>
+            <td>Regenerate home/project inventories with exclusion rules</td>
+          </tr>
+          <tr>
+            <td><code>marketplace_sell_automation.py</code></td>
+            <td>Emit JSON/Markdown listings + optional Gumroad API drafts</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="automation">
+      <h2>4. Automation &amp; Python tools</h2>
+      <p>
+        The repo ships multiple overlapping tools—pick <strong>one primary path</strong> to avoid duplicate work:
+      </p>
+      <ul>
+        <li><strong>Bulk listing generation:</strong> <code>AUTOMATED_LISTING_UPLOADER.py</code> (see <code>AUTOMATION_GUIDE.md</code>;
+          paths inside that doc may reference older “EMPIRE” dirs—adjust to this folder).</li>
+        <li><strong>Per-platform helpers:</strong> <code>gumroad_uploader.py</code>, <code>upwork_uploader.py</code>,
+          <code>fiverr_uploader.py</code>, <code>codester_uploader.py</code>, orchestrated by <code>run_all_marketplaces.py</code>.</li>
+        <li><strong>Lighter listing export:</strong> <code>marketplace_sell_automation.py</code> from CSV → <code>listings_export/</code>.</li>
+        <li><strong>SEO bundles:</strong> <code>advanced_seo_listings.py</code>, <code>SEO_OPTIMIZATION_COMPLETE_GUIDE.md</code>.</li>
+      </ul>
+      <h3>Example: regenerate sell-ready folders from top CSV</h3>
+      <pre><code>cd /Users/steven/PYTHON_MARKETPLACE_MASTER
+python3 marketplace_sell_automation.py --out ./listings_export --limit 25</code></pre>
+      <h3>Example: Gumroad API drafts (requires token + <code>requests</code>)</h3>
+      <pre><code>export GUMROAD_ACCESS_TOKEN="your_token"
+pip install requests
+python3 marketplace_sell_automation.py --limit 5 --upload gumroad</code></pre>
+      <p class="muted" style="color: var(--muted); font-size: 0.92rem;">
+        Attach binaries or zips in Gumroad’s UI if the API step only creates product shells.
+      </p>
+    </section>
+
+    <section id="marketplaces">
+      <h2>5. Marketplaces matrix</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Channel</th>
+            <th>Best for</th>
+            <th>Local helpers</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Gumroad</strong></td>
+            <td>Digital downloads, script bundles, PDFs</td>
+            <td><code>gumroad_uploader.py</code>, <code>GUMROAD/</code>, API token flow in <code>MARKETPLACE_SCRIPTS_README.md</code></td>
+          </tr>
+          <tr>
+            <td><strong>Upwork</strong></td>
+            <td>Custom work, hourly, catalog projects</td>
+            <td><code>upwork_uploader.py</code>, <code>UPWORK/</code></td>
+          </tr>
+          <tr>
+            <td><strong>Fiverr</strong></td>
+            <td>Fixed-scope gigs, quick deliverables</td>
+            <td><code>fiverr_uploader.py</code>, <code>FIVERR/</code></td>
+          </tr>
+          <tr>
+            <td><strong>Codester</strong></td>
+            <td>Code-only buyers, scripts/themes</td>
+            <td><code>codester_uploader.py</code>, <code>CODESTER/</code></td>
+          </tr>
+          <tr>
+            <td><strong>Sellfy</strong></td>
+            <td>Alternative storefront</td>
+            <td><code>SELLFY/</code></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="examples">
+      <h2>6. Example workflows</h2>
+      <h3>A. First Gumroad product in one sitting</h3>
+      <ol>
+        <li>Open <code>TOP_MARKETABLE_SCRIPTS.csv</code>; sort by <code>marketability_score</code>.</li>
+        <li>Pick one script you can <strong>demo on video</strong> and legally sell.</li>
+        <li>Copy metadata from the matching <code>README_*.md</code> under <code>01_AI_LLM_TOOLS/...</code> if present.</li>
+        <li>Use the Gumroad template in section 7; zip script + requirements + LICENSE.</li>
+      </ol>
+      <h3>B. Freelance positioning (Upwork)</h3>
+      <ol>
+        <li>Choose <strong>one vertical</strong> (e.g. media pipelines or automation bots).</li>
+        <li>Build three case studies: problem → your script → outcome (screenshots).</li>
+        <li>Link to a clean GitHub repo or private demo—not the entire 470MB tree.</li>
+      </ol>
+      <h3>C. Repository hygiene</h3>
+      <ol>
+        <li>Archive or delete <code>* copy</code> trees when you confirm they are redundant.</li>
+        <li>Keep <code>TOP_MARKETABLE_SCRIPTS.csv</code> as the single “shortlist source of truth.”</li>
+        <li>Re-run <code>build_portfolio_inventory.py</code> when you need a fresh machine-wide CSV snapshot.</li>
+      </ol>
+    </section>
+
+    <section id="listing-template">
+      <h2>7. Sample listing copy (from Quick Start)</h2>
+      <p>Adapted from <code>QUICK_START.md</code>—replace bracketed fields.</p>
+      <pre><code>Title: [Script Name] - Python Automation Tool
+
+Description:
+Professional Python script for [purpose].
+
+Features:
+- Feature 1
+- Feature 2
+- Feature 3
+
+Includes:
+- Production-ready Python source
+- Setup instructions
+- Short documentation
+- Support window (define clearly)
+
+Price: $49–$99 (example band)</code></pre>
+    </section>
+
+    <section id="pricing">
+      <h2>8. Pricing cheat sheet (indicative)</h2>
+      <p>From <code>QUICK_START.md</code>—tune to your niche and proof level.</p>
+      <table>
+        <thead>
+          <tr>
+            <th>Script type</th>
+            <th>Gumroad</th>
+            <th>Upwork (project)</th>
+            <th>Fiverr</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Simple utility</td><td>$29</td><td>$100–$300</td><td>$49–$99</td></tr>
+          <tr><td>Automation tool</td><td>$49–$99</td><td>$300–$1,000</td><td>$99–$299</td></tr>
+          <tr><td>AI / LLM tool</td><td>$99–$199</td><td>$1,000–$5,000</td><td>$199–$499</td></tr>
+          <tr><td>Complete system</td><td>$199–$499</td><td>$5,000–$15,000</td><td>$499–$999</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="suggestions">
+      <h2>9. Additional suggestions</h2>
+      <ul>
+        <li><strong>Single public story:</strong> Don’t advertise “9k scripts”—advertise <strong>three provable products</strong>.</li>
+        <li><strong>Licensing:</strong> Ship a <code>LICENSE</code> file per bundle (MIT only if you own all parts).</li>
+        <li><strong>Secrets:</strong> Never bundle <code>.env</code>; use <code>.env.example</code> only.</li>
+        <li><strong>Proof:</strong> Loom-style videos beat long CSVs for conversion.</li>
+        <li><strong>SEO:</strong> Reuse titles from <code>SEO_OPTIMIZED_LISTINGS/</code> but avoid duplicate content penalties across sites.</li>
+        <li><strong>Version control:</strong> Tag releases when a bundle is stable (<code>v1.0-gumroad-bundle-name</code>).</li>
+      </ul>
+    </section>
+
+    <section id="disclaimer">
+      <h2>10. Disclaimers</h2>
+      <div class="callout warn">
+        <ul style="margin: 0;">
+          <li>Inventory filters and “confidence” scores are <strong>heuristic</strong>; manually verify authorship before sale.</li>
+          <li>Aggregated dollar figures across README/PLAN files are <strong>not</strong> financial advice or guaranteed results.</li>
+          <li>Some paths may still point to <strong>cloned upstream</strong> projects—respect their licenses.</li>
+          <li>Automation scripts that call marketplace APIs may need <strong>updated endpoints</strong> and OAuth—test in sandbox.</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>
+      Static guide generated for <strong>PYTHON_MARKETPLACE_MASTER</strong> · Open locally in any browser ·
+      Companion files: <code>README.md</code>, <code>QUICK_START.md</code>, <code>MASTER_INDEX.md</code>
+    </p>
+  </footer>
+</body>
+</html>

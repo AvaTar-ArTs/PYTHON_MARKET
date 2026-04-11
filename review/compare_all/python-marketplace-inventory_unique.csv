@@ -1,0 +1,14 @@
+rel_path
+COMPLETE_ANALYSIS_SUMMARY.md
+MARKETPLACE_SUMMARY.md
+SCRIPT_ANALYSIS_REPORT.csv
+TOP_MARKETABLE_SCRIPTS.csv
+YOUR_PYTHON_SCRIPTS.csv
+YOUR_SCRIPTS_REPORT.md
+advanced_content_filter.py
+extract_top_scripts.py
+filter_system_files.py
+generate_inventory.py
+marketplace_inventory.csv
+marketplace_inventory_CLEANED.csv
+marketplace_inventory_REMOVED.csv

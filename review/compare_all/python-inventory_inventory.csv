@@ -1,0 +1,10 @@
+rel_path,size_bytes,mtime_epoch,abs_path
+projects.csv,29005,1775861016.9974554,/Users/steven/python-inventory/projects.csv
+pyfiles.csv,4404665,1775861017.160321,/Users/steven/python-inventory/pyfiles.csv
+review/audit.csv,32020,1775861253.315774,/Users/steven/python-inventory/review/audit.csv
+review/functions.csv,48351679,1775861253.3004837,/Users/steven/python-inventory/review/functions.csv
+review/projects_sorted_by_largefiles.csv,20487,1775861383.7930727,/Users/steven/python-inventory/review/projects_sorted_by_largefiles.csv
+review/projects_sorted_by_pyfiles.csv,20487,1775861383.7917356,/Users/steven/python-inventory/review/projects_sorted_by_pyfiles.csv
+review/review_inventory.py,5265,1775861118.6833298,/Users/steven/python-inventory/review/review_inventory.py
+review/summaries.csv,31004,1775861120.6735284,/Users/steven/python-inventory/review/summaries.csv
+scan_python_inventory.py,3795,1775860975.9251585,/Users/steven/python-inventory/scan_python_inventory.py

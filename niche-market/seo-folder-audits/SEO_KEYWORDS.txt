@@ -1,0 +1,16 @@
+# Primary (validate volume / CPC in your tool)
+export folder structure csv
+directory tree csv python
+site file list spreadsheet
+seo technical audit file inventory
+website migration file list
+
+# Long-tail
+wordpress theme folder export csv
+static site generator file audit
+repo file size audit csv
+exclude node_modules folder listing
+
+# Negative / avoid bidding on (unless you ship it)
+broken link checker
+live website crawler

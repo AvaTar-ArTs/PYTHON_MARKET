@@ -1,0 +1,9 @@
+# Primary (validate in Keyword Planner)
+keyword one
+keyword two
+
+# Long-tail
+specific phrase buyers type
+
+# Negative keywords (avoid unless your product does this)
+confusing term

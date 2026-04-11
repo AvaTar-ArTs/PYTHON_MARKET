@@ -1,0 +1,14 @@
+rel_path,size_bytes,mtime_epoch,abs_path
+COMPLETE_ANALYSIS_SUMMARY.md,6405,1775861548.4202185,/Users/steven/python-marketplace-inventory/COMPLETE_ANALYSIS_SUMMARY.md
+MARKETPLACE_SUMMARY.md,8943,1775860992.3607469,/Users/steven/python-marketplace-inventory/MARKETPLACE_SUMMARY.md
+SCRIPT_ANALYSIS_REPORT.csv,3015445,1775861297.4064453,/Users/steven/python-marketplace-inventory/SCRIPT_ANALYSIS_REPORT.csv
+TOP_MARKETABLE_SCRIPTS.csv,197071,1775861416.929029,/Users/steven/python-marketplace-inventory/TOP_MARKETABLE_SCRIPTS.csv
+YOUR_PYTHON_SCRIPTS.csv,2798686,1775861297.2903924,/Users/steven/python-marketplace-inventory/YOUR_PYTHON_SCRIPTS.csv
+YOUR_SCRIPTS_REPORT.md,1479,1775861297.4294233,/Users/steven/python-marketplace-inventory/YOUR_SCRIPTS_REPORT.md
+advanced_content_filter.py,13551,1775861287.5213747,/Users/steven/python-marketplace-inventory/advanced_content_filter.py
+extract_top_scripts.py,6287,1775861381.360819,/Users/steven/python-marketplace-inventory/extract_top_scripts.py
+filter_system_files.py,9086,1775861124.6646452,/Users/steven/python-marketplace-inventory/filter_system_files.py
+generate_inventory.py,33769,1775860963.3111596,/Users/steven/python-marketplace-inventory/generate_inventory.py
+marketplace_inventory.csv,4723451,1775860992.315859,/Users/steven/python-marketplace-inventory/marketplace_inventory.csv
+marketplace_inventory_CLEANED.csv,4475610,1775861149.6631258,/Users/steven/python-marketplace-inventory/marketplace_inventory_CLEANED.csv
+marketplace_inventory_REMOVED.csv,420321,1775861149.6791885,/Users/steven/python-marketplace-inventory/marketplace_inventory_REMOVED.csv

@@ -1,0 +1,8 @@
+rel_path,size_bytes,mtime_epoch,abs_path
+all-directories-inventory.csv,9223341,1775860776.594909,/Users/steven/python-portfolio-inventory/all-directories-inventory.csv
+all-files-inventory.csv,91532146,1775860776.5950184,/Users/steven/python-portfolio-inventory/all-files-inventory.csv
+build_portfolio_inventory.py,30434,1775861110.2024095,/Users/steven/python-portfolio-inventory/build_portfolio_inventory.py
+jupyter-notebooks-inventory.csv,48486,1775860639.9912674,/Users/steven/python-portfolio-inventory/jupyter-notebooks-inventory.csv
+python-portfolio-inventory.csv,140496,1775860639.5746155,/Users/steven/python-portfolio-inventory/python-portfolio-inventory.csv
+python-source-files.csv,11440117,1775860639.986275,/Users/steven/python-portfolio-inventory/python-source-files.csv
+run_build.sh,112,1775859041.015391,/Users/steven/python-portfolio-inventory/run_build.sh

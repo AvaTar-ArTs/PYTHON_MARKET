@@ -1,0 +1,80 @@
+{
+  "meta": {
+    "purpose": "Recreated listing shapes based on SEO_OPTIMIZED_LISTINGS JSON patterns, with outcome-first titles and search-gap positioning. Replace paths and prices before publishing.",
+    "based_on": "Gumroad/Fiverr/Upwork structures in SEO_OPTIMIZED_LISTINGS/",
+    "version": "2026-04-10"
+  },
+  "listings": [
+    {
+      "listing_id": "recreated-gumroad-csv-ops",
+      "platform": "Gumroad",
+      "category": "06_DATA_ANALYSIS",
+      "subcategory": "csv_tools",
+      "title": "CSV Dedupe & Merge Toolkit — Python CLI for E-commerce & Ops Teams",
+      "description": "# CSV Dedupe & Merge Toolkit\n\n## What you get\n- Production-style Python scripts for deduplication, merging, and auditing large CSVs\n- README with copy-paste commands\n- requirements.txt (verify pins before you publish)\n- Runs locally — you control your data\n\n## Who it's for\n- Operators who hit Excel limits\n- Small teams without a dedicated data engineer\n\n## Quick start\n1. python3 -m venv .venv && source .venv/bin/activate\n2. pip install -r requirements.txt\n3. python3 <main_module>.py --help\n\n## License\nState clearly: personal / commercial / no resale of source as-is.\n\n## Disclaimer\nYou are responsible for data privacy and backup before batch operations.\n",
+      "tags": [
+        "csv deduplication python",
+        "merge csv files automation",
+        "ecommerce data cleaning",
+        "pandas pipeline cli"
+      ],
+      "search_gap_notes": "High intent for 'csv merge dedupe python'; many results are StackOverflow fragments—not a finished CLI product.",
+      "inventory_map": ["06_DATA_ANALYSIS", "FINISHED_PRODUCTS/06_DATA_ANALYSIS"]
+    },
+    {
+      "listing_id": "recreated-fiverr-ai-workflows",
+      "platform": "Fiverr",
+      "category": "01_AI_LLM_TOOLS",
+      "subcategory": "llm_orchestration",
+      "title": "I will deliver Python AI workflow scripts with LLM APIs (OpenAI-style clients, batching, JSON pipelines)",
+      "description": "I ship documented Python—not slides. Typical delivery: API client patterns, batch prompt runners, structured JSON I/O, retries/logging, and a short README so your team can run it.\n\n## What you get\n- Clear scope: N scripts + docs (pick a tier)\n- Python 3.10+ compatible patterns\n- Commercial use for your business (not resale of raw pack)\n\n## FAQ\n- Customization: message before order\n- Keys: you provide API keys; I don't host your secrets\n",
+      "tags": [
+        "Python AI automation",
+        "OpenAI API integration",
+        "LLM workflow scripts",
+        "JSON pipeline Python"
+      ],
+      "packages": {
+        "basic": {
+          "name": "Starter",
+          "description": "3 focused scripts + README",
+          "price": 150,
+          "delivery_days": 3,
+          "revisions": 1
+        },
+        "standard": {
+          "name": "Team",
+          "description": "10 scripts + light customization + examples",
+          "price": 450,
+          "delivery_days": 5,
+          "revisions": 2
+        },
+        "premium": {
+          "name": "Integration",
+          "description": "10+ scripts + integration guidance + priority support window",
+          "price": 1200,
+          "delivery_days": 7,
+          "revisions": 3
+        }
+      },
+      "search_gap_notes": "Generic 'AI developer' gigs are saturated; 'LLM batch + JSON pipelines for ops' is easier to rank if your proof matches.",
+      "inventory_map": ["01_AI_LLM_TOOLS/llm_orchestration", "01_AI_LLM_TOOLS/multi_llm_systems", "FINISHED_PRODUCTS/01_AI_LLM_TOOLS"]
+    },
+    {
+      "listing_id": "recreated-upwork-audio-pipeline",
+      "platform": "Upwork",
+      "category": "03_MEDIA_PROCESSING",
+      "subcategory": "audio_transcription",
+      "title": "Python Developer — Batch Audio / Transcription Pipelines & File Organization",
+      "description": "# Profile summary (first 500 chars matter)\n\nI build **CLI-first** Python tools for batch transcription workflows and media file organization—ideal for podcasters and agencies. You supply API keys where needed; I deliver documented code, logging, and repeatable runs.\n\n## Engagement model\n- Fixed-scope milestones\n- Deliverables: repo or zip + README + requirements\n\n## Stack (examples)\n- pathlib, logging, standard transcription APIs (per your provider)\n\n## Proof\nLink to a 60s demo or redacted sample output in your portfolio.\n",
+      "tags": [
+        "Python transcription automation",
+        "batch audio processing",
+        "podcast production automation",
+        "media file organization script"
+      ],
+      "search_gap_notes": "Many buyers search 'batch transcribe python'; weak results are Colab mess—CLI + docs wins.",
+      "inventory_map": ["03_MEDIA_PROCESSING", "01_AI_LLM_TOOLS/voice_speech", "FINISHED_PRODUCTS/03_MEDIA_PROCESSING"]
+    }
+  ]
+}

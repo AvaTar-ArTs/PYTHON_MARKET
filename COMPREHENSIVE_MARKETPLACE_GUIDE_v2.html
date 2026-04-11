@@ -1,0 +1,683 @@
+<!-- Start of Selection -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
+  <title>Python Marketplace Master — Comprehensive Guide (v2)</title>
+  <meta name="description" content="Handbook v2: PYTHON_MARKETPLACE_MASTER metrics, CSV map, merge lineage, automation, marketplaces." />
+  <style>
+    :root {
+      --bg: #0f1419;
+      --panel: #1a2332;
+      --text: #e7edf4;
+      --muted: #9fb0c3;
+      --accent: #3d9eff;
+      --accent2: #6ee7b7;
+      --warn: #fbbf24;
+      --border: #2d3a4d;
+      --code-bg: #0d1117;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      font-size: 1.02rem;
+      -webkit-text-size-adjust: 100%;
+      min-height: 100vh;
+      padding-bottom: 60px; /* for mobile footer spacing */
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    header {
+      background: linear-gradient(145deg, #15202b 0%, #0f1419 50%, #1a2332 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 2.5rem 1.5rem 3rem;
+    }
+    header h1 {
+      margin: 0 0 0.5rem;
+      font-size: clamp(1.4rem, 5vw, 2.1rem);
+      font-weight: 700;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.75rem;
+      word-break: break-word;
+    }
+    .badge {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      padding: 0.25rem 0.6rem;
+      border-radius: 6px;
+      background: rgba(110, 231, 183, 0.15);
+      color: var(--accent2);
+      border: 1px solid rgba(110, 231, 183, 0.35);
+      white-space: nowrap;
+    }
+    header .path {
+      font-family: ui-monospace, monospace;
+      font-size: 0.9rem;
+      color: var(--accent2);
+      word-break: break-all;
+    }
+    header p.lead {
+      max-width: 52rem;
+      color: var(--muted);
+      margin: 1rem 0 0;
+      font-size: 1rem;
+    }
+    nav.toc {
+      max-width: 56rem;
+      margin: -1.5rem auto 0;
+      padding: 1rem 1.25rem;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      position: relative;
+      z-index: 2;
+      overflow-x: auto;
+    }
+    nav.toc strong { color: var(--accent2); display: block; margin-bottom: 0.75rem; }
+    nav.toc ol {
+      margin: 0;
+      padding-left: 1.25rem;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: 2rem;
+      row-gap: 0.25em;
+      list-style-position: inside;
+    }
+    @media (max-width: 900px) {
+      nav.toc, main { padding-left: 0.6rem; padding-right: 0.6rem; }
+    }
+    @media (max-width: 700px) {
+      nav.toc ol { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 500px) {
+      nav.toc { padding: 0.7rem 0.4rem; }
+      nav.toc strong { margin-bottom: 0.5rem; }
+    }
+    main {
+      max-width: 56rem;
+      margin: 0 auto;
+      padding: 2rem 1.5rem 4rem;
+      background: none;
+    }
+    @media (max-width: 900px) {
+      main { padding-left: 0.7rem; padding-right: 0.7rem; }
+    }
+    @media (max-width: 550px) {
+      main { padding-left: 0.3rem; padding-right: 0.3rem; }
+    }
+    section { margin-bottom: 3rem; }
+    section h2 {
+      font-size: 1.29rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.4rem;
+      margin-top: 0;
+      color: var(--accent2);
+      line-height: 1.18;
+      letter-spacing: 0;
+    }
+    section h3 {
+      font-size: 1.04rem;
+      margin-top: 1.5rem;
+      color: var(--text);
+      line-height: 1.3;
+    }
+    .callout {
+      background: var(--panel);
+      border-left: 4px solid var(--accent);
+      padding: 1rem 1.1rem;
+      border-radius: 0 8px 8px 0;
+      margin: 1rem 0;
+    }
+    .callout.warn { border-left-color: var(--warn); }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.95rem;
+      margin: 1rem 0;
+      overflow-x: auto;
+      display: block;
+    }
+    thead, tbody, tr { width: 100%; }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 0.48rem 0.5rem;
+      text-align: left;
+      vertical-align: top;
+      min-width: 90px;
+      word-break: break-word;
+    }
+    th {
+      background: var(--panel);
+      color: var(--accent2);
+      font-size: 0.97rem;
+    }
+    tr:nth-child(even) td { background: rgba(26, 35, 50, 0.48); }
+    pre, code {
+      font-family: ui-monospace, "Cascadia Code", monospace;
+      font-size: 0.88rem;
+    }
+    pre {
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1rem 1.1rem;
+      overflow-x: auto;
+      margin: 0.75rem 0;
+      line-height: 1.45;
+      font-size: 0.92rem;
+    }
+    .grid {
+      display: grid;
+      gap: 1rem;
+      grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
+    }
+    @media (max-width: 700px) {
+      .grid { grid-template-columns: 1fr; }
+      .card { padding: 0.9rem 0.7rem; }
+    }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem 1.15rem;
+    }
+    .card h4 { margin: 0 0 0.47rem; font-size: 1rem; color: var(--accent); }
+    .card ul { margin: 0.5rem 0 0; padding-left: 1.08rem; color: var(--muted); font-size: 0.92rem; }
+    .small { font-size: 0.93rem; color: var(--muted); }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 2rem 1.5rem 1.5rem;
+      color: var(--muted);
+      font-size: 0.98rem;
+      text-align: center;
+      background: var(--bg);
+      position: relative;
+    }
+    @media (max-width: 700px) {
+      header { padding: 1.8rem 0.8rem 2.1rem; }
+      footer { padding-top: 1.1rem; padding-bottom: 1.1rem; }
+    }
+    @media (max-width: 500px) {
+      header { padding-top: 1.1rem; padding-bottom: 1.1rem; }
+      main { padding-top: 1.2rem; padding-bottom: 2.2rem; }
+    }
+    /* Touch targets for mobile nav/links */
+    a, button, .card, .card h4 {
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: rgba(61,158,255,0.13);
+    }
+    ::selection {
+      background: #227ecb44;
+    }
+    @media print {
+      body { background: #fff; color: #111; }
+      header { background: #f5f5f5; }
+      .callout, .card, th, pre { background: #f9f9f9 !important; color: #111 !important; border-color: #ccc !important; }
+      a { color: #06c; }
+      nav.toc { border-color: #bbb !important; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Python Marketplace Master — Comprehensive Guide <span class="badge" title="Improved metrics, CSV map, merge notes">v2</span></h1>
+    <p class="path">/Users/steven/PYTHON_MARKETPLACE_MASTER</p>
+    <p class="lead">
+      Single-file handbook (v2): <strong>eight categories</strong>, a clear <strong>metrics lexicon</strong> (so headline numbers are not confused),
+      a <strong>CSV map</strong>, merge lineage, listing automation, and marketplace workflows. Companion Markdown lives in the same folder.
+    </p>
+  </header>
+
+  <nav class="toc" aria-label="Table of contents">
+    <strong>Contents</strong>
+    <ol>
+      <li><a href="#overview">Overview</a></li>
+      <li><a href="#metrics">Metrics: which number means what</a></li>
+      <li><a href="#categories">Eight category folders (01–08)</a></li>
+      <li><a href="#csv-map">CSV &amp; data file map</a></li>
+      <li><a href="#merge">Merge &amp; verification</a></li>
+      <li><a href="#key-files">Key docs &amp; scripts (quick list)</a></li>
+      <li><a href="#automation">Automation (recommended stack)</a></li>
+      <li><a href="#marketplaces">Marketplaces matrix</a></li>
+      <li><a href="#examples">Example workflows</a></li>
+      <li><a href="#listing-template">Sample listing copy (Gumroad)</a></li>
+      <li><a href="#pricing">Pricing cheat sheet</a></li>
+      <li><a href="#suggestions">Hygiene &amp; positioning</a></li>
+      <li><a href="#disclaimer">Disclaimers</a></li>
+      <li><a href="#changelog">v1 → v2 changelog</a></li>
+    </ol>
+  </nav>
+
+  <main>
+    <section id="overview">
+      <h2>1. Overview</h2>
+      <p>
+        <strong>PYTHON_MARKETPLACE_MASTER</strong> is a <strong>merged workspace</strong>: Python and other assets from several “Empire” and inventory
+        trees, plus generated README cards, JSON metadata, SEO bundles, and large scan CSVs. It is <strong>not</strong> one pip-installable package unless
+        you deliberately package a subset.
+      </p>
+      <p class="small">
+        Expect on the order of <strong>4,000+ files</strong> and <strong>hundreds of MB</strong> on disk (see <code>MASTER_INDEX.md</code> for a snapshot).
+        A large share of bytes can be <strong>JSON</strong> (listings/config), <strong>Markdown</strong> (docs), and <strong>CSVs</strong> (inventories)—not only <code>.py</code> source.
+      </p>
+      <div class="callout warn">
+        <strong>“Value” and revenue figures</strong> in <code>README.md</code>, <code>MONETIZATION_PLAN.md</code>, <code>COMMERCIAL_ANALYSIS.md</code>, and similar files are
+        <strong>planning or illustrative</strong>, not appraisals or income guarantees.
+      </div>
+    </section>
+
+    <section id="metrics">
+      <h2>2. Metrics: which number means what</h2>
+      <p>
+        Different files use different scopes. Before you quote a statistic, match it to the right column:
+      </p>
+      <div style="overflow-x:auto">
+      <table>
+        <thead>
+          <tr>
+            <th>Source</th>
+            <th>What it measures</th>
+            <th>Typical use</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>README.md</code> (empire rollup)</td>
+            <td>High-level “scripts” / readiness counts from the <strong>catalog narrative</strong></td>
+            <td>Pitch and category breakdown—verify against real bundles before selling</td>
+          </tr>
+          <tr>
+            <td><code>MASTER_INDEX.md</code></td>
+            <td>Files and folders <strong>inside this directory</strong> after merge</td>
+            <td>Navigate what is actually on disk here</td>
+          </tr>
+          <tr>
+            <td><code>MERGE_REPORT.md</code></td>
+            <td>Scan/copy/dedup stats from <code>master_merge.py</code> (e.g. <code>.py</code> vs <code>.json</code> mix)</td>
+            <td>Understand merge composition and deduplication rate</td>
+          </tr>
+          <tr>
+            <td><code>COMMERCIAL_ANALYSIS.md</code> / <code>PRODUCT_CATALOG.csv</code></td>
+            <td><strong>Portfolio-wide</strong> or <strong>category-model</strong> views (may span many languages and repos)</td>
+            <td>Priorities and positioning—not a file count of this folder alone</td>
+          </tr>
+          <tr>
+            <td><code>all-files-inventory.csv</code>, <code>DISCOVERED_CONTENT.csv</code>, etc.</td>
+            <td><strong>Full blast</strong> machine or content scans (very large)</td>
+            <td>Research and audits; not your daily “pick a product” list</td>
+          </tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+
+    <section id="categories">
+      <h2>3. Eight category folders (01–08)</h2>
+      <p>
+        Each numbered folder groups scripts and generated <code>README_*.md</code> cards. You may also see parallel
+        <code>* copy</code> trees from merges—they are often <strong>smaller or partial</strong> than the primary folder, not guaranteed byte-for-byte duplicates.
+        <strong>Compare (diff or sample)</strong> before deleting either side.
+      </p>
+      <div class="grid">
+        <div class="card">
+          <h4>01_AI_LLM_TOOLS</h4>
+          <ul>
+            <li>Transcription, vision, multi-LLM orchestration, API helpers</li>
+            <li>e.g. <code>multi_purpose_ai</code>, <code>llm_training_framework</code></li>
+          </ul>
+        </div>
+        <div class="card">
+          <h4>02_AUTOMATION_BOTS</h4>
+          <ul>
+            <li>Scrapers, social automation, extractors</li>
+            <li>Strong fit for packaged gigs</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h4>03_MEDIA_PROCESSING</h4>
+          <ul>
+            <li>Audio/video/image pipelines, galleries, editing helpers</li>
+            <li>Includes e.g. docs under <code>video_editing</code></li>
+          </ul>
+        </div>
+        <div class="card">
+          <h4>04_BUSINESS_TOOLS</h4>
+          <ul>
+            <li>Analytics, CRM-ish scripts, lead/revenue utilities</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h4>05_WEB_DEVELOPMENT</h4>
+          <ul>
+            <li>APIs, small apps, site generators</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h4>06_DATA_ANALYSIS</h4>
+          <ul>
+            <li>CSV tools, cleaners, reporting</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h4>07_MARKETING_SEO</h4>
+          <ul>
+            <li>SEO utilities; pairs with <code>SEO_OPTIMIZED_LISTINGS/</code></li>
+          </ul>
+        </div>
+        <div class="card">
+          <h4>08_UTILITIES_SCRIPTS</h4>
+          <ul>
+            <li>General file/OS helpers—filter before selling as premium</li>
+          </ul>
+        </div>
+      </div>
+      <p class="small">
+        Supporting trees: <code>DOCUMENTATION/</code>, <code>MARKETPLACE_LISTINGS/</code>, <code>SEO_OPTIMIZED_LISTINGS/</code>, <code>AUTO_LISTINGS/</code>,
+        <code>GUMROAD/</code>, <code>UPWORK/</code>, <code>FIVERR/</code>, <code>CODESTER/</code>, <code>SELLFY/</code>. Large audit artifacts may live under <code>review/</code>.
+      </p>
+    </section>
+
+    <section id="csv-map">
+      <h2>4. CSV &amp; data file map</h2>
+      <p>
+        Use the <strong>smallest CSV that answers your question</strong>. Full scans are easy to open by mistake and skew intuition.
+      </p>
+      <div style="overflow-x:auto">
+      <table>
+        <thead>
+          <tr>
+            <th>File / pattern</th>
+            <th>Role</th>
+            <th>When to use</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>TOP_MARKETABLE_SCRIPTS.csv</code></td>
+            <td>Ranked shortlist for packaging and <code>marketplace_sell_automation.py</code></td>
+            <td><strong>Primary “what to sell first”</strong>—but see path caveat below</td>
+          </tr>
+          <tr>
+            <td><code>PRODUCT_CATALOG.csv</code></td>
+            <td>Category-level product/strategy rows</td>
+            <td>Planning bundles and positioning</td>
+          </tr>
+          <tr>
+            <td><code>YOUR_PYTHON_SCRIPTS.csv</code></td>
+            <td>Filtered “yours” from inventory heuristics</td>
+            <td>Ownership triage (still verify manually)</td>
+          </tr>
+          <tr>
+            <td><code>marketplace_inventory.csv</code>, <code>*_CLEANED.csv</code>, <code>*_REMOVED.csv</code></td>
+            <td>Scan pipeline stages</td>
+            <td>Debugging inventory filters</td>
+          </tr>
+          <tr>
+            <td><code>python-portfolio-inventory.csv</code></td>
+            <td>Portfolio scanner output</td>
+            <td>Broad home/project views</td>
+          </tr>
+          <tr>
+            <td><code>COMPREHENSIVE_CONTENT_SCAN.csv</code>, <code>DISCOVERED_CONTENT.csv</code>, <code>all-files-inventory.csv</code></td>
+            <td>Large discovery / content scans</td>
+            <td>Deep audits only—slow to open, easy to misread as “products in Master”</td>
+          </tr>
+          <tr>
+            <td><code>COPIED_FILES_INDEX.csv</code></td>
+            <td>Merge/copy audit trail</td>
+            <td>Tracing where a file entered the tree</td>
+          </tr>
+        </tbody>
+      </table>
+      </div>
+      <div class="callout warn">
+        <strong><code>TOP_MARKETABLE_SCRIPTS.csv</code> path caveat:</strong> <code>full_path</code> may point <strong>outside</strong>
+        <code>PYTHON_MARKETPLACE_MASTER</code> (e.g. other project dirs). Listing JSON from
+        <code>marketplace_sell_automation.py</code> does not copy source files—<strong>build zips from real locations</strong> or
+        update paths after you consolidate scripts into this tree.
+      </div>
+    </section>
+
+    <section id="merge">
+      <h2>5. Merge &amp; verification</h2>
+      <p>
+        The workspace was produced by merging multiple sources (see <code>master_merge.py</code> and <code>MERGE_REPORT.md</code>): Empire current/v2/v3/backup,
+        inventory folders, and portfolio-related inputs. Deduplication removed many overlapping files; remaining <code>* copy</code> folders are a separate issue
+        (parallel trees), not the same as merge-time hash dedup.
+      </p>
+      <p class="small">
+        <code>VERIFICATION_REPORT.md</code> compares external Empire trees to Master for safe retirement of <strong>old directories outside this folder</strong>.
+        Read it before deleting historical clones elsewhere; internal <code>* copy</code> cleanup still needs your own diff.
+      </p>
+    </section>
+
+    <section id="key-files">
+      <h2>6. Key docs &amp; scripts (quick list)</h2>
+      <div style="overflow-x:auto">
+      <table>
+        <thead>
+          <tr>
+            <th>File</th>
+            <th>Purpose</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>README.md</code>, <code>QUICK_START.md</code></td>
+            <td>Overview and fast path to first listing</td>
+          </tr>
+          <tr>
+            <td><code>MASTER_INDEX.md</code>, <code>MERGE_REPORT.md</code></td>
+            <td>On-disk index and merge statistics</td>
+          </tr>
+          <tr>
+            <td><code>COMPREHENSIVE_MARKETPLACE_GUIDE.html</code></td>
+            <td>Earlier single-page guide (v1)</td>
+          </tr>
+          <tr>
+            <td><code>MARKETPLACE_SCRIPTS_README.md</code></td>
+            <td>Per-marketplace uploader docs—replace any stale <code>cd ... EMPIRE</code> paths with this folder</td>
+          </tr>
+          <tr>
+            <td><code>build_portfolio_inventory.py</code></td>
+            <td>Regenerate portfolio-style inventories</td>
+          </tr>
+          <tr>
+            <td><code>marketplace_sell_automation.py</code></td>
+            <td>CSV → Markdown/JSON listings; optional Gumroad draft API</td>
+          </tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+
+    <section id="automation">
+      <h2>7. Automation (recommended stack)</h2>
+      <p>
+        Several tools overlap. To reduce confusion, treat this as the <strong>default stack</strong>:
+      </p>
+      <ol>
+        <li><strong>Primary:</strong> <code>marketplace_sell_automation.py</code> + <code>TOP_MARKETABLE_SCRIPTS.csv</code> → <code>listings_export/</code> (and optional Gumroad drafts).</li>
+        <li><strong>Platform bulk runners:</strong> <code>gumroad_uploader.py</code>, <code>upwork_uploader.py</code>, <code>fiverr_uploader.py</code>, <code>codester_uploader.py</code> via <code>run_all_marketplaces.py</code> when you need their specific outputs.</li>
+        <li><strong>Alternate bulk path:</strong> <code>AUTOMATED_LISTING_UPLOADER.py</code> with <code>AUTOMATION_GUIDE.md</code>—confirm paths point here, not legacy EMPIRE names.</li>
+        <li><strong>SEO:</strong> <code>advanced_seo_listings.py</code> and <code>SEO_OPTIMIZATION_COMPLETE_GUIDE.md</code>.</li>
+      </ol>
+      <p>Always run commands from the master directory:</p>
+      <pre><code>cd /Users/steven/PYTHON_MARKETPLACE_MASTER
+python3 marketplace_sell_automation.py --out ./listings_export --limit 25</code></pre>
+      <h3>Gumroad API drafts (<code>requests</code> required)</h3>
+      <pre><code>export GUMROAD_ACCESS_TOKEN="your_token"
+pip install requests
+python3 marketplace_sell_automation.py --limit 5 --upload gumroad</code></pre>
+      <p class="small">
+        If the API only creates product shells, attach zips or files in Gumroad’s UI. Test API flows in a safe account first.
+      </p>
+    </section>
+
+    <section id="marketplaces">
+      <h2>8. Marketplaces matrix</h2>
+      <div style="overflow-x:auto">
+      <table>
+        <thead>
+          <tr>
+            <th>Channel</th>
+            <th>Best for</th>
+            <th>Local helpers</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Gumroad</strong></td>
+            <td>Digital downloads, bundles, PDFs</td>
+            <td><code>gumroad_uploader.py</code>, <code>GUMROAD/</code>, <code>MARKETPLACE_SCRIPTS_README.md</code></td>
+          </tr>
+          <tr>
+            <td><strong>Upwork</strong></td>
+            <td>Custom work, hourly, catalog projects</td>
+            <td><code>upwork_uploader.py</code>, <code>UPWORK/</code></td>
+          </tr>
+          <tr>
+            <td><strong>Fiverr</strong></td>
+            <td>Fixed-scope gigs</td>
+            <td><code>fiverr_uploader.py</code>, <code>FIVERR/</code></td>
+          </tr>
+          <tr>
+            <td><strong>Codester</strong></td>
+            <td>Code buyers, scripts</td>
+            <td><code>codester_uploader.py</code>, <code>CODESTER/</code></td>
+          </tr>
+          <tr>
+            <td><strong>Sellfy</strong></td>
+            <td>Alternative storefront</td>
+            <td><code>SELLFY/</code></td>
+          </tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+
+    <section id="examples">
+      <h2>9. Example workflows</h2>
+      <h3>A. First Gumroad product in one sitting</h3>
+      <ol>
+        <li>Sort <code>TOP_MARKETABLE_SCRIPTS.csv</code> by <code>marketability_score</code>; pick one row you can <strong>demo</strong> and <strong>legally</strong> sell.</li>
+        <li>Open the real file at <code>full_path</code> (may be outside Master)—or copy that script into a clean bundle folder under your control.</li>
+        <li>Add metadata from a matching <code>README_*.md</code> under <code>01_…08_</code> if it exists for that tool.</li>
+        <li>Zip: source, <code>requirements.txt</code> or equivalent, <code>LICENSE</code>, short README; use section 10 template for copy.</li>
+      </ol>
+      <h3>B. Freelance positioning (Upwork)</h3>
+      <ol>
+        <li>Pick <strong>one vertical</strong> (e.g. media automation).</li>
+        <li>Three case studies: problem → approach → measurable outcome (screenshots or short video).</li>
+        <li>Share a tight repo or demo—not the full multi-hundred-MB workspace.</li>
+      </ol>
+      <h3>C. Repository hygiene</h3>
+      <ol>
+        <li>After diffs, remove redundant <code>* copy</code> trees and duplicate root <code>* copy.md</code> files.</li>
+        <li>Keep <strong>one</strong> shortlist workflow (typically <code>TOP_MARKETABLE_SCRIPTS.csv</code>).</li>
+        <li>Archive <code>review/</code> when audits are complete.</li>
+      </ol>
+    </section>
+
+    <section id="listing-template">
+      <h2>10. Sample listing copy (Gumroad)</h2>
+      <p>Adapted from <code>QUICK_START.md</code>—replace bracketed fields.</p>
+      <pre><code>Title: [Script Name] - Python Automation Tool
+
+Description:
+Professional Python script for [purpose].
+
+Features:
+- Feature 1
+- Feature 2
+- Feature 3
+
+Includes:
+- Production-ready Python source
+- Setup instructions
+- Short documentation
+- Support window (define clearly)
+
+Price: $49–$99 (example band)</code></pre>
+    </section>
+
+    <section id="pricing">
+      <h2>11. Pricing cheat sheet (indicative)</h2>
+      <p>From <code>QUICK_START.md</code>—tune to niche and proof.</p>
+      <div style="overflow-x:auto">
+      <table>
+        <thead>
+          <tr>
+            <th>Script type</th>
+            <th>Gumroad</th>
+            <th>Upwork (project)</th>
+            <th>Fiverr</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Simple utility</td><td>$29</td><td>$100–$300</td><td>$49–$99</td></tr>
+          <tr><td>Automation tool</td><td>$49–$99</td><td>$300–$1,000</td><td>$99–$299</td></tr>
+          <tr><td>AI / LLM tool</td><td>$99–$199</td><td>$1,000–$5,000</td><td>$199–$499</td></tr>
+          <tr><td>Complete system</td><td>$199–$499</td><td>$5,000–$15,000</td><td>$499–$999</td></tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+
+    <section id="suggestions">
+      <h2>12. Hygiene &amp; positioning</h2>
+      <ul>
+        <li><strong>Lead with three provable products</strong>, not a raw script count.</li>
+        <li><strong>LICENSE</strong> per bundle; MIT only if you own every line.</li>
+        <li><strong>No secrets:</strong> never ship <code>.env</code>; ship <code>.env.example</code>.</li>
+        <li><strong>Proof:</strong> short demo video beats a giant CSV for buyers.</li>
+        <li><strong>SEO:</strong> vary copy across sites when reusing ideas from <code>SEO_OPTIMIZED_LISTINGS/</code>.</li>
+        <li><strong>Git tags</strong> for stable bundles (e.g. <code>v1.0-gumroad-bundle-name</code>).</li>
+      </ul>
+    </section>
+
+    <section id="disclaimer">
+      <h2>13. Disclaimers</h2>
+      <div class="callout warn">
+        <ul style="margin: 0;">
+          <li>“Confidence” and marketability scores are <strong>heuristic</strong>; confirm authorship and license before sale.</li>
+          <li>Aggregated dollar figures are <strong>not</strong> financial advice.</li>
+          <li>Upstream clones and dependencies may impose <strong>license constraints</strong>.</li>
+          <li>Marketplace APIs change—<strong>test</strong> in sandbox or low-risk accounts.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="changelog">
+      <h2>14. v1 → v2 changelog</h2>
+      <ul>
+        <li><strong>Metrics lexicon</strong> (section 2): separates README rollup vs Master file counts vs merge stats vs portfolio-wide analyses.</li>
+        <li><strong>CSV map</strong> (section 4): which file to open for selling vs auditing; warns about multi‑MB scans.</li>
+        <li><strong>TOP_MARKETABLE paths</strong>: explicit caveat that <code>full_path</code> may lie outside Master.</li>
+        <li><strong><code>* copy</code> folders</strong>: clarified as often partial/overlapping, not assumed identical duplicates.</li>
+        <li><strong>Merge &amp; verification</strong> (section 5): points to <code>MERGE_REPORT.md</code> and external-tree verification vs internal cleanup.</li>
+        <li><strong>Automation</strong>: default stack with <code>marketplace_sell_automation.py</code> as primary; notes stale EMPIRE paths in older docs.</li>
+        <li><strong>TOC</strong>: expanded; <strong>badge</strong> marks v2 in the title.</li>
+      </ul>
+      <p class="small">Prior single-page guide: <code>COMPREHENSIVE_MARKETPLACE_GUIDE.html</code> (v1). Keep both if you like; prefer v2 for accuracy on metrics and CSV usage.</p>
+    </section>
+  </main>
+
+  <footer>
+    <p>
+      <strong>COMPREHENSIVE_MARKETPLACE_GUIDE_v2.html</strong> · <code>PYTHON_MARKETPLACE_MASTER</code> · Open locally in any browser<br />
+      Companions: <code>README.md</code>, <code>QUICK_START.md</code>, <code>MASTER_INDEX.md</code>, <code>MERGE_REPORT.md</code>
+    </p>
+  </footer>
+</body>
+</html>
+<!-- End of Selection -->

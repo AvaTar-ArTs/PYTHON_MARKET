@@ -1,0 +1,198 @@
+project_path,title_or_summary,repo_root,markers,py_files_total
+/Users/steven,steven,/Users/steven,pyproject.toml,10075
+/Users/steven/.config/gcloud/virtenv/lib/python3.13/site-packages/pkg_resources/tests/data/my-test-package-source,my-test-package-source,/Users/steven/.config/gcloud/virtenv/lib/python3.13/site-packages/pkg_resources/tests/data/my-test-package-source,setup.cfg;setup.py,1
+/Users/steven/.env.d,.env.d,/Users/steven/.env.d,requirements.txt,5
+/Users/steven/.harbor,# Harbor Installation Guide,/Users/steven/.harbor,poetry.lock;pyproject.toml,11
+/Users/steven/.harbor/agent,agent,/Users/steven/.harbor,requirements.txt,13
+/Users/steven/.harbor/boost/src,src,/Users/steven/.harbor,requirements.txt,58
+/Users/steven/.npm-global/lib/node_modules/@angular/cli/node_modules/node-gyp/gyp,gyp,/Users/steven/.npm-global/lib/node_modules/@angular/cli/node_modules/node-gyp/gyp,pyproject.toml,58
+/Users/steven/.npm-global/lib/node_modules/gitbook-cli/node_modules/npm/node_modules/node-gyp/gyp,gyp,/Users/steven/.npm-global/lib/node_modules/gitbook-cli/node_modules/npm/node_modules/node-gyp/gyp,setup.py,50
+/Users/steven/.npm-global/lib/node_modules/gitbook-cli/node_modules/npmi/node_modules/npm/node_modules/node-gyp/gyp,gyp,/Users/steven/.npm-global/lib/node_modules/gitbook-cli/node_modules/npmi/node_modules/npm/node_modules/node-gyp/gyp,setup.py,50
+/Users/steven/.npm-global/lib/node_modules/npm/node_modules/node-gyp/gyp,gyp,/Users/steven/.npm-global/lib/node_modules/npm/node_modules/node-gyp/gyp,pyproject.toml,58
+/Users/steven/.npm/_npx/ba4f1959e38407b5/node_modules/firebase-tools/templates/init/functions/python,python,/Users/steven/.npm/_npx/ba4f1959e38407b5/node_modules/firebase-tools/templates/init/functions/python,requirements.txt,1
+/Users/steven/.npm/_npx/ba4f1959e38407b5/node_modules/node-gyp/gyp,gyp,/Users/steven/.npm/_npx/ba4f1959e38407b5/node_modules/node-gyp/gyp,pyproject.toml,58
+/Users/steven/.npm/_npx/ba4f1959e38407b5/node_modules/re2/vendor/re2/python,Building requires Python 3 and pybind11 to be installed on your system.,/Users/steven/.npm/_npx/ba4f1959e38407b5/node_modules/re2/vendor/re2/python,setup.py,4
+/Users/steven/.nvm/versions/node/v20.17.0/lib/node_modules/npm/node_modules/node-gyp/gyp,gyp,/Users/steven/.nvm,pyproject.toml,57
+/Users/steven/.nvm/versions/node/v22.21.1/lib/node_modules/n8n/node_modules/node-gyp/gyp,GYP can Generate Your Projects.,/Users/steven/.nvm,setup.py,48
+/Users/steven/.nvm/versions/node/v22.21.1/lib/node_modules/npm/node_modules/node-gyp/gyp,gyp,/Users/steven/.nvm,pyproject.toml,58
+/Users/steven/.oh-my-zsh/.github/workflows/dependencies,dependencies,/Users/steven/.oh-my-zsh,requirements.txt,1
+/Users/steven/.x-cmd.root/local/data/pkg/sphere/X/tree.darwin.x64.0/node/v22.11.0/lib/node_modules/npm/node_modules/node-gyp/gyp,gyp,/Users/steven/.x-cmd.root/local/data/pkg/sphere/X/tree.darwin.x64.0/node/v22.11.0/lib/node_modules/npm/node_modules/node-gyp/gyp,pyproject.toml,58
+/Users/steven/.x-cmd.root/local/data/pkg/sphere/X/tree.darwin.x64.0/node/v22.14.0/lib/node_modules/@angular/cli/node_modules/node-gyp/gyp,gyp,/Users/steven/.x-cmd.root/local/data/pkg/sphere/X/tree.darwin.x64.0/node/v22.14.0/lib/node_modules/@angular/cli/node_modules/node-gyp/gyp,pyproject.toml,58
+/Users/steven/.x-cmd.root/local/data/pkg/sphere/X/tree.darwin.x64.0/node/v22.14.0/lib/node_modules/npm/node_modules/node-gyp/gyp,gyp,/Users/steven/.x-cmd.root/local/data/pkg/sphere/X/tree.darwin.x64.0/node/v22.14.0/lib/node_modules/npm/node_modules/node-gyp/gyp,pyproject.toml,58
+/Users/steven/aider-env/lib/python3.12/site-packages/numpy/_typing,_typing,/Users/steven/aider-env/lib/python3.12/site-packages/numpy/_typing,setup.py,11
+/Users/steven/aider-env/lib/python3.12/site-packages/numpy/array_api,array_api,/Users/steven/aider-env/lib/python3.12/site-packages/numpy/array_api,setup.py,27
+/Users/steven/aider-env/lib/python3.12/site-packages/numpy/compat,compat,/Users/steven/aider-env/lib/python3.12/site-packages/numpy/compat,setup.py,5
+/Users/steven/aider-env/lib/python3.12/site-packages/numpy/core/tests/examples/cython,cython,/Users/steven/aider-env/lib/python3.12/site-packages/numpy/core/tests/examples/cython,setup.py,1
+/Users/steven/aider-env/lib/python3.12/site-packages/numpy/core/tests/examples/limited_api,limited_api,/Users/steven/aider-env/lib/python3.12/site-packages/numpy/core/tests/examples/limited_api,setup.py,1
+/Users/steven/aider-env/lib/python3.12/site-packages/numpy/f2py,f2py,/Users/steven/aider-env/lib/python3.12/site-packages/numpy/f2py,setup.cfg;setup.py,56
+/Users/steven/aider-env/lib/python3.12/site-packages/numpy/lib,lib,/Users/steven/aider-env/lib/python3.12/site-packages/numpy/lib,setup.py,51
+/Users/steven/aider-env/lib/python3.12/site-packages/numpy/ma,==================================,/Users/steven/aider-env/lib/python3.12/site-packages/numpy/ma,setup.py,15
+/Users/steven/aider-env/lib/python3.12/site-packages/numpy/matrixlib,matrixlib,/Users/steven/aider-env/lib/python3.12/site-packages/numpy/matrixlib,setup.py,11
+/Users/steven/aider-env/lib/python3.12/site-packages/numpy/polynomial,polynomial,/Users/steven/aider-env/lib/python3.12/site-packages/numpy/polynomial,setup.py,21
+/Users/steven/aider-env/lib/python3.12/site-packages/numpy/testing,testing,/Users/steven/aider-env/lib/python3.12/site-packages/numpy/testing,setup.py,9
+/Users/steven/aider-env/lib/python3.12/site-packages/numpy/typing,typing,/Users/steven/aider-env/lib/python3.12/site-packages/numpy/typing,setup.py,38
+/Users/steven/backups/maintenance-v5-20260205-212845/harbor_backup_20260205-212845,# Harbor Installation Guide,/Users/steven/backups/maintenance-v5-20260205-212845/harbor_backup_20260205-212845,poetry.lock;pyproject.toml,11
+/Users/steven/backups/maintenance-v5-20260205-212845/harbor_backup_20260205-212845/agent,agent,/Users/steven/backups/maintenance-v5-20260205-212845/harbor_backup_20260205-212845,requirements.txt,13
+/Users/steven/backups/maintenance-v5-20260205-212845/harbor_backup_20260205-212845/boost/src,src,/Users/steven/backups/maintenance-v5-20260205-212845/harbor_backup_20260205-212845,requirements.txt,58
+/Users/steven/backups/maintenance-v5-20260205-213818/harbor_backup_20260205-213818,# Harbor Installation Guide,/Users/steven/backups/maintenance-v5-20260205-213818/harbor_backup_20260205-213818,poetry.lock;pyproject.toml,11
+/Users/steven/backups/maintenance-v5-20260205-213818/harbor_backup_20260205-213818/agent,agent,/Users/steven/backups/maintenance-v5-20260205-213818/harbor_backup_20260205-213818,requirements.txt,13
+/Users/steven/backups/maintenance-v5-20260205-213818/harbor_backup_20260205-213818/boost/src,src,/Users/steven/backups/maintenance-v5-20260205-213818/harbor_backup_20260205-213818,requirements.txt,58
+/Users/steven/backups/maintenance-v5-20260205-214054/harbor_backup_20260205-214054,# Harbor Installation Guide,/Users/steven/backups/maintenance-v5-20260205-214054/harbor_backup_20260205-214054,poetry.lock;pyproject.toml,11
+/Users/steven/backups/maintenance-v5-20260205-214054/harbor_backup_20260205-214054/agent,agent,/Users/steven/backups/maintenance-v5-20260205-214054/harbor_backup_20260205-214054,requirements.txt,13
+/Users/steven/backups/maintenance-v5-20260205-214054/harbor_backup_20260205-214054/boost/src,src,/Users/steven/backups/maintenance-v5-20260205-214054/harbor_backup_20260205-214054,requirements.txt,58
+/Users/steven/backups/maintenance-v5-20260206-222844/harbor_backup_20260206-222844,# Harbor Installation Guide,/Users/steven/backups/maintenance-v5-20260206-222844/harbor_backup_20260206-222844,poetry.lock;pyproject.toml,11
+/Users/steven/backups/maintenance-v5-20260206-222844/harbor_backup_20260206-222844/agent,agent,/Users/steven/backups/maintenance-v5-20260206-222844/harbor_backup_20260206-222844,requirements.txt,13
+/Users/steven/backups/maintenance-v5-20260206-222844/harbor_backup_20260206-222844/boost/src,src,/Users/steven/backups/maintenance-v5-20260206-222844/harbor_backup_20260206-222844,requirements.txt,58
+/Users/steven/backups/maintenance-v5-20260208-192831/harbor_backup_20260208-192831,# Harbor Installation Guide,/Users/steven/backups/maintenance-v5-20260208-192831/harbor_backup_20260208-192831,poetry.lock;pyproject.toml,11
+/Users/steven/backups/maintenance-v5-20260208-192831/harbor_backup_20260208-192831/agent,agent,/Users/steven/backups/maintenance-v5-20260208-192831/harbor_backup_20260208-192831,requirements.txt,13
+/Users/steven/backups/maintenance-v5-20260208-192831/harbor_backup_20260208-192831/boost/src,src,/Users/steven/backups/maintenance-v5-20260208-192831/harbor_backup_20260208-192831,requirements.txt,58
+/Users/steven/backups/maintenance-v5-20260210-062710/harbor_backup_20260210-062710,# Harbor Installation Guide,/Users/steven/backups/maintenance-v5-20260210-062710/harbor_backup_20260210-062710,poetry.lock;pyproject.toml,11
+/Users/steven/backups/maintenance-v5-20260210-062710/harbor_backup_20260210-062710/agent,agent,/Users/steven/backups/maintenance-v5-20260210-062710/harbor_backup_20260210-062710,requirements.txt,13
+/Users/steven/backups/maintenance-v5-20260210-062710/harbor_backup_20260210-062710/boost/src,src,/Users/steven/backups/maintenance-v5-20260210-062710/harbor_backup_20260210-062710,requirements.txt,58
+/Users/steven/backups/maintenance-v5-20260212-121502/harbor_backup_20260212-121502,# Harbor Installation Guide,/Users/steven/backups/maintenance-v5-20260212-121502/harbor_backup_20260212-121502,poetry.lock;pyproject.toml,11
+/Users/steven/backups/maintenance-v5-20260212-121502/harbor_backup_20260212-121502/agent,agent,/Users/steven/backups/maintenance-v5-20260212-121502/harbor_backup_20260212-121502,requirements.txt,13
+/Users/steven/backups/maintenance-v5-20260212-121502/harbor_backup_20260212-121502/boost/src,src,/Users/steven/backups/maintenance-v5-20260212-121502/harbor_backup_20260212-121502,requirements.txt,58
+/Users/steven/clean,clean,/Users/steven/clean,requirements.txt,468
+/Users/steven/Development/active/eigent/backend,```bash,/Users/steven/Development/active/eigent,pyproject.toml,79
+/Users/steven/Development/active/eigent/node_modules/node-gyp/gyp,gyp,/Users/steven/Development/active/eigent,pyproject.toml,58
+/Users/steven/Development/active/eigent/server,server,/Users/steven/Development/active/eigent,pyproject.toml,66
+/Users/steven/Documents/whoosh-search-index,# Whoosh Document Search System - Alternative to Elasticsearch,/Users/steven/Documents/whoosh-search-index,requirements.txt,7
+/Users/steven/Downloads,Downloads,/Users/steven/Downloads,requirements.txt,0
+/Users/steven/Epstein/epstein-ai,# Epstein AI Archive,/Users/steven/Epstein/epstein-ai,requirements.txt,14
+/Users/steven/Epstein/epsteinarchivealchemist,# EpsteinArchiveAlchemist v2 — Intelligence Layer Upgrade,/Users/steven/Epstein,requirements.txt,5
+/Users/steven/github,# AvaTar-ArTs.github.io-,/Users/steven/github,pyproject.toml,33
+/Users/steven/github/02_media_processing,# 02 Media Processing,/Users/steven/github/02_media_processing,setup.py,12
+/Users/steven/github/aider,"<p align=""center"">",/Users/steven/github/aider,pyproject.toml;requirements.txt,142
+/Users/steven/github/aider/requirements,requirements,/Users/steven/github/aider,requirements.in,0
+/Users/steven/github/Comicfy.ai/server,server,/Users/steven/github/Comicfy.ai,requirements.txt,0
+/Users/steven/github/deepgram-python-sdk,# Deepgram Python SDK,/Users/steven/github/deepgram-python-sdk,poetry.lock;pyproject.toml;requirements.txt,562
+/Users/steven/github/deepgram-python-sdk/examples,examples,/Users/steven/github/deepgram-python-sdk,requirements.txt,32
+/Users/steven/github/Dir2md-main,# Dir2md +Spicy,/Users/steven/github,pyproject.toml;requirements.txt,13
+/Users/steven/github/Dir2md-main/demo,﻿---,/Users/steven/github,requirements.txt,1
+/Users/steven/github/gdown,"<div align=""center"">",/Users/steven/github/gdown,pyproject.toml,14
+/Users/steven/github/gorilla/berkeley-function-call-leaderboard,# Berkeley Function Calling Leaderboard (BFCL),/Users/steven/github/gorilla,pyproject.toml,97
+/Users/steven/github/gorilla/goex,# 🦍 GoEx,/Users/steven/github/gorilla,requirements.txt;setup.py,37
+/Users/steven/github/gorilla/gorilla,gorilla,/Users/steven/github/gorilla,requirements.txt,34
+/Users/steven/github/gorilla/gorilla/inference,# Gorilla Inference,/Users/steven/github/gorilla,requirements.txt,5
+/Users/steven/github/gorilla/openfunctions,# Gorilla OpenFunctions v2,/Users/steven/github/gorilla,requirements.txt,6
+/Users/steven/github/gorilla/raft,## RAFT,/Users/steven/github/gorilla,requirements.txt,11
+/Users/steven/github/img,img,/Users/steven/github,pyproject.toml,0
+/Users/steven/github/maigret,# Maigret,/Users/steven/github,poetry.lock;pyproject.toml,38
+/Users/steven/github/maigret/docs,docs,/Users/steven/github,requirements.txt,1
+/Users/steven/github/maigret/pyinstaller,pyinstaller,/Users/steven/github,requirements.txt,1
+/Users/steven/github/mkdocs-material,"<p align=""center"">",/Users/steven/github/mkdocs-material,pyproject.toml;requirements.txt,66
+/Users/steven/github/n8n,![Banner image](https://user-images.githubusercontent.com/10284570/173569848-c624317f-42b1-45a6-ab09-f0ea3c247648.png),/Users/steven/github/n8n,pyproject.toml;requirements.txt,1
+/Users/steven/github/n8n/.venv/lib/python3.11/site-packages/pkg_resources/tests/data/my-test-package-source,my-test-package-source,/Users/steven/github/n8n,setup.cfg,0
+/Users/steven/github/n8n/packages/@n8n/ai-workflow-builder.ee/evaluations/programmatic/python,# n8n Workflow Comparison,/Users/steven/github/n8n,pyproject.toml,10
+/Users/steven/github/n8n/packages/@n8n/task-runner-python,# n8n Task Runner Python,/Users/steven/github/n8n,pyproject.toml,50
+/Users/steven/github/supabase-py,# `supabase-py`,/Users/steven/github/supabase-py,pyproject.toml,4568
+/Users/steven/github/supabase-py/.venv/lib/python3.13/site-packages/pkg_resources/tests/data/my-test-package-source,my-test-package-source,/Users/steven/github/supabase-py,setup.cfg;setup.py,1
+/Users/steven/github/supabase-py/src/auth,# Auth-py,/Users/steven/github/supabase-py,pyproject.toml,32
+/Users/steven/github/supabase-py/src/functions,# Functions-py,/Users/steven/github/supabase-py,pyproject.toml,12
+/Users/steven/github/supabase-py/src/postgrest,# postgrest-py,/Users/steven/github/supabase-py,pyproject.toml,25
+/Users/steven/github/supabase-py/src/postgrest/docs,docs,/Users/steven/github/supabase-py,requirements.txt,1
+/Users/steven/github/supabase-py/src/realtime,<br />,/Users/steven/github/supabase-py,pyproject.toml,17
+/Users/steven/github/supabase-py/src/storage,# Storage-py,/Users/steven/github/supabase-py,pyproject.toml,32
+/Users/steven/github/supabase-py/src/supabase,# `supabase-py`,/Users/steven/github/supabase-py,pyproject.toml,17
+/Users/steven/github/whisper.cpp/tests/earnings21,# whisper.cpp/tests/earnings21,/Users/steven/github/whisper.cpp,requirements.txt,4
+/Users/steven/github/whisper.cpp/tests/librispeech,# whisper.cpp/tests/librispeech,/Users/steven/github/whisper.cpp,requirements.txt,1
+/Users/steven/ice-tracker/v8,# ICE Tracker v8 — Quantum Intelligence Platform,/Users/steven/ice-tracker,requirements.txt,2
+/Users/steven/MarketMaster/automation/avatararts-packaged-scripts/advanced_code_analyzer,# advanced_code_analyzer,/Users/steven/MarketMaster,requirements.txt,0
+/Users/steven/MarketMaster/automation/avatararts-packaged-scripts/advanced_content_aware_analyzer,# advanced_content_aware_analyzer,/Users/steven/MarketMaster,requirements.txt,0
+/Users/steven/MarketMaster/automation/avatararts-packaged-scripts/advanced_file_deduplicator,# advanced_file_deduplicator,/Users/steven/MarketMaster,requirements.txt,0
+/Users/steven/MarketMaster/automation/avatararts-packaged-scripts/enhanced_file_organizer,# enhanced_file_organizer,/Users/steven/MarketMaster,requirements.txt,0
+/Users/steven/MarketMaster/automation/avatararts-packaged-scripts/intelligent_integration_plan,# intelligent_integration_plan,/Users/steven/MarketMaster,requirements.txt,0
+/Users/steven/MarketMaster/Gumroad/listings/Other_Platforms,# Other_Platforms,/Users/steven/MarketMaster,requirements.txt,0
+/Users/steven/MarketMaster/Products/assets/AI_Products/AI_Tools,# AI_Tools,/Users/steven/MarketMaster,requirements.txt,0
+/Users/steven/MarketMaster/Products/assets/AI_Products/Automation_Tools,# Automation_Tools,/Users/steven/MarketMaster,requirements.txt,0
+/Users/steven/MarketMaster/Products/assets/AI_Products/Content_Generators,# Content_Generators,/Users/steven/MarketMaster,requirements.txt,0
+/Users/steven/MarketMaster/Products/assets/AI_Products/Development_Tools,# Development_Tools,/Users/steven/MarketMaster,requirements.txt,0
+/Users/steven/MasterxEo/automation/avatararts-packaged-scripts/advanced_code_analyzer,# advanced_code_analyzer,/Users/steven/MasterxEo/automation/avatararts-packaged-scripts/advanced_code_analyzer,requirements.txt,2
+/Users/steven/MasterxEo/automation/avatararts-packaged-scripts/advanced_content_aware_analyzer,# advanced_content_aware_analyzer,/Users/steven/MasterxEo/automation/avatararts-packaged-scripts/advanced_content_aware_analyzer,requirements.txt,2
+/Users/steven/MasterxEo/automation/avatararts-packaged-scripts/advanced_file_deduplicator,# advanced_file_deduplicator,/Users/steven/MasterxEo/automation/avatararts-packaged-scripts/advanced_file_deduplicator,requirements.txt,2
+/Users/steven/MasterxEo/automation/avatararts-packaged-scripts/enhanced_file_organizer,# enhanced_file_organizer,/Users/steven/MasterxEo/automation/avatararts-packaged-scripts/enhanced_file_organizer,requirements.txt,2
+/Users/steven/MasterxEo/automation/avatararts-packaged-scripts/intelligent_integration_plan,# intelligent_integration_plan,/Users/steven/MasterxEo/automation/avatararts-packaged-scripts/intelligent_integration_plan,requirements.txt,2
+/Users/steven/MasterxEo/AVATARARTS/AwesomeCodeTools/ai_tools,# 🚀 AI Outputs Hub - Steven's Digital Command Center,/Users/steven/MasterxEo/AVATARARTS,environment.yml;requirements.txt,25
+/Users/steven/MasterxEo/AVATARARTS/AwesomeCodeTools/automation,# 🐍 Mamba/Miniforge Environment Management,/Users/steven/MasterxEo/AVATARARTS,requirements.txt,39
+/Users/steven/MasterxEo/AVATARARTS/AwesomeCodeTools/automation/automation_ecosystem,# Automation Ecosystem Database Consolidation System,/Users/steven/MasterxEo/AVATARARTS,requirements.txt,10
+/Users/steven/MasterxEo/AVATARARTS/AwesomeCodeTools/search/enterprise,enterprise,/Users/steven/MasterxEo/AVATARARTS,requirements.txt,8
+/Users/steven/MasterxEo/AVATARARTS/AwesomeCodeTools/search/enterprise/scripts,scripts,/Users/steven/MasterxEo/AVATARARTS,setup.py,2
+/Users/steven/MasterxEo/BUSINESS_INTELLIGENCE/Products/assets/AI_Products/AI_Tools,# AI_Tools,/Users/steven/MasterxEo/BUSINESS_INTELLIGENCE/Products/assets/AI_Products/AI_Tools,requirements.txt;setup.py,2280
+/Users/steven/MasterxEo/BUSINESS_INTELLIGENCE/Products/assets/AI_Products/Automation_Tools,# Automation_Tools,/Users/steven/MasterxEo/BUSINESS_INTELLIGENCE/Products/assets/AI_Products/Automation_Tools,requirements.txt;setup.py,381
+/Users/steven/MasterxEo/BUSINESS_INTELLIGENCE/Products/assets/AI_Products/Content_Generators,# Content_Generators,/Users/steven/MasterxEo/BUSINESS_INTELLIGENCE/Products/assets/AI_Products/Content_Generators,requirements.txt;setup.py,704
+/Users/steven/MasterxEo/BUSINESS_INTELLIGENCE/Products/assets/AI_Products/Development_Tools,# Development_Tools,/Users/steven/MasterxEo/BUSINESS_INTELLIGENCE/Products/assets/AI_Products/Development_Tools,requirements.txt;setup.py,256
+/Users/steven/MasterxEo/BUSINESS_INTELLIGENCE/Products/assets/AI_Products/Marketing_Tools,# Marketing_Tools,/Users/steven/MasterxEo/BUSINESS_INTELLIGENCE/Products/assets/AI_Products/Marketing_Tools,setup.py,289
+/Users/steven/MasterxEo/DEVELOPMENT_TOOLS,DEVELOPMENT_TOOLS,/Users/steven/MasterxEo/DEVELOPMENT_TOOLS,setup.py,7857
+/Users/steven/MasterxEo/rag_self_hosted_project/agent_orchestration,# Agent Orchestration (RAG Agent),/Users/steven/MasterxEo/rag_self_hosted_project/agent_orchestration,requirements.txt,1
+/Users/steven/MasterxEo/rag_self_hosted_project/embedding_service,# Embedding Service,/Users/steven/MasterxEo/rag_self_hosted_project/embedding_service,requirements.txt,1
+/Users/steven/MasterxEo/rag_self_hosted_project/ingestion_pipeline,# Ingestion Pipeline,/Users/steven/MasterxEo/rag_self_hosted_project/ingestion_pipeline,requirements.txt,1
+/Users/steven/MasterxEo/REVENUE/Gumroad/listings/Other_Platforms,# Other_Platforms,/Users/steven/MasterxEo/REVENUE/Gumroad/listings/Other_Platforms,requirements.txt,0
+/Users/steven/MasterxEo/xRoad/costninja_backend,# CostNinja Backend,/Users/steven/MasterxEo/xRoad/costninja_backend,requirements.txt,28
+/Users/steven/Movies/fdupes,fdupes,/Users/steven/Movies/fdupes,requirements.txt,1
+/Users/steven/Music/nocturneMelodies,# 🚀 AvatarArts Platform - XeO Market Deployment System,/Users/steven/Music/nocturneMelodies,pyproject.toml,192
+/Users/steven/Music/nocturneMelodies/00_Sites/V4/nocTurneMeLoDieS V4 - Advanced AI/nocTurneMeLoDieS v1-4/V4_SUNO_INTEGRATION_PLATFORM,# AvatarArts V4 - nocTurneMeLoDieS Integration Platform,/Users/steven/Music/nocturneMelodies,requirements.txt,10
+/Users/steven/Music/nocturneMelodies/00_Sites/V4/nocTurneMeLoDieS_v4_WEBSITE/CONFIG,CONFIG,/Users/steven/Music/nocturneMelodies/00_Sites/V4/nocTurneMeLoDieS_v4_WEBSITE,requirements.txt,1
+/Users/steven/Music/nocturneMelodies/MUSIC_DISTRIBUTION/DISTROKID_INTEGRATION,DISTROKID_INTEGRATION,/Users/steven/Music/nocturneMelodies,requirements.txt,3
+/Users/steven/Music/nocturneMelodies/MUSIC_DISTRIBUTION/fastapi_app,# nocTurneMeLoDieS FastAPI Application,/Users/steven/Music/nocturneMelodies,requirements.txt,3
+/Users/steven/Music/nocturneMelodies/MUSIC_DISTRIBUTION/SOUNDCLOUD_INTEGRATION,SOUNDCLOUD_INTEGRATION,/Users/steven/Music/nocturneMelodies,requirements.txt,2
+/Users/steven/Music/nocturneMelodies/MUSIC_DISTRIBUTION/SPOTIFY_INTEGRATION,SPOTIFY_INTEGRATION,/Users/steven/Music/nocturneMelodies,requirements.txt,2
+/Users/steven/Music/nocturneMelodies/nocTurneMeLoDieS V4 - Advanced AI/v1-4/V4_SUNO_INTEGRATION_PLATFORM,# AvatarArts V4 - nocTurneMeLoDieS Integration Platform,/Users/steven/Music/nocturneMelodies,requirements.txt,10
+/Users/steven/my-simple,# my-simple,/Users/steven/my-simple,requirements.txt,2
+/Users/steven/my_crew,# MyCrew Crew,/Users/steven/my_crew,pyproject.toml,5
+/Users/steven/Pictures/etsy_store_exporter,# Etsy Store → CSV Exporter,/Users/steven/Pictures/etsy_store_exporter,requirements.txt,0
+/Users/steven/Pictures/sora,sora,/Users/steven/Pictures/sora,requirements.txt,0
+/Users/steven/pythons,# 🐍 Python Projects Directory,/Users/steven/pythons,environment.yml;pyproject.toml;requirements.txt,1815
+/Users/steven/pythons/.worktrees/directory-unifier-agent,# 🐍 Python Projects Directory,/Users/steven/pythons/.worktrees/directory-unifier-agent,environment.yml;poetry.lock;pyproject.toml;requirements.txt;setup.py,1917
+/Users/steven/pythons/.worktrees/directory-unifier-agent/axolotl-main,"<p align=""center"">",/Users/steven/pythons/.worktrees/directory-unifier-agent,pyproject.toml;requirements.txt;setup.py,387
+/Users/steven/pythons/.worktrees/directory-unifier-agent/axolotl-main/.runpod,"<h1>LLM Post Training- Full fine-tune, LoRA, QLoRa etc. Llama/Mistral/Gemma and more</h1>",/Users/steven/pythons/.worktrees/directory-unifier-agent,requirements.txt,3
+/Users/steven/pythons/.worktrees/directory-unifier-agent/botty,botty,/Users/steven/pythons/.worktrees/directory-unifier-agent,requirements.txt,0
+/Users/steven/pythons/.worktrees/directory-unifier-agent/clean,clean,/Users/steven/pythons/.worktrees/directory-unifier-agent,requirements.txt,18
+/Users/steven/pythons/.worktrees/directory-unifier-agent/documentation/LLM_Course_Engineers_Handbook_Cover,LLM_Course_Engineers_Handbook_Cover,/Users/steven/pythons/.worktrees/directory-unifier-agent,pyproject.toml,3
+/Users/steven/pythons/.worktrees/directory-unifier-agent/LLM_Course_Engineers_Handbook_Cover,LLM_Course_Engineers_Handbook_Cover,/Users/steven/pythons/.worktrees/directory-unifier-agent,pyproject.toml,10
+/Users/steven/pythons/.worktrees/directory-unifier-agent/MEDIA_PROCESSING/2T-Xx-python_image_upscaling,# 🖼️ Image Upscaling Toolkit,/Users/steven/pythons/.worktrees/directory-unifier-agent,requirements.txt,10
+/Users/steven/pythons/.worktrees/directory-unifier-agent/projects/BUSINESS_heavenlyHands_intelligent-organization-system,BUSINESS_heavenlyHands_intelligent-organization-system,/Users/steven/pythons/.worktrees/directory-unifier-agent,setup.py,22
+/Users/steven/pythons/.worktrees/directory-unifier-agent/Python Automation Arsenal,Python Automation Arsenal,/Users/steven/pythons/.worktrees/directory-unifier-agent,environment.yml,0
+/Users/steven/pythons/.worktrees/directory-unifier-agent/simplegallery,# Simple Photo Gallery Documentation,/Users/steven/pythons/.worktrees/directory-unifier-agent,requirements.txt,146
+/Users/steven/pythons/.worktrees/directory-unifier-agent/simplegallery/2.0,# SimpleGallery 2.0 🚀,/Users/steven/pythons/.worktrees/directory-unifier-agent,requirements.txt,1
+/Users/steven/pythons/.worktrees/directory-unifier-agent/simplegallery/2.1,# SimpleGallery 2.1,/Users/steven/pythons/.worktrees/directory-unifier-agent,requirements.txt,7
+/Users/steven/pythons/.worktrees/directory-unifier-agent/simplegallery/galleries,galleries,/Users/steven/pythons/.worktrees/directory-unifier-agent,requirements.txt,0
+/Users/steven/pythons/.worktrees/directory-unifier-agent/suno-analytics-jupyter,suno-analytics-jupyter,/Users/steven/pythons/.worktrees/directory-unifier-agent,requirements.txt,0
+/Users/steven/pythons/.worktrees/directory-unifier-agent/suno-to-google-sheets,# Suno → Google Sheets Sync (macOS-ready),/Users/steven/pythons/.worktrees/directory-unifier-agent,requirements.txt,0
+/Users/steven/pythons/.worktrees/directory-unifier-agent/system-archive/advanced-systems,advanced-systems,/Users/steven/pythons/.worktrees/directory-unifier-agent,setup.py,12
+/Users/steven/pythons/.worktrees/directory-unifier-agent/tools,# Tools Directory,/Users/steven/pythons/.worktrees/directory-unifier-agent,requirements.txt,578
+/Users/steven/pythons/.worktrees/directory-unifier-agent/tools/AUTOMATION_BOTS,"# <p align=""center"">Twitch-Best-Of-Gen</p>",/Users/steven/pythons/.worktrees/directory-unifier-agent,pyproject.toml;requirements.txt;setup.cfg;setup.py,85
+/Users/steven/pythons/.worktrees/directory-unifier-agent/tools/DATA_UTILITIES,# reddit-text-extract,/Users/steven/pythons/.worktrees/directory-unifier-agent,requirements.txt,0
+/Users/steven/pythons/.worktrees/directory-unifier-agent/tools/DATA_UTILITIES_data-analyzer,# Data processing and analysis,/Users/steven/pythons/.worktrees/directory-unifier-agent,requirements.txt,0
+/Users/steven/pythons/.worktrees/directory-unifier-agent/tools/utilities,# Drive-image-link-converter,/Users/steven/pythons/.worktrees/directory-unifier-agent,requirements.txt,2
+/Users/steven/pythons/.worktrees/directory-unifier-agent/tools/web,web,/Users/steven/pythons/.worktrees/directory-unifier-agent,setup.py,30
+/Users/steven/pythons/.worktrees/directory-unifier-agent/transcribe,# ??? Transcription Scripts,/Users/steven/pythons/.worktrees/directory-unifier-agent,requirements.txt,35
+/Users/steven/pythons/.worktrees/directory-unifier-agent/vibrant-chaplygin,vibrant-chaplygin,/Users/steven/pythons/.worktrees/directory-unifier-agent,environment.yml,0
+/Users/steven/pythons/.worktrees/directory-unifier-agent/vibrant-chaplygin/pyt,pyt,/Users/steven/pythons/.worktrees/directory-unifier-agent,setup.py,976
+/Users/steven/pythons/.worktrees/directory-unifier-agent/vibrant-chaplygin/suno-to-google-sheets,# Suno → Google Sheets Sync (macOS-ready),/Users/steven/pythons/.worktrees/directory-unifier-agent,requirements.txt,0
+/Users/steven/pythons/.worktrees/directory-unifier-agent/YT-Comment-Bot-master,YT-Comment-Bot-master,/Users/steven/pythons/.worktrees/directory-unifier-agent,requirements.txt,2
+/Users/steven/pythons/adobe_style_analyzer,adobe_style_analyzer,/Users/steven/pythons,requirements.txt,2
+/Users/steven/pythons/apis,# Api Clients Scripts,/Users/steven/pythons,setup.py,309
+/Users/steven/pythons/archives/system-archive/advanced-systems,advanced-systems,/Users/steven/pythons,setup.py,11
+/Users/steven/pythons/clean,clean,/Users/steven/pythons,requirements.txt,7
+/Users/steven/pythons/data_processing/DATA_UTILITIES,# reddit-text-extract,/Users/steven/pythons,requirements.txt,0
+/Users/steven/pythons/data_processing/DATA_UTILITIES_data-analyzer,# Data processing and analysis,/Users/steven/pythons,requirements.txt,0
+/Users/steven/pythons/documentation/LLM_Course_Engineers_Handbook_Cover,LLM_Course_Engineers_Handbook_Cover,/Users/steven/pythons,pyproject.toml,2
+/Users/steven/pythons/media_processing,# Consolidated Media Processor,/Users/steven/pythons,requirements.txt;setup.py,501
+/Users/steven/pythons/media_processing/audio,# Music Tools Scripts,/Users/steven/pythons,setup.py,92
+/Users/steven/pythons/projects/botty,botty,/Users/steven/pythons,requirements.txt,0
+/Users/steven/pythons/projects/BUSINESS_heavenlyHands_intelligent-organization-system,BUSINESS_heavenlyHands_intelligent-organization-system,/Users/steven/pythons,setup.py,21
+/Users/steven/pythons/projects/frameworks/axolotl-main,"<p align=""center"">",/Users/steven/pythons,pyproject.toml;requirements.txt;setup.py,337
+/Users/steven/pythons/projects/simplegallery,# Simple Photo Gallery Documentation,/Users/steven/pythons,requirements.txt,142
+/Users/steven/pythons/projects/simplegallery/2.0,# SimpleGallery 2.0 🚀,/Users/steven/pythons,requirements.txt,0
+/Users/steven/pythons/projects/simplegallery/2.1,# SimpleGallery 2.1,/Users/steven/pythons,requirements.txt,7
+/Users/steven/pythons/projects/simplegallery/galleries,galleries,/Users/steven/pythons,requirements.txt,0
+/Users/steven/pythons/projects/suno-analytics-jupyter,suno-analytics-jupyter,/Users/steven/pythons,requirements.txt,0
+/Users/steven/pythons/projects/suno-to-google-sheets,# Suno → Google Sheets Sync (macOS-ready),/Users/steven/pythons,requirements.txt,0
+/Users/steven/pythons/projects/vibrant-chaplygin/pyt,pyt,/Users/steven/pythons,setup.py,248
+/Users/steven/pythons/psd-tools,psd-tools,/Users/steven/pythons/psd-tools,pyproject.toml;setup.py,75
+/Users/steven/pythons/tools,# Tools Directory,/Users/steven/pythons,requirements.txt,433
+/Users/steven/pythons/tools/automation/AUTOMATION_BOTS,"# <p align=""center"">Twitch-Best-Of-Gen</p>",/Users/steven/pythons,pyproject.toml;requirements.txt;setup.cfg;setup.py,66
+/Users/steven/pythons/tools/utilities,# Drive-image-link-converter,/Users/steven/pythons,requirements.txt,0
+/Users/steven/test,# Test Crew,/Users/steven/test,pyproject.toml,5
+/Users/steven/uv-demo,uv-demo,/Users/steven/uv-demo,pyproject.toml,80
+/Users/steven/zombot-simple-gallery,zombot-simple-gallery,/Users/steven/zombot-simple-gallery,requirements.txt,6
