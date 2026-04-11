@@ -1,0 +1,22 @@
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.2.8",
+  "base_commit_sha": "2a4e44c023fd6cfae4c23beff57ff292811622cc",
+  "prompts": {
+    "027e48528c66025b": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "5e307a65-8f9a-4974-af4d-e01e55a15cfc",
+        "model": "default"
+      },
+      "human_author": "AvaTar-ArTs",
+      "messages": [],
+      "total_additions": 219,
+      "total_deletions": 5,
+      "accepted_lines": 216,
+      "overriden_lines": 0,
+      "messages_url": "https://usegitai.com/cas/ef2aef3cf11089508a2d1735cb713b739db8bb8ea0aae3a7c8f5f055ae2b9ee6"
+    }
+  }
+}
