@@ -15,8 +15,8 @@ from collections import defaultdict
 # Configuration
 # ============================================================
 
-MISSED_SCRIPTS_CSV = "/Users/steven/python-marketplace-inventory/MISSED_SCRIPTS.csv"
-EMPIRE_BASE = Path("/Users/steven/PYTHON_MARKETPLACE_EMPIRE")
+EMPIRE_BASE = Path(__file__).resolve().parent
+MISSED_SCRIPTS_CSV = EMPIRE_BASE / "MISSED_SCRIPTS.csv"
 ADDED_DIR = EMPIRE_BASE / "NEWLY_ADDED_SCRIPTS"
 ADDED_CSV = ADDED_DIR / "added_scripts.csv"
 

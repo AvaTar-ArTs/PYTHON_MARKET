@@ -75,6 +75,7 @@ This is a comprehensive, production-ready package of 9,816 original Python scrip
 - **[DOCUMENTATION/HOME_MISSED_PRODUCTS_ANALYSIS.md](DOCUMENTATION/HOME_MISSED_PRODUCTS_ANALYSIS.md)** — What’s sellable under `~/` that isn’t covered by Tier A / `ORIGINAL_PRODUCTS_v2` (MarketMaster, AutoTagger, extra `pythons/projects`, lite tools, meta inventory scripts).
 - **[`SELLABLE_HOME_QUEUE/`](SELLABLE_HOME_QUEUE/README.md)** — Packaging tickets (README per SKU) cloned from that analysis; Tier B scan: `python3 ../python-marketplace-inventory/compare_master_vs_home.py --tier-b`.
 - **[DOCUMENTATION/NOTION_EMPIRE_EXTENDED_MASTER.md](DOCUMENTATION/NOTION_EMPIRE_EXTENDED_MASTER.md)** — **Notion-style extended master:** ontology, databases (tables), workflows, home queues, risks, glossary, import checklist.
+- **[DOCUMENTATION/DEEPDIVE_ARTIFACTS_CLUSTER_ANALYSIS.md](DOCUMENTATION/DEEPDIVE_ARTIFACTS_CLUSTER_ANALYSIS.md)** — Deep-dive map of root scripts, CSVs, handbooks, automation, product folders, dot-dirs, `.gitignore` vs scans, trust model.
 
 ## Search-volume gaps → built products
 
