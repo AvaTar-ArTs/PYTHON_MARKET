@@ -1,0 +1,26 @@
+add_missed_scripts.py
+  027e48528c66025b 18-19
+README.md
+  027e48528c66025b 78
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.2.8",
+  "base_commit_sha": "8a7231a1078afb3f25f7edc71672471b9827806d",
+  "prompts": {
+    "027e48528c66025b": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "5e307a65-8f9a-4974-af4d-e01e55a15cfc",
+        "model": "default"
+      },
+      "human_author": "AvaTar-ArTs",
+      "messages": [],
+      "total_additions": 0,
+      "total_deletions": 0,
+      "accepted_lines": 216,
+      "overriden_lines": 0,
+      "messages_url": "https://usegitai.com/cas/ef2aef3cf11089508a2d1735cb713b739db8bb8ea0aae3a7c8f5f055ae2b9ee6"
+    }
+  }
+}
