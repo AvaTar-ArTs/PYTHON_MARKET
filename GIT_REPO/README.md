@@ -1,6 +1,6 @@
 # Git repository (this workspace)
 
-Git is initialized at the **parent directory**: `PYTHON_MARKETPLACE_MASTER/`.
+Git is initialized at the **parent directory**: `PYTHON_MARKETPLACE_MASTER/`. Default branch: **`main`**. An initial commit includes the tracked workspace (large root-level scan CSVs are listed in `../.gitignore` and stay untracked until you remove those lines).
 
 ## Quick commands
 
