@@ -1,0 +1,82 @@
+{
+  "mcpServers": {
+    "context7": {
+      "url": "https://mcp.context7.com/mcp",
+      "headers": {
+        "CONTEXT7_API_KEY": "${CONTEXT7_API_KEY}"
+      }
+    },
+    "github": {
+      "command": "bash",
+      "args": [
+        "-c",
+        "if [ -f ~/.env.d/loader.sh ]; then source ~/.env.d/loader.sh llm-apis github 2>/dev/null; elif [ -f ~/.env.d/apis.env ]; then source ~/.env.d/apis.env 2>/dev/null; elif [ -f ~/.env.d/llm-apis.env ]; then source ~/.env.d/llm-apis.env 2>/dev/null; fi; if [ -f ~/.env.d/github.env ]; then source ~/.env.d/github.env 2>/dev/null; fi; if command -v gh &>/dev/null; then export GITHUB_PERSONAL_ACCESS_TOKEN=$(gh auth token 2>/dev/null); fi; npx -y @modelcontextprotocol/server-github"
+      ],
+      "env": {
+        "GITHUB_PERSONAL_ACCESS_TOKEN": "${GITHUB_TOKEN:-${GITHUB_PERSONAL_ACCESS_TOKEN}}"
+      }
+    },
+    "filesystem": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-filesystem",
+        "/Users/steven"
+      ]
+    },
+    "brave-search": {
+      "command": "bash",
+      "args": [
+        "-c",
+        "if [ -f ~/.env.d/loader.sh ]; then source ~/.env.d/loader.sh llm-apis 2>/dev/null; elif [ -f ~/.env.d/apis.env ]; then source ~/.env.d/apis.env 2>/dev/null; elif [ -f ~/.env.d/llm-apis.env ]; then source ~/.env.d/llm-apis.env 2>/dev/null; fi; npx -y @modelcontextprotocol/server-brave-search"
+      ],
+      "env": {
+        "BRAVE_API_KEY": "${BRAVE_API_KEY}"
+      }
+    },
+    "sequential-thinking": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-sequential-thinking"
+      ]
+    },
+    "notion": {
+      "command": "bash",
+      "args": [
+        "-c",
+        "if [ -f ~/.env.d/loader.sh ]; then source ~/.env.d/loader.sh llm-apis 2>/dev/null; elif [ -f ~/.env.d/apis.env ]; then source ~/.env.d/apis.env 2>/dev/null; elif [ -f ~/.env.d/llm-apis.env ]; then source ~/.env.d/llm-apis.env 2>/dev/null; fi; npx -y @modelcontextprotocol/server-notion"
+      ],
+      "env": {
+        "NOTION_API_KEY": "${NOTION_TOKEN}"
+      }
+    },
+    "memory": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-memory"
+      ]
+    },
+    "openai": {
+      "command": "bash",
+      "args": [
+        "-c",
+        "if [ -f ~/.env.d/loader.sh ]; then source ~/.env.d/loader.sh llm-apis 2>/dev/null; elif [ -f ~/.env.d/llm-apis.env ]; then source ~/.env.d/llm-apis.env 2>/dev/null; fi; npx -y @modelcontextprotocol/server-openai"
+      ],
+      "env": {
+        "OPENAI_API_KEY": "${OPENAI_API_KEY}"
+      }
+    },
+    "linear": {
+      "command": "bash",
+      "args": [
+        "-c",
+        "if [ -f ~/.env.d/loader.sh ]; then source ~/.env.d/loader.sh llm-apis 2>/dev/null; elif [ -f ~/.env.d/llm-apis.env ]; then source ~/.env.d/llm-apis.env 2>/dev/null; fi; if [ -f ~/.env.d/other-tools.env ]; then source ~/.env.d/other-tools.env 2>/dev/null; fi; npx -y @modelcontextprotocol/server-linear"
+      ],
+      "env": {
+        "LINEAR_API_KEY": "${LINEAR_API_KEY}"
+      }
+    }
+  }
+}

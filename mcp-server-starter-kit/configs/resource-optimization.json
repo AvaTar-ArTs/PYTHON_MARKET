@@ -1,0 +1,49 @@
+{
+  "resourceManagement": {
+    "limits": {
+      "memoryPerServer": "512MB",
+      "maxConcurrentRequests": 10,
+      "requestTimeout": 30000,
+      "idleTimeout": 300000
+    },
+    "caching": {
+      "enabled": true,
+      "maxCacheSize": "100MB",
+      "ttl": 300,
+      "evictionPolicy": "LRU"
+    },
+    "rateLimiting": {
+      "enabled": true,
+      "requestsPerMinute": 60,
+      "burstLimit": 10
+    },
+    "healthChecks": {
+      "enabled": true,
+      "interval": 30000,
+      "timeout": 5000,
+      "maxFailures": 3
+    }
+  },
+  "serverSpecific": {
+    "notebooklm": {
+      "memoryLimit": "1GB",
+      "timeout": 60000,
+      "maxConcurrent": 1
+    },
+    "filesystem": {
+      "memoryLimit": "256MB",
+      "timeout": 15000,
+      "maxConcurrent": 5
+    },
+    "brave-search": {
+      "memoryLimit": "128MB",
+      "timeout": 10000,
+      "maxConcurrent": 3
+    },
+    "github": {
+      "memoryLimit": "256MB",
+      "timeout": 20000,
+      "maxConcurrent": 2
+    }
+  }
+}

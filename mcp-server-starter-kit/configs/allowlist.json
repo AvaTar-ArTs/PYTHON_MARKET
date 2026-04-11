@@ -1,0 +1,43 @@
+{
+  "allowedServers": [
+    "context7",
+    "github",
+    "filesystem",
+    "brave-search",
+    "sequential-thinking",
+    "notion",
+    "memory",
+    "openai",
+    "linear"
+  ],
+  "allowlist": [
+    "computerUse",
+    "open-aware",
+    "ability-dna",
+    "runLongCommand",
+    "mcp_toolbox",
+    "toolbox-db",
+    "supremepower",
+    "boring",
+    "upwork-intelligence",
+    "notebooklm",
+    "Notion"
+  ],
+  "blockedServers": [],
+  "policy": {
+    "description": "Only explicitly listed MCP servers are allowed. All others are blocked for security.",
+    "lastUpdated": "2026-01-12",
+    "mode": "allowlist"
+  },
+  "serverDescriptions": {
+    "brave-search": "Real-time web search results",
+    "context7": "Up-to-date documentation and code examples",
+    "filesystem": "Read/write access to local filesystem",
+    "github": "GitHub API access for repositories, issues, and PRs",
+    "linear": "Linear project management integration",
+    "memory": "Persistent conversation memory",
+    "notion": "Notion workspace integration",
+    "openai": "OpenAI API access (GPT, DALL-E, embeddings)",
+    "sequential-thinking": "Structured problem-solving process"
+  }
+}
