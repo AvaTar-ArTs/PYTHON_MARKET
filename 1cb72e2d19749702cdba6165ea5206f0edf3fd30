@@ -1,0 +1,510 @@
+ORIGINAL_PRODUCTS_v2/signal_to_schedule/src/main.py
+  46437d5e675b5677 1-40
+ORIGINAL_PRODUCTS_v1/ai_ready_packager/LISTING.md
+  46437d5e675b5677 1-13
+ORIGINAL_PRODUCTS_v2/policy_packager/LISTING.md
+  46437d5e675b5677 1-13
+ORIGINAL_PRODUCTS_v2/smart_folder_briefcase/LISTING.md
+  46437d5e675b5677 1-13
+ORIGINAL_PRODUCTS_v1/inbox_to_insights/src/main.py
+  46437d5e675b5677 1-32
+ORIGINAL_PRODUCTS_v2/policy_packager/src/main.py
+  46437d5e675b5677 1-29
+ORIGINAL_PRODUCTS_v2/workflow_lint/outputs/report.json
+  46437d5e675b5677 1-7
+ORIGINAL_PRODUCTS_v2/signal_to_schedule/README.md
+  46437d5e675b5677 1-23
+ORIGINAL_PRODUCTS_v1/inbox_to_insights/LISTING.md
+  46437d5e675b5677 1-13
+ORIGINAL_PRODUCTS_v2/policy_packager/examples/input/placeholder.txt
+  46437d5e675b5677 1
+notion-test/.examples/sync-example.ts
+  46437d5e675b5677 1-79
+ORIGINAL_PRODUCTS_v2/voice_asset_cleaner/examples/input/placeholder.txt
+  46437d5e675b5677 1
+DEEP_DIVE_ANALYSIS.md
+  46437d5e675b5677 1-259
+ORIGINAL_PRODUCTS_v2/bundle_builder/outputs/summary.md
+  46437d5e675b5677 1-3
+avatararts_site/content/bundles/media-bundle.md
+  46437d5e675b5677 1-12
+ORIGINAL_PRODUCTS_v2/bundle_builder/outputs/report.csv
+  46437d5e675b5677 1
+ORIGINAL_PRODUCTS_v1/inbox_to_insights/USAGE.md
+  46437d5e675b5677 1-15
+NEW_CONTENT_GENERATED/NFT_TOOLS/README.md
+  46437d5e675b5677 1-31
+ORIGINAL_PRODUCTS_v2/doc_contradiction_finder/outputs/report.csv
+  46437d5e675b5677 1-2
+ORIGINAL_PRODUCTS_v2/reputation_risk_radar/README.md
+  46437d5e675b5677 1-23
+ORIGINAL_PRODUCTS_v2/workflow_lint/README.md
+  46437d5e675b5677 1-23
+notion-test/CLAUDE.md
+  46437d5e675b5677 1-106
+ORIGINAL_PRODUCTS_v2/voice_asset_cleaner/README.md
+  46437d5e675b5677 1-23
+ORIGINAL_PRODUCTS_v2/audit_trail_for_ai/LISTING.md
+  46437d5e675b5677 1-13
+ORIGINAL_PRODUCTS_v2/signal_to_schedule/examples/input/example.txt
+  46437d5e675b5677 1-3
+avatararts_site/content/bundles/operations-bundle.md
+  46437d5e675b5677 1-12
+avatararts_site/content/products/signal_to_schedule.md
+  46437d5e675b5677 1-23
+ORIGINAL_PRODUCTS_v2/signal_to_schedule/USAGE.md
+  46437d5e675b5677 1-15
+ORIGINAL_PRODUCTS_v2/smart_folder_briefcase/examples/input/placeholder.txt
+  46437d5e675b5677 1
+ORIGINAL_PRODUCTS_v2/reputation_risk_radar/USAGE.md
+  46437d5e675b5677 1-15
+ORIGINAL_PRODUCTS_v2/voice_asset_cleaner/outputs/report.csv
+  46437d5e675b5677 1
+ORIGINAL_PRODUCTS_v2/client_value_digest/examples/input/placeholder.txt
+  46437d5e675b5677 1
+avatararts_site/site.json
+  46437d5e675b5677 1-16
+avatararts_site/content/products/client-project-auto-reporter.md
+  46437d5e675b5677 1-26
+HOME_COMPARISON_REPORT_TIER_B.md
+  46437d5e675b5677 1-315
+avatararts_site/content/products/reputation_risk_radar.md
+  46437d5e675b5677 1-23
+avatararts_site/content/products/workflow_lint.md
+  46437d5e675b5677 1-23
+NEW_CONTENT_GENERATED/DATABASE_SCHEMAS/README.md
+  46437d5e675b5677 1-28
+ORIGINAL_PRODUCTS_v1/csv_federation_tool/examples/input/placeholder.txt
+  46437d5e675b5677 1
+ORIGINAL_PRODUCTS_v2/smart_folder_briefcase/examples/input/example.txt
+  46437d5e675b5677 1-2
+NEW_CONTENT_GENERATED/GENERATED_CONTENT_INDEX.md
+  46437d5e675b5677 1
+NEW_CONTENT_GENERATED/MARKETING_TOOLS/README.md
+  46437d5e675b5677 1-44
+ORIGINAL_PRODUCTS_v2/smart_folder_briefcase/src/main.py
+  46437d5e675b5677 1-34
+ORIGINAL_PRODUCTS_v1/ai_ready_packager/USAGE.md
+  46437d5e675b5677 1-15
+DOCUMENTATION/HOME_MISSED_PRODUCTS_ANALYSIS.md
+  027e48528c66025b 1-86
+ORIGINAL_PRODUCTS_v1/media_provenance_vault/README.md
+  46437d5e675b5677 1-23
+NEW_CONTENT_GENERATED/3D_MODELS/model_generator.py
+  46437d5e675b5677 1-172
+avatararts_site/content/pages/contact.md
+  46437d5e675b5677 1-7
+ORIGINAL_PRODUCTS_v2/client_value_digest/outputs/summary.md
+  46437d5e675b5677 1-3
+notion-test/workers.json
+  46437d5e675b5677 1-6
+ORIGINAL_PRODUCTS_v2/doc_contradiction_finder/examples/input/example.txt
+  46437d5e675b5677 1-2
+ORIGINAL_PRODUCTS_v2/client_value_digest/outputs/report.csv
+  46437d5e675b5677 1-3
+NEW_CONTENT_GENERATED/GAME_ASSETS/README.md
+  46437d5e675b5677 1-33
+ORIGINAL_PRODUCTS_v2/reputation_risk_radar/examples/input/placeholder.txt
+  46437d5e675b5677 1
+ORIGINAL_PRODUCTS_v1/content_recycling_machine/src/main.py
+  46437d5e675b5677 1-32
+ORIGINAL_PRODUCTS_v2/policy_packager/outputs/summary.md
+  46437d5e675b5677 1-3
+ORIGINAL_PRODUCTS_v1/auto_tagging_studio/LISTING.md
+  46437d5e675b5677 1-13
+notion-test/.examples/automation-example.ts
+  46437d5e675b5677 1-62
+ORIGINAL_PRODUCTS_v2/policy_packager/outputs/report.csv
+  46437d5e675b5677 1-3
+ORIGINAL_PRODUCTS_v2/audit_trail_for_ai/outputs/report.json
+  46437d5e675b5677 1-5
+ORIGINAL_PRODUCTS_v1/ai_ready_packager/README.md
+  46437d5e675b5677 1-23
+items.txt
+  46437d5e675b5677 1-178
+notion-test/.npmignore
+  46437d5e675b5677 1-3
+ORIGINAL_PRODUCTS_v2/reputation_risk_radar/outputs/report.csv
+  46437d5e675b5677 1-4
+avatararts_site/content/products/auto-tagging-studio.md
+  46437d5e675b5677 1-26
+ORIGINAL_PRODUCTS_v1/content_recycling_machine/USAGE.md
+  46437d5e675b5677 1-15
+DOCUMENTATION/NOTION_EMPIRE_EXTENDED_MASTER.md
+  027e48528c66025b 1-390
+ORIGINAL_PRODUCTS_v2/reputation_risk_radar/examples/input/example.txt
+  46437d5e675b5677 1
+ORIGINAL_PRODUCTS_v2/workflow_lint/LISTING.md
+  46437d5e675b5677 1-13
+ORIGINAL_PRODUCTS_v2/signal_to_schedule/outputs/report.json
+  46437d5e675b5677 1-17
+REORGANIZATION_PREVIEW.csv
+  46437d5e675b5677 1-62
+ORIGINAL_PRODUCTS_v2/doc_contradiction_finder/LISTING.md
+  46437d5e675b5677 1-13
+notion-test/.examples/oauth-example.ts
+  46437d5e675b5677 1-77
+SELLABLE_HOME_QUEUE/07_lite_utilities/README.md
+  027e48528c66025b 1-20
+avatararts_site/content/products/audit_trail_for_ai.md
+  46437d5e675b5677 1-23
+ORIGINAL_PRODUCTS_v1/csv_federation_tool/USAGE.md
+  46437d5e675b5677 1-15
+NEW_CONTENT_GENERATED/IMAGE_PROMPTS/prompt_library.py
+  46437d5e675b5677 1-130
+ORIGINAL_PRODUCTS_v2/bundle_builder/examples/input/example.txt
+  46437d5e675b5677 1-3
+notion-test/AGENTS.md
+  46437d5e675b5677 1-106
+ORIGINAL_PRODUCTS_v1/competitor_change_tracker/examples/input/placeholder.txt
+  46437d5e675b5677 1
+ORIGINAL_PRODUCTS_v2/audit_trail_for_ai/examples/input/example.txt
+  46437d5e675b5677 1-3
+ORIGINAL_PRODUCTS_v2/workflow_lint/examples/input/placeholder.txt
+  46437d5e675b5677 1
+ORIGINAL_PRODUCTS_v1/evidence_snapshot_engine/README.md
+  46437d5e675b5677 1-23
+ITEMS_TXT_DEEP_ANALYSIS.md
+  46437d5e675b5677 1-354
+notion-test/src/index.ts
+  46437d5e675b5677 1-25
+NEW_CONTENT_GENERATED/VIDEO_TOOLS/README.md
+  46437d5e675b5677 1-30
+avatararts_site/content/products/media-provenance-vault.md
+  46437d5e675b5677 1-26
+ORIGINAL_PRODUCTS_v2/audit_trail_for_ai/src/main.py
+  46437d5e675b5677 1-42
+ORIGINAL_PRODUCTS_v1/media_provenance_vault/examples/input/placeholder.txt
+  46437d5e675b5677 1
+ORIGINAL_PRODUCTS_v1/data_reliability_radar/USAGE.md
+  46437d5e675b5677 1-15
+avatararts_site/content/products/doc_contradiction_finder.md
+  46437d5e675b5677 1-23
+ORIGINAL_PRODUCTS_v1/ai_ready_packager/examples/input/placeholder.txt
+  46437d5e675b5677 1
+ORIGINAL_PRODUCTS_v2/voice_asset_cleaner/USAGE.md
+  46437d5e675b5677 1-15
+SELLABLE_HOME_QUEUE/09_seller_gap_scanner/README.md
+  027e48528c66025b 1-20
+ORIGINAL_PRODUCTS_v2/smart_folder_briefcase/README.md
+  46437d5e675b5677 1-23
+ORIGINAL_PRODUCTS_v2/smart_folder_briefcase/outputs/report.json
+  46437d5e675b5677 1-5
+NEW_CONTENT_GENERATED/GAME_ASSETS/asset_manager.py
+  46437d5e675b5677 1-94
+ORIGINAL_PRODUCTS_v2/signal_to_schedule/LISTING.md
+  46437d5e675b5677 1-13
+NEW_CONTENT_GENERATED/MARKETING_TOOLS/social_media_suite.py
+  46437d5e675b5677 1-131
+ORIGINAL_PRODUCTS_v2/audit_trail_for_ai/examples/input/placeholder.txt
+  46437d5e675b5677 1
+NEW_CONTENT_GENERATED/MUSIC_AUDIO/audio_generator.py
+  46437d5e675b5677 1-134
+NEW_CONTENT_GENERATED/NFT_TOOLS/nft_generator.py
+  46437d5e675b5677 1-125
+ORIGINAL_PRODUCTS_v2/reputation_risk_radar/outputs/summary.md
+  46437d5e675b5677 1-3
+ORIGINAL_PRODUCTS_v2/signal_to_schedule/outputs/summary.md
+  46437d5e675b5677 1-3
+ORIGINAL_PRODUCTS_v1/content_recycling_machine/README.md
+  46437d5e675b5677 1-23
+ORIGINAL_PRODUCTS_v1/data_reliability_radar/LISTING.md
+  46437d5e675b5677 1-13
+SELLABLE_HOME_QUEUE/TIER_C_WATCHLIST.md
+  027e48528c66025b 1-16
+DOCUMENTATION/tier_a_scan_paths.json
+  027e48528c66025b 1-16
+SELLABLE_HOME_QUEUE/05_userscripts_curated/README.md
+  027e48528c66025b 1-18
+ORIGINAL_PRODUCTS_v1/client_project_auto_reporter/examples/input/placeholder.txt
+  46437d5e675b5677 1
+ORIGINAL_PRODUCTS_v1/evidence_snapshot_engine/LISTING.md
+  46437d5e675b5677 1-13
+ORIGINAL_PRODUCTS_v2/policy_packager/USAGE.md
+  46437d5e675b5677 1-15
+avatararts_site/content/products/content-recycling-machine.md
+  46437d5e675b5677 1-26
+ORIGINAL_PRODUCTS_v2/policy_packager/examples/input/example.txt
+  46437d5e675b5677 1-2
+ORIGINAL_PRODUCTS_v2/audit_trail_for_ai/README.md
+  46437d5e675b5677 1-23
+ORIGINAL_PRODUCTS_v2/doc_contradiction_finder/outputs/report.json
+  46437d5e675b5677 1-6
+avatararts_site/content/products/csv-federation-tool.md
+  46437d5e675b5677 1-26
+ROOT_LEVEL_FILES.csv
+  46437d5e675b5677 1-89
+ORIGINAL_PRODUCTS_v1/competitor_change_tracker/README.md
+  46437d5e675b5677 1-23
+avatararts_site/build_site.py
+  027e48528c66025b 6,51,80-81
+notion-test/AGENTS.alpha.md
+  46437d5e675b5677 1-209
+ORIGINAL_PRODUCTS_v1/data_reliability_radar/README.md
+  46437d5e675b5677 1-23
+REORGANIZATION_PREVIEW.md
+  46437d5e675b5677 1-349
+avatararts_site/content/pages/index.md
+  46437d5e675b5677 1-18
+ORIGINAL_PRODUCTS_v2/client_value_digest/LISTING.md
+  46437d5e675b5677 1-13
+ORIGINAL_PRODUCTS_v2/workflow_lint/USAGE.md
+  46437d5e675b5677 1-15
+avatararts_site/content/pages/about.md
+  46437d5e675b5677 1-7
+avatararts_site/content/products/client_value_digest.md
+  46437d5e675b5677 1-23
+ORIGINAL_PRODUCTS_v1/auto_tagging_studio/USAGE.md
+  46437d5e675b5677 1-15
+ORIGINAL_PRODUCTS_v2/client_value_digest/src/main.py
+  46437d5e675b5677 1-28
+ORIGINAL_PRODUCTS_v2/voice_asset_cleaner/examples/input/example.txt
+  46437d5e675b5677 1-2
+ORIGINAL_PRODUCTS_v2/workflow_lint/outputs/report.csv
+  46437d5e675b5677 1-3
+ORIGINAL_PRODUCTS_v1/competitor_change_tracker/src/main.py
+  46437d5e675b5677 1-32
+ORIGINAL_PRODUCTS_v2/workflow_lint/src/main.py
+  46437d5e675b5677 1-32
+ORIGINAL_PRODUCTS_v1/evidence_snapshot_engine/src/main.py
+  46437d5e675b5677 1-32
+NEW_CONTENT_GENERATED/GAME_ASSETS/asset_generator.py
+  46437d5e675b5677 1-134
+NEW_CONTENT_GENERATED/DATABASE_SCHEMAS/schema_generator.py
+  46437d5e675b5677 1-158
+ORIGINAL_PRODUCTS_v2/reputation_risk_radar/src/main.py
+  46437d5e675b5677 1-31
+ORIGINAL_PRODUCTS_v2/client_value_digest/README.md
+  46437d5e675b5677 1-23
+ORIGINAL_PRODUCTS_v1/ai_ready_packager/src/main.py
+  46437d5e675b5677 1-32
+SELLABLE_HOME_QUEUE/04_pythons_projects/README.md
+  027e48528c66025b 1-19
+ORIGINAL_PRODUCTS_v1/inbox_to_insights/examples/input/placeholder.txt
+  46437d5e675b5677 1
+ORIGINAL_PRODUCTS_v1/data_reliability_radar/src/main.py
+  46437d5e675b5677 1-32
+SELLABLE_HOME_QUEUE/06_gallery_variants/README.md
+  027e48528c66025b 1-23
+ORIGINAL_PRODUCTS_v2/reputation_risk_radar/outputs/report.json
+  46437d5e675b5677 1-9
+avatararts_site/content/products/ai-ready-packager.md
+  46437d5e675b5677 1-26
+ORIGINAL_PRODUCTS_v2/signal_to_schedule/examples/input/placeholder.txt
+  46437d5e675b5677 1
+NEW_CONTENT_GENERATED/3D_MODELS/README.md
+  46437d5e675b5677 1-45
+ORIGINAL_PRODUCTS_v2/client_value_digest/USAGE.md
+  46437d5e675b5677 1-15
+ORIGINAL_PRODUCTS_v2/workflow_lint/examples/input/example.txt
+  46437d5e675b5677 1-3
+ORIGINAL_PRODUCTS_v2/voice_asset_cleaner/LISTING.md
+  46437d5e675b5677 1-13
+ORIGINAL_PRODUCTS_v2/voice_asset_cleaner/outputs/report.json
+  46437d5e675b5677 1-5
+SELLABLE_HOME_QUEUE/08_sora_remover/README.md
+  027e48528c66025b 1-16
+ORIGINAL_PRODUCTS_v2/smart_folder_briefcase/USAGE.md
+  46437d5e675b5677 1-15
+SELLABLE_HOME_QUEUE/02_masterxeo_phased/README.md
+  027e48528c66025b 1-17
+ORIGINAL_PRODUCTS_v1/auto_tagging_studio/README.md
+  46437d5e675b5677 1-23
+avatararts_site/README.md
+  027e48528c66025b 1-27
+ORIGINAL_PRODUCTS_v1/auto_tagging_studio/examples/input/placeholder.txt
+  46437d5e675b5677 1
+avatararts_site/content/products/smart_folder_briefcase.md
+  46437d5e675b5677 1-23
+notion-test/.examples/tool-example.ts
+  46437d5e675b5677 1-57
+avatararts_site/content/products/bundle_builder.md
+  46437d5e675b5677 1-23
+DOCUMENTATION/tier_b_scan_paths.json
+  027e48528c66025b 1-18
+README.md
+  027e48528c66025b 75-77,85-86
+ORIGINAL_PRODUCTS_v2/doc_contradiction_finder/USAGE.md
+  46437d5e675b5677 1-15
+ORIGINAL_PRODUCTS_v2/bundle_builder/outputs/report.json
+  46437d5e675b5677 1-4
+avatararts_site/content/products/competitor-change-tracker.md
+  46437d5e675b5677 1-26
+ORIGINAL_PRODUCTS_v2/bundle_builder/examples/input/placeholder.txt
+  46437d5e675b5677 1
+SELLABLE_HOME_QUEUE/01_marketmaster_doc_bundle/README.md
+  027e48528c66025b 1-19
+ORIGINAL_PRODUCTS_v2/doc_contradiction_finder/examples/input/placeholder.txt
+  46437d5e675b5677 1
+ORIGINAL_PRODUCTS_v2/signal_to_schedule/outputs/report.csv
+  46437d5e675b5677 1-4
+avatararts_site/content/products/voice_asset_cleaner.md
+  46437d5e675b5677 1-23
+notion-test/README.md
+  46437d5e675b5677 1-390
+ORIGINAL_PRODUCTS_v1/client_project_auto_reporter/USAGE.md
+  46437d5e675b5677 1-15
+ORIGINAL_PRODUCTS_v1/csv_federation_tool/src/main.py
+  46437d5e675b5677 1-32
+NEW_CONTENT_GENERATED/IMAGE_PROMPTS/README.md
+  46437d5e675b5677 1-31
+ORIGINAL_PRODUCTS_v1/competitor_change_tracker/USAGE.md
+  46437d5e675b5677 1-15
+NEW_CONTENT_GENERATED/3D_MODELS/model_converter.py
+  46437d5e675b5677 1-112
+avatararts_site/content/products/policy_packager.md
+  46437d5e675b5677 1-23
+ORIGINAL_PRODUCTS_v2/bundle_builder/USAGE.md
+  46437d5e675b5677 1-15
+ORIGINAL_PRODUCTS_v2/policy_packager/README.md
+  46437d5e675b5677 1-23
+ORIGINAL_PRODUCTS_v1/client_project_auto_reporter/README.md
+  46437d5e675b5677 1-23
+ORIGINAL_PRODUCTS_v1/evidence_snapshot_engine/examples/input/placeholder.txt
+  46437d5e675b5677 1
+ORIGINAL_PRODUCTS_v1/content_recycling_machine/examples/input/placeholder.txt
+  46437d5e675b5677 1
+ORIGINAL_PRODUCTS_v1/inbox_to_insights/README.md
+  46437d5e675b5677 1-23
+ORIGINAL_PRODUCTS_v2/voice_asset_cleaner/src/main.py
+  46437d5e675b5677 1-27
+ORIGINAL_PRODUCTS_v1/auto_tagging_studio/src/main.py
+  46437d5e675b5677 1-32
+ORIGINAL_PRODUCTS_v2/policy_packager/outputs/report.json
+  46437d5e675b5677 1-7
+NEW_CONTENT_GENERATED/3D_MODELS/mesh_optimizer.py
+  46437d5e675b5677 1-139
+NEW_CONTENT_GENERATED/MUSIC_AUDIO/README.md
+  46437d5e675b5677 1-26
+ORIGINAL_PRODUCTS_v2/workflow_lint/outputs/summary.md
+  46437d5e675b5677 1-3
+ORIGINAL_PRODUCTS_v2/client_value_digest/examples/input/example.txt
+  46437d5e675b5677 1-2
+ORIGINAL_PRODUCTS_v1/csv_federation_tool/LISTING.md
+  46437d5e675b5677 1-13
+ORIGINAL_PRODUCTS_v2/client_value_digest/outputs/report.json
+  46437d5e675b5677 1-7
+ORIGINAL_PRODUCTS_v2/doc_contradiction_finder/outputs/summary.md
+  46437d5e675b5677 1-3
+ORIGINAL_PRODUCTS_v1/content_recycling_machine/LISTING.md
+  46437d5e675b5677 1-13
+HOME_COMPARISON_REPORT.md
+  46437d5e675b5677 1-483
+ORIGINAL_PRODUCTS_v1/client_project_auto_reporter/LISTING.md
+  46437d5e675b5677 1-13
+ORIGINAL_PRODUCTS_v2/doc_contradiction_finder/src/main.py
+  46437d5e675b5677 1-34
+notion-test/tsconfig.json
+  46437d5e675b5677 1-16
+NEW_CONTENT_GENERATED/VIDEO_TOOLS/video_processor.py
+  46437d5e675b5677 1-106
+SELLABLE_HOME_QUEUE/03_autotagger/README.md
+  027e48528c66025b 1-19
+avatararts_site/content/products/evidence-snapshot-engine.md
+  46437d5e675b5677 1-27
+avatararts_site/content/products/inbox-to-insights.md
+  46437d5e675b5677 1-26
+HOME_COMPARISON_REPORT_TIER_A.md
+  46437d5e675b5677 1-308
+SELLABLE_HOME_QUEUE/README.md
+  027e48528c66025b 1-39
+ORIGINAL_PRODUCTS_v1/media_provenance_vault/src/main.py
+  46437d5e675b5677 1-32
+DOCUMENTATION/TIER_A_PACKAGE_QUEUE.md
+  027e48528c66025b 1-52
+ORIGINAL_PRODUCTS_v1/media_provenance_vault/LISTING.md
+  46437d5e675b5677 1-13
+ORIGINAL_PRODUCTS_v2/doc_contradiction_finder/README.md
+  46437d5e675b5677 1-23
+avatararts_site/content/bundles/intel-bundle.md
+  46437d5e675b5677 1-11
+ORIGINAL_PRODUCTS_v1/data_reliability_radar/examples/input/placeholder.txt
+  46437d5e675b5677 1
+ORIGINAL_PRODUCTS_v1/csv_federation_tool/README.md
+  46437d5e675b5677 1-23
+avatararts_site/templates/base.html
+  46437d5e675b5677 1-25
+envmanager-pro/SALES_PAGE.md
+  46437d5e675b5677 1-141
+ORIGINAL_PRODUCTS_v2/audit_trail_for_ai/outputs/summary.md
+  46437d5e675b5677 1-3
+NEW_CONTENT_GENERATED/NFT_TOOLS/nft_analyzer.py
+  46437d5e675b5677 1-106
+ORIGINAL_PRODUCTS_v2/bundle_builder/LISTING.md
+  46437d5e675b5677 1-13
+envmanager-pro/dashboard/envmanager.py
+  46437d5e675b5677 1-280
+ORIGINAL_PRODUCTS_v1/competitor_change_tracker/LISTING.md
+  46437d5e675b5677 1-13
+LAUNCH_DASHBOARD.html
+  46437d5e675b5677 1-199
+NEW_CONTENT_GENERATED/CRYPTO_TOOLS/portfolio_tracker.py
+  46437d5e675b5677 1-115
+tools/generate_sales_page.py
+  46437d5e675b5677 1-268
+ORIGINAL_PRODUCTS_v2/smart_folder_briefcase/outputs/summary.md
+  46437d5e675b5677 1-3
+NEW_CONTENT_GENERATED/CRYPTO_TOOLS/README.md
+  46437d5e675b5677 1-31
+ORIGINAL_PRODUCTS_v1/client_project_auto_reporter/src/main.py
+  46437d5e675b5677 1-32
+ORIGINAL_PRODUCTS_v1/evidence_snapshot_engine/USAGE.md
+  46437d5e675b5677 1-15
+ORIGINAL_PRODUCTS_v2/bundle_builder/src/main.py
+  46437d5e675b5677 1-31
+ORIGINAL_PRODUCTS_v2/bundle_builder/README.md
+  46437d5e675b5677 1-23
+ORIGINAL_PRODUCTS_v2/reputation_risk_radar/LISTING.md
+  46437d5e675b5677 1-13
+notion-test/package.json
+  46437d5e675b5677 1-22
+ORIGINAL_PRODUCTS_v2/audit_trail_for_ai/USAGE.md
+  46437d5e675b5677 1-15
+ORIGINAL_PRODUCTS_v2/audit_trail_for_ai/outputs/report.csv
+  46437d5e675b5677 1
+REORGANIZATION_COMPLETE.csv
+  46437d5e675b5677 1-128
+ORIGINAL_PRODUCTS_v2/voice_asset_cleaner/outputs/summary.md
+  46437d5e675b5677 1-3
+ORIGINAL_PRODUCTS_v2/smart_folder_briefcase/outputs/report.csv
+  46437d5e675b5677 1
+avatararts_site/content/products/data-reliability-radar.md
+  46437d5e675b5677 1-26
+ORIGINAL_PRODUCTS_v1/media_provenance_vault/USAGE.md
+  46437d5e675b5677 1-15
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.2.8",
+  "base_commit_sha": "1cb72e2d19749702cdba6165ea5206f0edf3fd30",
+  "prompts": {
+    "027e48528c66025b": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "5e307a65-8f9a-4974-af4d-e01e55a15cfc",
+        "model": "default"
+      },
+      "human_author": "AvaTar-ArTs",
+      "messages": [],
+      "total_additions": 0,
+      "total_deletions": 0,
+      "accepted_lines": 824,
+      "overriden_lines": 0,
+      "messages_url": "https://usegitai.com/cas/48f6bd17289a90160425b95b90e67a29347b994c92b1251cd56b0db61f9c6940"
+    },
+    "46437d5e675b5677": {
+      "agent_id": {
+        "tool": "gemini",
+        "id": "a5cf8b30-e44e-43a3-b80e-8258c6821f13",
+        "model": "gemini-2.5-flash"
+      },
+      "human_author": "AvaTar-ArTs",
+      "messages": [],
+      "total_additions": 8962,
+      "total_deletions": 0,
+      "accepted_lines": 8962,
+      "overriden_lines": 0,
+      "messages_url": "https://usegitai.com/cas/42d6dee10dfa48dfd86729e4c3bf59042b33a74a10719b04ad497eb9cb3dd692"
+    }
+  }
+}
