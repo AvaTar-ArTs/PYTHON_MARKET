@@ -1,0 +1,81 @@
+{
+  "listing_id": "7dd584e4ad02",
+  "platform": "Fiverr",
+  "category": "03_MEDIA_PROCESSING",
+  "subcategory": "image_processing",
+  "title": "I will develop Audio Transcription Scripts for Content Creators That Saves ...",
+  "description": "Need audio transcription scripts that actually work? I deliver 10+ production-ready Python scripts designed for media processing. My code is tested, documented, and ready to deploy\u2014saving you hours of development time.\n\n## What You Get\n\n\u2705 **10+ Python Scripts** - Production-ready, tested code\n\u2705 **Complete Documentation** - Setup guides and usage examples  \n\u2705 **Email Support** - Get help when you need it\n\u2705 **Fast Delivery** - Pre-built solutions, customized for you\n\u2705 **Clean Code** - Well-structured, commented, maintainable\n\n## Why Choose Me\n\n\u2b50 **Expert-Level Code** - 10+ scripts delivered successfully\n\u2b50 **Production-Ready** - No toy projects, real-world tested\n\u2b50 **Quick Turnaround** - Pre-built foundation, fast customization\n\u2b50 **Ongoing Support** - I'm here after delivery\n\u2b50 **100% Satisfaction** - Your success is my priority\n\n## How It Works\n\n1. **Order** - Choose your package below\n2. **Requirements** - Share your specific needs\n3. **Delivery** - Receive complete package with documentation\n4. **Support** - Get help with implementation\n\n## FAQ\n\n**Q: Do you provide customization beyond the scripts?**\nA: Yes! The Standard and Premium packages include customization to match your exact requirements. Message me before ordering to discuss scope.\n\n**Q: What Python version do your scripts support?**\nA: All scripts are built for Python 3.8+ and tested with the latest Python versions for maximum compatibility.\n\n**Q: Can I use these scripts for client projects?**\nA: Absolutely! You receive full usage rights for personal and commercial projects. Resale of the raw scripts is not permitted.\n\n**Q: How fast is delivery?**\nA: Basic packages deliver in 3 days, Standard in 5 days, and Premium in 7 days. Need it faster? Message me for express delivery options.\n\n**Q: Do you offer ongoing support after delivery?**\nA: Yes! All packages include post-delivery support. Premium package includes priority support with faster response times.\n\n---\n\n**Ready to accelerate your media processing project?** \n\n\ud83d\udce9 Message me before ordering and I'll confirm scope in under an hour.\n\n\ud83d\ude80 Order now and get production-ready code fast!",
+  "tags": [
+    "Audio transcription service",
+    "Video editing automation",
+    "Image processing Python",
+    "Media conversion tools",
+    "Batch processing scripts"
+  ],
+  "packages": {
+    "basic": {
+      "name": "Basic",
+      "description": "3 production-ready Python scripts with documentation and basic support",
+      "price": 150.0,
+      "delivery_days": 3,
+      "revisions": 1,
+      "features": [
+        "3 Python scripts",
+        "Complete documentation",
+        "Basic email support",
+        "3-day delivery",
+        "1 revision round"
+      ]
+    },
+    "standard": {
+      "name": "Standard",
+      "description": "10 scripts + customization + priority email support + faster delivery",
+      "price": 480.0,
+      "delivery_days": 5,
+      "revisions": 2,
+      "features": [
+        "10 Python scripts",
+        "Complete documentation",
+        "Customization included",
+        "Priority email support",
+        "5-day delivery",
+        "2 revision rounds",
+        "Usage examples"
+      ]
+    },
+    "premium": {
+      "name": "Premium",
+      "description": "All 10 scripts + full customization + dedicated support + integration help + fastest delivery",
+      "price": 1330.0,
+      "delivery_days": 7,
+      "revisions": 3,
+      "features": [
+        "All 10 Python scripts",
+        "Complete documentation",
+        "Full customization",
+        "Dedicated priority support",
+        "7-day delivery",
+        "3 revision rounds",
+        "Integration assistance",
+        "Usage examples & tutorials",
+        "30-day post-delivery support"
+      ]
+    }
+  },
+  "script_count": 10,
+  "source_files": [
+    "downloads-organizer-dedup.py",
+    "instagram-approve-message-requests.py",
+    "batch_volume_analyzer.py",
+    "dalle-batch-generator.py",
+    "hot_trending_content_engine.py",
+    "analyze-all-scripts.py",
+    "api-key-inventory-v2.py",
+    "revenue-engine.py",
+    "video_index_20260112_202156.csv",
+    "audio-07-24-15:56.csv"
+  ],
+  "created_date": "2026-04-10 20:02:22",
+  "seo_optimized": true,
+  "optimization_version": "2026_v1"
+}

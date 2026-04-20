@@ -1,0 +1,81 @@
+{
+  "listing_id": "d79f27da9fd2",
+  "platform": "Upwork",
+  "category": "06_DATA_ANALYSIS",
+  "subcategory": "csv_tools",
+  "title": "Data Analysis Scripts - Professional Python Development",
+  "description": "# Professional 06 DATA ANALYSIS Development Services\n\n## Overview\n\nI offer expert-level 06 data analysis development with 10+ production-ready Python scripts available for immediate delivery and customization.\n\n## What I Provide\n\n\u2705 **Production-Ready Code** - Well-documented, tested scripts\n\u2705 **Custom Development** - Tailored to your specific requirements\n\u2705 **Integration Support** - Help with system integration\n\u2705 **Complete Documentation** - Setup and usage guides\n\u2705 **Ongoing Support** - Post-delivery assistance included\n\n## My Expertise\n\n- Python 3.x development (5+ years)\n- 10+ successful script deliveries\n- AI/ML integration specialist\n- API development and automation\n- Data processing pipelines\n- Web application development\n\n## Why Choose Me\n\n\u2b50 **Proven Track Record** - 10+ scripts delivered\n\u2b50 **Quality Code** - Production-ready, well-documented\n\u2b50 **Fast Turnaround** - Pre-built solutions, quick customization\n\u2b50 **Expert Support** - Ongoing assistance included\n\u2b50 **Client-Focused** - Your success is my priority\n\n## Process\n\n1. **Consultation** - Discuss your requirements (free)\n2. **Selection** - Choose from existing scripts or custom develop\n3. **Customization** - Adapt to your exact needs\n4. **Delivery** - Complete package with documentation\n5. **Support** - Ongoing assistance post-delivery\n\n## Technologies\n\n- Python 3.8+\n- FastAPI, Flask, Django\n- Pandas, NumPy, Scikit-learn\n- OpenAI, LangChain, LLM frameworks\n- Selenium, BeautifulSoup, Scrapy\n- PostgreSQL, MySQL, MongoDB\n- AWS, GCP, Azure deployment\n\n**Ready to accelerate your project?** Select a package below and let's get started!",
+  "tags": [
+    "Data analysis service",
+    "CSV processing automation",
+    "Data cleaning service",
+    "Custom analytics dashboard",
+    "Business intelligence tools"
+  ],
+  "packages": {
+    "basic": {
+      "name": "Basic",
+      "description": "3 production-ready Python scripts with documentation and basic support",
+      "price": 130.0,
+      "delivery_days": 3,
+      "revisions": 1,
+      "features": [
+        "3 Python scripts",
+        "Complete documentation",
+        "Basic email support",
+        "3-day delivery",
+        "1 revision round"
+      ]
+    },
+    "standard": {
+      "name": "Standard",
+      "description": "10 scripts + customization + priority email support + faster delivery",
+      "price": 380.0,
+      "delivery_days": 5,
+      "revisions": 2,
+      "features": [
+        "10 Python scripts",
+        "Complete documentation",
+        "Customization included",
+        "Priority email support",
+        "5-day delivery",
+        "2 revision rounds",
+        "Usage examples"
+      ]
+    },
+    "premium": {
+      "name": "Premium",
+      "description": "All 10 scripts + full customization + dedicated support + integration help + fastest delivery",
+      "price": 1140.0,
+      "delivery_days": 7,
+      "revisions": 3,
+      "features": [
+        "All 10 Python scripts",
+        "Complete documentation",
+        "Full customization",
+        "Dedicated priority support",
+        "7-day delivery",
+        "3 revision rounds",
+        "Integration assistance",
+        "Usage examples & tutorials",
+        "30-day post-delivery support"
+      ]
+    }
+  },
+  "script_count": 10,
+  "source_files": [
+    "depth_analysis_20251225_023925.csv",
+    "MULTI_DEPTH_CLEANUP_LOG.csv",
+    "DEPTH_ANALYSIS_SUMMARY.csv",
+    "create_notion_from_csv.py",
+    "create_seo_driven_csvs.py",
+    "create_multi_asset_csvs.py",
+    "content_based_duplicate_analyzer.py",
+    "cleanup_bundle_duplicates.py",
+    "organize_csv.py",
+    "REMOVE_CONTENT_DUPLICATES.py"
+  ],
+  "created_date": "2026-04-10 20:02:22",
+  "seo_optimized": true,
+  "optimization_version": "2026_v1"
+}

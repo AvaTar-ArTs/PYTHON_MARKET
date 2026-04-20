@@ -1,0 +1,10 @@
+# Primary
+list all mp3 files in folder
+audio files inventory csv
+podcast folder organize
+batch transcribe prepare file list
+
+# Long-tail
+wav m4a manifest spreadsheet
+video podcast raw files list
+audio asset management csv

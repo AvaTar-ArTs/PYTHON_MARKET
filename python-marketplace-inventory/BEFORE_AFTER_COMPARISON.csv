@@ -1,0 +1,6 @@
+metric,before_original,before_updated,after_clean,change,improvement_pct
+Total Files,17954,19118,3259,-15859,83.0
+Total Size (MB),0.0,1618.0,371.6,-1246.4,77.0
+Unique Directories,0,5,2,-3,60.0
+File Types,0,13,13,0,Organized
+Duplicates,Unknown,15859,0,-15859,100

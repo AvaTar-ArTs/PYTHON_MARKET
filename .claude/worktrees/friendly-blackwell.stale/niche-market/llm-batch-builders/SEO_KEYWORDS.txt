@@ -1,0 +1,10 @@
+# Primary
+batch openai api prompts file
+run chatgpt prompts from txt python
+openai jsonl output script
+llm automation python cli
+
+# Long-tail
+gpt-4o-mini batch processing
+prompt file to jsonl
+dry run prompts openai

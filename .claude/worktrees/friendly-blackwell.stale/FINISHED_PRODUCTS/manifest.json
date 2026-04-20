@@ -1,0 +1,773 @@
+{
+  "generated": "2026-04-11T00:49:10.138434+00:00",
+  "products": [
+    {
+      "category_folder": "01_AI_LLM_TOOLS",
+      "category_label": "AI & LLM tools",
+      "product_slug": "simplify",
+      "main_py": "simplify.py",
+      "source_path": "01_AI_LLM_TOOLS/newly_added/simplify.py",
+      "size_bytes": 725114
+    },
+    {
+      "category_folder": "01_AI_LLM_TOOLS",
+      "category_label": "AI & LLM tools",
+      "product_slug": "simplify_1",
+      "main_py": "simplify_1.py",
+      "source_path": "01_AI_LLM_TOOLS/newly_added/simplify_1.py",
+      "size_bytes": 514438
+    },
+    {
+      "category_folder": "01_AI_LLM_TOOLS",
+      "category_label": "AI & LLM tools",
+      "product_slug": "miscellaneous_simplify",
+      "main_py": "miscellaneous_simplify.py",
+      "source_path": "01_AI_LLM_TOOLS/newly_added/miscellaneous_simplify.py",
+      "size_bytes": 514436
+    },
+    {
+      "category_folder": "01_AI_LLM_TOOLS",
+      "category_label": "AI & LLM tools",
+      "product_slug": "simplify_2",
+      "main_py": "simplify_2.py",
+      "source_path": "01_AI_LLM_TOOLS/newly_added/simplify_2.py",
+      "size_bytes": 514436
+    },
+    {
+      "category_folder": "01_AI_LLM_TOOLS",
+      "category_label": "AI & LLM tools",
+      "product_slug": "instagram-social-platforms-instagram-scraper",
+      "main_py": "instagram-social-platforms-instagram-scraper.py",
+      "source_path": "01_AI_LLM_TOOLS/multi_llm_systems/instagram-social-platforms-instagram-scraper.py",
+      "size_bytes": 120159
+    },
+    {
+      "category_folder": "01_AI_LLM_TOOLS",
+      "category_label": "AI & LLM tools",
+      "product_slug": "instagram-social-platforms-instagram-scraper_1",
+      "main_py": "instagram-social-platforms-instagram-scraper_1.py",
+      "source_path": "01_AI_LLM_TOOLS/ai_platform/instagram-social-platforms-instagram-scraper_1.py",
+      "size_bytes": 120159
+    },
+    {
+      "category_folder": "01_AI_LLM_TOOLS",
+      "category_label": "AI & LLM tools",
+      "product_slug": "social_automation_instagram-social-platforms-instagram-scraper",
+      "main_py": "social_automation_instagram-social-platforms-instagram-scraper.py",
+      "source_path": "01_AI_LLM_TOOLS/ai_collection/social_automation_instagram-social-platforms-instagram-scraper.py",
+      "size_bytes": 120135
+    },
+    {
+      "category_folder": "01_AI_LLM_TOOLS",
+      "category_label": "AI & LLM tools",
+      "product_slug": "social_automation_instagram-social-platforms-instagram-scraper_1",
+      "main_py": "social_automation_instagram-social-platforms-instagram-scraper_1.py",
+      "source_path": "01_AI_LLM_TOOLS/ai_platform/social_automation_instagram-social-platforms-instagram-scraper_1.py",
+      "size_bytes": 119920
+    },
+    {
+      "category_folder": "01_AI_LLM_TOOLS",
+      "category_label": "AI & LLM tools",
+      "product_slug": "instagram-social-platforms-instagram-scraper__dup1",
+      "main_py": "instagram-social-platforms-instagram-scraper__dup1.py",
+      "source_path": "01_AI_LLM_TOOLS/ai_collection/instagram-social-platforms-instagram-scraper__dup1.py",
+      "size_bytes": 120159
+    },
+    {
+      "category_folder": "01_AI_LLM_TOOLS",
+      "category_label": "AI & LLM tools",
+      "product_slug": "instagram-social-platforms-instagram-scraper__dup2",
+      "main_py": "instagram-social-platforms-instagram-scraper__dup2.py",
+      "source_path": "01_AI_LLM_TOOLS/ai_collection/instagram-social-platforms-instagram-scraper__dup2.py",
+      "size_bytes": 119920
+    },
+    {
+      "category_folder": "01_AI_LLM_TOOLS",
+      "category_label": "AI & LLM tools",
+      "product_slug": "social_automation_instagram-social-platforms-instagram-scraper__dup1",
+      "main_py": "social_automation_instagram-social-platforms-instagram-scraper__dup1.py",
+      "source_path": "01_AI_LLM_TOOLS/ai_platform/social_automation_instagram-social-platforms-instagram-scraper__dup1.py",
+      "size_bytes": 119920
+    },
+    {
+      "category_folder": "01_AI_LLM_TOOLS",
+      "category_label": "AI & LLM tools",
+      "product_slug": "user_agents_4",
+      "main_py": "user_agents_4.py",
+      "source_path": "01_AI_LLM_TOOLS/ai_agents/user_agents_4.py",
+      "size_bytes": 114415
+    },
+    {
+      "category_folder": "02_AUTOMATION_BOTS",
+      "category_label": "Automation & bots",
+      "product_slug": "instagram-social-platforms-instagram-scraper",
+      "main_py": "instagram-social-platforms-instagram-scraper.py",
+      "source_path": "02_AUTOMATION_BOTS/instagram_automation/instagram-social-platforms-instagram-scraper.py",
+      "size_bytes": 120159
+    },
+    {
+      "category_folder": "02_AUTOMATION_BOTS",
+      "category_label": "Automation & bots",
+      "product_slug": "instagram-social-platforms-instagram-scraper_1",
+      "main_py": "instagram-social-platforms-instagram-scraper_1.py",
+      "source_path": "02_AUTOMATION_BOTS/instagram_automation/instagram-social-platforms-instagram-scraper_1.py",
+      "size_bytes": 120159
+    },
+    {
+      "category_folder": "02_AUTOMATION_BOTS",
+      "category_label": "Automation & bots",
+      "product_slug": "instagram-social-platforms-instagram-scraper_2",
+      "main_py": "instagram-social-platforms-instagram-scraper_2.py",
+      "source_path": "02_AUTOMATION_BOTS/instagram_automation/instagram-social-platforms-instagram-scraper_2.py",
+      "size_bytes": 120159
+    },
+    {
+      "category_folder": "02_AUTOMATION_BOTS",
+      "category_label": "Automation & bots",
+      "product_slug": "social_automation_instagram-social-platforms-instagram-scraper",
+      "main_py": "social_automation_instagram-social-platforms-instagram-scraper.py",
+      "source_path": "02_AUTOMATION_BOTS/instagram_automation/social_automation_instagram-social-platforms-instagram-scraper.py",
+      "size_bytes": 120135
+    },
+    {
+      "category_folder": "02_AUTOMATION_BOTS",
+      "category_label": "Automation & bots",
+      "product_slug": "intelligent_medium_automation_1_1",
+      "main_py": "intelligent_medium_automation_1_1.py",
+      "source_path": "02_AUTOMATION_BOTS/data_extractors/intelligent_medium_automation_1_1.py",
+      "size_bytes": 80487
+    },
+    {
+      "category_folder": "02_AUTOMATION_BOTS",
+      "category_label": "Automation & bots",
+      "product_slug": "intelligent_medium_automation_1",
+      "main_py": "intelligent_medium_automation_1.py",
+      "source_path": "02_AUTOMATION_BOTS/data_extractors/intelligent_medium_automation_1.py",
+      "size_bytes": 80487
+    },
+    {
+      "category_folder": "02_AUTOMATION_BOTS",
+      "category_label": "Automation & bots",
+      "product_slug": "intelligent_medium_automation",
+      "main_py": "intelligent_medium_automation.py",
+      "source_path": "02_AUTOMATION_BOTS/data_extractors/intelligent_medium_automation.py",
+      "size_bytes": 80487
+    },
+    {
+      "category_folder": "02_AUTOMATION_BOTS",
+      "category_label": "Automation & bots",
+      "product_slug": "intelligent_medium_automation_2",
+      "main_py": "intelligent_medium_automation_2.py",
+      "source_path": "02_AUTOMATION_BOTS/data_extractors/intelligent_medium_automation_2.py",
+      "size_bytes": 80487
+    },
+    {
+      "category_folder": "02_AUTOMATION_BOTS",
+      "category_label": "Automation & bots",
+      "product_slug": "advanced_intelligence_engine",
+      "main_py": "advanced_intelligence_engine.py",
+      "source_path": "02_AUTOMATION_BOTS/newly_added/advanced_intelligence_engine.py",
+      "size_bytes": 70055
+    },
+    {
+      "category_folder": "02_AUTOMATION_BOTS",
+      "category_label": "Automation & bots",
+      "product_slug": "test_bot_like_1",
+      "main_py": "test_bot_like_1.py",
+      "source_path": "02_AUTOMATION_BOTS/newly_added/test_bot_like_1.py",
+      "size_bytes": 47995
+    },
+    {
+      "category_folder": "02_AUTOMATION_BOTS",
+      "category_label": "Automation & bots",
+      "product_slug": "test_bot_like",
+      "main_py": "test_bot_like.py",
+      "source_path": "02_AUTOMATION_BOTS/newly_added/test_bot_like.py",
+      "size_bytes": 47995
+    },
+    {
+      "category_folder": "02_AUTOMATION_BOTS",
+      "category_label": "Automation & bots",
+      "product_slug": "test_bot_like_2",
+      "main_py": "test_bot_like_2.py",
+      "source_path": "02_AUTOMATION_BOTS/newly_added/test_bot_like_2.py",
+      "size_bytes": 47995
+    },
+    {
+      "category_folder": "03_MEDIA_PROCESSING",
+      "category_label": "Media processing",
+      "product_slug": "simplify",
+      "main_py": "simplify.py",
+      "source_path": "03_MEDIA_PROCESSING/newly_added/simplify.py",
+      "size_bytes": 514438
+    },
+    {
+      "category_folder": "03_MEDIA_PROCESSING",
+      "category_label": "Media processing",
+      "product_slug": "instagram",
+      "main_py": "instagram.py",
+      "source_path": "03_MEDIA_PROCESSING/image_processing/instagram.py",
+      "size_bytes": 96932
+    },
+    {
+      "category_folder": "03_MEDIA_PROCESSING",
+      "category_label": "Media processing",
+      "product_slug": "BeautifulSoup",
+      "main_py": "BeautifulSoup.py",
+      "source_path": "03_MEDIA_PROCESSING/newly_added/BeautifulSoup.py",
+      "size_bytes": 89672
+    },
+    {
+      "category_folder": "03_MEDIA_PROCESSING",
+      "category_label": "Media processing",
+      "product_slug": "re_custom",
+      "main_py": "re_custom.py",
+      "source_path": "03_MEDIA_PROCESSING/newly_added/re_custom.py",
+      "size_bytes": 77672
+    },
+    {
+      "category_folder": "03_MEDIA_PROCESSING",
+      "category_label": "Media processing",
+      "product_slug": "downloader",
+      "main_py": "downloader.py",
+      "source_path": "03_MEDIA_PROCESSING/image_processing/downloader.py",
+      "size_bytes": 56536
+    },
+    {
+      "category_folder": "03_MEDIA_PROCESSING",
+      "category_label": "Media processing",
+      "product_slug": "synthesize_vid",
+      "main_py": "synthesize_vid.py",
+      "source_path": "03_MEDIA_PROCESSING/newly_added/synthesize_vid.py",
+      "size_bytes": 54247
+    },
+    {
+      "category_folder": "03_MEDIA_PROCESSING",
+      "category_label": "Media processing",
+      "product_slug": "enhanced_image_pipeline_set_0_copy_1",
+      "main_py": "enhanced_image_pipeline_set_0_copy_1.py",
+      "source_path": "03_MEDIA_PROCESSING/image_processing/enhanced_image_pipeline_set_0_copy_1.py",
+      "size_bytes": 52788
+    },
+    {
+      "category_folder": "03_MEDIA_PROCESSING",
+      "category_label": "Media processing",
+      "product_slug": "enhanced_image_pipeline_set_0_copy_1_2",
+      "main_py": "enhanced_image_pipeline_set_0_copy_1_2.py",
+      "source_path": "03_MEDIA_PROCESSING/image_processing/enhanced_image_pipeline_set_0_copy_1_2.py",
+      "size_bytes": 52788
+    },
+    {
+      "category_folder": "03_MEDIA_PROCESSING",
+      "category_label": "Media processing",
+      "product_slug": "functional_category_analyzer",
+      "main_py": "functional_category_analyzer.py",
+      "source_path": "03_MEDIA_PROCESSING/audio_transcription/functional_category_analyzer.py",
+      "size_bytes": 45333
+    },
+    {
+      "category_folder": "03_MEDIA_PROCESSING",
+      "category_label": "Media processing",
+      "product_slug": "audio_intelligence_seo_2",
+      "main_py": "audio_intelligence_seo_2.py",
+      "source_path": "03_MEDIA_PROCESSING/audio_transcription/audio_intelligence_seo_2.py",
+      "size_bytes": 33739
+    },
+    {
+      "category_folder": "03_MEDIA_PROCESSING",
+      "category_label": "Media processing",
+      "product_slug": "audio_intelligence_seo_1",
+      "main_py": "audio_intelligence_seo_1.py",
+      "source_path": "03_MEDIA_PROCESSING/audio_transcription/audio_intelligence_seo_1.py",
+      "size_bytes": 33739
+    },
+    {
+      "category_folder": "03_MEDIA_PROCESSING",
+      "category_label": "Media processing",
+      "product_slug": "audio_intelligence_seo",
+      "main_py": "audio_intelligence_seo.py",
+      "source_path": "03_MEDIA_PROCESSING/audio_transcription/audio_intelligence_seo.py",
+      "size_bytes": 33739
+    },
+    {
+      "category_folder": "04_BUSINESS_TOOLS",
+      "category_label": "Business tools",
+      "product_slug": "long_context",
+      "main_py": "long_context.py",
+      "source_path": "04_BUSINESS_TOOLS/newly_added/long_context.py",
+      "size_bytes": 190330
+    },
+    {
+      "category_folder": "04_BUSINESS_TOOLS",
+      "category_label": "Business tools",
+      "product_slug": "model_config",
+      "main_py": "model_config.py",
+      "source_path": "04_BUSINESS_TOOLS/newly_added/model_config.py",
+      "size_bytes": 75634
+    },
+    {
+      "category_folder": "04_BUSINESS_TOOLS",
+      "category_label": "Business tools",
+      "product_slug": "base_handler",
+      "main_py": "base_handler.py",
+      "source_path": "04_BUSINESS_TOOLS/newly_added/base_handler.py",
+      "size_bytes": 43697
+    },
+    {
+      "category_folder": "04_BUSINESS_TOOLS",
+      "category_label": "Business tools",
+      "product_slug": "travel_booking",
+      "main_py": "travel_booking.py",
+      "source_path": "04_BUSINESS_TOOLS/newly_added/travel_booking.py",
+      "size_bytes": 36647
+    },
+    {
+      "category_folder": "04_BUSINESS_TOOLS",
+      "category_label": "Business tools",
+      "product_slug": "suno-analytics-tools_2",
+      "main_py": "suno-analytics-tools_2.py",
+      "source_path": "04_BUSINESS_TOOLS/analytics_dashboards/suno-analytics-tools_2.py",
+      "size_bytes": 5195
+    },
+    {
+      "category_folder": "04_BUSINESS_TOOLS",
+      "category_label": "Business tools",
+      "product_slug": "suno-analytics-tools_1",
+      "main_py": "suno-analytics-tools_1.py",
+      "source_path": "04_BUSINESS_TOOLS/analytics_dashboards/suno-analytics-tools_1.py",
+      "size_bytes": 5195
+    },
+    {
+      "category_folder": "04_BUSINESS_TOOLS",
+      "category_label": "Business tools",
+      "product_slug": "suno-analytics-tools",
+      "main_py": "suno-analytics-tools.py",
+      "source_path": "04_BUSINESS_TOOLS/analytics_dashboards/suno-analytics-tools.py",
+      "size_bytes": 5195
+    },
+    {
+      "category_folder": "04_BUSINESS_TOOLS",
+      "category_label": "Business tools",
+      "product_slug": "email_summary",
+      "main_py": "email_summary.py",
+      "source_path": "04_BUSINESS_TOOLS/analytics_dashboards/email_summary.py",
+      "size_bytes": 3622
+    },
+    {
+      "category_folder": "04_BUSINESS_TOOLS",
+      "category_label": "Business tools",
+      "product_slug": "heavenly_hands_leads",
+      "main_py": "heavenly_hands_leads.py",
+      "source_path": "04_BUSINESS_TOOLS/lead_generation/heavenly_hands_leads.py",
+      "size_bytes": 3062
+    },
+    {
+      "category_folder": "04_BUSINESS_TOOLS",
+      "category_label": "Business tools",
+      "product_slug": "heavenly_hands_leads_1_1",
+      "main_py": "heavenly_hands_leads_1_1.py",
+      "source_path": "04_BUSINESS_TOOLS/lead_generation/heavenly_hands_leads_1_1.py",
+      "size_bytes": 2800
+    },
+    {
+      "category_folder": "04_BUSINESS_TOOLS",
+      "category_label": "Business tools",
+      "product_slug": "heavenly_hands_leads_1",
+      "main_py": "heavenly_hands_leads_1.py",
+      "source_path": "04_BUSINESS_TOOLS/lead_generation/heavenly_hands_leads_1.py",
+      "size_bytes": 2800
+    },
+    {
+      "category_folder": "04_BUSINESS_TOOLS",
+      "category_label": "Business tools",
+      "product_slug": "utils",
+      "main_py": "utils.py",
+      "source_path": "04_BUSINESS_TOOLS/newly_added/utils.py",
+      "size_bytes": 36012
+    },
+    {
+      "category_folder": "05_WEB_DEVELOPMENT",
+      "category_label": "Web development",
+      "product_slug": "instagram-social-platforms-instagram-scraper_2",
+      "main_py": "instagram-social-platforms-instagram-scraper_2.py",
+      "source_path": "05_WEB_DEVELOPMENT/python_module/instagram-social-platforms-instagram-scraper_2.py",
+      "size_bytes": 120159
+    },
+    {
+      "category_folder": "05_WEB_DEVELOPMENT",
+      "category_label": "Web development",
+      "product_slug": "social_automation_instagram-social-platforms-instagram-scraper",
+      "main_py": "social_automation_instagram-social-platforms-instagram-scraper.py",
+      "source_path": "05_WEB_DEVELOPMENT/python_module/social_automation_instagram-social-platforms-instagram-scraper.py",
+      "size_bytes": 119920
+    },
+    {
+      "category_folder": "05_WEB_DEVELOPMENT",
+      "category_label": "Web development",
+      "product_slug": "instagram-social-platforms-instagram-scraper",
+      "main_py": "instagram-social-platforms-instagram-scraper.py",
+      "source_path": "05_WEB_DEVELOPMENT/python_module/instagram-social-platforms-instagram-scraper.py",
+      "size_bytes": 119920
+    },
+    {
+      "category_folder": "05_WEB_DEVELOPMENT",
+      "category_label": "Web development",
+      "product_slug": "instagram-social-platforms-instagram-scraper_1",
+      "main_py": "instagram-social-platforms-instagram-scraper_1.py",
+      "source_path": "05_WEB_DEVELOPMENT/python_module/instagram-social-platforms-instagram-scraper_1.py",
+      "size_bytes": 119920
+    },
+    {
+      "category_folder": "05_WEB_DEVELOPMENT",
+      "category_label": "Web development",
+      "product_slug": "python-intelligent-rename",
+      "main_py": "python-intelligent-rename.py",
+      "source_path": "05_WEB_DEVELOPMENT/newly_added/python-intelligent-rename.py",
+      "size_bytes": 98310
+    },
+    {
+      "category_folder": "05_WEB_DEVELOPMENT",
+      "category_label": "Web development",
+      "product_slug": "advanced_intelligence_engine",
+      "main_py": "advanced_intelligence_engine.py",
+      "source_path": "05_WEB_DEVELOPMENT/newly_added/advanced_intelligence_engine.py",
+      "size_bytes": 76226
+    },
+    {
+      "category_folder": "05_WEB_DEVELOPMENT",
+      "category_label": "Web development",
+      "product_slug": "agent",
+      "main_py": "agent.py",
+      "source_path": "05_WEB_DEVELOPMENT/dev_tools/agent.py",
+      "size_bytes": 76044
+    },
+    {
+      "category_folder": "05_WEB_DEVELOPMENT",
+      "category_label": "Web development",
+      "product_slug": "synthesize",
+      "main_py": "synthesize.py",
+      "source_path": "05_WEB_DEVELOPMENT/newly_added/synthesize.py",
+      "size_bytes": 56313
+    },
+    {
+      "category_folder": "05_WEB_DEVELOPMENT",
+      "category_label": "Web development",
+      "product_slug": "layers",
+      "main_py": "layers.py",
+      "source_path": "05_WEB_DEVELOPMENT/newly_added/layers.py",
+      "size_bytes": 53588
+    },
+    {
+      "category_folder": "05_WEB_DEVELOPMENT",
+      "category_label": "Web development",
+      "product_slug": "ai-stability-code",
+      "main_py": "ai-stability-code.py",
+      "source_path": "05_WEB_DEVELOPMENT/api_services/ai-stability-code.py",
+      "size_bytes": 41486
+    },
+    {
+      "category_folder": "05_WEB_DEVELOPMENT",
+      "category_label": "Web development",
+      "product_slug": "heavenly_hands_web",
+      "main_py": "heavenly_hands_web.py",
+      "source_path": "05_WEB_DEVELOPMENT/website_generators/heavenly_hands_web.py",
+      "size_bytes": 39116
+    },
+    {
+      "category_folder": "05_WEB_DEVELOPMENT",
+      "category_label": "Web development",
+      "product_slug": "organize-files-intelligent",
+      "main_py": "organize-files-intelligent.py",
+      "source_path": "05_WEB_DEVELOPMENT/api_services/organize-files-intelligent.py",
+      "size_bytes": 38561
+    },
+    {
+      "category_folder": "06_DATA_ANALYSIS",
+      "category_label": "Data analysis",
+      "product_slug": "topics",
+      "main_py": "topics.py",
+      "source_path": "06_DATA_ANALYSIS/newly_added/topics.py",
+      "size_bytes": 745585
+    },
+    {
+      "category_folder": "06_DATA_ANALYSIS",
+      "category_label": "Data analysis",
+      "product_slug": "dataclasses",
+      "main_py": "dataclasses.py",
+      "source_path": "06_DATA_ANALYSIS/newly_added/dataclasses.py",
+      "size_bytes": 56390
+    },
+    {
+      "category_folder": "06_DATA_ANALYSIS",
+      "category_label": "Data analysis",
+      "product_slug": "robust",
+      "main_py": "robust.py",
+      "source_path": "06_DATA_ANALYSIS/newly_added/robust.py",
+      "size_bytes": 36991
+    },
+    {
+      "category_folder": "06_DATA_ANALYSIS",
+      "category_label": "Data analysis",
+      "product_slug": "comprehensive_test_generator",
+      "main_py": "comprehensive_test_generator.py",
+      "source_path": "06_DATA_ANALYSIS/newly_added/comprehensive_test_generator.py",
+      "size_bytes": 35600
+    },
+    {
+      "category_folder": "06_DATA_ANALYSIS",
+      "category_label": "Data analysis",
+      "product_slug": "APPLY_COMPLETE_ORGANIZATION_FROM_CSV",
+      "main_py": "APPLY_COMPLETE_ORGANIZATION_FROM_CSV.py",
+      "source_path": "06_DATA_ANALYSIS/csv_tools/APPLY_COMPLETE_ORGANIZATION_FROM_CSV.py",
+      "size_bytes": 26981
+    },
+    {
+      "category_folder": "06_DATA_ANALYSIS",
+      "category_label": "Data analysis",
+      "product_slug": "APPLY_COMPLETE_ORGANIZATION_FROM_CSV_CORRECTED",
+      "main_py": "APPLY_COMPLETE_ORGANIZATION_FROM_CSV_CORRECTED.py",
+      "source_path": "06_DATA_ANALYSIS/csv_tools/APPLY_COMPLETE_ORGANIZATION_FROM_CSV_CORRECTED.py",
+      "size_bytes": 26803
+    },
+    {
+      "category_folder": "06_DATA_ANALYSIS",
+      "category_label": "Data analysis",
+      "product_slug": "deep_duplicate_analyzer",
+      "main_py": "deep_duplicate_analyzer.py",
+      "source_path": "06_DATA_ANALYSIS/data_cleaners/deep_duplicate_analyzer.py",
+      "size_bytes": 23154
+    },
+    {
+      "category_folder": "06_DATA_ANALYSIS",
+      "category_label": "Data analysis",
+      "product_slug": "deep_duplicate_analyzer_1",
+      "main_py": "deep_duplicate_analyzer_1.py",
+      "source_path": "06_DATA_ANALYSIS/data_cleaners/deep_duplicate_analyzer_1.py",
+      "size_bytes": 23154
+    },
+    {
+      "category_folder": "06_DATA_ANALYSIS",
+      "category_label": "Data analysis",
+      "product_slug": "data_utils_csv-prompt-analyzer_2",
+      "main_py": "data_utils_csv-prompt-analyzer_2.py",
+      "source_path": "06_DATA_ANALYSIS/csv_tools/data_utils_csv-prompt-analyzer_2.py",
+      "size_bytes": 21101
+    },
+    {
+      "category_folder": "06_DATA_ANALYSIS",
+      "category_label": "Data analysis",
+      "product_slug": "data_utils_csv-prompt-analyzer",
+      "main_py": "data_utils_csv-prompt-analyzer.py",
+      "source_path": "06_DATA_ANALYSIS/csv_tools/data_utils_csv-prompt-analyzer.py",
+      "size_bytes": 21101
+    },
+    {
+      "category_folder": "06_DATA_ANALYSIS",
+      "category_label": "Data analysis",
+      "product_slug": "content_based_duplicate_analyzer",
+      "main_py": "content_based_duplicate_analyzer.py",
+      "source_path": "06_DATA_ANALYSIS/data_cleaners/content_based_duplicate_analyzer.py",
+      "size_bytes": 18982
+    },
+    {
+      "category_folder": "06_DATA_ANALYSIS",
+      "category_label": "Data analysis",
+      "product_slug": "content_based_duplicate_analyzer_2",
+      "main_py": "content_based_duplicate_analyzer_2.py",
+      "source_path": "06_DATA_ANALYSIS/data_cleaners/content_based_duplicate_analyzer_2.py",
+      "size_bytes": 18982
+    },
+    {
+      "category_folder": "07_MARKETING_SEO",
+      "category_label": "Marketing & SEO",
+      "product_slug": "miscellaneous_hot_trending_content_engine_1",
+      "main_py": "miscellaneous_hot_trending_content_engine_1.py",
+      "source_path": "07_MARKETING_SEO/newly_added/miscellaneous_hot_trending_content_engine_1.py",
+      "size_bytes": 58900
+    },
+    {
+      "category_folder": "07_MARKETING_SEO",
+      "category_label": "Marketing & SEO",
+      "product_slug": "miscellaneous_hot_trending_content_engine",
+      "main_py": "miscellaneous_hot_trending_content_engine.py",
+      "source_path": "07_MARKETING_SEO/newly_added/miscellaneous_hot_trending_content_engine.py",
+      "size_bytes": 58900
+    },
+    {
+      "category_folder": "07_MARKETING_SEO",
+      "category_label": "Marketing & SEO",
+      "product_slug": "miscellaneous_hot_trending_content_engine_2",
+      "main_py": "miscellaneous_hot_trending_content_engine_2.py",
+      "source_path": "07_MARKETING_SEO/newly_added/miscellaneous_hot_trending_content_engine_2.py",
+      "size_bytes": 58900
+    },
+    {
+      "category_folder": "07_MARKETING_SEO",
+      "category_label": "Marketing & SEO",
+      "product_slug": "seo_domination_engine",
+      "main_py": "seo_domination_engine.py",
+      "source_path": "07_MARKETING_SEO/newly_added/seo_domination_engine.py",
+      "size_bytes": 58630
+    },
+    {
+      "category_folder": "07_MARKETING_SEO",
+      "category_label": "Marketing & SEO",
+      "product_slug": "seo-content-organizer_1",
+      "main_py": "seo-content-organizer_1.py",
+      "source_path": "07_MARKETING_SEO/seo_tools/seo-content-organizer_1.py",
+      "size_bytes": 50319
+    },
+    {
+      "category_folder": "07_MARKETING_SEO",
+      "category_label": "Marketing & SEO",
+      "product_slug": "seo-content-organizer_2",
+      "main_py": "seo-content-organizer_2.py",
+      "source_path": "07_MARKETING_SEO/seo_tools/seo-content-organizer_2.py",
+      "size_bytes": 50319
+    },
+    {
+      "category_folder": "07_MARKETING_SEO",
+      "category_label": "Marketing & SEO",
+      "product_slug": "seo-content-organizer",
+      "main_py": "seo-content-organizer.py",
+      "source_path": "07_MARKETING_SEO/seo_tools/seo-content-organizer.py",
+      "size_bytes": 50319
+    },
+    {
+      "category_folder": "07_MARKETING_SEO",
+      "category_label": "Marketing & SEO",
+      "product_slug": "enhanced_content_analyzer_v2_set_115_copy_623",
+      "main_py": "enhanced_content_analyzer_v2_set_115_copy_623.py",
+      "source_path": "07_MARKETING_SEO/seo_tools/enhanced_content_analyzer_v2_set_115_copy_623.py",
+      "size_bytes": 49843
+    },
+    {
+      "category_folder": "07_MARKETING_SEO",
+      "category_label": "Marketing & SEO",
+      "product_slug": "seo_domination_engine_1",
+      "main_py": "seo_domination_engine_1.py",
+      "source_path": "07_MARKETING_SEO/newly_added/seo_domination_engine_1.py",
+      "size_bytes": 58630
+    },
+    {
+      "category_folder": "07_MARKETING_SEO",
+      "category_label": "Marketing & SEO",
+      "product_slug": "seo_domination_engine_2",
+      "main_py": "seo_domination_engine_2.py",
+      "source_path": "07_MARKETING_SEO/newly_added/seo_domination_engine_2.py",
+      "size_bytes": 58630
+    },
+    {
+      "category_folder": "07_MARKETING_SEO",
+      "category_label": "Marketing & SEO",
+      "product_slug": "hot_trending_content_engine_3",
+      "main_py": "hot_trending_content_engine_3.py",
+      "source_path": "07_MARKETING_SEO/newly_added/hot_trending_content_engine_3.py",
+      "size_bytes": 58581
+    },
+    {
+      "category_folder": "07_MARKETING_SEO",
+      "category_label": "Marketing & SEO",
+      "product_slug": "hot_trending_content_engine",
+      "main_py": "hot_trending_content_engine.py",
+      "source_path": "07_MARKETING_SEO/newly_added/hot_trending_content_engine.py",
+      "size_bytes": 58581
+    },
+    {
+      "category_folder": "08_UTILITIES_SCRIPTS",
+      "category_label": "Utilities",
+      "product_slug": "simplify",
+      "main_py": "simplify.py",
+      "source_path": "08_UTILITIES_SCRIPTS/newly_added/simplify.py",
+      "size_bytes": 725275
+    },
+    {
+      "category_folder": "08_UTILITIES_SCRIPTS",
+      "category_label": "Utilities",
+      "product_slug": "simplify_1",
+      "main_py": "simplify_1.py",
+      "source_path": "08_UTILITIES_SCRIPTS/newly_added/simplify_1.py",
+      "size_bytes": 725114
+    },
+    {
+      "category_folder": "08_UTILITIES_SCRIPTS",
+      "category_label": "Utilities",
+      "product_slug": "simplify_2",
+      "main_py": "simplify_2.py",
+      "source_path": "08_UTILITIES_SCRIPTS/newly_added/simplify_2.py",
+      "size_bytes": 725114
+    },
+    {
+      "category_folder": "08_UTILITIES_SCRIPTS",
+      "category_label": "Utilities",
+      "product_slug": "simplify_3",
+      "main_py": "simplify_3.py",
+      "source_path": "08_UTILITIES_SCRIPTS/newly_added/simplify_3.py",
+      "size_bytes": 514438
+    },
+    {
+      "category_folder": "08_UTILITIES_SCRIPTS",
+      "category_label": "Utilities",
+      "product_slug": "instagram_1",
+      "main_py": "instagram_1.py",
+      "source_path": "08_UTILITIES_SCRIPTS/file_utilities/instagram_1.py",
+      "size_bytes": 96932
+    },
+    {
+      "category_folder": "08_UTILITIES_SCRIPTS",
+      "category_label": "Utilities",
+      "product_slug": "instagram",
+      "main_py": "instagram.py",
+      "source_path": "08_UTILITIES_SCRIPTS/file_utilities/instagram.py",
+      "size_bytes": 96932
+    },
+    {
+      "category_folder": "08_UTILITIES_SCRIPTS",
+      "category_label": "Utilities",
+      "product_slug": "convert_vid_from_file-organizer_2",
+      "main_py": "convert_vid_from_file-organizer_2.py",
+      "source_path": "08_UTILITIES_SCRIPTS/file_utilities/convert_vid_from_file-organizer_2.py",
+      "size_bytes": 62454
+    },
+    {
+      "category_folder": "08_UTILITIES_SCRIPTS",
+      "category_label": "Utilities",
+      "product_slug": "convert_vid_from_file-organizer",
+      "main_py": "convert_vid_from_file-organizer.py",
+      "source_path": "08_UTILITIES_SCRIPTS/file_utilities/convert_vid_from_file-organizer.py",
+      "size_bytes": 62454
+    },
+    {
+      "category_folder": "08_UTILITIES_SCRIPTS",
+      "category_label": "Utilities",
+      "product_slug": "simplify_1_1",
+      "main_py": "simplify_1_1.py",
+      "source_path": "08_UTILITIES_SCRIPTS/newly_added/simplify_1_1.py",
+      "size_bytes": 514438
+    },
+    {
+      "category_folder": "08_UTILITIES_SCRIPTS",
+      "category_label": "Utilities",
+      "product_slug": "miscellaneous_simplify",
+      "main_py": "miscellaneous_simplify.py",
+      "source_path": "08_UTILITIES_SCRIPTS/newly_added/miscellaneous_simplify.py",
+      "size_bytes": 514436
+    },
+    {
+      "category_folder": "08_UTILITIES_SCRIPTS",
+      "category_label": "Utilities",
+      "product_slug": "miscellaneous_simplify_1",
+      "main_py": "miscellaneous_simplify_1.py",
+      "source_path": "08_UTILITIES_SCRIPTS/newly_added/miscellaneous_simplify_1.py",
+      "size_bytes": 514436
+    },
+    {
+      "category_folder": "08_UTILITIES_SCRIPTS",
+      "category_label": "Utilities",
+      "product_slug": "miscellaneous_simplify_2",
+      "main_py": "miscellaneous_simplify_2.py",
+      "source_path": "08_UTILITIES_SCRIPTS/newly_added/miscellaneous_simplify_2.py",
+      "size_bytes": 514436
+    }
+  ]
+}

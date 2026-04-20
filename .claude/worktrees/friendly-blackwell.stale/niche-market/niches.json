@@ -1,0 +1,53 @@
+{
+  "version": "2026-04-11",
+  "description": "Each niche maps to a GAP_PRODUCTS folder and repo categories.",
+  "folders": [
+    {
+      "slug": "ecommerce-csv-operations",
+      "gap_product": "GAP_PRODUCTS/csv_safe_merge",
+      "repo_categories": ["06_DATA_ANALYSIS"],
+      "files": [
+        "NICHE_PROFILE.md",
+        "LISTING_STARTER.md",
+        "SEO_KEYWORDS.txt",
+        "PACKAGE_CHECKLIST.md"
+      ]
+    },
+    {
+      "slug": "podcast-audio-ops",
+      "gap_product": "GAP_PRODUCTS/media_inventory_manifest",
+      "repo_categories": ["03_MEDIA_PROCESSING", "01_AI_LLM_TOOLS/voice_speech"],
+      "files": [
+        "NICHE_PROFILE.md",
+        "LISTING_STARTER.md",
+        "SEO_KEYWORDS.txt",
+        "PACKAGE_CHECKLIST.md"
+      ]
+    },
+    {
+      "slug": "llm-batch-builders",
+      "gap_product": "GAP_PRODUCTS/llm_prompt_batch",
+      "repo_categories": [
+        "01_AI_LLM_TOOLS/llm_orchestration",
+        "01_AI_LLM_TOOLS/multi_llm_systems"
+      ],
+      "files": [
+        "NICHE_PROFILE.md",
+        "LISTING_STARTER.md",
+        "SEO_KEYWORDS.txt",
+        "PACKAGE_CHECKLIST.md"
+      ]
+    },
+    {
+      "slug": "seo-folder-audits",
+      "gap_product": "GAP_PRODUCTS/directory_tree_csv",
+      "repo_categories": ["07_MARKETING_SEO", "05_WEB_DEVELOPMENT"],
+      "files": [
+        "NICHE_PROFILE.md",
+        "LISTING_STARTER.md",
+        "SEO_KEYWORDS.txt",
+        "PACKAGE_CHECKLIST.md"
+      ]
+    }
+  ]
+}

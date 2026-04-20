@@ -1,0 +1,359 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AvaTar 🦄 ArTs</title>
+  <meta name="google-adsense-account" content="ca-pub-9001146537762435">
+
+  <!-- AMP Auto Ads -->
+  <script async custom-element="amp-auto-ads" src="https://cdn.ampproject.org/v0/amp-auto-ads-0.1.js"></script>
+
+  <!-- Google Tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-28ENFNZ1T3"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', 'G-28ENFNZ1T3');
+  </script>
+
+  <!-- Google Tag Manager -->
+  <script>
+    (function(w, d, s, l, i) {
+      w[l]=w[l]||[];
+      w[l].push({'gtm.start': new Date().getTime(),event:'gtm.js'});
+      var f=d.getElementsByTagName(s)[0],
+          j=d.createElement(s),
+          dl=l!='dataLayer'?'&l='+l:'';
+      j.async=true;
+      j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;
+      f.parentNode.insertBefore(j, f);
+    })(window, document, 'script', 'dataLayer', 'GTM-TJ2X6XDH');
+  </script>
+  <!-- End Google Tag Manager -->
+
+  <!-- Fonts and Styles -->
+  <style>
+    @import url("https://fonts.googleapis.com/css?family=Luckiest+Guy&display=swap");
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      color: white;
+      font-family: 'Open Sans', sans-serif;
+    }
+    html, body {
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle, #a200ff 0%, #17ccf0 100%);
+      animation: body-bg-move 10s infinite alternate ease-in-out;
+    }
+    @keyframes body-bg-move {
+      0% {
+        background-position: 50% 50%;
+        filter: hue-rotate(0deg);
+      }
+      100% {
+        background-position: 70% 40%;
+        filter: hue-rotate(30deg);
+      }
+    }
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: "Luckiest Guy", cursive;
+      font-variant: small-caps;
+      min-height: 100vh;
+      perspective: 1000px;
+    }
+    .outer {
+      background: url("https://i.imgur.com/XWrFAsJ.jpg") center center/cover no-repeat;
+      position: relative;
+      z-index: 1;
+      width: 100vw;
+      height: 100vh;
+      display: table;
+      transform: scale(1.1);
+      animation: outer-bg-zoom 12s infinite alternate cubic-bezier(.42,0,.58,1);
+      will-change: transform;
+    }
+    @keyframes outer-bg-zoom {
+      0% {
+        transform: scale(1.09) rotateZ(0deg);
+        filter: brightness(1) saturate(1) blur(0px);
+      }
+      50% {
+        transform: scale(1.13) rotateZ(1deg);
+        filter: brightness(1.05) saturate(1.1) blur(2px);
+      }
+      100% {
+        transform: scale(1.09) rotateZ(-1deg);
+        filter: brightness(0.95) saturate(1.3) blur(0.5px);
+      }
+    }
+    .overlay {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.6);
+      z-index: 2;
+      pointer-events: none;
+      animation: overlay-pulse 8s infinite alternate-reverse cubic-bezier(.7,0,.18,1.23);
+    }
+    @keyframes overlay-pulse {
+      0% { background: rgba(0,0,0,0.6);}
+      40% { background: rgba(77,2,101,0.45);}
+      70% { background: rgba(0,56,77,0.48);}
+      100% { background: rgba(0,0,0,0.59);}
+    }
+    .inner {
+      position: relative;
+      z-index: 3;
+      display: table-cell;
+      vertical-align: middle;
+      text-align: center;
+      text-shadow: 0 0 20px rgba(0,0,0,0.6);
+      animation: inner-float 7s infinite alternate cubic-bezier(.65,0,.35,1);
+    }
+    @keyframes inner-float {
+      0% { transform: translateY(0px) rotateY(0deg);}
+      40% { transform: translateY(-16px) rotateY(-1deg);}
+      70% { transform: translateY(-9px) rotateY(0.7deg);}
+      100% { transform: translateY(0px) rotateY(-0.7deg);}
+    }
+    h1 {
+      font-family: "Luckiest Guy", cursive;
+      font-variant: small-caps;
+      font-size: 8vw;
+      font-weight: 700;
+      color: #fff;
+      margin: 0;
+      padding: 0;
+      position: relative;
+      text-shadow:
+        0 0.1em 20px black,
+        0.05em -0.03em 0 black,
+        0.05em 0.005em 0 black,
+        0em 0.08em 0 black,
+        0.05em 0.08em 0 black,
+        0px -0.03em 0 black,
+        -0.03em -0.03em 0 black,
+        -0.03em 0.08em 0 black,
+        -0.03em 0 0 black;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      user-select: none;
+      overflow: visible;
+    }
+    h1::after {
+      /* Ribbon sweep neon glow */
+      content: '';
+      display: block;
+      width: 40vw;
+      height: 1.1em;
+      position: absolute;
+      left: 50%;
+      top: 60%;
+      transform: translate(-50%, -50%) rotateZ(-4deg) scaleX(1.19);
+      background: linear-gradient(90deg, rgba(255,255,255,0) 0%, #a200ff 45%, #17ccf0 55%, rgba(255,255,255,0) 100%);
+      opacity: 0.16;
+      filter: blur(14px);
+      animation: ribbon-sweep 5s infinite alternate;
+      pointer-events: none;
+      z-index: 0;
+    }
+    @keyframes ribbon-sweep {
+      0% { left: 45%; opacity: 0.12; }
+      35% { left: 53%; opacity: 0.19;}
+      50% { left: 52%; opacity: 0.24;}
+      100% { left: 55%; opacity: 0.14;}
+    }
+    h1 span {
+      display: inline-block;
+      transform: scale(0.92);
+      text-shadow:
+        0 0 15px #fff2,
+        0 8px 24px #a200ff99,
+        2px 2px 0 #17ccf099;
+      will-change: transform, filter;
+      animation: shimmer 2.6s infinite alternate cubic-bezier(.76,.09,.32,.97);
+      filter: drop-shadow(0 0 14px #f0f  );
+    }
+    h1 span:first-child {
+      animation:
+        bop 1.3s cubic-bezier(.175,.885,.32,1.275) infinite alternate forwards,
+        shimmer 2.4s infinite alternate cubic-bezier(.65,0,.85,1);
+    }
+    h1 span:last-child {
+      animation:
+        bopB 1.25s .18s cubic-bezier(.175,.885,.32,1.275) infinite alternate forwards,
+        shimmer 2.7s .4s infinite alternate cubic-bezier(.76,.09,.32,.97);
+    }
+    @keyframes bop {
+      0% { transform: scale(0.88);}
+      50% { transform: scale(1.04) rotateZ(-2deg);}
+      100% { transform: scale(0.92);}
+    }
+    @keyframes bopB {
+      0% { transform: scale(0.9);}
+      80% { transform: scale(1.05) rotateZ(-7deg);}
+      100% { transform: scale(0.93);}
+    }
+    @keyframes shimmer {
+      0% {
+        filter: drop-shadow(0 0 10px #fff8) drop-shadow(0 0 14px #a200ff88);
+      }
+      60% {
+        filter: drop-shadow(0 0 40px #faf) drop-shadow(0 0 24px #17ccf099) brightness(1.13) saturate(1.3);
+      }
+      100% {
+        filter: drop-shadow(0 0 13px #fff8) drop-shadow(0 0 14px #a200ff99);
+      }
+    }
+    h1 span:not(:first-child):not(:last-child) {
+      /* In case more spans added, give them a little spin too! */
+      animation: shimmer 2.1s infinite alternate cubic-bezier(.18,.67,.83,.13);
+    }
+    h2 {
+      font-style: italic;
+      font-weight: 300;
+      font-size: 1.5vw;
+      margin-top: 10px;
+      margin-bottom: 10px;
+      text-shadow: 0 0 10px rgba(0,0,0,0.3);
+      animation: h2-fade 4.8s infinite alternate ease-in-out;
+      letter-spacing: 0.04em;
+      filter: brightness(1.08) saturate(1.13);
+    }
+    @keyframes h2-fade {
+      0% { opacity: 0.82; filter: brightness(0.93);}
+      40% { opacity: 1; filter: brightness(1.15);}
+      100% { opacity: 0.84; filter: brightness(1.04);}
+    }
+    button {
+      background: transparent;
+      border: 2px solid #AA1111;
+      color: white;
+      margin: 8px 8px 0 8px;
+      font-size: 1.2em;
+      padding: 13px 22px;
+      border-radius: 7px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.33s cubic-bezier(.32,.16,.24,.81), box-shadow 0.13s;
+      text-transform: uppercase;
+      box-shadow: 0 0 14px 2px rgba(0,0,0,0.12);
+      display: inline-block;
+      position: relative;
+      overflow: hidden;
+      outline: none;
+      isolation: isolate;
+      filter: brightness(1) drop-shadow(0 0 8px #cc117755);
+      z-index: 5;
+    }
+    button::after {
+      content: '';
+      position: absolute;
+      left: -40%;
+      top: 0;
+      width: 180%;
+      height: 100%;
+      background: linear-gradient(120deg, rgba(255,255,255,0) 40%, rgba(255,255,255,0.33) 60%, rgba(255,255,255,0) 70%);
+      opacity: 0.18;
+      transform: skewX(-18deg) scaleY(1.1);
+      pointer-events: none;
+      transition: opacity 0.37s;
+    }
+    button:hover,
+    button:focus {
+      background: linear-gradient(97deg, #f9f7ff 0%, #c2fbff 90%);
+      color: #111;
+      border-color: #a200ff;
+      outline: none;
+      box-shadow: 0 0 30px 7px #a200ffaa, 0 0 8px #17ccf0, 0 1px 0 1px #fff5;
+      filter:
+        brightness(1.17)
+        drop-shadow(0 0 16px #a200ff55)
+        drop-shadow(0 0 8px #17ccf0bb);
+      z-index: 7;
+    }
+    button:hover::after, button:focus::after {
+      opacity: 0.34;
+      animation: btn-ripple 0.75s cubic-bezier(.23,.57,.68,.38) forwards;
+    }
+    @keyframes btn-ripple {
+      0% {
+        left: -40%; opacity: 0.15;
+      }
+      40% {
+        left: 40%; opacity: 0.5;
+      }
+      85% {
+        left: 120%; opacity: 0;
+      }
+      100% {
+        left: 110%; opacity: 0;
+      }
+    }
+    /* Hide unused image picker styles unless used in the future */
+    ul#images, ul#images li { display: none; }
+    @media (max-width: 600px) {
+      h1 { font-size: 10vw; }
+      h2 { font-size: 3.5vw; }
+      .outer, .inner { width: 100vw; min-width: 0; }
+      button { font-size: 1em; padding: 8px 10px; }
+    }
+  </style>
+</head>
+<body>
+  <amp-auto-ads type="adsense" data-ad-client="ca-pub-9001146537762435"></amp-auto-ads>
+  <!-- Google Tag Manager (noscript) -->
+  <noscript>
+    <iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TJ2X6XDH"
+            height="0" width="0" style="display:none;visibility:hidden"></iframe>
+  </noscript>
+  <!-- End Google Tag Manager (noscript) -->
+
+  <div class="outer">
+    <div class="overlay"></div>
+    <div class="inner">
+      <h1 data-shadow="@iChoake">
+        <span>AvaTar</span> <span>Arts</span>
+      </h1>
+      <h2>
+        <strong>Digital Artist • Video Editing • Photomanipulation • Gaymer</strong>
+      </h2>
+      <div style="margin: 1.8em 0 1em 0;"></div>
+      <button onclick="location.href='https://avatararts.org/dalle.html'"><strong>Gallery</strong></button>
+      <button onclick="location.href='https://aiavatar.etsy.com/'"><strong>Store</strong></button>
+      <button onclick="location.href='https://bit.ly/iChoake'"><strong>YouTube</strong></button>
+      <button onclick="location.href='form.html'"><strong>Contact</strong></button>
+    </div>
+  </div>
+
+  <script src="//cdnjs.cloudflare.com/ajax/libs/jquery/2.1.3/jquery.min.js"></script>
+  <!-- <script src="./script/script.js"></script> -->
+  <script>
+    // Parallax Effect for Desktop only
+    if (!('ontouchstart' in window)) {
+      $('body').mousemove(function(e) {
+        var moveX = (e.pageX * -1 / 25);
+        var moveY = (e.pageY * -1 / 25);
+        $('.outer').css('background-position', moveX + 'px ' + moveY + 'px');
+      });
+    }
+    // Bg image switcher prepared, currently hidden unless ul#images is added
+    $('ul#images li').click(function() {
+      $('ul#images li').removeClass('active');
+      $(this).addClass('active');
+      var source = $(this).children('img').attr('src');
+      $('.outer').css('background', 'url(' + source + ') center center/cover no-repeat');
+    });
+  </script>
+</body>
+</html>

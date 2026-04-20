@@ -1,0 +1,423 @@
+{
+  "generated": "2026-04-10T23:10:43.022926",
+  "directories": {
+    "p-market": {
+      "status": "keep",
+      "reason": "",
+      "files": 6566,
+      "size_mb": 553.2
+    },
+    "PYTHON_MARKETPLACE_MASTER": {
+      "status": "keep",
+      "reason": "",
+      "files": 21199,
+      "size_mb": 1374.2
+    },
+    "python-marketplace-inventory": {
+      "status": "keep",
+      "reason": "",
+      "files": 61,
+      "size_mb": 82.3
+    },
+    "agent-transcripts": {
+      "status": "keep",
+      "reason": "",
+      "files": 54,
+      "size_mb": 18.7
+    },
+    "agent_forge": {
+      "status": "keep",
+      "reason": "",
+      "files": 72,
+      "size_mb": 0.4
+    }
+  },
+  "duplicates": [],
+  "recommendations": [
+    {
+      "action": "KEEP",
+      "target": "p-market",
+      "reason": "Final organized marketplace with proprietary products",
+      "priority": "HIGH"
+    },
+    {
+      "action": "ARCHIVE",
+      "target": "PYTHON_MARKETPLACE_MASTER",
+      "reason": "Original source - can be compressed after verification",
+      "priority": "MEDIUM",
+      "estimated_savings_mb": 1000
+    },
+    {
+      "action": "KEEP",
+      "target": "python-marketplace-inventory",
+      "reason": "Analysis tools and reports",
+      "priority": "HIGH"
+    },
+    {
+      "action": "MERGE",
+      "target": "agent_forge",
+      "reason": "Could become product in p-market",
+      "priority": "LOW",
+      "suggested_location": "p-market/AgentForge/"
+    },
+    {
+      "action": "MERGE",
+      "target": "agent-transcripts",
+      "reason": "Could move to p-market documentation",
+      "priority": "LOW",
+      "suggested_location": "p-market/DOCUMENTATION/agent-transcripts/"
+    }
+  ],
+  "actions": [
+    {
+      "type": "DEDUPE",
+      "original": "PYTHON_MARKETPLACE_MASTER/02_AUTOMATION_BOTS/.DS_Store",
+      "duplicate": "p-market/AutoPilot Social Engine/src/.DS_Store",
+      "wasted_bytes": 12296,
+      "action": "Delete duplicate, keep original in PYTHON_MARKETPLACE_MASTER"
+    },
+    {
+      "type": "DEDUPE",
+      "original": "PYTHON_MARKETPLACE_MASTER/.claude/worktrees/objective-williams/02_AUTOMATION_BOTS/README.md",
+      "duplicate": "PYTHON_MARKETPLACE_MASTER/.claude/worktrees/friendly-blackwell/02_AUTOMATION_BOTS/README.md",
+      "wasted_bytes": 3505,
+      "action": "Delete duplicate, keep original in PYTHON_MARKETPLACE_MASTER"
+    },
+    {
+      "type": "DEDUPE",
+      "original": "PYTHON_MARKETPLACE_MASTER/.claude/worktrees/objective-williams/02_AUTOMATION_BOTS/CATEGORY_MANIFEST.md",
+      "duplicate": "PYTHON_MARKETPLACE_MASTER/.claude/worktrees/friendly-blackwell/02_AUTOMATION_BOTS/CATEGORY_MANIFEST.md",
+      "wasted_bytes": 3040,
+      "action": "Delete duplicate, keep original in PYTHON_MARKETPLACE_MASTER"
+    },
+    {
+      "type": "DEDUPE",
+      "original": "PYTHON_MARKETPLACE_MASTER/.claude/worktrees/objective-williams/02_AUTOMATION_BOTS/utility_scripts/README_analyze_advanced_meta_csv.md",
+      "duplicate": "PYTHON_MARKETPLACE_MASTER/.claude/worktrees/friendly-blackwell/02_AUTOMATION_BOTS/utility_scripts/README_analyze_advanced_meta_csv.md",
+      "wasted_bytes": 2970,
+      "action": "Delete duplicate, keep original in PYTHON_MARKETPLACE_MASTER"
+    },
+    {
+      "type": "DEDUPE",
+      "original": "PYTHON_MARKETPLACE_MASTER/.claude/worktrees/objective-williams/02_AUTOMATION_BOTS/utility_scripts/README_iterm2_tree_summary_helper__dup1.md",
+      "duplicate": "PYTHON_MARKETPLACE_MASTER/.claude/worktrees/friendly-blackwell/02_AUTOMATION_BOTS/utility_scripts/README_iterm2_tree_summary_helper__dup1.md",
+      "wasted_bytes": 3360,
+      "action": "Delete duplicate, keep original in PYTHON_MARKETPLACE_MASTER"
+    },
+    {
+      "type": "DEDUPE",
+      "original": "PYTHON_MARKETPLACE_MASTER/.claude/worktrees/objective-williams/02_AUTOMATION_BOTS/utility_scripts/phase2_intelligent_organization__dup2.py",
+      "duplicate": "PYTHON_MARKETPLACE_MASTER/.claude/worktrees/objective-williams/02_AUTOMATION_BOTS/utility_scripts/phase2_intelligent_organization.py",
+      "wasted_bytes": 33045,
+      "action": "Delete duplicate, keep original in PYTHON_MARKETPLACE_MASTER"
+    },
+    {
+      "type": "DEDUPE",
+      "original": "PYTHON_MARKETPLACE_MASTER/.claude/worktrees/objective-williams/02_AUTOMATION_BOTS/utility_scripts/README_phase2_intelligent_organization.md",
+      "duplicate": "PYTHON_MARKETPLACE_MASTER/.claude/worktrees/friendly-blackwell/02_AUTOMATION_BOTS/utility_scripts/README_phase2_intelligent_organization.md",
+      "wasted_bytes": 3210,
+      "action": "Delete duplicate, keep original in PYTHON_MARKETPLACE_MASTER"
+    },
+    {
+      "type": "DEDUPE",
+      "original": "PYTHON_MARKETPLACE_MASTER/.claude/worktrees/objective-williams/02_AUTOMATION_BOTS/utility_scripts/README_organize_qwen_history_json.md",
+      "duplicate": "PYTHON_MARKETPLACE_MASTER/.claude/worktrees/friendly-blackwell/02_AUTOMATION_BOTS/utility_scripts/README_organize_qwen_history_json.md",
+      "wasted_bytes": 3125,
+      "action": "Delete duplicate, keep original in PYTHON_MARKETPLACE_MASTER"
+    },
+    {
+      "type": "DEDUPE",
+      "original": "PYTHON_MARKETPLACE_MASTER/.claude/worktrees/objective-williams/02_AUTOMATION_BOTS/utility_scripts/README_analyze_advanced_meta_csv__dup1.md",
+      "duplicate": "PYTHON_MARKETPLACE_MASTER/.claude/worktrees/friendly-blackwell/02_AUTOMATION_BOTS/utility_scripts/README_analyze_advanced_meta_csv__dup1.md",
+      "wasted_bytes": 3340,
+      "action": "Delete duplicate, keep original in PYTHON_MARKETPLACE_MASTER"
+    },
+    {
+      "type": "DEDUPE",
+      "original": "PYTHON_MARKETPLACE_MASTER/.claude/worktrees/objective-williams/02_AUTOMATION_BOTS/utility_scripts/README_phase1_rapid_scan__dup1.md",
+      "duplicate": "PYTHON_MARKETPLACE_MASTER/.claude/worktrees/friendly-blackwell/02_AUTOMATION_BOTS/utility_scripts/README_phase1_rapid_scan__dup1.md",
+      "wasted_bytes": 2940,
+      "action": "Delete duplicate, keep original in PYTHON_MARKETPLACE_MASTER"
+    },
+    {
+      "type": "DEDUPE",
+      "original": "PYTHON_MARKETPLACE_MASTER/.claude/worktrees/objective-williams/02_AUTOMATION_BOTS/utility_scripts/phase1_rapid_scan_compat__dup1.py",
+      "duplicate": "PYTHON_MARKETPLACE_MASTER/.claude/worktrees/objective-williams/02_AUTOMATION_BOTS/utility_scripts/phase1_rapid_scan_compat.py",
+      "wasted_bytes": 45090,
+      "action": "Delete duplicate, keep original in PYTHON_MARKETPLACE_MASTER"
+    },
+    {
+      "type": "DEDUPE",
+      "original": "PYTHON_MARKETPLACE_MASTER/.claude/worktrees/objective-williams/02_AUTOMATION_BOTS/utility_scripts/analyze_advanced_meta_csv__dup1.py",
+      "duplicate": "PYTHON_MARKETPLACE_MASTER/.claude/worktrees/objective-williams/02_AUTOMATION_BOTS/utility_scripts/analyze_advanced_meta_csv.py",
+      "wasted_bytes": 43520,
+      "action": "Delete duplicate, keep original in PYTHON_MARKETPLACE_MASTER"
+    },
+    {
+      "type": "DEDUPE",
+      "original": "PYTHON_MARKETPLACE_MASTER/.claude/worktrees/objective-williams/02_AUTOMATION_BOTS/utility_scripts/README_phase2_intelligent_organization__dup1.md",
+      "duplicate": "PYTHON_MARKETPLACE_MASTER/.claude/worktrees/friendly-blackwell/02_AUTOMATION_BOTS/utility_scripts/README_phase2_intelligent_organization__dup1.md",
+      "wasted_bytes": 3220,
+      "action": "Delete duplicate, keep original in PYTHON_MARKETPLACE_MASTER"
+    },
+    {
+      "type": "DEDUPE",
+      "original": "PYTHON_MARKETPLACE_MASTER/.claude/worktrees/objective-williams/02_AUTOMATION_BOTS/utility_scripts/README_phase1_rapid_scan.md",
+      "duplicate": "PYTHON_MARKETPLACE_MASTER/.claude/worktrees/friendly-blackwell/02_AUTOMATION_BOTS/utility_scripts/README_phase1_rapid_scan.md",
+      "wasted_bytes": 2930,
+      "action": "Delete duplicate, keep original in PYTHON_MARKETPLACE_MASTER"
+    },
+    {
+      "type": "DEDUPE",
+      "original": "PYTHON_MARKETPLACE_MASTER/.claude/worktrees/objective-williams/02_AUTOMATION_BOTS/utility_scripts/phase1_rapid_scan.py",
+      "duplicate": "PYTHON_MARKETPLACE_MASTER/.claude/worktrees/objective-williams/02_AUTOMATION_BOTS/utility_scripts/phase1_rapid_scan__dup2.py",
+      "wasted_bytes": 43875,
+      "action": "Delete duplicate, keep original in PYTHON_MARKETPLACE_MASTER"
+    },
+    {
+      "type": "DEDUPE",
+      "original": "PYTHON_MARKETPLACE_MASTER/.claude/worktrees/objective-williams/02_AUTOMATION_BOTS/utility_scripts/generate_advanced_meta_csv__dup1.py",
+      "duplicate": "PYTHON_MARKETPLACE_MASTER/.claude/worktrees/objective-williams/02_AUTOMATION_BOTS/utility_scripts/generate_advanced_meta_csv.py",
+      "wasted_bytes": 131750,
+      "action": "Delete duplicate, keep original in PYTHON_MARKETPLACE_MASTER"
+    },
+    {
+      "type": "DEDUPE",
+      "original": "PYTHON_MARKETPLACE_MASTER/.claude/worktrees/objective-williams/02_AUTOMATION_BOTS/utility_scripts/demo_autotag_search__dup1.py",
+      "duplicate": "PYTHON_MARKETPLACE_MASTER/.claude/worktrees/objective-williams/02_AUTOMATION_BOTS/utility_scripts/demo_autotag_search.py",
+      "wasted_bytes": 70200,
+      "action": "Delete duplicate, keep original in PYTHON_MARKETPLACE_MASTER"
+    },
+    {
+      "type": "DEDUPE",
+      "original": "PYTHON_MARKETPLACE_MASTER/.claude/worktrees/objective-williams/02_AUTOMATION_BOTS/utility_scripts/README_autotag_main__dup2.md",
+      "duplicate": "PYTHON_MARKETPLACE_MASTER/.claude/worktrees/friendly-blackwell/02_AUTOMATION_BOTS/utility_scripts/README_autotag_main__dup2.md",
+      "wasted_bytes": 3080,
+      "action": "Delete duplicate, keep original in PYTHON_MARKETPLACE_MASTER"
+    },
+    {
+      "type": "DEDUPE",
+      "original": "PYTHON_MARKETPLACE_MASTER/.claude/worktrees/objective-williams/02_AUTOMATION_BOTS/utility_scripts/README_inventory.md",
+      "duplicate": "PYTHON_MARKETPLACE_MASTER/.claude/worktrees/friendly-blackwell/02_AUTOMATION_BOTS/utility_scripts/README_inventory.md",
+      "wasted_bytes": 2850,
+      "action": "Delete duplicate, keep original in PYTHON_MARKETPLACE_MASTER"
+    },
+    {
+      "type": "DEDUPE",
+      "original": "PYTHON_MARKETPLACE_MASTER/.claude/worktrees/objective-williams/05_WEB_DEVELOPMENT/api_services/analyze-all-scripts.py",
+      "duplicate": "PYTHON_MARKETPLACE_MASTER/.claude/worktrees/objective-williams/02_AUTOMATION_BOTS/utility_scripts/analyze-all-scripts__dup1.py",
+      "wasted_bytes": 218115,
+      "action": "Delete duplicate, keep original in PYTHON_MARKETPLACE_MASTER"
+    },
+    {
+      "type": "DEDUPE",
+      "original": "PYTHON_MARKETPLACE_MASTER/.claude/worktrees/objective-williams/02_AUTOMATION_BOTS/utility_scripts/autotag_main__dup1.py",
+      "duplicate": "PYTHON_MARKETPLACE_MASTER/.claude/worktrees/objective-williams/02_AUTOMATION_BOTS/utility_scripts/autotag_main.py",
+      "wasted_bytes": 133095,
+      "action": "Delete duplicate, keep original in PYTHON_MARKETPLACE_MASTER"
+    },
+    {
+      "type": "DEDUPE",
+      "original": "PYTHON_MARKETPLACE_MASTER/.claude/worktrees/objective-williams/02_AUTOMATION_BOTS/utility_scripts/README_autotag_main.md",
+      "duplicate": "PYTHON_MARKETPLACE_MASTER/.claude/worktrees/friendly-blackwell/02_AUTOMATION_BOTS/utility_scripts/README_autotag_main.md",
+      "wasted_bytes": 2830,
+      "action": "Delete duplicate, keep original in PYTHON_MARKETPLACE_MASTER"
+    },
+    {
+      "type": "DEDUPE",
+      "original": "PYTHON_MARKETPLACE_MASTER/.claude/worktrees/objective-williams/02_AUTOMATION_BOTS/utility_scripts/autotag_main_compat__dup1.py",
+      "duplicate": "PYTHON_MARKETPLACE_MASTER/.claude/worktrees/objective-williams/02_AUTOMATION_BOTS/utility_scripts/autotag_main_compat__dup2.py",
+      "wasted_bytes": 103935,
+      "action": "Delete duplicate, keep original in PYTHON_MARKETPLACE_MASTER"
+    },
+    {
+      "type": "DEDUPE",
+      "original": "PYTHON_MARKETPLACE_MASTER/.claude/worktrees/objective-williams/02_AUTOMATION_BOTS/utility_scripts/README_iterm2_tree_summary_helper.md",
+      "duplicate": "PYTHON_MARKETPLACE_MASTER/.claude/worktrees/friendly-blackwell/02_AUTOMATION_BOTS/utility_scripts/README_iterm2_tree_summary_helper.md",
+      "wasted_bytes": 2990,
+      "action": "Delete duplicate, keep original in PYTHON_MARKETPLACE_MASTER"
+    },
+    {
+      "type": "DEDUPE",
+      "original": "PYTHON_MARKETPLACE_MASTER/.claude/worktrees/objective-williams/02_AUTOMATION_BOTS/utility_scripts/README_analyze-all-scripts__dup2.md",
+      "duplicate": "PYTHON_MARKETPLACE_MASTER/.claude/worktrees/friendly-blackwell/02_AUTOMATION_BOTS/utility_scripts/README_analyze-all-scripts__dup2.md",
+      "wasted_bytes": 3215,
+      "action": "Delete duplicate, keep original in PYTHON_MARKETPLACE_MASTER"
+    },
+    {
+      "type": "DEDUPE",
+      "original": "PYTHON_MARKETPLACE_MASTER/.claude/worktrees/objective-williams/02_AUTOMATION_BOTS/utility_scripts/README_autotag_main_compat__dup2.md",
+      "duplicate": "PYTHON_MARKETPLACE_MASTER/.claude/worktrees/friendly-blackwell/02_AUTOMATION_BOTS/utility_scripts/README_autotag_main_compat__dup2.md",
+      "wasted_bytes": 3220,
+      "action": "Delete duplicate, keep original in PYTHON_MARKETPLACE_MASTER"
+    },
+    {
+      "type": "DEDUPE",
+      "original": "PYTHON_MARKETPLACE_MASTER/.claude/worktrees/objective-williams/02_AUTOMATION_BOTS/utility_scripts/organize_qwen_history_json__dup1.py",
+      "duplicate": "PYTHON_MARKETPLACE_MASTER/.claude/worktrees/objective-williams/02_AUTOMATION_BOTS/utility_scripts/organize_qwen_history_json.py",
+      "wasted_bytes": 35920,
+      "action": "Delete duplicate, keep original in PYTHON_MARKETPLACE_MASTER"
+    },
+    {
+      "type": "DEDUPE",
+      "original": "PYTHON_MARKETPLACE_MASTER/.claude/worktrees/objective-williams/02_AUTOMATION_BOTS/utility_scripts/README_generate_advanced_meta_csv.md",
+      "duplicate": "PYTHON_MARKETPLACE_MASTER/.claude/worktrees/friendly-blackwell/02_AUTOMATION_BOTS/utility_scripts/README_generate_advanced_meta_csv.md",
+      "wasted_bytes": 2995,
+      "action": "Delete duplicate, keep original in PYTHON_MARKETPLACE_MASTER"
+    },
+    {
+      "type": "DEDUPE",
+      "original": "PYTHON_MARKETPLACE_MASTER/.claude/worktrees/objective-williams/02_AUTOMATION_BOTS/utility_scripts/generate_openai_yaml.py",
+      "duplicate": "PYTHON_MARKETPLACE_MASTER/.claude/worktrees/friendly-blackwell/02_AUTOMATION_BOTS/utility_scripts/generate_openai_yaml.py",
+      "wasted_bytes": 33070,
+      "action": "Delete duplicate, keep original in PYTHON_MARKETPLACE_MASTER"
+    },
+    {
+      "type": "DEDUPE",
+      "original": "PYTHON_MARKETPLACE_MASTER/.claude/worktrees/objective-williams/02_AUTOMATION_BOTS/utility_scripts/README_demo_autotag_search.md",
+      "duplicate": "PYTHON_MARKETPLACE_MASTER/.claude/worktrees/friendly-blackwell/02_AUTOMATION_BOTS/utility_scripts/README_demo_autotag_search.md",
+      "wasted_bytes": 3135,
+      "action": "Delete duplicate, keep original in PYTHON_MARKETPLACE_MASTER"
+    },
+    {
+      "type": "DEDUPE",
+      "original": "PYTHON_MARKETPLACE_MASTER/.claude/worktrees/objective-williams/02_AUTOMATION_BOTS/utility_scripts/README_phase1_rapid_scan_compat__dup2.md",
+      "duplicate": "PYTHON_MARKETPLACE_MASTER/.claude/worktrees/friendly-blackwell/02_AUTOMATION_BOTS/utility_scripts/README_phase1_rapid_scan_compat__dup2.md",
+      "wasted_bytes": 3320,
+      "action": "Delete duplicate, keep original in PYTHON_MARKETPLACE_MASTER"
+    },
+    {
+      "type": "DEDUPE",
+      "original": "PYTHON_MARKETPLACE_MASTER/.claude/worktrees/objective-williams/02_AUTOMATION_BOTS/utility_scripts/README_analyze-all-scripts__dup1.md",
+      "duplicate": "PYTHON_MARKETPLACE_MASTER/.claude/worktrees/friendly-blackwell/02_AUTOMATION_BOTS/utility_scripts/README_analyze-all-scripts__dup1.md",
+      "wasted_bytes": 3310,
+      "action": "Delete duplicate, keep original in PYTHON_MARKETPLACE_MASTER"
+    },
+    {
+      "type": "DEDUPE",
+      "original": "PYTHON_MARKETPLACE_MASTER/.claude/worktrees/objective-williams/02_AUTOMATION_BOTS/utility_scripts/README_autotag_main_compat__dup1.md",
+      "duplicate": "PYTHON_MARKETPLACE_MASTER/.claude/worktrees/friendly-blackwell/02_AUTOMATION_BOTS/utility_scripts/README_autotag_main_compat__dup1.md",
+      "wasted_bytes": 2980,
+      "action": "Delete duplicate, keep original in PYTHON_MARKETPLACE_MASTER"
+    },
+    {
+      "type": "DEDUPE",
+      "original": "PYTHON_MARKETPLACE_MASTER/.claude/worktrees/objective-williams/02_AUTOMATION_BOTS/utility_scripts/README_phase1_rapid_scan_compat__dup1.md",
+      "duplicate": "PYTHON_MARKETPLACE_MASTER/.claude/worktrees/friendly-blackwell/02_AUTOMATION_BOTS/utility_scripts/README_phase1_rapid_scan_compat__dup1.md",
+      "wasted_bytes": 3080,
+      "action": "Delete duplicate, keep original in PYTHON_MARKETPLACE_MASTER"
+    },
+    {
+      "type": "DEDUPE",
+      "original": "PYTHON_MARKETPLACE_MASTER/01_AI_LLM_TOOLS/multi_purpose_ai/analyze-all-scripts.py",
+      "duplicate": "PYTHON_MARKETPLACE_MASTER/.claude/worktrees/objective-williams/01_AI_LLM_TOOLS/multi_purpose_ai/analyze-all-scripts.py",
+      "wasted_bytes": 130950,
+      "action": "Delete duplicate, keep original in PYTHON_MARKETPLACE_MASTER"
+    },
+    {
+      "type": "DEDUPE",
+      "original": "PYTHON_MARKETPLACE_MASTER/.claude/worktrees/objective-williams/02_AUTOMATION_BOTS/utility_scripts/README_autotag_main_compat.md",
+      "duplicate": "PYTHON_MARKETPLACE_MASTER/.claude/worktrees/friendly-blackwell/02_AUTOMATION_BOTS/utility_scripts/README_autotag_main_compat.md",
+      "wasted_bytes": 2970,
+      "action": "Delete duplicate, keep original in PYTHON_MARKETPLACE_MASTER"
+    },
+    {
+      "type": "DEDUPE",
+      "original": "PYTHON_MARKETPLACE_MASTER/.claude/worktrees/objective-williams/02_AUTOMATION_BOTS/utility_scripts/README_phase1_rapid_scan_compat.md",
+      "duplicate": "PYTHON_MARKETPLACE_MASTER/.claude/worktrees/friendly-blackwell/02_AUTOMATION_BOTS/utility_scripts/README_phase1_rapid_scan_compat.md",
+      "wasted_bytes": 3070,
+      "action": "Delete duplicate, keep original in PYTHON_MARKETPLACE_MASTER"
+    },
+    {
+      "type": "DEDUPE",
+      "original": "PYTHON_MARKETPLACE_MASTER/.claude/worktrees/objective-williams/02_AUTOMATION_BOTS/utility_scripts/README_organize_qwen_history_json__dup1.md",
+      "duplicate": "PYTHON_MARKETPLACE_MASTER/.claude/worktrees/friendly-blackwell/02_AUTOMATION_BOTS/utility_scripts/README_organize_qwen_history_json__dup1.md",
+      "wasted_bytes": 3360,
+      "action": "Delete duplicate, keep original in PYTHON_MARKETPLACE_MASTER"
+    },
+    {
+      "type": "DEDUPE",
+      "original": "PYTHON_MARKETPLACE_MASTER/.claude/worktrees/objective-williams/02_AUTOMATION_BOTS/utility_scripts/iterm2_tree_summary_helper.py",
+      "duplicate": "PYTHON_MARKETPLACE_MASTER/.claude/worktrees/objective-williams/02_AUTOMATION_BOTS/utility_scripts/iterm2_tree_summary_helper__dup1.py",
+      "wasted_bytes": 17980,
+      "action": "Delete duplicate, keep original in PYTHON_MARKETPLACE_MASTER"
+    },
+    {
+      "type": "DEDUPE",
+      "original": "PYTHON_MARKETPLACE_MASTER/.claude/worktrees/objective-williams/02_AUTOMATION_BOTS/utility_scripts/README_phase2_intelligent_organization__dup2.md",
+      "duplicate": "PYTHON_MARKETPLACE_MASTER/.claude/worktrees/friendly-blackwell/02_AUTOMATION_BOTS/utility_scripts/README_phase2_intelligent_organization__dup2.md",
+      "wasted_bytes": 3460,
+      "action": "Delete duplicate, keep original in PYTHON_MARKETPLACE_MASTER"
+    },
+    {
+      "type": "DEDUPE",
+      "original": "PYTHON_MARKETPLACE_MASTER/.claude/worktrees/objective-williams/02_AUTOMATION_BOTS/utility_scripts/README_generate_openai_yaml.md",
+      "duplicate": "PYTHON_MARKETPLACE_MASTER/.claude/worktrees/friendly-blackwell/02_AUTOMATION_BOTS/utility_scripts/README_generate_openai_yaml.md",
+      "wasted_bytes": 3010,
+      "action": "Delete duplicate, keep original in PYTHON_MARKETPLACE_MASTER"
+    },
+    {
+      "type": "DEDUPE",
+      "original": "PYTHON_MARKETPLACE_MASTER/.claude/worktrees/objective-williams/02_AUTOMATION_BOTS/utility_scripts/README_autotag_main__dup1.md",
+      "duplicate": "PYTHON_MARKETPLACE_MASTER/.claude/worktrees/friendly-blackwell/02_AUTOMATION_BOTS/utility_scripts/README_autotag_main__dup1.md",
+      "wasted_bytes": 2840,
+      "action": "Delete duplicate, keep original in PYTHON_MARKETPLACE_MASTER"
+    },
+    {
+      "type": "DEDUPE",
+      "original": "PYTHON_MARKETPLACE_MASTER/.claude/worktrees/objective-williams/02_AUTOMATION_BOTS/utility_scripts/README_analyze-all-scripts.md",
+      "duplicate": "PYTHON_MARKETPLACE_MASTER/.claude/worktrees/friendly-blackwell/02_AUTOMATION_BOTS/utility_scripts/README_analyze-all-scripts.md",
+      "wasted_bytes": 3245,
+      "action": "Delete duplicate, keep original in PYTHON_MARKETPLACE_MASTER"
+    },
+    {
+      "type": "DEDUPE",
+      "original": "PYTHON_MARKETPLACE_MASTER/.claude/worktrees/objective-williams/02_AUTOMATION_BOTS/utility_scripts/README_demo_autotag_search__dup1.md",
+      "duplicate": "PYTHON_MARKETPLACE_MASTER/.claude/worktrees/friendly-blackwell/02_AUTOMATION_BOTS/utility_scripts/README_demo_autotag_search__dup1.md",
+      "wasted_bytes": 3220,
+      "action": "Delete duplicate, keep original in PYTHON_MARKETPLACE_MASTER"
+    },
+    {
+      "type": "DEDUPE",
+      "original": "PYTHON_MARKETPLACE_MASTER/.claude/worktrees/objective-williams/02_AUTOMATION_BOTS/utility_scripts/README_generate_advanced_meta_csv__dup1.md",
+      "duplicate": "PYTHON_MARKETPLACE_MASTER/.claude/worktrees/friendly-blackwell/02_AUTOMATION_BOTS/utility_scripts/README_generate_advanced_meta_csv__dup1.md",
+      "wasted_bytes": 3365,
+      "action": "Delete duplicate, keep original in PYTHON_MARKETPLACE_MASTER"
+    },
+    {
+      "type": "DEDUPE",
+      "original": "PYTHON_MARKETPLACE_MASTER/.claude/worktrees/objective-williams/02_AUTOMATION_BOTS/utility_scripts/README_phase1_rapid_scan__dup2.md",
+      "duplicate": "PYTHON_MARKETPLACE_MASTER/.claude/worktrees/friendly-blackwell/02_AUTOMATION_BOTS/utility_scripts/README_phase1_rapid_scan__dup2.md",
+      "wasted_bytes": 3180,
+      "action": "Delete duplicate, keep original in PYTHON_MARKETPLACE_MASTER"
+    },
+    {
+      "type": "DEDUPE",
+      "original": "PYTHON_MARKETPLACE_MASTER/.claude/worktrees/objective-williams/02_AUTOMATION_BOTS/utility_scripts/inventory.py",
+      "duplicate": "PYTHON_MARKETPLACE_MASTER/.claude/worktrees/friendly-blackwell/02_AUTOMATION_BOTS/utility_scripts/inventory.py",
+      "wasted_bytes": 21980,
+      "action": "Delete duplicate, keep original in PYTHON_MARKETPLACE_MASTER"
+    },
+    {
+      "type": "DEDUPE",
+      "original": "PYTHON_MARKETPLACE_MASTER/.claude/worktrees/objective-williams/02_AUTOMATION_BOTS/youtube_automation/YouTubeBot 3_2.py",
+      "duplicate": "PYTHON_MARKETPLACE_MASTER/.claude/worktrees/objective-williams/02_AUTOMATION_BOTS/youtube_automation/YouTubeBot 3.py",
+      "wasted_bytes": 156975,
+      "action": "Delete duplicate, keep original in PYTHON_MARKETPLACE_MASTER"
+    },
+    {
+      "type": "DEDUPE",
+      "original": "PYTHON_MARKETPLACE_MASTER/.claude/worktrees/objective-williams/02_AUTOMATION_BOTS/youtube_automation/scrape-youtube-channel-videos-url_1.py",
+      "duplicate": "PYTHON_MARKETPLACE_MASTER/.claude/worktrees/objective-williams/02_AUTOMATION_BOTS/youtube_automation/scrape-youtube-channel-videos-url.py",
+      "wasted_bytes": 87360,
+      "action": "Delete duplicate, keep original in PYTHON_MARKETPLACE_MASTER"
+    },
+    {
+      "type": "DEDUPE",
+      "original": "PYTHON_MARKETPLACE_MASTER/.claude/worktrees/objective-williams/02_AUTOMATION_BOTS/youtube_automation/youtube-scrape-youtube-channel_1.py",
+      "duplicate": "PYTHON_MARKETPLACE_MASTER/.claude/worktrees/objective-williams/02_AUTOMATION_BOTS/youtube_automation/youtube-scrape-youtube-channel_1_1.py",
+      "wasted_bytes": 14990,
+      "action": "Delete duplicate, keep original in PYTHON_MARKETPLACE_MASTER"
+    }
+  ]
+}
