@@ -1,0 +1,19 @@
+.gitignore
+  s_78acf97a8d0d1a::t_7cd50c6ec2f426 28-40
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.4.4",
+  "base_commit_sha": "e34a949a156a539696b77738561a797913495b39",
+  "prompts": {},
+  "sessions": {
+    "s_78acf97a8d0d1a": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "019e0ed5-c63c-7f22-9359-0457d9c899c5",
+        "model": "gpt-5.4"
+      },
+      "human_author": "AvaTar-ArTs <me@avatararts.org>"
+    }
+  }
+}
