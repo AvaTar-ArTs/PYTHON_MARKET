@@ -1,0 +1,12 @@
+{
+  "experimental": {
+    "contextManagement": true,
+    "autoMemory": true,
+    "directWebFetch": true,
+    "modelSteering": true
+  },
+  "security": {
+    "enableConseca": true,
+    "enablePermanentToolApproval": true
+  }
+}

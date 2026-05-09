@@ -82,27 +82,31 @@ def main():
         if k not in TOP_ORDER:
             analysis_lines.append(f"| `{k}` | yes |")
 
-    analysis_lines.extend([
-        "",
-        "## Request",
-        "",
-        f"- **model:** `{req.get('model', '')}`",
-        f"- **messages:** {len(messages)} items",
-        "",
-        "### Message roles (in order, nothing removed)",
-        "",
-        "| Role | Count |",
-        "|------|-------|",
-    ])
+    analysis_lines.extend(
+        [
+            "",
+            "## Request",
+            "",
+            f"- **model:** `{req.get('model', '')}`",
+            f"- **messages:** {len(messages)} items",
+            "",
+            "### Message roles (in order, nothing removed)",
+            "",
+            "| Role | Count |",
+            "|------|-------|",
+        ]
+    )
     for r, c in sorted(role_counts.items()):
         analysis_lines.append(f"| `{r}` | {c} |")
-    analysis_lines.extend([
-        "",
-        "## Note",
-        "",
-        "Full content is in the JSON; this file is analysis only. Organized JSON has all keys sorted and pretty-printed.",
-        "",
-    ])
+    analysis_lines.extend(
+        [
+            "",
+            "## Note",
+            "",
+            "Full content is in the JSON; this file is analysis only. Organized JSON has all keys sorted and pretty-printed.",
+            "",
+        ]
+    )
 
     analysis_path = src.parent / (src.stem + "-organized-ANALYSIS.md")
     with open(analysis_path, "w", encoding="utf-8") as f:

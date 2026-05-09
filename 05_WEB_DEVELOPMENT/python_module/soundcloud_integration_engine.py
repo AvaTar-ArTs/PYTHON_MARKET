@@ -84,13 +84,18 @@ class SoundCloudUser:
 class SoundCloudAPI:
     """SoundCloud API integration for AvatarArts"""
 
-    def __init__(self, client_id: str, client_secret: str, access_token: Optional[str] = None):
+    def __init__(
+        self, client_id: str, client_secret: str, access_token: Optional[str] = None
+    ):
         self.client_id = client_id
         self.client_secret = client_secret
         self.access_token = access_token
         self.base_url = "https://api.soundcloud.com"
         self.session = None
-        self.headers = {"User-Agent": "AvatarArts-SoundCloud-Integration/4.0", "Accept": "application/json"}
+        self.headers = {
+            "User-Agent": "AvatarArts-SoundCloud-Integration/4.0",
+            "Accept": "application/json",
+        }
 
         if access_token:
             self.headers["Authorization"] = f"OAuth {access_token}"
@@ -131,12 +136,16 @@ class SoundCloudAPI:
             logger.error(f"Error authenticating with SoundCloud: {str(e)}")
             return None
 
-    async def get_user_profile(self, username: str = "avatararts") -> Optional[SoundCloudUser]:
+    async def get_user_profile(
+        self, username: str = "avatararts"
+    ) -> Optional[SoundCloudUser]:
         """Get user profile information from SoundCloud"""
         try:
             params = {"client_id": self.client_id}
 
-            async with self.session.get(f"{self.base_url}/users/{username}", params=params) as response:
+            async with self.session.get(
+                f"{self.base_url}/users/{username}", params=params
+            ) as response:
                 if response.status == 200:
                     data = await response.json()
 
@@ -167,12 +176,16 @@ class SoundCloudAPI:
             logger.error(f"Error fetching SoundCloud profile: {str(e)}")
             return None
 
-    async def get_user_tracks(self, username: str = "avatararts", limit: int = 50) -> List[SoundCloudTrack]:
+    async def get_user_tracks(
+        self, username: str = "avatararts", limit: int = 50
+    ) -> List[SoundCloudTrack]:
         """Get user tracks from SoundCloud"""
         try:
             params = {"client_id": self.client_id, "limit": limit}
 
-            async with self.session.get(f"{self.base_url}/users/{username}/tracks", params=params) as response:
+            async with self.session.get(
+                f"{self.base_url}/users/{username}/tracks", params=params
+            ) as response:
                 if response.status == 200:
                     tracks_data = await response.json()
 
@@ -214,7 +227,9 @@ class SoundCloudAPI:
             logger.error(f"Error fetching SoundCloud tracks: {str(e)}")
             return []
 
-    async def _analyze_track_content(self, track_data: Dict[str, Any]) -> Dict[str, Any]:
+    async def _analyze_track_content(
+        self, track_data: Dict[str, Any]
+    ) -> Dict[str, Any]:
         """Analyze track content using AvatarArts thematic principles"""
         title = track_data.get("title", "").lower()
         description = track_data.get("description", "").lower()
@@ -226,35 +241,83 @@ class SoundCloudAPI:
         # Urban Mythology
         if any(
             word in title + description + tags
-            for word in ["alley", "street", "urban", "city", "hide", "alleyway", "trashcat", "raccoon", "junkyard"]
+            for word in [
+                "alley",
+                "street",
+                "urban",
+                "city",
+                "hide",
+                "alleyway",
+                "trashcat",
+                "raccoon",
+                "junkyard",
+            ]
         ):
             thematic_elements.append("urban_mythology")
 
         # Nature Mythology
         if any(
             word in title + description + tags
-            for word in ["willow", "nature", "forest", "whispers", "echo", "moon", "moonlight", "tree", "breeze"]
+            for word in [
+                "willow",
+                "nature",
+                "forest",
+                "whispers",
+                "echo",
+                "moon",
+                "moonlight",
+                "tree",
+                "breeze",
+            ]
         ):
             thematic_elements.append("nature_mythology")
 
         # Emotional Journey
         if any(
             word in title + description + tags
-            for word in ["summer", "love", "heart", "emotion", "beautiful", "mess", "emotional", "feel", "journey"]
+            for word in [
+                "summer",
+                "love",
+                "heart",
+                "emotion",
+                "beautiful",
+                "mess",
+                "emotional",
+                "feel",
+                "journey",
+            ]
         ):
             thematic_elements.append("emotional_journey")
 
         # Hero Mythology
         if any(
             word in title + description + tags
-            for word in ["hero", "villain", "rise", "overthrow", "battle", "epic", "champion", "warrior"]
+            for word in [
+                "hero",
+                "villain",
+                "rise",
+                "overthrow",
+                "battle",
+                "epic",
+                "champion",
+                "warrior",
+            ]
         ):
             thematic_elements.append("hero_mythology")
 
         # Classical Mythology
         if any(
             word in title + description + tags
-            for word in ["orpheus", "eurydice", "hecate", "greek", "mythology", "legend", "ancient", "classical"]
+            for word in [
+                "orpheus",
+                "eurydice",
+                "hecate",
+                "greek",
+                "mythology",
+                "legend",
+                "ancient",
+                "classical",
+            ]
         ):
             thematic_elements.append("classical_mythology")
 
@@ -262,8 +325,25 @@ class SoundCloudAPI:
         mood_indicators = {
             "energetic": ["summer", "vibes", "energetic", "upbeat", "dance", "party"],
             "calm": ["willow", "whispers", "calm", "peaceful", "ambient", "ethereal"],
-            "melancholic": ["alley", "hide", "dark", "moon", "echo", "lonely", "sad", "melancholy"],
-            "epic": ["hero", "rise", "overthrow", "epic", "battle", "symphony", "orchestra"],
+            "melancholic": [
+                "alley",
+                "hide",
+                "dark",
+                "moon",
+                "echo",
+                "lonely",
+                "sad",
+                "melancholy",
+            ],
+            "epic": [
+                "hero",
+                "rise",
+                "overthrow",
+                "epic",
+                "battle",
+                "symphony",
+                "orchestra",
+            ],
             "joyful": ["love", "summer", "beautiful", "joy", "happy", "celebrate"],
         }
 
@@ -274,7 +354,9 @@ class SoundCloudAPI:
             score = sum(1 for indicator in indicators if indicator in content_text)
             mood_scores[mood] = score / len(indicators) if indicators else 0
 
-        dominant_mood = max(mood_scores, key=mood_scores.get) if mood_scores else "neutral"
+        dominant_mood = (
+            max(mood_scores, key=mood_scores.get) if mood_scores else "neutral"
+        )
 
         return {
             "thematic_elements": thematic_elements,
@@ -288,7 +370,9 @@ class SoundCloudAPI:
             },
         }
 
-    async def upload_track(self, file_path: str, metadata: Dict[str, Any]) -> Optional[SoundCloudTrack]:
+    async def upload_track(
+        self, file_path: str, metadata: Dict[str, Any]
+    ) -> Optional[SoundCloudTrack]:
         """Upload a track to SoundCloud"""
         try:
             # Prepare upload data
@@ -309,7 +393,9 @@ class SoundCloudAPI:
 
             # In a real implementation, this would upload to SoundCloud
             # For now, we'll return mock data based on the file
-            track_id = hashlib.md5((file_path + datetime.now().isoformat()).encode()).hexdigest()[:8]
+            track_id = hashlib.md5(
+                (file_path + datetime.now().isoformat()).encode()
+            ).hexdigest()[:8]
 
             track = SoundCloudTrack(
                 track_id=track_id,
@@ -341,12 +427,16 @@ class SoundCloudAPI:
             logger.error(f"Error uploading track to SoundCloud: {str(e)}")
             return None
 
-    async def get_user_playlists(self, username: str = "avatararts") -> List[SoundCloudPlaylist]:
+    async def get_user_playlists(
+        self, username: str = "avatararts"
+    ) -> List[SoundCloudPlaylist]:
         """Get user playlists from SoundCloud"""
         try:
             params = {"client_id": self.client_id}
 
-            async with self.session.get(f"{self.base_url}/users/{username}/playlists", params=params) as response:
+            async with self.session.get(
+                f"{self.base_url}/users/{username}/playlists", params=params
+            ) as response:
                 if response.status == 200:
                     playlists_data = await response.json()
 
@@ -360,11 +450,16 @@ class SoundCloudAPI:
                             created_at=playlist_data.get("created_at"),
                             updated_at=playlist_data.get("last_modified"),
                             url=playlist_data.get("permalink"),
-                            tracks=[str(track["id"]) for track in playlist_data.get("tracks", [])],
+                            tracks=[
+                                str(track["id"])
+                                for track in playlist_data.get("tracks", [])
+                            ],
                         )
                         playlists.append(playlist)
 
-                    logger.info(f"Retrieved {len(playlists)} playlists for user {username}")
+                    logger.info(
+                        f"Retrieved {len(playlists)} playlists for user {username}"
+                    )
                     return playlists
                 else:
                     logger.error(f"SoundCloud playlists error: {response.status}")
@@ -389,12 +484,15 @@ class SoundCloudAPI:
 
             # In a real implementation, this would create a playlist on SoundCloud
             # For now, we'll return mock data
-            playlist_id = hashlib.md5((theme + datetime.now().isoformat()).encode()).hexdigest()[:10]
+            playlist_id = hashlib.md5(
+                (theme + datetime.now().isoformat()).encode()
+            ).hexdigest()[:10]
 
             playlist = SoundCloudPlaylist(
                 playlist_id=playlist_id,
                 title=f"AvatarArts - {theme.replace('_', ' ').title()}",
-                description=description or f"Thematic collection of {theme.replace('_', ' ')} content from AvatarArts",
+                description=description
+                or f"Thematic collection of {theme.replace('_', ' ')} content from AvatarArts",
                 track_count=len(track_ids),
                 created_at=datetime.now().isoformat(),
                 updated_at=datetime.now().isoformat(),
@@ -413,7 +511,9 @@ class SoundCloudAPI:
 class AvatarArtsSoundCloudManager:
     """Main manager for AvatarArts SoundCloud integration"""
 
-    def __init__(self, client_id: str, client_secret: str, access_token: Optional[str] = None):
+    def __init__(
+        self, client_id: str, client_secret: str, access_token: Optional[str] = None
+    ):
         self.soundcloud_api = SoundCloudAPI(client_id, client_secret, access_token)
         self.avatararts_themes = [
             "urban_mythology",
@@ -456,14 +556,31 @@ class AvatarArtsSoundCloudManager:
                     "content_analysis": {
                         "total_tracks": len(tracks),
                         "thematic_distribution": theme_distribution,
-                        "top_themes": sorted(theme_distribution.items(), key=lambda x: x[1], reverse=True)[:5],
-                        "avg_plays_per_track": sum(t.playback_count for t in tracks) / len(tracks) if tracks else 0,
-                        "avg_likes_per_track": sum(t.likes_count for t in tracks) / len(tracks) if tracks else 0,
+                        "top_themes": sorted(
+                            theme_distribution.items(), key=lambda x: x[1], reverse=True
+                        )[:5],
+                        "avg_plays_per_track": (
+                            sum(t.playback_count for t in tracks) / len(tracks)
+                            if tracks
+                            else 0
+                        ),
+                        "avg_likes_per_track": (
+                            sum(t.likes_count for t in tracks) / len(tracks)
+                            if tracks
+                            else 0
+                        ),
                     },
                     "playlists_info": {
                         "total_playlists": len(playlists),
                         "thematic_playlists": len(
-                            [p for p in playlists if any(theme in p.title.lower() for theme in self.avatararts_themes)]
+                            [
+                                p
+                                for p in playlists
+                                if any(
+                                    theme in p.title.lower()
+                                    for theme in self.avatararts_themes
+                                )
+                            ]
                         ),
                     },
                     "last_updated": datetime.now().isoformat(),
@@ -490,7 +607,9 @@ class AvatarArtsSoundCloudManager:
                     upload_marker = audio_file.with_suffix(".uploaded")
                     if not upload_marker.exists():
                         # Prepare metadata for upload
-                        metadata = await self._prepare_upload_metadata(audio_file, album_dir.name)
+                        metadata = await self._prepare_upload_metadata(
+                            audio_file, album_dir.name
+                        )
 
                         # Upload to SoundCloud
                         async with self.soundcloud_api as api:
@@ -512,7 +631,9 @@ class AvatarArtsSoundCloudManager:
         logger.info(f"Uploaded {len(uploaded_tracks)} new tracks to SoundCloud")
         return uploaded_tracks
 
-    async def _prepare_upload_metadata(self, file_path: str, album_name: str) -> Dict[str, Any]:
+    async def _prepare_upload_metadata(
+        self, file_path: str, album_name: str
+    ) -> Dict[str, Any]:
         """Prepare metadata for SoundCloud upload based on AvatarArts analysis"""
         # This would normally connect to the AvatarArts AI analysis system
         # For now, we'll analyze based on file and directory names
@@ -525,39 +646,72 @@ class AvatarArtsSoundCloudManager:
 
         # Check for AvatarArts themes in file/directory names
         if any(
-            word in file_name + album_name_lower for word in ["alley", "street", "urban", "city", "hide", "alleyway"]
+            word in file_name + album_name_lower
+            for word in ["alley", "street", "urban", "city", "hide", "alleyway"]
         ):
             thematic_elements.extend(["urban_mythology", "alley_chronicles"])
         if any(
             word in file_name + album_name_lower
-            for word in ["willow", "nature", "forest", "whispers", "echo", "moon", "moonlight"]
+            for word in [
+                "willow",
+                "nature",
+                "forest",
+                "whispers",
+                "echo",
+                "moon",
+                "moonlight",
+            ]
         ):
             thematic_elements.extend(["nature_mythology", "willow_variations"])
-        if any(word in file_name + album_name_lower for word in ["summer", "love", "heart", "beautiful", "mess"]):
+        if any(
+            word in file_name + album_name_lower
+            for word in ["summer", "love", "heart", "beautiful", "mess"]
+        ):
             thematic_elements.extend(["emotional_journey", "summer_remixes"])
         if any(
-            word in file_name + album_name_lower for word in ["hero", "villain", "rise", "overthrow", "battle", "epic"]
+            word in file_name + album_name_lower
+            for word in ["hero", "villain", "rise", "overthrow", "battle", "epic"]
         ):
             thematic_elements.extend(["hero_mythology", "hero_collections"])
         if any(
             word in file_name + album_name_lower
-            for word in ["orpheus", "eurydice", "hecate", "greek", "mythology", "legend"]
+            for word in [
+                "orpheus",
+                "eurydice",
+                "hecate",
+                "greek",
+                "mythology",
+                "legend",
+            ]
         ):
             thematic_elements.extend(["classical_mythology", "classical_collections"])
 
         # Determine mood
         mood = "neutral"
-        if any(word in file_name + album_name_lower for word in ["summer", "vibes", "energetic", "upbeat", "dance"]):
+        if any(
+            word in file_name + album_name_lower
+            for word in ["summer", "vibes", "energetic", "upbeat", "dance"]
+        ):
             mood = "energetic"
         elif any(
-            word in file_name + album_name_lower for word in ["willow", "whispers", "calm", "peaceful", "ambient"]
+            word in file_name + album_name_lower
+            for word in ["willow", "whispers", "calm", "peaceful", "ambient"]
         ):
             mood = "calm"
-        elif any(word in file_name + album_name_lower for word in ["alley", "hide", "dark", "sad", "melancholy"]):
+        elif any(
+            word in file_name + album_name_lower
+            for word in ["alley", "hide", "dark", "sad", "melancholy"]
+        ):
             mood = "melancholic"
-        elif any(word in file_name + album_name_lower for word in ["hero", "rise", "epic", "battle"]):
+        elif any(
+            word in file_name + album_name_lower
+            for word in ["hero", "rise", "epic", "battle"]
+        ):
             mood = "epic"
-        elif any(word in file_name + album_name_lower for word in ["love", "summer", "beautiful", "joy"]):
+        elif any(
+            word in file_name + album_name_lower
+            for word in ["love", "summer", "beautiful", "joy"]
+        ):
             mood = "joyful"
 
         # Create tags based on themes
@@ -618,12 +772,16 @@ class AvatarArtsSoundCloudManager:
                         f"nocTurneMeLoDieS V4 - Creative Automation for Artists & Musicians"
                     )
 
-                    playlist = await api.create_thematic_playlist(theme, track_ids, description)
+                    playlist = await api.create_thematic_playlist(
+                        theme, track_ids, description
+                    )
                     if playlist:
                         created_playlists.append(playlist)
                         logger.info(f"Created thematic playlist: {playlist.title}")
 
-            logger.info(f"Created {len(created_playlists)} thematic playlists on SoundCloud")
+            logger.info(
+                f"Created {len(created_playlists)} thematic playlists on SoundCloud"
+            )
             return created_playlists
 
     async def engage_community(self) -> Dict[str, Any]:
@@ -646,17 +804,27 @@ class AvatarArtsSoundCloudManager:
             for track in tracks:
                 if track.thematic_elements:
                     # Find similar content based on themes
-                    similar_artists = await self._find_similar_artists(track.thematic_elements)
+                    similar_artists = await self._find_similar_artists(
+                        track.thematic_elements
+                    )
 
                     # Engage with their content (in a real implementation)
                     # This would involve commenting, liking, and reposting
-                    engagement_results["likes_given"] += len(similar_artists[:5])  # Mock engagement
-                    engagement_results["comments_posted"] += len(similar_artists[:3])  # Mock engagement
+                    engagement_results["likes_given"] += len(
+                        similar_artists[:5]
+                    )  # Mock engagement
+                    engagement_results["comments_posted"] += len(
+                        similar_artists[:3]
+                    )  # Mock engagement
 
             engagement_results["end_time"] = datetime.now().isoformat()
-            engagement_results["engagement_rate"] = engagement_results["likes_given"] / len(tracks) if tracks else 0
+            engagement_results["engagement_rate"] = (
+                engagement_results["likes_given"] / len(tracks) if tracks else 0
+            )
 
-            logger.info(f"Community engagement completed: {engagement_results['likes_given']} likes given")
+            logger.info(
+                f"Community engagement completed: {engagement_results['likes_given']} likes given"
+            )
             return engagement_results
 
     async def _find_similar_artists(self, thematic_elements: List[str]) -> List[str]:
@@ -667,15 +835,25 @@ class AvatarArtsSoundCloudManager:
 
         for theme in thematic_elements:
             if theme == "urban_mythology":
-                similar_artists.extend(["street_mythology_artist", "urban_sound_creator", "alley_musician"])
+                similar_artists.extend(
+                    ["street_mythology_artist", "urban_sound_creator", "alley_musician"]
+                )
             elif theme == "nature_mythology":
-                similar_artists.extend(["nature_soundscapes", "forest_music", "ethereal_artist"])
+                similar_artists.extend(
+                    ["nature_soundscapes", "forest_music", "ethereal_artist"]
+                )
             elif theme == "emotional_journey":
-                similar_artists.extend(["emotional_composer", "journey_music", "heartfelt_artist"])
+                similar_artists.extend(
+                    ["emotional_composer", "journey_music", "heartfelt_artist"]
+                )
             elif theme == "hero_mythology":
-                similar_artists.extend(["epic_composer", "heroic_music", "battle_sound_artist"])
+                similar_artists.extend(
+                    ["epic_composer", "heroic_music", "battle_sound_artist"]
+                )
             elif theme == "classical_mythology":
-                similar_artists.extend(["classical_mythologist", "ancient_sounds", "legendary_composer"])
+                similar_artists.extend(
+                    ["classical_mythologist", "ancient_sounds", "legendary_composer"]
+                )
 
         return list(set(similar_artists))  # Remove duplicates
 
@@ -712,10 +890,14 @@ class AvatarArtsSoundCloudManager:
             # Calculate averages
             for theme, data in theme_performance.items():
                 data["avg_plays_per_track"] = (
-                    data["total_plays"] / data["track_count"] if data["track_count"] > 0 else 0
+                    data["total_plays"] / data["track_count"]
+                    if data["track_count"] > 0
+                    else 0
                 )
                 data["avg_likes_per_track"] = (
-                    data["total_likes"] / data["track_count"] if data["track_count"] > 0 else 0
+                    data["total_likes"] / data["track_count"]
+                    if data["track_count"] > 0
+                    else 0
                 )
 
             analytics = {
@@ -734,11 +916,19 @@ class AvatarArtsSoundCloudManager:
                     "avg_likes_per_track": total_likes / len(tracks) if tracks else 0,
                 },
                 "thematic_performance": theme_performance,
-                "top_tracks": sorted(tracks, key=lambda x: x.playback_count, reverse=True)[:10],
+                "top_tracks": sorted(
+                    tracks, key=lambda x: x.playback_count, reverse=True
+                )[:10],
                 "engagement_metrics": {
-                    "likes_per_play": total_likes / total_plays if total_plays > 0 else 0,
-                    "comments_per_play": total_comments / total_plays if total_plays > 0 else 0,
-                    "reposts_per_play": total_reposts / total_plays if total_plays > 0 else 0,
+                    "likes_per_play": (
+                        total_likes / total_plays if total_plays > 0 else 0
+                    ),
+                    "comments_per_play": (
+                        total_comments / total_plays if total_plays > 0 else 0
+                    ),
+                    "reposts_per_play": (
+                        total_reposts / total_plays if total_plays > 0 else 0
+                    ),
                 },
                 "last_updated": datetime.now().isoformat(),
             }
@@ -750,11 +940,15 @@ class AvatarArtsSoundCloudManager:
 async def main():
     # Initialize the SoundCloud manager
     client_id = os.getenv("SOUNDCLOUD_CLIENT_ID")  # Should be set in environment
-    client_secret = os.getenv("SOUNDCLOUD_CLIENT_SECRET")  # Should be set in environment
+    client_secret = os.getenv(
+        "SOUNDCLOUD_CLIENT_SECRET"
+    )  # Should be set in environment
     access_token = os.getenv("SOUNDCLOUD_ACCESS_TOKEN")  # Should be set in environment
 
     if not client_id or not client_secret:
-        logger.error("SOUNDCLOUD_CLIENT_ID and SOUNDCLOUD_CLIENT_SECRET environment variables not set")
+        logger.error(
+            "SOUNDCLOUD_CLIENT_ID and SOUNDCLOUD_CLIENT_SECRET environment variables not set"
+        )
         return
 
     manager = AvatarArtsSoundCloudManager(client_id, client_secret, access_token)

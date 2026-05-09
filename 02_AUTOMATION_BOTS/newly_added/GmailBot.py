@@ -1,7 +1,6 @@
 import json
 import logging
 import os
-import platform
 import random
 import re
 import sqlite3
@@ -11,21 +10,16 @@ import time
 import zipfile
 from contextlib import closing
 from datetime import datetime
-from random import choice, choices, randint, uniform
+from random import choice
 
 import names
-import pandas as pd
 import requests
-import xlrd
-from fake_headers import Headers, browsers
+from fake_headers import Headers
 from selenium import webdriver
 from selenium.common.exceptions import NoSuchElementException
-from selenium.webdriver.chrome.options import Options
-from selenium.webdriver.common.by import By
 from selenium.webdriver.common.desired_capabilities import DesiredCapabilities
 from selenium.webdriver.common.keys import Keys
-from selenium.webdriver.support import expected_conditions as EC
-from selenium.webdriver.support.ui import Select, WebDriverWait
+from selenium.webdriver.support.ui import Select
 
 os.system("color")
 WEBRTC = os.path.join("extension", "webrtc_control.zip")
@@ -174,7 +168,7 @@ def check_proxy(agent, proxy, proxy_type):
         else:
             status = 200
     except:
-        print(bcolors.FAIL + f"Error while checking proxy" + bcolors.ENDC)
+        print(bcolors.FAIL + "Error while checking proxy" + bcolors.ENDC)
         status = "error"
 
     return status
@@ -349,13 +343,13 @@ def click_whatever(driver):
 ################################## Check if username is already taken #########################
 def check_username_taken(driver, uName, rand_name):
     fName, lName = rand_name.split(" ")
-    print(bcolors.OKCYAN + f"Check if username is available!!" + bcolors.ENDC)
+    print(bcolors.OKCYAN + "Check if username is available!!" + bcolors.ENDC)
     try:
         time.sleep(1)
         driver.find_element_by_xpath(
             "//div[contains(text(), 'That username is taken')]"
         ).click()
-        print(bcolors.FAIL + f"That username is taken. Try another!" + bcolors.ENDC)
+        print(bcolors.FAIL + "That username is taken. Try another!" + bcolors.ENDC)
         time.sleep(1)
         username = driver.find_element_by_id("username")
         time.sleep(1)
@@ -377,7 +371,7 @@ def check_username_taken(driver, uName, rand_name):
         ).click()
         print(
             bcolors.FAIL
-            + f"Sorry, your username must be between 6 and 30 characters long."
+            + "Sorry, your username must be between 6 and 30 characters long."
             + bcolors.ENDC
         )
         time.sleep(1)
@@ -425,7 +419,7 @@ def update_database(username, password, phone, status):
                         (username, password, phone, status, today),
                     )
                 except:
-                    print(bcolors.FAIL + f"DB ERROR...insert won't work" + bcolors.ENDC)
+                    print(bcolors.FAIL + "DB ERROR...insert won't work" + bcolors.ENDC)
 
                 connection.commit()
 
@@ -505,10 +499,10 @@ def start(proxy):
             ############################# Check if webiste is loaded #########################
             current_Url = driver.current_url
             du_Url = "https://accounts.google.com/signup"
-            if not du_Url in current_Url:
+            if du_Url not in current_Url:
                 print(
                     bcolors.FAIL
-                    + f"Restarting...redirected to wrong site"
+                    + "Restarting...redirected to wrong site"
                     + bcolors.ENDC
                 )
                 driver.quit()
@@ -521,7 +515,7 @@ def start(proxy):
             current_Url = driver.current_url
             du_Url = "https://www.google.com/sorry/index"
             if du_Url in current_Url:
-                print(bcolors.FAIL + f"Restarting...robot check active" + bcolors.ENDC)
+                print(bcolors.FAIL + "Restarting...robot check active" + bcolors.ENDC)
                 driver.quit()
                 start(proxy_list[num])
             ##################################################################################
@@ -560,19 +554,19 @@ def start(proxy):
             time.sleep(5)
             current_Url = driver.current_url
             du_Url = "https://accounts.google.com/signup/v2/webgradsidvphone"
-            if not du_Url in current_Url:
+            if du_Url not in current_Url:
                 uName = check_username_taken(driver, uName, rand_name)
                 print("New Username: ", uName)
 
             try:
                 driver.find_element_by_id("phoneNumberId")
             except NoSuchElementException:
-                print(bcolors.FAIL + f"Site not correct loaded..." + bcolors.ENDC)
+                print(bcolors.FAIL + "Site not correct loaded..." + bcolors.ENDC)
                 print("\n")
                 driver.quit()
                 start(proxy_list[num])
 
-            print(bcolors.OKGREEN + f"Verify Your Phone number!!" + bcolors.ENDC)
+            print(bcolors.OKGREEN + "Verify Your Phone number!!" + bcolors.ENDC)
             time.sleep(1)
 
             country = str(country)
@@ -629,7 +623,7 @@ def start(proxy):
 
             a = num_numbers["go_0"]
             if a == "0":
-                print(bcolors.FAIL + f"No Numbers available" + bcolors.ENDC)
+                print(bcolors.FAIL + "No Numbers available" + bcolors.ENDC)
                 driver.quit()
                 start(proxy_list[num])
             else:
@@ -653,11 +647,11 @@ def start(proxy):
                 print("buy TEXT: ", order_number.text)
 
                 if order_number.text == "NO_NUMBERS":
-                    print(bcolors.FAIL + f"No Numbers available" + bcolors.ENDC)
+                    print(bcolors.FAIL + "No Numbers available" + bcolors.ENDC)
                     driver.quit()
                     start(proxy_list[num])
                 elif order_number.text == "NO_BALANCE":
-                    print(bcolors.FAIL + f"No Balance...Please TopUp" + bcolors.ENDC)
+                    print(bcolors.FAIL + "No Balance...Please TopUp" + bcolors.ENDC)
                     driver.quit()
                     sys.exit()
 
@@ -687,7 +681,7 @@ def start(proxy):
                     )
                     print(
                         bcolors.FAIL
-                        + f"sorry this number has some issues"
+                        + "sorry this number has some issues"
                         + bcolors.ENDC
                     )
                     driver.quit()
@@ -740,7 +734,7 @@ def start(proxy):
                             print("Cancel the activation")
                             print(
                                 bcolors.FAIL
-                                + f"sorry this number has some issues"
+                                + "sorry this number has some issues"
                                 + bcolors.ENDC
                             )
                             driver.quit()
@@ -782,7 +776,7 @@ def start(proxy):
                             print("Cancel the activation")
                             print(
                                 bcolors.FAIL
-                                + f"sorry this number has some issues"
+                                + "sorry this number has some issues"
                                 + bcolors.ENDC
                             )
                             driver.quit()
@@ -802,7 +796,7 @@ def start(proxy):
                     print("Cancel the activation")
                     print(
                         bcolors.FAIL
-                        + f"sorry this number has some issues"
+                        + "sorry this number has some issues"
                         + bcolors.ENDC
                     )
                     driver.quit()
@@ -990,15 +984,15 @@ def start(proxy):
                 + "&forward="
                 + forward
             )
-            print(bcolors.OKGREEN + f"Now, this account is completed.\n" + bcolors.ENDC)
+            print(bcolors.OKGREEN + "Now, this account is completed.\n" + bcolors.ENDC)
             driver.quit()
         except:
             driver.quit()
-            print(bcolors.FAIL + f"Proxie not working ID:" + str(oldnum) + bcolors.ENDC)
+            print(bcolors.FAIL + "Proxie not working ID:" + str(oldnum) + bcolors.ENDC)
             print("\n")
             start(proxy_list[num])
     else:
-        print(bcolors.FAIL + f"Proxie not working ID:" + str(oldnum) + bcolors.ENDC)
+        print(bcolors.FAIL + "Proxie not working ID:" + str(oldnum) + bcolors.ENDC)
         print("\n")
 
     print("\n")

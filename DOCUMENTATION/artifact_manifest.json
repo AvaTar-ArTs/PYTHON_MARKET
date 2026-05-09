@@ -1,0 +1,54 @@
+{
+  "version": "1.0.0",
+  "artifacts": [
+    {
+      "artifact_id": "COMPREHENSIVE_CONTENT_SCAN.csv",
+      "path": "COMPREHENSIVE_CONTENT_SCAN.csv",
+      "tier": "tier1",
+      "owner": "comprehensive_content_scan.py",
+      "consumers": [
+        "run_all_marketplaces.py",
+        "create_comprehensive_package.py"
+      ]
+    },
+    {
+      "artifact_id": "COMPREHENSIVE_SCAN_RESULTS.csv",
+      "path": "COMPREHENSIVE_SCAN_RESULTS.csv",
+      "tier": "tier1",
+      "owner": "comprehensive_scan.py",
+      "consumers": [
+        "run_all_marketplaces.py",
+        "create_comprehensive_package.py"
+      ]
+    },
+    {
+      "artifact_id": "DISCOVERED_CONTENT.csv",
+      "path": "DISCOVERED_CONTENT.csv",
+      "tier": "tier1",
+      "owner": "python-marketplace-inventory/comprehensive_content_scan.py",
+      "consumers": [
+        "python-marketplace-inventory/comprehensive_scan.py"
+      ]
+    },
+    {
+      "artifact_id": "CONTENT_SCAN_SUMMARY.md",
+      "path": "CONTENT_SCAN_SUMMARY.md",
+      "tier": "tier2",
+      "owner": "comprehensive_content_scan.py",
+      "consumers": [
+        "README.md",
+        "QUICK_START.md"
+      ]
+    },
+    {
+      "artifact_id": "COMPREHENSIVE_SCAN_SUMMARY.md",
+      "path": "COMPREHENSIVE_SCAN_SUMMARY.md",
+      "tier": "tier2",
+      "owner": "comprehensive_scan.py",
+      "consumers": [
+        "README.md",
+        "QUICK_START.md"
+      ]
+    }
+  ]
+}

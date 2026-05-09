@@ -5,9 +5,15 @@ import typing
 from ....core.client_wrapper import AsyncClientWrapper, SyncClientWrapper
 from ....core.request_options import RequestOptions
 from .raw_client import AsyncRawMediaClient, RawMediaClient
-from .types.media_transcribe_request_callback_method import MediaTranscribeRequestCallbackMethod
-from .types.media_transcribe_request_custom_intent_mode import MediaTranscribeRequestCustomIntentMode
-from .types.media_transcribe_request_custom_topic_mode import MediaTranscribeRequestCustomTopicMode
+from .types.media_transcribe_request_callback_method import (
+    MediaTranscribeRequestCallbackMethod,
+)
+from .types.media_transcribe_request_custom_intent_mode import (
+    MediaTranscribeRequestCustomIntentMode,
+)
+from .types.media_transcribe_request_custom_topic_mode import (
+    MediaTranscribeRequestCustomTopicMode,
+)
 from .types.media_transcribe_request_encoding import MediaTranscribeRequestEncoding
 from .types.media_transcribe_request_model import MediaTranscribeRequestModel
 from .types.media_transcribe_request_summarize import MediaTranscribeRequestSummarize
@@ -45,10 +51,14 @@ class MediaClient:
         tag: typing.Optional[typing.Union[str, typing.Sequence[str]]] = None,
         topics: typing.Optional[bool] = None,
         custom_topic: typing.Optional[typing.Union[str, typing.Sequence[str]]] = None,
-        custom_topic_mode: typing.Optional[MediaTranscribeRequestCustomTopicMode] = None,
+        custom_topic_mode: typing.Optional[
+            MediaTranscribeRequestCustomTopicMode
+        ] = None,
         intents: typing.Optional[bool] = None,
         custom_intent: typing.Optional[typing.Union[str, typing.Sequence[str]]] = None,
-        custom_intent_mode: typing.Optional[MediaTranscribeRequestCustomIntentMode] = None,
+        custom_intent_mode: typing.Optional[
+            MediaTranscribeRequestCustomIntentMode
+        ] = None,
         detect_entities: typing.Optional[bool] = None,
         detect_language: typing.Optional[bool] = None,
         diarize: typing.Optional[bool] = None,
@@ -254,7 +264,9 @@ class MediaClient:
     def transcribe_file(
         self,
         *,
-        request: typing.Union[bytes, typing.Iterator[bytes], typing.AsyncIterator[bytes]],
+        request: typing.Union[
+            bytes, typing.Iterator[bytes], typing.AsyncIterator[bytes]
+        ],
         callback: typing.Optional[str] = None,
         callback_method: typing.Optional[MediaTranscribeRequestCallbackMethod] = None,
         extra: typing.Optional[typing.Union[str, typing.Sequence[str]]] = None,
@@ -263,10 +275,14 @@ class MediaClient:
         tag: typing.Optional[typing.Union[str, typing.Sequence[str]]] = None,
         topics: typing.Optional[bool] = None,
         custom_topic: typing.Optional[typing.Union[str, typing.Sequence[str]]] = None,
-        custom_topic_mode: typing.Optional[MediaTranscribeRequestCustomTopicMode] = None,
+        custom_topic_mode: typing.Optional[
+            MediaTranscribeRequestCustomTopicMode
+        ] = None,
         intents: typing.Optional[bool] = None,
         custom_intent: typing.Optional[typing.Union[str, typing.Sequence[str]]] = None,
-        custom_intent_mode: typing.Optional[MediaTranscribeRequestCustomIntentMode] = None,
+        custom_intent_mode: typing.Optional[
+            MediaTranscribeRequestCustomIntentMode
+        ] = None,
         detect_entities: typing.Optional[bool] = None,
         detect_language: typing.Optional[bool] = None,
         diarize: typing.Optional[bool] = None,
@@ -495,10 +511,14 @@ class AsyncMediaClient:
         tag: typing.Optional[typing.Union[str, typing.Sequence[str]]] = None,
         topics: typing.Optional[bool] = None,
         custom_topic: typing.Optional[typing.Union[str, typing.Sequence[str]]] = None,
-        custom_topic_mode: typing.Optional[MediaTranscribeRequestCustomTopicMode] = None,
+        custom_topic_mode: typing.Optional[
+            MediaTranscribeRequestCustomTopicMode
+        ] = None,
         intents: typing.Optional[bool] = None,
         custom_intent: typing.Optional[typing.Union[str, typing.Sequence[str]]] = None,
-        custom_intent_mode: typing.Optional[MediaTranscribeRequestCustomIntentMode] = None,
+        custom_intent_mode: typing.Optional[
+            MediaTranscribeRequestCustomIntentMode
+        ] = None,
         detect_entities: typing.Optional[bool] = None,
         detect_language: typing.Optional[bool] = None,
         diarize: typing.Optional[bool] = None,
@@ -712,7 +732,9 @@ class AsyncMediaClient:
     async def transcribe_file(
         self,
         *,
-        request: typing.Union[bytes, typing.Iterator[bytes], typing.AsyncIterator[bytes]],
+        request: typing.Union[
+            bytes, typing.Iterator[bytes], typing.AsyncIterator[bytes]
+        ],
         callback: typing.Optional[str] = None,
         callback_method: typing.Optional[MediaTranscribeRequestCallbackMethod] = None,
         extra: typing.Optional[typing.Union[str, typing.Sequence[str]]] = None,
@@ -721,10 +743,14 @@ class AsyncMediaClient:
         tag: typing.Optional[typing.Union[str, typing.Sequence[str]]] = None,
         topics: typing.Optional[bool] = None,
         custom_topic: typing.Optional[typing.Union[str, typing.Sequence[str]]] = None,
-        custom_topic_mode: typing.Optional[MediaTranscribeRequestCustomTopicMode] = None,
+        custom_topic_mode: typing.Optional[
+            MediaTranscribeRequestCustomTopicMode
+        ] = None,
         intents: typing.Optional[bool] = None,
         custom_intent: typing.Optional[typing.Union[str, typing.Sequence[str]]] = None,
-        custom_intent_mode: typing.Optional[MediaTranscribeRequestCustomIntentMode] = None,
+        custom_intent_mode: typing.Optional[
+            MediaTranscribeRequestCustomIntentMode
+        ] = None,
         detect_entities: typing.Optional[bool] = None,
         detect_language: typing.Optional[bool] = None,
         diarize: typing.Optional[bool] = None,

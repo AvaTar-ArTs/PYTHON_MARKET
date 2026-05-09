@@ -16,10 +16,8 @@ import ast
 import json
 import re
 from pathlib import Path
-from typing import Dict, List, Tuple, Set, Optional
-from collections import defaultdict
+from typing import Dict, List, Tuple, Optional
 from dataclasses import dataclass, asdict
-from datetime import datetime
 
 # Try to import advanced analysis libraries
 try:
@@ -867,7 +865,7 @@ def main():
         # Analyze single file
         context = linker._analyze_file(Path(args.analyze_file))
         if context:
-            print(f"\n📄 File Context:")
+            print("\n📄 File Context:")
             print(json.dumps(asdict(context), indent=2))
 
             suggestions = linker.generate_link_suggestions(args.analyze_file)

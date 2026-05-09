@@ -33,7 +33,6 @@ CONSTANT_250 = 250
 CONSTANT_404 = 404
 
 
-
 class Instagram:
     def __init__(self):
         init(convert=True)
@@ -49,6 +48,7 @@ class Instagram:
         self.index = 1
         self.BASE_URL = "https://www.instagram.com/"
         self.girisYap()
+
     def script(self):
         logger.info("")
         self.uyariOlustur(
@@ -464,7 +464,9 @@ class Instagram:
                 self.urlGirildiMi(url=url, metod=self.topluYorumYapma)
                 self.urlGecerliMi(url=url, metod=self.topluYorumYapma)
 
-                logger.info(str(self.configGetir(base_warnings + "warning1")).format(url=url))
+                logger.info(
+                    str(self.configGetir(base_warnings + "warning1")).format(url=url)
+                )
                 self.urlYonlendir(url)
 
                 if not self.sayfaMevcutMu():
@@ -507,7 +509,9 @@ class Instagram:
 
             if secilenIslem == "1":
                 self.uyariOlustur(self.configGetir(base_warnings + "warning7"), 1)
-                logger.info(str(self.configGetir(base_warnings + "warning8")).format(url=url))
+                logger.info(
+                    str(self.configGetir(base_warnings + "warning8")).format(url=url)
+                )
                 for i in range(yorumSayisi):
                     yorum = self.rastgeleYorumGetir()
                     yorum = self.yorumUzunlukBelirle(yorum)
@@ -553,7 +557,9 @@ class Instagram:
                     url=url, yorumSayisi=yorumSayisi, secilenIslem=None
                 )
 
-            logger.info(str(self.configGetir(base_warnings + "warning14")).format(url=url))
+            logger.info(
+                str(self.configGetir(base_warnings + "warning14")).format(url=url)
+            )
             self.topluYorumYapma()
         except Exception as error:
             self.uyariOlustur(
@@ -647,14 +653,18 @@ class Instagram:
             self.urlGirildiMi(url=url, metod=self.oneCikanHikayeIndir)
             self.urlGecerliMi(url=url, metod=self.oneCikanHikayeIndir)
 
-            logger.info(str(self.configGetir(base_warnings + "warning1")).format(url=url))
+            logger.info(
+                str(self.configGetir(base_warnings + "warning1")).format(url=url)
+            )
             self.urlYonlendir(url)
 
             if not self.sayfaMevcutMu():
                 self.uyariOlustur(self.configGetir(base_warnings + "warning2"), 2)
                 self.oneCikanHikayeIndir()
 
-            logger.info(str(self.configGetir(base_warnings + "warning3")).format(url=url))
+            logger.info(
+                str(self.configGetir(base_warnings + "warning3")).format(url=url)
+            )
             btn_oynat = self.driver.find_element_by_css_selector("button._42FBe")
             btn_oynat.click()
             sleep(self.configGetir("{base}sleep1".format(base=base_sleep)))
@@ -665,7 +675,9 @@ class Instagram:
             self.indexSifirla()
             self.hikayeleriGetir()
             self.klasorDegistir("../")
-            logger.info(str(self.configGetir(base_warnings + "warning4")).format(url=url))
+            logger.info(
+                str(self.configGetir(base_warnings + "warning4")).format(url=url)
+            )
             self.oneCikanHikayeIndir()
         except Exception as error:
             self.uyariOlustur(
@@ -731,10 +743,14 @@ class Instagram:
             self.urlGirildiMi(url=url, metod=self.gonderiIndir)
             self.urlGecerliMi(url=url, metod=self.gonderiIndir)
 
-            logger.info(str(self.configGetir(base_warnings + "warning1")).format(url=url))
+            logger.info(
+                str(self.configGetir(base_warnings + "warning1")).format(url=url)
+            )
             self.urlYonlendir(url)
             if not self.hesapGizliMi():
-                logger.info(str(self.configGetir(base_warnings + "warning2")).format(url=url))
+                logger.info(
+                    str(self.configGetir(base_warnings + "warning2")).format(url=url)
+                )
                 kullanici = self.gonderiKullaniciAdi()
                 self.klasorOlustur(kullanici)
                 if self.gonderiAlbumMu():
@@ -746,7 +762,9 @@ class Instagram:
                     [url, veriTuru] = self.gonderiUrlGetir()
                     if url is not None:
                         self.dosyaIndir(url, veriTuru)
-                logger.info(str(self.configGetir(base_warnings + "warning3")).format(url=url))
+                logger.info(
+                    str(self.configGetir(base_warnings + "warning3")).format(url=url)
+                )
                 self.klasorDegistir("../")
             else:
                 self.uyariOlustur(
@@ -928,7 +946,9 @@ class Instagram:
                 self.anaMenuyeDonsunMu(url)
                 self.urlGirildiMi(url=url, metod=self.gonderiBegenenleriTakipEt)
                 self.urlGecerliMi(url=url, metod=self.gonderiBegenenleriTakipEt)
-                logger.info(str(self.configGetir(base_warnings + "warning1")).format(url=url))
+                logger.info(
+                    str(self.configGetir(base_warnings + "warning1")).format(url=url)
+                )
                 self.urlYonlendir(url)
 
             hedefBegenenSayisi = None
@@ -1211,7 +1231,9 @@ class Instagram:
             self.anaMenuyeDonsunMu(url)
             self.urlGirildiMi(url=url, metod=self.gonderiBegen, metodDeger=durum)
             self.urlGecerliMi(url=url, metod=self.gonderiBegen, metodDeger=durum)
-            logger.info(str(self.configGetir(base_warnings + "warning1")).format(url=url))
+            logger.info(
+                str(self.configGetir(base_warnings + "warning1")).format(url=url)
+            )
             self.urlYonlendir(url)
             if not self.hesapGizliMi():
                 if durum:
@@ -1324,7 +1346,9 @@ class Instagram:
                 self.uyariOlustur(self.configGetir(base_warnings + "warning1"), 2)
                 self.gonderiYorumYapma(url=url, yorum=None)
 
-            logger.info(str(self.configGetir(base_warnings + "warning2")).format(url=url))
+            logger.info(
+                str(self.configGetir(base_warnings + "warning2")).format(url=url)
+            )
             self.urlYonlendir(url)
             if not self.sayfaMevcutMu():
                 self.uyariOlustur(self.configGetir(base_warnings + "warning3"), 2)
@@ -1332,9 +1356,13 @@ class Instagram:
 
             if not self.hesapGizliMi():
                 yorum = yorum[0:CONSTANT_250]
-                logger.info(str(self.configGetir(base_warnings + "warning4")).format(url=url))
+                logger.info(
+                    str(self.configGetir(base_warnings + "warning4")).format(url=url)
+                )
                 self.yorumYap(yorum)
-                logger.info(str(self.configGetir(base_warnings + "warning5")).format(url=url))
+                logger.info(
+                    str(self.configGetir(base_warnings + "warning5")).format(url=url)
+                )
             else:
                 self.uyariOlustur(
                     str(self.configGetir(base_warnings + "warning6")).format(url=url), 2
@@ -2174,7 +2202,9 @@ class Instagram:
                 url = "{BASE_URL}explore/tags/{etiket}".format(
                     BASE_URL=self.BASE_URL, etiket=str(etiket)
                 )
-                logger.info(str(self.configGetir(base_warnings + "warning1")).format(url=url))
+                logger.info(
+                    str(self.configGetir(base_warnings + "warning1")).format(url=url)
+                )
                 self.urlYonlendir(url)
                 if not self.sayfaMevcutMu():
                     self.uyariOlustur(
@@ -2496,6 +2526,7 @@ class Instagram:
         return str(
             buton.find_element_by_tag_name("svg").get_attribute("aria-label")
         ).lower()
+
     def gonderiVarMi(self, kullanici, gonderiSayisi, secim):
         if gonderiSayisi < 1:
             base_warnings = self.BASE_UYARI(metod=self.gonderiVarMi, warnings=True)
@@ -2635,6 +2666,7 @@ class Instagram:
                 2,
             )
             self.aktifKullaniciGetir()
+
     def anaMenuyeDonsunMu(self, deger):
         if deger == "menu":
             self.menu()
@@ -2784,6 +2816,7 @@ class Instagram:
         self.driver.get(url)
         base = self.BASE_SLEEP(metod=self.urlYonlendir)
         sleep(self.configGetir("{base}sleep1".format(base=base)))
+
     def uyariOlustur(self, mesaj, durum):
         if durum == 1:
             uyari = colored(mesaj, "green")
@@ -2887,7 +2920,9 @@ class Instagram:
                 str(self.configGetir(base_warnings + "warning2")).format(klasor=klasor)
             )
         self.klasorDegistir(klasor)
-        logger.info(str(self.configGetir(base_warnings + "warning3")).format(klasor=klasor))
+        logger.info(
+            str(self.configGetir(base_warnings + "warning3")).format(klasor=klasor)
+        )
 
     def klasorDegistir(self, klasor):
         os.chdir(klasor)

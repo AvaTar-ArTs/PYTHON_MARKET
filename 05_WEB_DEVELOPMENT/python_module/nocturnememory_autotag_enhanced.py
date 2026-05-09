@@ -135,7 +135,9 @@ class NocturneMemoryAutoTagEnhanced:
         conn2.commit()
         conn2.close()
 
-    def run_multitier_autotag_analysis(self, target_path: str, content_type: str = "creative") -> dict[str, Any]:
+    def run_multitier_autotag_analysis(
+        self, target_path: str, content_type: str = "creative"
+    ) -> dict[str, Any]:
         """Run multi-tier autotag analysis on target directory"""
         print(f"🎯 Starting Multi-Tier AutoTag Analysis on: {target_path}")
         print(f"   Content Type: {content_type}")
@@ -203,11 +205,15 @@ class NocturneMemoryAutoTagEnhanced:
         self._save_multitier_results(results)
 
         print("\n✅ Multi-Tier AutoTag Analysis Complete!")
-        print(f"   Total items processed: {len(results.get('final_results', {}).get('items', []))}")
+        print(
+            f"   Total items processed: {len(results.get('final_results', {}).get('items', []))}"
+        )
         print(
             f"   Categories identified: {len({item.get('category', 'unknown') for item in results.get('final_results', {}).get('items', [])})}"
         )
-        print(f"   AI analyses performed: {results.get('final_results', {}).get('ai_analyses_count', 0)}")
+        print(
+            f"   AI analyses performed: {results.get('final_results', {}).get('ai_analyses_count', 0)}"
+        )
 
         return results
 
@@ -234,7 +240,10 @@ class NocturneMemoryAutoTagEnhanced:
                     return {
                         "status": "success",
                         "items_discovered": len(data.get("files", [])),
-                        "total_size_mb": sum(f.get("size", 0) for f in data.get("files", [])) / (1024 * 1024),
+                        "total_size_mb": sum(
+                            f.get("size", 0) for f in data.get("files", [])
+                        )
+                        / (1024 * 1024),
                         "data": data,
                     }
                 else:
@@ -245,7 +254,9 @@ class NocturneMemoryAutoTagEnhanced:
         except Exception as e:
             return {"status": "error", "message": str(e)}
 
-    def _run_autotag_tier2(self, target_path: str, tier1_results: dict) -> dict[str, Any]:
+    def _run_autotag_tier2(
+        self, target_path: str, tier1_results: dict
+    ) -> dict[str, Any]:
         """Tier 2: Intelligent Organization using AutoTagger semantic analysis"""
         try:
             cmd = [
@@ -292,7 +303,9 @@ class NocturneMemoryAutoTagEnhanced:
         except Exception as e:
             return {"status": "error", "message": str(e)}
 
-    def _run_autotag_tier3(self, target_path: str, tier2_results: dict) -> dict[str, Any]:
+    def _run_autotag_tier3(
+        self, target_path: str, tier2_results: dict
+    ) -> dict[str, Any]:
         """Tier 3: Advanced Intelligence using full AutoTag pipeline"""
         try:
             output_dir = self.memory_dir / "autotag_full_run"
@@ -333,7 +346,9 @@ class NocturneMemoryAutoTagEnhanced:
         except Exception as e:
             return {"status": "error", "message": str(e)}
 
-    def _run_nocturnememory_integration(self, target_path: str, tier3_results: dict) -> dict[str, Any]:
+    def _run_nocturnememory_integration(
+        self, target_path: str, tier3_results: dict
+    ) -> dict[str, Any]:
         """Tier 4: NocturneMemory AI Integration"""
         try:
             # Import and use the enhanced NocturneMemory system
@@ -405,8 +420,12 @@ class NocturneMemoryAutoTagEnhanced:
 
 
 def main():
-    parser = argparse.ArgumentParser(description="NocturneMemory AI - Multi-Tier AutoTag Enhanced")
-    parser.add_argument("command", choices=["analyze", "report", "integrate"], help="Command to run")
+    parser = argparse.ArgumentParser(
+        description="NocturneMemory AI - Multi-Tier AutoTag Enhanced"
+    )
+    parser.add_argument(
+        "command", choices=["analyze", "report", "integrate"], help="Command to run"
+    )
     parser.add_argument("--target", help="Target directory for analysis")
     parser.add_argument(
         "--content-type",

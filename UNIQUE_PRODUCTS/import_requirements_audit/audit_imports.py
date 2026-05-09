@@ -24,7 +24,6 @@ IMPORT_TO_PKG = {
 
 
 def stdlib() -> set[str]:
-    import sys
 
     s = getattr(sys, "stdlib_module_names", None)
     if s:
@@ -120,7 +119,9 @@ def main() -> int:
         # requirements often list canonical name
         if pkg not in req_pkgs and name.lower() not in req_pkgs:
             # loose: any req line starts with name
-            if not any(r.startswith(name.lower()) or r.startswith(pkg) for r in req_pkgs):
+            if not any(
+                r.startswith(name.lower()) or r.startswith(pkg) for r in req_pkgs
+            ):
                 missing_req.append(name)
 
     print(f"requirements.txt: {req_path} ({len(req_pkgs)} packages)")

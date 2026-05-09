@@ -300,7 +300,7 @@ class Granite4FCHandler(OSSHandler):
             try:
                 match = json.loads(match)
                 result.append(match)
-            except Exception as e:
+            except Exception:
                 pass
         return result
 

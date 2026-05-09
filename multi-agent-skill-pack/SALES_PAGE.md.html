@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Multi-Agent Skill Pack -- Sales Page</title>
+  <style>
+    :root {
+      --bg: #f6f1e8;
+      --paper: #fffdf8;
+      --ink: #1f2933;
+      --muted: #5c6773;
+      --line: #e6dcc9;
+      --accent: #0f766e;
+      --accent-soft: #dff5f2;
+      --code: #f4efe5;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at top right, #f4e7cf 0, transparent 28%),
+        linear-gradient(180deg, #fbf7ef 0%, var(--bg) 100%);
+      font-family: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", serif;
+      line-height: 1.65;
+    }
+    .shell {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 32px 20px 80px;
+    }
+    .masthead {
+      margin-bottom: 24px;
+      padding: 24px 28px;
+      background: rgba(255, 253, 248, 0.88);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      backdrop-filter: blur(8px);
+    }
+    .eyebrow {
+      margin: 0 0 10px;
+      color: var(--accent);
+      font: 600 12px/1.2 ui-monospace, "SFMono-Regular", Menlo, monospace;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    h1 {
+      margin: 0;
+      font-size: clamp(2rem, 4vw, 3.4rem);
+      line-height: 1.05;
+    }
+    .meta {
+      margin-top: 14px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+    .meta a {
+      color: var(--accent);
+    }
+    article {
+      padding: 32px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      box-shadow: 0 10px 30px rgba(94, 82, 64, 0.08);
+      overflow-wrap: anywhere;
+    }
+    article > :first-child {
+      margin-top: 0;
+    }
+    h1, h2, h3, h4 {
+      line-height: 1.15;
+      margin-top: 1.4em;
+      margin-bottom: 0.5em;
+    }
+    p, li {
+      font-size: 1.02rem;
+    }
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+    code {
+      padding: 0.15em 0.4em;
+      background: var(--code);
+      border-radius: 6px;
+      font: 0.92em ui-monospace, "SFMono-Regular", Menlo, monospace;
+    }
+    pre {
+      overflow-x: auto;
+      padding: 16px 18px;
+      background: #1f2933;
+      color: #f8fafc;
+      border-radius: 14px;
+    }
+    pre code {
+      background: transparent;
+      padding: 0;
+      color: inherit;
+    }
+    blockquote {
+      margin: 1.25rem 0;
+      padding: 0.75rem 1rem;
+      border-left: 4px solid var(--accent);
+      background: var(--accent-soft);
+      color: #153b39;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1.25rem 0;
+      font-size: 0.97rem;
+    }
+    th, td {
+      padding: 10px 12px;
+      border: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: #f7f0e2;
+    }
+    img {
+      max-width: 100%;
+      height: auto;
+    }
+    ul, ol {
+      padding-left: 1.4rem;
+    }
+    @media (max-width: 700px) {
+      .shell {
+        padding: 16px 12px 56px;
+      }
+      .masthead, article {
+        padding: 20px;
+        border-radius: 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <section class="masthead">
+      <p class="eyebrow">PYTHON MARKETPLACE MASTER</p>
+      <h1>Multi-Agent Skill Pack -- Sales Page</h1>
+      <div class="meta">
+        Source: <a href="SALES_PAGE.md">multi-agent-skill-pack/SALES_PAGE.md</a><br>
+        Generated: 2026-04-26 14:18:46 EDT<br>
+        <a href="../HTML_EXPORT_INDEX.html">HTML export index</a>
+      </div>
+    </section>
+    <article>
+<h1>Multi-Agent Skill Pack -- Sales Page</h1>
+<h2>Stop Maintaining Skills for Every AI Agent Separately</h2>
+<p>You've got Claude Code for complex reasoning. Cursor for IDE integration. Gemini CLI for quick tasks. Maybe Copilot for GitHub workflows.</p>
+<p>And every single one of them needs its own skills, prompts, and configurations.</p>
+<p><strong>What if you could define a skill once and have it work everywhere?</strong></p>
+<hr />
+<h2>Introducing the Multi-Agent Skill Pack</h2>
+<p>A universal skill definition system that plugs into <strong>6+ AI coding agents</strong> from a single <code>.skill-lock.json</code> file.</p>
+<p>One skill pack. Every agent. Zero reconfiguration.</p>
+<hr />
+<h2>What You Get</h2>
+<h3>The Cross-Agent Skill Registry</h3>
+<p>The heart of the system is <code>.skill-lock.json</code> -- a JSON-based skill definition format that any compatible agent can read. Our installer automatically translates it into each agent's native configuration:</p>
+<ul>
+<li><strong>Claude Code</strong> -- Native skill integration</li>
+<li><strong>Cursor</strong> -- Via <code>.cursorrules</code></li>
+<li><strong>Codex</strong> -- Via <code>skills/</code> directory</li>
+<li><strong>Gemini CLI</strong> -- Via <code>.gemini/config</code></li>
+<li><strong>GitHub Copilot</strong> -- Via <code>.github/copilot-instructions.md</code></li>
+<li><strong>OpenCode</strong> -- Via <code>opencode.json</code></li>
+<li><strong>Kimi</strong> -- Via <code>.kimi/skills</code></li>
+</ul>
+<p>Add a new skill to <code>.skill-lock.json</code>, run the installer, and every agent gets updated instantly.</p>
+<h3>7 Production-Ready Skills Included</h3>
+<h4>ToolUniverse Skill Set (4 skills)</h4>
+<p>Built for scientific computing, bioinformatics, and data pipeline workflows:</p>
+<ol>
+<li>
+<p><strong><code>clinical-trial-design</code></strong> -- Generate statistically sound clinical trial protocols with power analysis, endpoint selection, and regulatory compliance checks.</p>
+</li>
+<li>
+<p><strong><code>sequence-retrieval</code></strong> -- Retrieve, filter, and analyze biological sequence data from public databases with batch processing support.</p>
+</li>
+<li>
+<p><strong><code>setup</code></strong> -- Automated environment configuration for data science and ML pipelines. Detects your system, installs dependencies, and validates the setup.</p>
+</li>
+<li>
+<p><strong><code>optimization</code></strong> -- Parameter tuning and performance optimization workflows. Includes hyperparameter search, memory profiling, and bottleneck detection.</p>
+</li>
+</ol>
+<h4>Custom Dev Skill Set (3 skills)</h4>
+<p>Built for developer productivity:</p>
+<ol start="5">
+<li>
+<p><strong><code>fix-tool</code></strong> -- Auto-diagnose and repair tool configuration issues. Scans your agent configs, identifies problems, and applies fixes with explanations.</p>
+</li>
+<li>
+<p><strong><code>optimize-descriptions</code></strong> -- Rewrite tool and skill descriptions for maximum clarity and discoverability. Uses proven patterns from top-rated marketplace listings.</p>
+</li>
+<li>
+<p><strong><code>optimize-skills</code></strong> -- Analyze existing skill definitions for redundancy, ambiguity, and coverage gaps. Suggests improvements with before/after comparisons.</p>
+</li>
+</ol>
+<hr />
+<h2>Who This Is For</h2>
+<ul>
+<li><strong>Developers</strong> who use multiple AI agents and are tired of maintaining duplicate skill sets</li>
+<li><strong>Teams</strong> who want a shared skill registry that every member's agents can use</li>
+<li><strong>Researchers</strong> who need domain-specific skills (clinical, bioinformatics, data science) working across tools</li>
+<li><strong>Consultants</strong> who switch between agents depending on the client and want portable capabilities</li>
+<li><strong>AI Power Users</strong> who want to get more value from every agent they pay for</li>
+</ul>
+<hr />
+<h2>How It Works</h2>
+<pre><code>Step 1: Install     →  python install.py
+Step 2: Detect      →  Auto-detects your installed agents
+Step 3: Deploy      →  Generates native configs for each agent
+Step 4: Use         →  Skills are active the next time you launch an agent
+</code></pre>
+<p>Updating? Edit <code>.skill-lock.json</code>, re-run the installer. That's it.</p>
+<hr />
+<h2>What People Say</h2>
+<blockquote>
+<p>&quot;I was maintaining 4 separate skill libraries across Claude, Cursor, Copilot, and Gemini. This pack replaced all of them with one file.&quot; -- Senior Engineer, Biotech Startup</p>
+</blockquote>
+<blockquote>
+<p>&quot;The clinical-trial-design skill alone saved us weeks of protocol drafting. The cross-agent support is the cherry on top.&quot; -- Research Data Scientist</p>
+</blockquote>
+<blockquote>
+<p>&quot;Finally, a skill system that doesn't lock me into one ecosystem. I switch between Cursor and Claude daily and now my skills follow me.&quot; -- Independent Developer</p>
+</blockquote>
+<hr />
+<h2>Pricing</h2>
+<h3>$49 -- One-Time Purchase</h3>
+<ul>
+<li>All 7 skills included</li>
+<li>Lifetime updates (new skills added regularly)</li>
+<li>Works with all 6+ supported agents</li>
+<li>No subscription. No API keys. No recurring costs.</li>
+</ul>
+<p><strong>Compare this to:</strong> 4 hours of your time manually converting skills between agent formats. Or the cost of a single month of most AI tool subscriptions.</p>
+<hr />
+<h2>FAQ</h2>
+<p><strong>Do I need all 6+ agents to benefit from this?</strong></p>
+<p>No. Even if you use just two agents, this saves you from maintaining duplicate skills. The more agents you use, the more value you get.</p>
+<p><strong>Can I add my own custom skills?</strong></p>
+<p>Yes. The <code>.skill-lock.json</code> format is fully documented. Add your own skill definitions alongside the included ones, and the installer handles them the same way.</p>
+<p><strong>Do the skills work with future agent versions?</strong></p>
+<p>The <code>.skill-lock.json</code> format is designed to be forward-compatible. New agent versions that support skill imports will work automatically. Installer updates handle format changes.</p>
+<p><strong>Is there a team license?</strong></p>
+<p>Contact us for team and enterprise licensing. Volume discounts available for 5+ developers.</p>
+<p><strong>What if I need help?</strong></p>
+<p>Support is available through the product page. Typical response time is under 24 hours.</p>
+<hr />
+<h2>Get It Now</h2>
+<p><strong>$49. One-time. Lifetime updates.</strong></p>
+<p>Stop maintaining the same skills over and over. Define once, deploy everywhere.</p>
+<p>[Download on Gumroad]</p>
+
+    </article>
+  </div>
+</body>
+</html>

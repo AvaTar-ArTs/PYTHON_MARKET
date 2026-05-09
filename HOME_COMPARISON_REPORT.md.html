@@ -1,0 +1,1345 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HOME DIRECTORY vs PYTHON_MARKETPLACE_MASTER: Comprehensive Comparison Report</title>
+  <style>
+    :root {
+      --bg: #f6f1e8;
+      --paper: #fffdf8;
+      --ink: #1f2933;
+      --muted: #5c6773;
+      --line: #e6dcc9;
+      --accent: #0f766e;
+      --accent-soft: #dff5f2;
+      --code: #f4efe5;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at top right, #f4e7cf 0, transparent 28%),
+        linear-gradient(180deg, #fbf7ef 0%, var(--bg) 100%);
+      font-family: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", serif;
+      line-height: 1.65;
+    }
+    .shell {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 32px 20px 80px;
+    }
+    .masthead {
+      margin-bottom: 24px;
+      padding: 24px 28px;
+      background: rgba(255, 253, 248, 0.88);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      backdrop-filter: blur(8px);
+    }
+    .eyebrow {
+      margin: 0 0 10px;
+      color: var(--accent);
+      font: 600 12px/1.2 ui-monospace, "SFMono-Regular", Menlo, monospace;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    h1 {
+      margin: 0;
+      font-size: clamp(2rem, 4vw, 3.4rem);
+      line-height: 1.05;
+    }
+    .meta {
+      margin-top: 14px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+    .meta a {
+      color: var(--accent);
+    }
+    article {
+      padding: 32px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      box-shadow: 0 10px 30px rgba(94, 82, 64, 0.08);
+      overflow-wrap: anywhere;
+    }
+    article > :first-child {
+      margin-top: 0;
+    }
+    h1, h2, h3, h4 {
+      line-height: 1.15;
+      margin-top: 1.4em;
+      margin-bottom: 0.5em;
+    }
+    p, li {
+      font-size: 1.02rem;
+    }
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+    code {
+      padding: 0.15em 0.4em;
+      background: var(--code);
+      border-radius: 6px;
+      font: 0.92em ui-monospace, "SFMono-Regular", Menlo, monospace;
+    }
+    pre {
+      overflow-x: auto;
+      padding: 16px 18px;
+      background: #1f2933;
+      color: #f8fafc;
+      border-radius: 14px;
+    }
+    pre code {
+      background: transparent;
+      padding: 0;
+      color: inherit;
+    }
+    blockquote {
+      margin: 1.25rem 0;
+      padding: 0.75rem 1rem;
+      border-left: 4px solid var(--accent);
+      background: var(--accent-soft);
+      color: #153b39;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1.25rem 0;
+      font-size: 0.97rem;
+    }
+    th, td {
+      padding: 10px 12px;
+      border: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: #f7f0e2;
+    }
+    img {
+      max-width: 100%;
+      height: auto;
+    }
+    ul, ol {
+      padding-left: 1.4rem;
+    }
+    @media (max-width: 700px) {
+      .shell {
+        padding: 16px 12px 56px;
+      }
+      .masthead, article {
+        padding: 20px;
+        border-radius: 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <section class="masthead">
+      <p class="eyebrow">PYTHON MARKETPLACE MASTER</p>
+      <h1>HOME DIRECTORY vs PYTHON_MARKETPLACE_MASTER: Comprehensive Comparison Report</h1>
+      <div class="meta">
+        Source: <a href="HOME_COMPARISON_REPORT.md">HOME_COMPARISON_REPORT.md</a><br>
+        Generated: 2026-04-26 14:18:46 EDT<br>
+        <a href="HTML_EXPORT_INDEX.html">HTML export index</a>
+      </div>
+    </section>
+    <article>
+<h1>HOME DIRECTORY vs PYTHON_MARKETPLACE_MASTER: Comprehensive Comparison Report</h1>
+<p><strong>Generated:</strong> April 10, 2026
+<strong>Scope:</strong> Full scan of /Users/steven/ excluding: Library, Applications, node_modules, .venv, .cache, site-packages, .npm, .nvm, .cargo, .rustup, google-cloud-sdk, backups, logs, .ssh, .gnupg, .secrets, .docker, chromium, PYTHON_MARKETPLACE_MASTER, python-marketplace-inventory</p>
+<hr />
+<h2>1. EXECUTIVE SUMMARY</h2>
+<h3>Totals at a Glance</h3>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>Count</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>MASTER baseline files</strong></td>
+<td>4,431 valuable files</td>
+</tr>
+<tr>
+<td><strong>Home directory root-level valuable files</strong></td>
+<td>309 files</td>
+</tr>
+<tr>
+<td><strong>Total directories scanned</strong></td>
+<td>35+ directories</td>
+</tr>
+<tr>
+<td><strong>Directories with valuable content NOT in MASTER</strong></td>
+<td>22</td>
+</tr>
+<tr>
+<td><strong>Total unique files NOT in MASTER (by name)</strong></td>
+<td>~20,000+</td>
+</tr>
+<tr>
+<td><strong>Script name overlaps (same basename)</strong></td>
+<td>Only 4 files</td>
+</tr>
+<tr>
+<td><strong>MASTER coverage of home scripts</strong></td>
+<td>~1% (4 of 348)</td>
+</tr>
+</tbody>
+</table>
+<h3>Key Finding</h3>
+<p><strong>The PYTHON_MARKETPLACE_MASTER contains only ~1% of the scripts and tools found across your home directory.</strong> The vast majority of your valuable code, documentation, and marketplace-ready content exists ONLY outside the MASTER directory. This represents a massive opportunity for consolidation and monetization.</p>
+<hr />
+<h2>2. TOP 20 DIRECTORIES WITH MOST VALUABLE CONTENT NOT IN MASTER</h2>
+<p>Ranked by marketplace value, file count, and uniqueness.</p>
+<h3>Tier 1: CRITICAL - Immediate Action Required</h3>
+<table>
+<thead>
+<tr>
+<th>Rank</th>
+<th>Directory</th>
+<th>Size</th>
+<th>Valuable Files</th>
+<th>NOT in MASTER</th>
+<th>Marketplace Potential</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong><code>/scripts</code></strong></td>
+<td>20MB</td>
+<td>428</td>
+<td>344 scripts</td>
+<td>HIGH - System admin, AI tools, cleanup utilities</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong><code>/pythons</code></strong></td>
+<td>1.3GB</td>
+<td>11,862</td>
+<td>2,928 unique .py</td>
+<td>HIGH - Largest Python codebase, projects, tools</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong><code>/MarketMaster</code></strong></td>
+<td>797MB</td>
+<td>4,486</td>
+<td>~4,000+</td>
+<td>HIGH - Already marketplace-oriented, needs dedup</td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong><code>/agent_forge</code></strong></td>
+<td>620KB</td>
+<td>56</td>
+<td>54 files</td>
+<td>HIGH - SEO/keyword intelligence system</td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong><code>/ice-tracker</code></strong></td>
+<td>9.4MB</td>
+<td>310</td>
+<td>291 files</td>
+<td>HIGH - Full-stack web app (Next.js/TypeScript)</td>
+</tr>
+<tr>
+<td>6</td>
+<td><strong><code>/AutoTagger</code></strong></td>
+<td>206MB</td>
+<td>738</td>
+<td>687 files</td>
+<td>MEDIUM - File tagging/intelligence system</td>
+</tr>
+<tr>
+<td>7</td>
+<td><strong><code>/mcPHooker</code></strong></td>
+<td>436KB</td>
+<td>53</td>
+<td>47 files</td>
+<td>HIGH - MCP hook system with tests</td>
+</tr>
+<tr>
+<td>8</td>
+<td><strong><code>/claudemarketplaces.com</code></strong></td>
+<td>3.2MB</td>
+<td>61</td>
+<td>53 files</td>
+<td>HIGH - Full Next.js marketplace website</td>
+</tr>
+</tbody>
+</table>
+<h3>Tier 2: HIGH VALUE - Strong Marketplace Candidates</h3>
+<table>
+<thead>
+<tr>
+<th>Rank</th>
+<th>Directory</th>
+<th>Size</th>
+<th>Valuable Files</th>
+<th>NOT in MASTER</th>
+<th>Marketplace Potential</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>9</td>
+<td><strong><code>/upWork</code></strong></td>
+<td>83MB</td>
+<td>78</td>
+<td>76 files</td>
+<td>HIGH - Portfolio, AEO/SEO content, AI workflow tools</td>
+</tr>
+<tr>
+<td>10</td>
+<td><strong><code>/simplegallery</code></strong></td>
+<td>6.0MB</td>
+<td>48</td>
+<td>41 files</td>
+<td>HIGH - Complete gallery generator with tests</td>
+</tr>
+<tr>
+<td>11</td>
+<td><strong><code>/ai_merge_auto</code></strong></td>
+<td>104KB</td>
+<td>9</td>
+<td>7 files</td>
+<td>MEDIUM - Multi-agent AI merge system</td>
+</tr>
+<tr>
+<td>12</td>
+<td><strong><code>/userscripts</code></strong></td>
+<td>36MB</td>
+<td>22</td>
+<td>22 files</td>
+<td>MEDIUM - Browser extensions (Suno extractors)</td>
+</tr>
+<tr>
+<td>13</td>
+<td><strong><code>/Epstein/epstein-ai</code></strong></td>
+<td>-</td>
+<td>80</td>
+<td>80 files</td>
+<td>MEDIUM - RAG search engine, claim extraction</td>
+</tr>
+<tr>
+<td>14</td>
+<td><strong><code>/my_crew</code></strong></td>
+<td>48KB</td>
+<td>10</td>
+<td>10 files</td>
+<td>MEDIUM - CrewAI agent template</td>
+</tr>
+<tr>
+<td>15</td>
+<td><strong><code>/my-simple</code></strong></td>
+<td>56KB</td>
+<td>8</td>
+<td>8 files</td>
+<td>MEDIUM - Simple gallery web app</td>
+</tr>
+</tbody>
+</table>
+<h3>Tier 3: MODERATE VALUE - Niche or Specialized</h3>
+<table>
+<thead>
+<tr>
+<th>Rank</th>
+<th>Directory</th>
+<th>Size</th>
+<th>Valuable Files</th>
+<th>NOT in MASTER</th>
+<th>Marketplace Potential</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>16</td>
+<td><strong><code>/zombot-simple-gallery</code></strong></td>
+<td>148KB</td>
+<td>17</td>
+<td>17 files</td>
+<td>LOW-MEDIUM - Gallery variant</td>
+</tr>
+<tr>
+<td>17</td>
+<td><strong><code>/Master CodeSnip dev</code></strong></td>
+<td>44KB</td>
+<td>11</td>
+<td>11 files</td>
+<td>LOW-MEDIUM - Code snippet framework</td>
+</tr>
+<tr>
+<td>18</td>
+<td><strong><code>/bin</code></strong></td>
+<td>16KB</td>
+<td>6</td>
+<td>6 files</td>
+<td>MEDIUM - AI resource management scripts</td>
+</tr>
+<tr>
+<td>19</td>
+<td><strong><code>/book_of_memory</code></strong></td>
+<td>28KB</td>
+<td>2</td>
+<td>2 files</td>
+<td>LOW - Memory/index system</td>
+</tr>
+<tr>
+<td>20</td>
+<td><strong><code>/sora-remover</code></strong></td>
+<td>108KB</td>
+<td>1</td>
+<td>1 file</td>
+<td>MEDIUM - Sora video watermark remover</td>
+</tr>
+</tbody>
+</table>
+<h3>Additional Directories Scanned (Lower Priority)</h3>
+<table>
+<thead>
+<tr>
+<th>Directory</th>
+<th>Size</th>
+<th>Valuable Files</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/clean</code></td>
+<td>14MB</td>
+<td>485</td>
+<td>Audio processing scripts (mostly auto-generated)</td>
+</tr>
+<tr>
+<td><code>/uv-demo</code></td>
+<td>9.6MB</td>
+<td>191</td>
+<td>Mostly mypy cache, low value</td>
+</tr>
+<tr>
+<td><code>/reports</code></td>
+<td>-</td>
+<td>15</td>
+<td>CSV/HTML reports (user-specific)</td>
+</tr>
+<tr>
+<td><code>/AI_Chats</code></td>
+<td>-</td>
+<td>8,592</td>
+<td>AI conversation exports (JSON, not code)</td>
+</tr>
+<tr>
+<td><code>/agent-transcripts</code></td>
+<td>-</td>
+<td>53</td>
+<td>Agent session transcripts (TXT)</td>
+</tr>
+<tr>
+<td><code>/grok</code></td>
+<td>-</td>
+<td>620</td>
+<td>Browser sessions, chat exports</td>
+</tr>
+<tr>
+<td><code>/kimi</code></td>
+<td>-</td>
+<td>6</td>
+<td>Conversation exports</td>
+</tr>
+<tr>
+<td><code>/nocTurneMeLoDieS</code></td>
+<td>-</td>
+<td>16</td>
+<td>Music analysis JSON reports</td>
+</tr>
+<tr>
+<td><code>/nocTurneMeLoDieS_HTML_Archive</code></td>
+<td>-</td>
+<td>431</td>
+<td>HTML song archives</td>
+</tr>
+<tr>
+<td><code>/sora_outputs</code></td>
+<td>-</td>
+<td>4</td>
+<td>Sora prompt JSON configs</td>
+</tr>
+<tr>
+<td><code>/sora_outputs_v3</code></td>
+<td>-</td>
+<td>5</td>
+<td>Sora prompt JSON configs</td>
+</tr>
+<tr>
+<td><code>/sora_outputs_v4</code></td>
+<td>-</td>
+<td>4</td>
+<td>Sora prompt JSON configs</td>
+</tr>
+<tr>
+<td><code>/sora_outputs_master</code></td>
+<td>-</td>
+<td>1</td>
+<td>Sora prompt JSON config</td>
+</tr>
+<tr>
+<td><code>/Miniforge_Mamba_Analysis</code></td>
+<td>-</td>
+<td>7</td>
+<td>Environment analysis docs</td>
+</tr>
+<tr>
+<td><code>/python_syntax_fix_report</code></td>
+<td>-</td>
+<td>5</td>
+<td>Syntax fix reports</td>
+</tr>
+<tr>
+<td><code>/codex-upgrades</code></td>
+<td>-</td>
+<td>2</td>
+<td>Download scrape reports</td>
+</tr>
+<tr>
+<td><code>/file-tracker</code></td>
+<td>-</td>
+<td>2</td>
+<td>File tracking utility</td>
+</tr>
+<tr>
+<td><code>/autotagger-lite</code></td>
+<td>-</td>
+<td>2</td>
+<td>Lite version of AutoTagger</td>
+</tr>
+<tr>
+<td><code>/mcphooker-lite</code></td>
+<td>-</td>
+<td>3</td>
+<td>Lite version of mcPHooker</td>
+</tr>
+<tr>
+<td><code>/test</code></td>
+<td>-</td>
+<td>10</td>
+<td>CrewAI test project</td>
+</tr>
+<tr>
+<td><code>/Zotero</code></td>
+<td>-</td>
+<td>740</td>
+<td>Zotero translators (third-party)</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>3. FILE TYPE BREAKDOWN OF MISSING CONTENT</h2>
+<h3>Python Scripts (.py) - NOT in MASTER</h3>
+<table>
+<thead>
+<tr>
+<th>Source Directory</th>
+<th>Unique .py Files</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/pythons</code></td>
+<td>2,928</td>
+<td>Largest collection: projects, tools, utilities</td>
+</tr>
+<tr>
+<td><code>/scripts</code></td>
+<td>5</td>
+<td>System maintenance, analysis scripts</td>
+</tr>
+<tr>
+<td><code>/agent_forge</code></td>
+<td>11</td>
+<td>SEO keyword radar, mission planner, MCP tools</td>
+</tr>
+<tr>
+<td><code>/mcPHooker</code></td>
+<td>20</td>
+<td>Hook router, tool tracker, tests</td>
+</tr>
+<tr>
+<td><code>/simplegallery</code></td>
+<td>25</td>
+<td>Gallery builder, init, upload, tests</td>
+</tr>
+<tr>
+<td><code>/ai_merge_auto</code></td>
+<td>3</td>
+<td>Multi-modal AI merge system</td>
+</tr>
+<tr>
+<td><code>/AutoTagger</code></td>
+<td>3</td>
+<td>Core autotagger engine</td>
+</tr>
+<tr>
+<td><code>/Epstein/epstein-ai</code></td>
+<td>15</td>
+<td>RAG search, claim extraction, entity graphs</td>
+</tr>
+<tr>
+<td><code>/my_crew</code></td>
+<td>5</td>
+<td>CrewAI agent template</td>
+</tr>
+<tr>
+<td><code>/my-simple</code></td>
+<td>3</td>
+<td>Simple gallery web app</td>
+</tr>
+<tr>
+<td><code>/zombot-simple-gallery</code></td>
+<td>6</td>
+<td>Gallery variant</td>
+</tr>
+<tr>
+<td><code>/Master CodeSnip dev</code></td>
+<td>7</td>
+<td>Code snippet framework</td>
+</tr>
+<tr>
+<td><code>/sora-remover</code></td>
+<td>1</td>
+<td>Video watermark remover</td>
+</tr>
+<tr>
+<td><code>/book_of_memory</code></td>
+<td>1</td>
+<td>Memory index system</td>
+</tr>
+<tr>
+<td><code>/file-tracker</code></td>
+<td>1</td>
+<td>File tracking utility</td>
+</tr>
+<tr>
+<td><code>/autotagger-lite</code></td>
+<td>1</td>
+<td>Lite autotagger</td>
+</tr>
+<tr>
+<td><code>/mcphooker-lite</code></td>
+<td>2</td>
+<td>Lite MCP hooker</td>
+</tr>
+<tr>
+<td><strong>TOTAL</strong></td>
+<td><strong>~3,037</strong></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3>Shell Scripts (.sh) - NOT in MASTER</h3>
+<table>
+<thead>
+<tr>
+<th>Source Directory</th>
+<th>Count</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/scripts</code></td>
+<td>~300+</td>
+<td>System maintenance, AI tools, cleanup, organization</td>
+</tr>
+<tr>
+<td><code>/agent_forge</code></td>
+<td>5</td>
+<td>Bootstrap and run scripts</td>
+</tr>
+<tr>
+<td><code>/ice-tracker</code></td>
+<td>5</td>
+<td>Deployment and git-ai scripts</td>
+</tr>
+<tr>
+<td><code>/mcPHooker</code></td>
+<td>1</td>
+<td>Install script</td>
+</tr>
+<tr>
+<td><code>/bin</code></td>
+<td>6</td>
+<td>AI resource management, MCP lifecycle</td>
+</tr>
+<tr>
+<td><strong>TOTAL</strong></td>
+<td><strong>~317</strong></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3>TypeScript/JavaScript (.ts/.js) - NOT in MASTER</h3>
+<table>
+<thead>
+<tr>
+<th>Source Directory</th>
+<th>Count</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/ice-tracker</code></td>
+<td>~100+</td>
+<td>Next.js web app (multiple versions v1-v10)</td>
+</tr>
+<tr>
+<td><code>/claudemarketplaces.com</code></td>
+<td>~40</td>
+<td>Full marketplace website</td>
+</tr>
+<tr>
+<td><code>/userscripts</code></td>
+<td>22</td>
+<td>Browser userscripts</td>
+</tr>
+<tr>
+<td><strong>TOTAL</strong></td>
+<td><strong>~162+</strong></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3>Markdown Documentation (.md) - NOT in MASTER</h3>
+<table>
+<thead>
+<tr>
+<th>Source Directory</th>
+<th>Count</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/upWork</code></td>
+<td>~30</td>
+<td>Portfolio, AEO/SEO content, strategy docs</td>
+</tr>
+<tr>
+<td><code>/MarketMaster</code></td>
+<td>~200+</td>
+<td>Extensive marketplace documentation</td>
+</tr>
+<tr>
+<td><code>/MasterxEo</code></td>
+<td>~5,000+</td>
+<td>Massive ecosystem documentation</td>
+</tr>
+<tr>
+<td><code>/scripts</code></td>
+<td>~30</td>
+<td>Script documentation</td>
+</tr>
+<tr>
+<td><code>/agent_forge</code></td>
+<td>~15</td>
+<td>Skill and report docs</td>
+</tr>
+<tr>
+<td><code>/ice-tracker</code></td>
+<td>~30</td>
+<td>Project documentation</td>
+</tr>
+<tr>
+<td><code>/mcPHooker</code></td>
+<td>~15</td>
+<td>Hook system docs</td>
+</tr>
+<tr>
+<td><code>/AutoTagger</code></td>
+<td>~50</td>
+<td>Scan output reports</td>
+</tr>
+<tr>
+<td>Root-level</td>
+<td>~80</td>
+<td>AVATARARTS, consolidation, strategy docs</td>
+</tr>
+<tr>
+<td><strong>TOTAL</strong></td>
+<td><strong>~5,450+</strong></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3>HTML Files - NOT in MASTER</h3>
+<table>
+<thead>
+<tr>
+<th>Source Directory</th>
+<th>Count</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/nocTurneMeLoDieS_HTML_Archive</code></td>
+<td>431</td>
+<td>Song HTML archives</td>
+</tr>
+<tr>
+<td><code>/ice-tracker</code></td>
+<td>~10</td>
+<td>Web app pages</td>
+</tr>
+<tr>
+<td><code>/agent_forge</code></td>
+<td>8</td>
+<td>Snapshot pages</td>
+</tr>
+<tr>
+<td><code>/simplegallery</code></td>
+<td>0</td>
+<td>Uses Jinja templates</td>
+</tr>
+<tr>
+<td><strong>TOTAL</strong></td>
+<td><strong>~449</strong></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3>JSON/YAML Config Files - NOT in MASTER</h3>
+<table>
+<thead>
+<tr>
+<th>Source Directory</th>
+<th>Count</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/agent_forge</code></td>
+<td>~10</td>
+<td>Agent configs, domain configs</td>
+</tr>
+<tr>
+<td><code>/ice-tracker</code></td>
+<td>~20</td>
+<td>Data files, package configs</td>
+</tr>
+<tr>
+<td><code>/sora_outputs*</code></td>
+<td>~14</td>
+<td>Sora prompt configurations</td>
+</tr>
+<tr>
+<td><code>/AI_Chats</code></td>
+<td>8,592</td>
+<td>AI conversation exports</td>
+</tr>
+<tr>
+<td><strong>TOTAL</strong></td>
+<td><strong>~8,636</strong></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>4. DUPLICATE CONTENT ANALYSIS</h2>
+<h3>Confirmed Duplicates (Same Basename in Multiple Locations)</h3>
+<table>
+<thead>
+<tr>
+<th>File Name</th>
+<th>Locations</th>
+<th>Recommendation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>README.md</code></td>
+<td>scripts/, MarketMaster/, and 20+ others</td>
+<td>Keep best version, link others</td>
+</tr>
+<tr>
+<td><code>CLAUDE.md</code></td>
+<td>scripts/, ice-tracker/, claudemarketplaces.com/, MasterxEo/</td>
+<td>Consolidate to one</td>
+</tr>
+<tr>
+<td><code>QWEN.md</code></td>
+<td>scripts/, claudemarketplaces.com/</td>
+<td>Merge content</td>
+</tr>
+<tr>
+<td><code>EXECUTABLE_SCRIPTS_RANKED.csv</code></td>
+<td>Root, MarketMaster/</td>
+<td>Keep one canonical copy</td>
+</tr>
+<tr>
+<td><code>GUMROAD_BUNDLE_STRATEGY.md</code></td>
+<td>Root, MarketMaster/DOCS/</td>
+<td>Keep one</td>
+</tr>
+<tr>
+<td><code>GUMROAD_PHASE_3_SUMMARY.md</code></td>
+<td>Root, MarketMaster/DOCS/</td>
+<td>Keep one</td>
+</tr>
+<tr>
+<td><code>GUMROAD_QUICK_START.txt</code></td>
+<td>Root, MarketMaster/DOCS/</td>
+<td>Keep one</td>
+</tr>
+<tr>
+<td><code>gumroad-massive.txt</code></td>
+<td>Root, MarketMaster/DOCS/</td>
+<td>Keep one</td>
+</tr>
+<tr>
+<td><code>MARKETPLACE_PLATFORM_QUICK_REFERENCE.md</code></td>
+<td>Root, MarketMaster/DOCS/</td>
+<td>Keep one</td>
+</tr>
+<tr>
+<td><code>consolidation_setup.sh</code></td>
+<td>Root</td>
+<td>Review if needed in MASTER</td>
+</tr>
+<tr>
+<td><code>avatararts-packaging-script.sh</code></td>
+<td>Root</td>
+<td>Review if needed in MASTER</td>
+</tr>
+</tbody>
+</table>
+<h3>Cross-Directory Content Overlap</h3>
+<table>
+<thead>
+<tr>
+<th>Content Type</th>
+<th>Overlapping Directories</th>
+<th>Estimated Overlap</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AVATARARTS documentation</td>
+<td>Root, MarketMaster, MasterxEo, upWork</td>
+<td>HIGH - Same docs in 4+ places</td>
+</tr>
+<tr>
+<td>Gumroad strategy docs</td>
+<td>Root, MarketMaster, upWork</td>
+<td>HIGH - Same docs in 3 places</td>
+</tr>
+<tr>
+<td>Consolidation scripts</td>
+<td>Root, MarketMaster</td>
+<td>MEDIUM</td>
+</tr>
+<tr>
+<td>Gallery code</td>
+<td>simplegallery, zombot-simple-gallery, my-simple, pythons/projects/simplegallery</td>
+<td>HIGH - Same codebase forked</td>
+</tr>
+<tr>
+<td>AutoTagger</td>
+<td>AutoTagger, autotagger-lite, pythons</td>
+<td>MEDIUM - Core + lite variants</td>
+</tr>
+<tr>
+<td>MCP Hooker</td>
+<td>mcPHooker, mcphooker-lite</td>
+<td>HIGH - Full + lite versions</td>
+</tr>
+<tr>
+<td>Sora outputs</td>
+<td>sora_outputs, sora_outputs_v3, sora_outputs_v4, sora_outputs_master</td>
+<td>MEDIUM - Iterative versions</td>
+</tr>
+<tr>
+<td>MasterxEo archives</td>
+<td>MasterxEo, MarketMaster, Root</td>
+<td>HIGH - Massive duplication</td>
+</tr>
+</tbody>
+</table>
+<h3>MASTER Internal Duplicates</h3>
+<p>The MASTER directory itself contains duplicate &quot;copy&quot; folders:</p>
+<ul>
+<li><code>01_AI_LLM_TOOLS</code> and <code>01_AI_LLM_TOOLS copy</code></li>
+<li><code>02_AUTOMATION_BOTS</code> and <code>02_AUTOMATION_BOTS copy</code></li>
+<li><code>03_MEDIA_PROCESSING</code> and <code>03_MEDIA_PROCESSING copy</code></li>
+<li><code>04_BUSINESS_TOOLS</code> and <code>04_BUSINESS_TOOLS copy</code></li>
+<li><code>05_WEB_DEVELOPMENT</code> and <code>05_WEB_DEVELOPMENT copy</code></li>
+<li><code>06_DATA_ANALYSIS</code> and <code>06_DATA_ANALYSIS copy</code></li>
+<li><code>07_MARKETING_SEO</code> and <code>07_MARKETING_SEO copy</code></li>
+<li><code>08_UTILITIES_SCRIPTS</code> and <code>08_UTILITIES_SCRIPTS copy</code></li>
+<li><code>DOCUMENTATION</code> and <code>DOCUMENTATION copy</code></li>
+<li><code>MARKETPLACE_LISTINGS</code> and <code>MARKETPLACE_LISTINGS copy</code></li>
+</ul>
+<p><strong>Recommendation:</strong> Delete all <code>* copy</code> folders within MASTER. They are exact duplicates wasting space.</p>
+<hr />
+<h2>5. SPECIFIC RECOMMENDATIONS FOR WHAT TO ADD TO MASTER</h2>
+<h3>PRIORITY 1: Add Immediately (Highest Marketplace Value)</h3>
+<h4>A. <code>/scripts</code> Directory (344 unique scripts)</h4>
+<p><strong>Where in MASTER:</strong> <code>08_UTILITIES_SCRIPTS/</code>
+<strong>Top files to add:</strong></p>
+<ul>
+<li><code>advanced-system-maintenance-v5.sh</code> (56KB) - Comprehensive system maintenance</li>
+<li><code>steven_website_generator.sh</code> (32KB) - Website generation tool</li>
+<li><code>CREATE_ROOT_WEBSITE_STRUCTURE.sh</code> (20KB) - Website structure creator</li>
+<li><code>setup-ai-apis.sh</code> (24KB) - AI API key setup</li>
+<li><code>setup-mamba.sh</code> (20KB) - Mamba environment setup</li>
+<li><code>organize_documents.sh</code> (20KB) - Document organizer</li>
+<li><code>CONVERT_TO_STATIC_HTML.sh</code> (20KB) - Static HTML converter</li>
+<li><code>content_quality_analyzer.sh</code> (16KB) - Content quality analysis</li>
+<li><code>cleanup_app_integration.sh</code> (16KB) - App cleanup integration</li>
+<li><code>enhanced_cleanup.sh</code> (16KB) - Enhanced cleanup utility</li>
+<li><code>mac-cleanup-pro.sh</code> (16KB) - Mac cleanup pro</li>
+<li><code>masterxeo-orchestrator.sh</code> (16KB) - MasterXeo orchestrator</li>
+<li><code>masterxeo-advanced-manager.sh</code> (16KB) - MasterXeo manager</li>
+<li><code>updater-pro.sh</code> (16KB) - Update manager</li>
+<li><code>setup-master-api-keys.sh</code> (16KB) - API key manager</li>
+<li><code>setup-api-keys-final.sh</code> (16KB) - API key setup</li>
+<li><code>enhanced_encrypt_sensitive_env_files.sh</code> (16KB) - File encryption</li>
+<li><code>rename_files.sh</code> (44KB) - File renamer</li>
+<li><code>ai_unified_menu.sh</code> - AI unified menu system</li>
+<li><code>ai_tools_menu_simple.sh</code> - AI tools menu</li>
+</ul>
+<h4>B. <code>/agent_forge</code> (54 unique files)</h4>
+<p><strong>Where in MASTER:</strong> <code>07_MARKETING_SEO/</code> or new <code>09_SEO_INTELLIGENCE/</code>
+<strong>Top files to add:</strong></p>
+<ul>
+<li><code>apps/keyword_radar.py</code> - SEO keyword tracking</li>
+<li><code>apps/mission_planner.py</code> - Mission planning system</li>
+<li><code>apps/xeo_audit.py</code> - XEO audit tool</li>
+<li><code>apps/provenance_audit.py</code> - Content provenance auditor</li>
+<li><code>mcp/keyword_intel_mcp.py</code> - Keyword intelligence MCP</li>
+<li><code>mcp/provenance_mcp.py</code> - Provenance MCP</li>
+<li><code>mcp/xeo_strategy_mcp.py</code> - XEO strategy MCP</li>
+<li><code>skills/content_factory/SKILL.md</code> - Content factory skill</li>
+<li><code>skills/geo_growth/SKILL.md</code> - GEO growth skill</li>
+<li><code>skills/xeo_orchestrator/SKILL.md</code> - XEO orchestrator skill</li>
+<li><code>config/agents.yaml</code> - Agent configurations</li>
+<li><code>config/domains.yaml</code> - Domain configurations</li>
+</ul>
+<h4>C. <code>/simplegallery</code> (41 unique files)</h4>
+<p><strong>Where in MASTER:</strong> <code>05_WEB_DEVELOPMENT/</code> or <code>03_MEDIA_PROCESSING/image_gallery/</code>
+<strong>Top files to add:</strong></p>
+<ul>
+<li><code>gallery_build.py</code> - Gallery builder</li>
+<li><code>gallery_init.py</code> - Gallery initializer</li>
+<li><code>gallery_upload.py</code> - Gallery uploader (AWS/Netlify)</li>
+<li><code>logic/base_gallery_logic.py</code> - Base gallery logic</li>
+<li><code>logic/variants/files_gallery_logic.py</code> - File-based gallery</li>
+<li><code>logic/variants/google_gallery_logic.py</code> - Google Photos gallery</li>
+<li><code>logic/variants/onedrive_gallery_logic.py</code> - OneDrive gallery</li>
+<li><code>upload/variants/aws_uploader.py</code> - AWS uploader</li>
+<li><code>upload/variants/netlify_uploader.py</code> - Netlify uploader</li>
+<li><code>data/templates/index_template.jinja</code> - Jinja templates</li>
+<li>Full test suite (15 test files)</li>
+</ul>
+<h4>D. <code>/mcPHooker</code> (47 unique files)</h4>
+<p><strong>Where in MASTER:</strong> <code>01_AI_LLM_TOOLS/</code> or new <code>MCP_TOOLS/</code>
+<strong>Top files to add:</strong></p>
+<ul>
+<li><code>src/hook_router.py</code> - Hook router</li>
+<li><code>src/hook_router_v2.py</code> - Hook router v2</li>
+<li><code>src/tool_use_tracker.py</code> - Tool usage tracker</li>
+<li><code>src/custom_span.py</code> - Custom span handler</li>
+<li><code>src/span_sink.py</code> - Span sink</li>
+<li>Full test suite (10 test files)</li>
+<li><code>templates/hooks.json</code> - Hook templates</li>
+<li><code>schema/hooks.schema.json</code> - Hook schema</li>
+</ul>
+<h4>E. <code>/ice-tracker</code> (291 unique files)</h4>
+<p><strong>Where in MASTER:</strong> <code>05_WEB_DEVELOPMENT/</code>
+<strong>Top files to add:</strong></p>
+<ul>
+<li>Full Next.js application (v1-v10 iterations)</li>
+<li><code>docs/</code> - Complete documentation</li>
+<li><code>skills/git-ai-assistant/SKILL.md</code> - Git-ai skill</li>
+<li><code>scripts/</code> - Deployment scripts</li>
+<li>This is a complete, deployable web application</li>
+</ul>
+<h4>F. <code>/claudemarketplaces.com</code> (53 unique files)</h4>
+<p><strong>Where in MASTER:</strong> <code>05_WEB_DEVELOPMENT/</code>
+<strong>Top files to add:</strong></p>
+<ul>
+<li>Full Next.js marketplace website</li>
+<li>API routes for marketplaces, skills, plugins</li>
+<li>Search functionality</li>
+<li>Filter hooks and schemas</li>
+<li>Complete documentation in <code>docs/</code></li>
+</ul>
+<h3>PRIORITY 2: Add Soon (Strong Marketplace Candidates)</h3>
+<h4>G. <code>/ai_merge_auto</code> (7 unique files)</h4>
+<p><strong>Where in MASTER:</strong> <code>01_AI_LLM_TOOLS/</code>
+<strong>Top files to add:</strong></p>
+<ul>
+<li><code>multi_modal_ai_merge_system.py</code> - Multi-modal AI merge</li>
+<li><code>auto_setup.py</code> - Auto setup</li>
+<li><code>launch_ai_merge.py</code> - Launch system</li>
+<li><code>basic_usage_example.py</code> - Usage example</li>
+</ul>
+<h4>H. <code>/upWork</code> (76 unique files)</h4>
+<p><strong>Where in MASTER:</strong> <code>MARKETPLACE_LISTINGS/</code> or <code>DOCUMENTATION/</code>
+<strong>Top files to add:</strong></p>
+<ul>
+<li><code>Ai-Fancy/</code> - Portfolio content</li>
+<li><code>ai-workflow-manager/</code> - AI workflow management docs</li>
+<li><code>ai-tik-tok-videos/</code> - TikTok video app</li>
+<li>AEO/SEO content and templates</li>
+<li>Upwork/Gumroad strategy documents</li>
+</ul>
+<h4>I. <code>/AutoTagger</code> (687 unique files)</h4>
+<p><strong>Where in MASTER:</strong> <code>08_UTILITIES_SCRIPTS/</code> or new <code>FILE_INTELLIGENCE/</code>
+<strong>Top files to add:</strong></p>
+<ul>
+<li><code>current/autotagger.py</code> - Core autotagger</li>
+<li><code>current/main.py</code> - Main entry point</li>
+<li><code>current/init.sh</code> - Initialization script</li>
+<li>Select scan output reports (not all 687)</li>
+</ul>
+<h4>J. <code>/Epstein/epstein-ai</code> (80 unique files)</h4>
+<p><strong>Where in MASTER:</strong> <code>06_DATA_ANALYSIS/</code>
+<strong>Top files to add:</strong></p>
+<ul>
+<li><code>backend/api.py</code> - RAG API</li>
+<li><code>processing/alchemist/claim_extractor.py</code> - Claim extraction</li>
+<li><code>processing/alchemist/connection_forge.py</code> - Connection mapping</li>
+<li><code>processing/alchemist/signal_scorer.py</code> - Signal scoring</li>
+<li><code>rag/</code> - RAG system</li>
+<li><code>search/</code> - Search system</li>
+</ul>
+<h3>PRIORITY 3: Add If Time Permits</h3>
+<h4>K. <code>/my_crew</code> (10 files) - CrewAI agent template</h4>
+<h4>L. <code>/my-simple</code> (8 files) - Simple gallery web app</h4>
+<h4>M. <code>/bin</code> (6 files) - AI resource management scripts</h4>
+<h4>N. <code>/sora-remover</code> (1 file) - Sora video watermark remover</h4>
+<h4>O. <code>/userscripts</code> (22 files) - Browser userscripts (Suno extractors)</h4>
+<h4>P. <code>/zombot-simple-gallery</code> (17 files) - Gallery variant</h4>
+<h4>Q. <code>/Master CodeSnip dev</code> (11 files) - Code snippet framework</h4>
+<h4>R. <code>/book_of_memory</code> (2 files) - Memory index system</h4>
+<hr />
+<h2>6. PRIORITY RANKING OF DIRECTORIES TO REVIEW</h2>
+<h3>Immediate (This Week)</h3>
+<ol>
+<li><strong><code>/scripts</code></strong> - 344 unique scripts, 20MB. Highest density of sellable utilities.</li>
+<li><strong><code>/agent_forge</code></strong> - 54 files, complete SEO intelligence system.</li>
+<li><strong><code>/simplegallery</code></strong> - 41 files, complete gallery generator with tests.</li>
+<li><strong><code>/mcPHooker</code></strong> - 47 files, MCP hook system with full test coverage.</li>
+<li><strong><code>/ice-tracker</code></strong> - 291 files, deployable Next.js web application.</li>
+</ol>
+<h3>Short Term (This Month)</h3>
+<ol start="6">
+<li><strong><code>/claudemarketplaces.com</code></strong> - 53 files, complete marketplace website.</li>
+<li><strong><code>/ai_merge_auto</code></strong> - 7 files, multi-agent AI merge system.</li>
+<li><strong><code>/upWork</code></strong> - 76 files, portfolio and strategy documentation.</li>
+<li><strong><code>/AutoTagger</code></strong> - 687 files, file intelligence system (curate, don't copy all).</li>
+<li><strong><code>/Epstein/epstein-ai</code></strong> - 80 files, RAG search engine.</li>
+</ol>
+<h3>Medium Term (Next Quarter)</h3>
+<ol start="11">
+<li><strong><code>/pythons</code></strong> - 2,928 unique .py files. Massive codebase requiring careful curation.</li>
+<li><strong><code>/MarketMaster</code></strong> - 4,486 files. Already marketplace-oriented but needs deduplication.</li>
+<li><strong><code>/my_crew</code></strong> - 10 files, CrewAI template.</li>
+<li><strong><code>/userscripts</code></strong> - 22 files, browser extensions.</li>
+<li><strong><code>/bin</code></strong> - 6 files, AI resource management.</li>
+</ol>
+<h3>Low Priority</h3>
+<ol start="16">
+<li><strong><code>/my-simple</code></strong> - 8 files, gallery variant.</li>
+<li><strong><code>/zombot-simple-gallery</code></strong> - 17 files, gallery variant.</li>
+<li><strong><code>/Master CodeSnip dev</code></strong> - 11 files, snippet framework.</li>
+<li><strong><code>/sora-remover</code></strong> - 1 file, watermark remover.</li>
+<li><strong><code>/book_of_memory</code></strong> - 2 files, memory system.</li>
+</ol>
+<hr />
+<h2>7. MARKETPLACE-READY PRODUCTS IDENTIFIED</h2>
+<p>Based on this analysis, here are complete products that could be packaged and sold:</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Product</th>
+<th>Source</th>
+<th>Files</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>AI System Maintenance Suite</strong></td>
+<td><code>/scripts</code></td>
+<td>~20 scripts</td>
+<td>Cleanup, optimization, API setup utilities</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>SEO Intelligence Platform</strong></td>
+<td><code>/agent_forge</code></td>
+<td>56 files</td>
+<td>Keyword radar, XEO audit, provenance tracking</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>Static Gallery Generator</strong></td>
+<td><code>/simplegallery</code></td>
+<td>48 files</td>
+<td>Multi-provider gallery with AWS/Netlify deploy</td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>MCP Hook Framework</strong></td>
+<td><code>/mcPHooker</code></td>
+<td>53 files</td>
+<td>Hook router, tool tracker, full test suite</td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>ICE Tracker Web App</strong></td>
+<td><code>/ice-tracker</code></td>
+<td>310 files</td>
+<td>Next.js mapping application (v10 iterations)</td>
+</tr>
+<tr>
+<td>6</td>
+<td><strong>Marketplace Directory Site</strong></td>
+<td><code>/claudemarketplaces.com</code></td>
+<td>61 files</td>
+<td>Next.js site with search, filters, API</td>
+</tr>
+<tr>
+<td>7</td>
+<td><strong>Multi-Agent AI Merge System</strong></td>
+<td><code>/ai_merge_auto</code></td>
+<td>9 files</td>
+<td>Claude/Cursor/Gemini/Qwen merge orchestration</td>
+</tr>
+<tr>
+<td>8</td>
+<td><strong>File Intelligence Engine</strong></td>
+<td><code>/AutoTagger</code></td>
+<td>738 files</td>
+<td>Auto-tagging, scanning, indexing system</td>
+</tr>
+<tr>
+<td>9</td>
+<td><strong>RAG Document Search Engine</strong></td>
+<td><code>/Epstein/epstein-ai</code></td>
+<td>80 files</td>
+<td>Claim extraction, entity graphs, RAG search</td>
+</tr>
+<tr>
+<td>10</td>
+<td><strong>CrewAI Agent Template</strong></td>
+<td><code>/my_crew</code></td>
+<td>10 files</td>
+<td>Ready-to-use CrewAI project structure</td>
+</tr>
+<tr>
+<td>11</td>
+<td><strong>Suno Data Extractor Suite</strong></td>
+<td><code>/userscripts</code></td>
+<td>22 files</td>
+<td>Browser userscripts for music data extraction</td>
+</tr>
+<tr>
+<td>12</td>
+<td><strong>AI Resource Manager</strong></td>
+<td><code>/bin</code></td>
+<td>6 scripts</td>
+<td>MCP lifecycle, resource governance</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>8. CONSOLIDATION RECOMMENDATIONS</h2>
+<h3>Within MASTER Directory</h3>
+<ol>
+<li><strong>Delete all <code>* copy</code> folders</strong> - 10 duplicate folders wasting space</li>
+<li><strong>Merge <code>AUTO_LISTINGS</code>, <code>MARKETPLACE_LISTINGS</code>, <code>SEO_OPTIMIZED_LISTINGS</code></strong> - Overlapping content</li>
+<li><strong>Consolidate <code>GUMROAD</code>, <code>FIVERR</code>, <code>UPWORK</code>, <code>SELLFY</code>, <code>CODESTER</code></strong> - Similar uploader scripts</li>
+</ol>
+<h3>Across Home Directory</h3>
+<ol>
+<li><strong>Gallery code exists in 4 locations:</strong> <code>simplegallery</code>, <code>zombot-simple-gallery</code>, <code>my-simple</code>, <code>pythons/projects/simplegallery</code> - Pick the best, archive the rest</li>
+<li><strong>MCP Hooker exists in 2 locations:</strong> <code>mcPHooker</code>, <code>mcphooker-lite</code> - Merge into one</li>
+<li><strong>AutoTagger exists in 3 locations:</strong> <code>AutoTagger</code>, <code>autotagger-lite</code>, <code>pythons</code> - Consolidate</li>
+<li><strong>AVATARARTS docs in 4+ locations:</strong> Root, MarketMaster, MasterxEo, upWork - Single source of truth</li>
+<li><strong>Sora outputs in 4 locations:</strong> <code>sora_outputs</code>, <code>v3</code>, <code>v4</code>, <code>master</code> - Keep latest, archive history</li>
+</ol>
+<h3>Root-Level Files to Review</h3>
+<ul>
+<li>240 root-level valuable files NOT in MASTER</li>
+<li>Key files: <code>AVATARARTS_*.md</code> (15 files), consolidation scripts, strategy documents</li>
+<li>Recommendation: Move strategy docs to MASTER/DOCUMENTATION/, scripts to appropriate categories</li>
+</ul>
+<hr />
+<h2>9. FILES ALREADY IN MASTER (Overlap)</h2>
+<p>Only 4 script names overlap between home and MASTER:</p>
+<ol>
+<li><code>analyze_advanced_meta_csv.py</code></li>
+<li><code>generate_advanced_meta_csv.py</code></li>
+<li><code>iterm2_tree_summary_helper.py</code></li>
+<li><code>run.sh</code></li>
+</ol>
+<p>This confirms that <strong>99% of your home directory scripts are NOT in MASTER</strong>.</p>
+<hr />
+<h2>10. ACTION PLAN</h2>
+<h3>Week 1: Quick Wins</h3>
+<ul>
+<li>[ ] Delete <code>* copy</code> folders in MASTER</li>
+<li>[ ] Copy <code>/scripts</code> top 20 scripts to MASTER/08_UTILITIES_SCRIPTS/</li>
+<li>[ ] Copy <code>/agent_forge</code> to MASTER as new SEO category</li>
+<li>[ ] Copy <code>/simplegallery</code> to MASTER/03_MEDIA_PROCESSING/image_gallery/</li>
+</ul>
+<h3>Week 2: High-Value Additions</h3>
+<ul>
+<li>[ ] Copy <code>/mcPHooker</code> to MASTER/01_AI_LLM_TOOLS/</li>
+<li>[ ] Copy <code>/ice-tracker</code> to MASTER/05_WEB_DEVELOPMENT/</li>
+<li>[ ] Copy <code>/claudemarketplaces.com</code> to MASTER/05_WEB_DEVELOPMENT/</li>
+<li>[ ] Copy <code>/ai_merge_auto</code> to MASTER/01_AI_LLM_TOOLS/</li>
+</ul>
+<h3>Week 3: Documentation &amp; Strategy</h3>
+<ul>
+<li>[ ] Copy <code>/upWork</code> portfolio docs to MASTER/DOCUMENTATION/</li>
+<li>[ ] Curate and copy <code>/AutoTagger</code> core files</li>
+<li>[ ] Copy <code>/Epstein/epstein-ai</code> to MASTER/06_DATA_ANALYSIS/</li>
+<li>[ ] Move root-level strategy docs to MASTER/DOCUMENTATION/</li>
+</ul>
+<h3>Week 4: Deep Curation</h3>
+<ul>
+<li>[ ] Review <code>/pythons</code> for unique, sellable scripts</li>
+<li>[ ] Deduplicate <code>/MarketMaster</code> against MASTER</li>
+<li>[ ] Consolidate gallery code variants</li>
+<li>[ ] Package top 12 products for marketplace listing</li>
+</ul>
+<hr />
+<p><em>Report generated by comprehensive home directory analysis. All file counts based on basename comparison against MASTER inventory. Actual content overlap may vary when comparing file contents rather than names.</em></p>
+
+    </article>
+  </div>
+</body>
+</html>

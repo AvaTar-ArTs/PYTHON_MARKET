@@ -58,7 +58,9 @@ class RedditScrape:
             user_agent=config.PRAW_CONFIG["user_agent"],
         )
 
-        text_used = []  # Creating list filled with strings of the title and all comment text
+        text_used = (
+            []
+        )  # Creating list filled with strings of the title and all comment text
         authors = []  # Creating a list of authors from the post strings
 
         submission = reddit.submission(url=self.url)  # Getting submission post

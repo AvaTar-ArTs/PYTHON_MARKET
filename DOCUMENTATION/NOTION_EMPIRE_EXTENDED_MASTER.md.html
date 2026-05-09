@@ -1,0 +1,982 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Notion-style extended master — PYTHON_MARKETPLACE_MASTER + home + workflows</title>
+  <style>
+    :root {
+      --bg: #f6f1e8;
+      --paper: #fffdf8;
+      --ink: #1f2933;
+      --muted: #5c6773;
+      --line: #e6dcc9;
+      --accent: #0f766e;
+      --accent-soft: #dff5f2;
+      --code: #f4efe5;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at top right, #f4e7cf 0, transparent 28%),
+        linear-gradient(180deg, #fbf7ef 0%, var(--bg) 100%);
+      font-family: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", serif;
+      line-height: 1.65;
+    }
+    .shell {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 32px 20px 80px;
+    }
+    .masthead {
+      margin-bottom: 24px;
+      padding: 24px 28px;
+      background: rgba(255, 253, 248, 0.88);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      backdrop-filter: blur(8px);
+    }
+    .eyebrow {
+      margin: 0 0 10px;
+      color: var(--accent);
+      font: 600 12px/1.2 ui-monospace, "SFMono-Regular", Menlo, monospace;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    h1 {
+      margin: 0;
+      font-size: clamp(2rem, 4vw, 3.4rem);
+      line-height: 1.05;
+    }
+    .meta {
+      margin-top: 14px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+    .meta a {
+      color: var(--accent);
+    }
+    article {
+      padding: 32px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      box-shadow: 0 10px 30px rgba(94, 82, 64, 0.08);
+      overflow-wrap: anywhere;
+    }
+    article > :first-child {
+      margin-top: 0;
+    }
+    h1, h2, h3, h4 {
+      line-height: 1.15;
+      margin-top: 1.4em;
+      margin-bottom: 0.5em;
+    }
+    p, li {
+      font-size: 1.02rem;
+    }
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+    code {
+      padding: 0.15em 0.4em;
+      background: var(--code);
+      border-radius: 6px;
+      font: 0.92em ui-monospace, "SFMono-Regular", Menlo, monospace;
+    }
+    pre {
+      overflow-x: auto;
+      padding: 16px 18px;
+      background: #1f2933;
+      color: #f8fafc;
+      border-radius: 14px;
+    }
+    pre code {
+      background: transparent;
+      padding: 0;
+      color: inherit;
+    }
+    blockquote {
+      margin: 1.25rem 0;
+      padding: 0.75rem 1rem;
+      border-left: 4px solid var(--accent);
+      background: var(--accent-soft);
+      color: #153b39;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1.25rem 0;
+      font-size: 0.97rem;
+    }
+    th, td {
+      padding: 10px 12px;
+      border: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: #f7f0e2;
+    }
+    img {
+      max-width: 100%;
+      height: auto;
+    }
+    ul, ol {
+      padding-left: 1.4rem;
+    }
+    @media (max-width: 700px) {
+      .shell {
+        padding: 16px 12px 56px;
+      }
+      .masthead, article {
+        padding: 20px;
+        border-radius: 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <section class="masthead">
+      <p class="eyebrow">PYTHON MARKETPLACE MASTER</p>
+      <h1>Notion-style extended master — PYTHON_MARKETPLACE_MASTER + home + workflows</h1>
+      <div class="meta">
+        Source: <a href="NOTION_EMPIRE_EXTENDED_MASTER.md">DOCUMENTATION/NOTION_EMPIRE_EXTENDED_MASTER.md</a><br>
+        Generated: 2026-04-26 14:18:46 EDT<br>
+        <a href="../HTML_EXPORT_INDEX.html">HTML export index</a>
+      </div>
+    </section>
+    <article>
+<h1>Notion-style extended master — PYTHON_MARKETPLACE_MASTER + home + workflows</h1>
+<p><strong>Purpose:</strong> One <strong>import-friendly</strong> knowledge base: treat each top-level <code>##</code> as a <strong>Notion page</strong> (or one page with toggles), each major <code>###</code> as a <strong>subpage</strong> or <strong>toggle</strong>, and each wide table as a <strong>Notion database</strong> (duplicate table → Notion “Table” database) or linked database view.</p>
+<p><strong>Canonical workspace path:</strong> <code>/Users/steven/PYTHON_MARKETPLACE_MASTER</code><br />
+<strong>Related tooling:</strong> <code>/Users/steven/python-marketplace-inventory</code> (gap scans; not merged into the corpus by default)</p>
+<p><strong>How to use in Notion</strong></p>
+<ol>
+<li>Create a <strong>top-level page</strong> “Marketplace Empire.”</li>
+<li>Paste <strong>sections</strong> below as child pages, or paste whole doc and split with <code>/toggle</code>.</li>
+<li>For each <strong>database table</strong>, use <em>Duplicate</em> → <em>Turn into database</em> in Notion, or import CSV if you export tables separately.</li>
+</ol>
+<hr />
+<h2>Table of contents</h2>
+<ol>
+<li><a href="#1-system-map-visual">System map (visual)</a></li>
+<li><a href="#2-core-ontology-definitions">Core ontology (definitions)</a></li>
+<li><a href="#3-database-repository-layers">Database: repository layers</a></li>
+<li><a href="#4-database-product-skus-in-repo">Database: product SKUs (in-repo)</a></li>
+<li><a href="#5-database-original_products_v2-line">Database: <code>ORIGINAL_PRODUCTS_v2</code> line</a></li>
+<li><a href="#6-database-gap_products--unique_products">Database: <code>GAP_PRODUCTS</code> + <code>UNIQUE_PRODUCTS</code></a></li>
+<li><a href="#7-database-niche-market-playbooks">Database: <code>niche-market</code> playbooks</a></li>
+<li><a href="#8-database-avatararts_site">Database: <code>avatararts_site</code></a></li>
+<li><a href="#9-database-home-directory-queues">Database: home-directory queues</a></li>
+<li><a href="#10-database-documentation-index">Database: documentation index</a></li>
+<li><a href="#11-database-automation--scripts">Database: automation &amp; scripts</a></li>
+<li><a href="#12-database-marketplace-channels">Database: marketplace channels</a></li>
+<li><a href="#13-workflows-end-to-end">Workflows (end-to-end)</a></li>
+<li><a href="#14-metrics--truth-sources">Metrics &amp; truth sources</a></li>
+<li><a href="#15-versioning--git-policy">Versioning &amp; Git policy</a></li>
+<li><a href="#16-risks--exclusions">Risks &amp; exclusions</a></li>
+<li><a href="#17-glossary">Glossary</a></li>
+<li><a href="#18-relation-map-what-points-to-what">Relation map (what points to what)</a></li>
+</ol>
+<hr />
+<h2>1. System map (visual)</h2>
+<p>High-level data flow: <strong>inventory → curation → SKU → listing → storefront / delivery</strong>.</p>
+<pre><code class="language-mermaid">flowchart TB
+  subgraph inventory [Inventory corpus]
+    C01[&quot;01_AI_LLM_TOOLS ... 08_UTILITIES&quot;]
+    CSVs[&quot;Root / DOCUMENTATION CSVs&quot;]
+    AUTO[&quot;AUTO_LISTINGS / SEO_OPTIMIZED_LISTINGS&quot;]
+  end
+
+  subgraph curation [Curation]
+    FP[&quot;FINISHED_PRODUCTS + build_finished_products.py&quot;]
+    GP[&quot;GAP_PRODUCTS&quot;]
+    UP[&quot;UNIQUE_PRODUCTS&quot;]
+    OP2[&quot;ORIGINAL_PRODUCTS_v2&quot;]
+  end
+
+  subgraph gtm [Go-to-market]
+    NM[&quot;niche-market/&quot;]
+    AS[&quot;avatararts_site → dist/&quot;]
+    ML[&quot;MARKETPLACE_LISTINGS / uploaders&quot;]
+  end
+
+  subgraph home_ext [Outside repo]
+    TA[&quot;Tier A paths tier_a_scan_paths.json&quot;]
+    TB[&quot;Tier B paths tier_b_scan_paths.json&quot;]
+    SHQ[&quot;SELLABLE_HOME_QUEUE/ tickets&quot;]
+  end
+
+  C01 --&gt; FP
+  C01 --&gt; OP2
+  CSVs --&gt; FP
+  GP --&gt; ML
+  UP --&gt; ML
+  OP2 --&gt; AS
+  NM --&gt; ML
+  TA --&gt; FP
+  TB --&gt; SHQ
+  SHQ --&gt; FP
+  AS --&gt; ML
+</code></pre>
+<hr />
+<h2>2. Core ontology (definitions)</h2>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Corpus</strong></td>
+<td>All scripts and files under <code>01</code>–<code>08</code> plus scans; raw <strong>inventory</strong>, not one SKU.</td>
+</tr>
+<tr>
+<td><strong>Usable unit</strong></td>
+<td>Runnable or shippable with README + deps in <strong>under ~15 minutes</strong> (see <code>USABLE_VERSUS_CATALOG.md</code>).</td>
+</tr>
+<tr>
+<td><strong>SKU</strong></td>
+<td>A <strong>named sellable</strong> artifact: ZIP, app source sale, or doc bundle with license.</td>
+</tr>
+<tr>
+<td><strong>Gap product</strong></td>
+<td>Small CLI built to match <strong>search demand × weak supply</strong> (<code>SEARCH_SUPPLY_GAP_MATRIX.md</code>).</td>
+</tr>
+<tr>
+<td><strong>Unique product</strong></td>
+<td>Deeper utility (token budget, schema diff, import audit) in <code>UNIQUE_PRODUCTS/</code>.</td>
+</tr>
+<tr>
+<td><strong>Original product line</strong></td>
+<td><code>ORIGINAL_PRODUCTS_v2/</code>: packaged folders with <code>src/main.py</code>, <code>outputs/</code>, sample artifacts.</td>
+</tr>
+<tr>
+<td><strong>Tier A</strong></td>
+<td>Ten <strong>external</strong> <code>~/</code> paths prioritized for packaging (<code>TIER_A_PACKAGE_QUEUE.md</code>).</td>
+</tr>
+<tr>
+<td><strong>Tier B</strong></td>
+<td><strong>Missed</strong> high-value <code>~/</code> paths (<code>HOME_MISSED_PRODUCTS_ANALYSIS.md</code>, <code>tier_b_scan_paths.json</code>).</td>
+</tr>
+<tr>
+<td><strong>Tier C</strong></td>
+<td>Watchlist: needs scrubbing or not product-shaped (<code>SELLABLE_HOME_QUEUE/TIER_C_WATCHLIST.md</code>).</td>
+</tr>
+<tr>
+<td><strong>Listing</strong></td>
+<td>Storefront copy + metadata; may exist in <code>SEO_OPTIMIZED_LISTINGS/</code> or channel JSON.</td>
+</tr>
+<tr>
+<td><strong>Package</strong></td>
+<td>Binary deliverable referenced by automation (<code>AUTO_LISTINGS/PACKAGES</code> when populated).</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>3. Database: repository layers</h2>
+<table>
+<thead>
+<tr>
+<th>Layer ID</th>
+<th>Path (relative to repo root)</th>
+<th>Role</th>
+<th>Primary audience</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>L1</td>
+<td><code>01_AI_LLM_TOOLS/</code> … <code>08_UTILITIES_SCRIPTS/</code></td>
+<td>Category <strong>inventory</strong></td>
+<td>You / researchers</td>
+</tr>
+<tr>
+<td>L2</td>
+<td><code>DOCUMENTATION/</code></td>
+<td>Strategy, indexes, analysis</td>
+<td>You / ops</td>
+</tr>
+<tr>
+<td>L3</td>
+<td><code>GAP_PRODUCTS/</code></td>
+<td>Runnable <strong>gap</strong> micro-products</td>
+<td>Buyers</td>
+</tr>
+<tr>
+<td>L4</td>
+<td><code>UNIQUE_PRODUCTS/</code></td>
+<td>Advanced <strong>utilities</strong></td>
+<td>Buyers</td>
+</tr>
+<tr>
+<td>L5</td>
+<td><code>FINISHED_PRODUCTS/</code></td>
+<td>Curated <strong>ZIP-ready</strong> trees + <code>PRODUCTS_INDEX.csv</code></td>
+<td>Buyers</td>
+</tr>
+<tr>
+<td>L6</td>
+<td><code>ORIGINAL_PRODUCTS_v2/</code></td>
+<td><strong>Original line</strong> with <code>src/main.py</code> + <code>outputs/</code></td>
+<td>Buyers</td>
+</tr>
+<tr>
+<td>L7</td>
+<td><code>niche-market/</code></td>
+<td><strong>GTM playbooks</strong> per niche</td>
+<td>You / marketing</td>
+</tr>
+<tr>
+<td>L8</td>
+<td><code>avatararts_site/</code></td>
+<td><strong>Static site</strong> source → <code>dist/</code></td>
+<td>Public web</td>
+</tr>
+<tr>
+<td>L9</td>
+<td><code>SELLABLE_HOME_QUEUE/</code></td>
+<td><strong>Tickets</strong> for <code>~/</code> SKUs not yet in repo</td>
+<td>You / PM</td>
+</tr>
+<tr>
+<td>L10</td>
+<td><code>MARKETPLACE_LISTINGS/</code>, <code>SEO_OPTIMIZED_LISTINGS/</code>, <code>AUTO_LISTINGS/</code></td>
+<td><strong>Listing</strong> assets &amp; automation output</td>
+<td>You / automation</td>
+</tr>
+<tr>
+<td>L11</td>
+<td><code>GUMROAD/</code>, <code>FIVERR/</code>, <code>UPWORK/</code>, <code>CODESTER/</code>, <code>SELLFY/</code></td>
+<td><strong>Per-channel</strong> upload helpers</td>
+<td>You</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>4. Database: product SKUs (in-repo)</h2>
+<table>
+<thead>
+<tr>
+<th>SKU family</th>
+<th>Location</th>
+<th>Count (typical)</th>
+<th>Buyer promise</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Gap CLIs</td>
+<td><code>GAP_PRODUCTS/*/</code></td>
+<td>4 folders</td>
+<td>One job per folder: CSV merge, LLM batch, media manifest, tree CSV</td>
+</tr>
+<tr>
+<td>Unique CLIs</td>
+<td><code>UNIQUE_PRODUCTS/*/</code></td>
+<td>3 folders</td>
+<td>Token/cost estimate, CSV schema diff, import vs requirements</td>
+</tr>
+<tr>
+<td>Finished (generated)</td>
+<td><code>FINISHED_PRODUCTS/*/</code></td>
+<td>varies</td>
+<td>Script + README + requirements + license per slug</td>
+</tr>
+<tr>
+<td>Original v2</td>
+<td><code>ORIGINAL_PRODUCTS_v2/*/</code></td>
+<td>10 products</td>
+<td>Domain logic + sample <code>outputs/</code></td>
+</tr>
+<tr>
+<td>Site pages</td>
+<td><code>avatararts_site/content/</code></td>
+<td>pages + products</td>
+<td>Marketing + product MD → HTML in <code>dist/</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Relation:</strong> <code>niche-market/niches.json</code> and playbooks <strong>link</strong> to <code>GAP_PRODUCTS</code> paths where relevant.</p>
+<hr />
+<h2>5. Database: <code>ORIGINAL_PRODUCTS_v2</code> line</h2>
+<table>
+<thead>
+<tr>
+<th>Slug (folder)</th>
+<th>Theme (short)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>audit_trail_for_ai</code></td>
+<td>Audit / hashing trail</td>
+</tr>
+<tr>
+<td><code>bundle_builder</code></td>
+<td>Bundle grouping</td>
+</tr>
+<tr>
+<td><code>client_value_digest</code></td>
+<td>Client value summarization</td>
+</tr>
+<tr>
+<td><code>doc_contradiction_finder</code></td>
+<td>Doc contradiction detection</td>
+</tr>
+<tr>
+<td><code>policy_packager</code></td>
+<td>Policy / checklist packaging</td>
+</tr>
+<tr>
+<td><code>reputation_risk_radar</code></td>
+<td>Reputation / risk signals</td>
+</tr>
+<tr>
+<td><code>signal_to_schedule</code></td>
+<td>Signals → schedule</td>
+</tr>
+<tr>
+<td><code>smart_folder_briefcase</code></td>
+<td>Folder / asset organization</td>
+</tr>
+<tr>
+<td><code>voice_asset_cleaner</code></td>
+<td>Voice / audio asset cleanup</td>
+</tr>
+<tr>
+<td><code>workflow_lint</code></td>
+<td>Workflow lint rules</td>
+</tr>
+</tbody>
+</table>
+<p>Each folder: <code>README.md</code>, <code>src/main.py</code>, <code>outputs/</code> (samples), dependencies as documented.</p>
+<hr />
+<h2>6. Database: <code>GAP_PRODUCTS</code> + <code>UNIQUE_PRODUCTS</code></h2>
+<table>
+<thead>
+<tr>
+<th>Folder</th>
+<th>Dependency profile</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>csv_safe_merge</code></td>
+<td>pandas</td>
+<td>CSV merge / dedupe</td>
+</tr>
+<tr>
+<td><code>llm_prompt_batch</code></td>
+<td>optional OpenAI</td>
+<td>Batch prompts from file</td>
+</tr>
+<tr>
+<td><code>media_inventory_manifest</code></td>
+<td>stdlib / light</td>
+<td>Media CSV manifest</td>
+</tr>
+<tr>
+<td><code>directory_tree_csv</code></td>
+<td>stdlib</td>
+<td>Folder tree → CSV</td>
+</tr>
+<tr>
+<td><code>token_budget_estimator</code></td>
+<td>tiktoken</td>
+<td>Cost estimate batch</td>
+</tr>
+<tr>
+<td><code>csv_schema_diff</code></td>
+<td>pandas</td>
+<td>Schema / drift diff</td>
+</tr>
+<tr>
+<td><code>import_requirements_audit</code></td>
+<td>stdlib</td>
+<td>AST vs requirements</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>7. Database: <code>niche-market</code> playbooks</h2>
+<table>
+<thead>
+<tr>
+<th>Niche folder</th>
+<th>Linked gap product</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ecommerce-csv-operations</code></td>
+<td><code>csv_safe_merge</code></td>
+</tr>
+<tr>
+<td><code>podcast-audio-ops</code></td>
+<td><code>media_inventory_manifest</code></td>
+</tr>
+<tr>
+<td><code>llm-batch-builders</code></td>
+<td><code>llm_prompt_batch</code></td>
+</tr>
+<tr>
+<td><code>seo-folder-audits</code></td>
+<td><code>directory_tree_csv</code></td>
+</tr>
+</tbody>
+</table>
+<p>Files per niche: <code>NICHE_PROFILE.md</code>, <code>LISTING_STARTER.md</code>, <code>SEO_KEYWORDS.txt</code>, <code>PACKAGE_CHECKLIST.md</code>.</p>
+<hr />
+<h2>8. Database: <code>avatararts_site</code></h2>
+<table>
+<thead>
+<tr>
+<th>Area</th>
+<th>Path</th>
+<th>Output</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Source pages</td>
+<td><code>content/pages/*.md</code></td>
+<td><code>dist/*.html</code></td>
+</tr>
+<tr>
+<td>Products</td>
+<td><code>content/products/*.md</code></td>
+<td><code>dist/&lt;slug&gt;.html</code></td>
+</tr>
+<tr>
+<td>Bundles</td>
+<td><code>content/bundles/*.md</code></td>
+<td>(as included in build loop if wired)</td>
+</tr>
+<tr>
+<td>Template</td>
+<td><code>templates/base.html</code></td>
+<td>Wraps MD → HTML</td>
+</tr>
+<tr>
+<td>Build</td>
+<td><code>build_site.py</code></td>
+<td>Writes <code>dist/</code>; <code>ROOT</code> = script dir</td>
+</tr>
+<tr>
+<td>Brand JSON</td>
+<td><code>site.json</code></td>
+<td>Colors, checkout placeholders</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Build command:</strong> <code>python3 avatararts_site/build_site.py</code> from repo root (see <code>avatararts_site/README.md</code>).</p>
+<hr />
+<h2>9. Database: home-directory queues</h2>
+<table>
+<thead>
+<tr>
+<th>Queue</th>
+<th>File / folder</th>
+<th>Scope</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tier A (10 paths)</td>
+<td><code>DOCUMENTATION/tier_a_scan_paths.json</code></td>
+<td>External <code>~/</code> packaging priority</td>
+</tr>
+<tr>
+<td>Tier B (12 paths)</td>
+<td><code>DOCUMENTATION/tier_b_scan_paths.json</code></td>
+<td>Missed-home monetization</td>
+</tr>
+<tr>
+<td>Sellable tickets</td>
+<td><code>SELLABLE_HOME_QUEUE/*/</code></td>
+<td>README per future SKU</td>
+</tr>
+<tr>
+<td>Tier C watch</td>
+<td><code>SELLABLE_HOME_QUEUE/TIER_C_WATCHLIST.md</code></td>
+<td>Do not list until scrubbed</td>
+</tr>
+<tr>
+<td>Analysis</td>
+<td><code>DOCUMENTATION/HOME_MISSED_PRODUCTS_ANALYSIS.md</code></td>
+<td>Rationale for Tier B/C</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Gap scan commands (from repo perspective):</strong></p>
+<pre><code class="language-text">python3 ../python-marketplace-inventory/compare_master_vs_home.py --tier-a
+python3 ../python-marketplace-inventory/compare_master_vs_home.py --tier-b
+</code></pre>
+<p>Reports: <code>HOME_COMPARISON_REPORT_TIER_A.md</code>, <code>HOME_COMPARISON_REPORT_TIER_B.md</code>, optional full <code>HOME_COMPARISON_REPORT.md</code>.</p>
+<hr />
+<h2>10. Database: documentation index</h2>
+<table>
+<thead>
+<tr>
+<th>Document</th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="USABLE_VERSUS_CATALOG.md.html">USABLE_VERSUS_CATALOG.md</a></td>
+<td>Usable vs bulk catalog rule</td>
+</tr>
+<tr>
+<td><a href="REPO_COMPONENTS_REANALYSIS.md.html">REPO_COMPONENTS_REANALYSIS.md</a></td>
+<td>What each major component does</td>
+</tr>
+<tr>
+<td><a href="SEARCH_SUPPLY_GAP_MATRIX.md.html">SEARCH_SUPPLY_GAP_MATRIX.md</a></td>
+<td>Search vs supply mapping</td>
+</tr>
+<tr>
+<td><a href="HOME_MISSED_PRODUCTS_ANALYSIS.md.html">HOME_MISSED_PRODUCTS_ANALYSIS.md</a></td>
+<td>Home <code>~/</code> missed SKUs</td>
+</tr>
+<tr>
+<td><a href="TIER_A_PACKAGE_QUEUE.md.html">TIER_A_PACKAGE_QUEUE.md</a></td>
+<td>Tier A packaging queue</td>
+</tr>
+<tr>
+<td><a href="TOP_POSTINGS_AND_SEARCH_GAP_ANALYSIS.md.html">TOP_POSTINGS_AND_SEARCH_GAP_ANALYSIS.md</a></td>
+<td>Listing patterns</td>
+</tr>
+<tr>
+<td><a href="SELLING_STRATEGY.md.html">SELLING_STRATEGY.md</a></td>
+<td>Commercial strategy</td>
+</tr>
+<tr>
+<td><a href="PRICING_GUIDE.md.html">PRICING_GUIDE.md</a></td>
+<td>Pricing guidance</td>
+</tr>
+<tr>
+<td><a href="STATISTICS_REPORT.md.html">STATISTICS_REPORT.md</a></td>
+<td>Stats snapshot</td>
+</tr>
+<tr>
+<td><a href="COPY_REPORT.md.html">COPY_REPORT.md</a></td>
+<td>Copy audit</td>
+</tr>
+<tr>
+<td>Root <a href="../README.md.html">README.md</a></td>
+<td>Hub</td>
+</tr>
+<tr>
+<td><a href="../QUICK_START.md.html">QUICK_START.md</a></td>
+<td>Onboarding</td>
+</tr>
+<tr>
+<td><a href="../MARKETPLACE_IMPROVEMENTS_ROADMAP.md.html">MARKETPLACE_IMPROVEMENTS_ROADMAP.md</a></td>
+<td>Phased roadmap v2–v4</td>
+</tr>
+</tbody>
+</table>
+<p>HTML handbooks: <code>COMPREHENSIVE_MARKETPLACE_GUIDE_v2.html</code>, <code>MARKETPLACE_DEVELOPER_HANDBOOK.html</code>.</p>
+<hr />
+<h2>11. Database: automation &amp; scripts</h2>
+<table>
+<thead>
+<tr>
+<th>Script / area</th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>build_finished_products.py</code></td>
+<td>Regenerate <code>FINISHED_PRODUCTS/</code></td>
+</tr>
+<tr>
+<td><code>advanced_seo_listings.py</code></td>
+<td>SEO listing generation</td>
+</tr>
+<tr>
+<td><code>compare_master_vs_home.py</code></td>
+<td>Gap analysis vs <code>~/</code> (full / Tier A / Tier B)</td>
+</tr>
+<tr>
+<td><code>master_merge.py</code>, <code>rebuild_empire*.py</code>, <code>populate_empire_folders.py</code></td>
+<td>Historical / merge tooling</td>
+</tr>
+<tr>
+<td><code>gumroad_uploader.py</code>, <code>fiverr_uploader.py</code>, etc.</td>
+<td>Channel upload (configure env)</td>
+</tr>
+<tr>
+<td><code>AUTOMATED_LISTING_UPLOADER.py</code></td>
+<td>Listing pipeline (SQLite / JSON)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Truth:</strong> Automation is only as accurate as <code>MARKETPLACE_ROOT</code> / paths and fresh packages.</p>
+<hr />
+<h2>12. Database: marketplace channels</h2>
+<table>
+<thead>
+<tr>
+<th>Channel folder</th>
+<th>Typical contents</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>GUMROAD/</code></td>
+<td>Uploader, <code>run.sh</code>, README</td>
+</tr>
+<tr>
+<td><code>FIVERR/</code>, <code>UPWORK/</code>, <code>CODESTER/</code>, <code>SELLFY/</code></td>
+<td>Same pattern</td>
+</tr>
+<tr>
+<td><code>MARKETPLACE_LISTINGS/</code></td>
+<td>Templates / thin</td>
+</tr>
+<tr>
+<td><code>SEO_OPTIMIZED_LISTINGS/</code></td>
+<td>SEO copy assets</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Relation:</strong> Listings should reference <strong>real</strong> ZIPs or URLs; reconcile <code>AUTO_LISTINGS</code> data vs <code>PACKAGES</code> per roadmap.</p>
+<hr />
+<h2>13. Workflows (end-to-end)</h2>
+<h3>W1 — Ship a new gap CLI</h3>
+<ol>
+<li>Add folder under <code>GAP_PRODUCTS/&lt;slug&gt;/</code>.</li>
+<li><code>README.md</code>, <code>requirements.txt</code>, <code>LICENSE.txt</code>, main <code>.py</code>.</li>
+<li>Test install in clean venv.</li>
+<li>Zip → list on storefront.</li>
+<li>Optional: add niche playbook row in <code>niche-market/</code>.</li>
+</ol>
+<h3>W2 — Regenerate finished-product zips</h3>
+<ol>
+<li>Run <code>python3 build_finished_products.py</code> (from repo root).</li>
+<li>Verify <code>FINISHED_PRODUCTS/PRODUCTS_INDEX.csv</code>.</li>
+<li>Upload via channel uploader.</li>
+</ol>
+<h3>W3 — Refresh site from Markdown</h3>
+<ol>
+<li>Edit <code>avatararts_site/content/**/*.md</code>.</li>
+<li>Run <code>python3 avatararts_site/build_site.py</code>.</li>
+<li>Deploy <code>avatararts_site/dist/</code>.</li>
+</ol>
+<h3>W4 — Package a home-directory tree (Tier A/B)</h3>
+<ol>
+<li>Open ticket in <code>SELLABLE_HOME_QUEUE/</code> or follow <code>TIER_A_PACKAGE_QUEUE.md</code>.</li>
+<li>Do <strong>not</strong> copy multi-GB trees blindly; curate.</li>
+<li>Meet GAP bar: README, LICENSE, deps, demo command.</li>
+<li>Optionally copy artifact into <code>FINISHED_PRODUCTS/</code> or sell off-repo with path noted.</li>
+</ol>
+<h3>W5 — Gap report only</h3>
+<ol>
+<li><code>--tier-a</code> or <code>--tier-b</code> comparison.</li>
+<li>Read generated <code>HOME_COMPARISON_REPORT_*.md</code>.</li>
+<li>Prioritize top missing roots.</li>
+</ol>
+<hr />
+<h2>14. Metrics &amp; truth sources</h2>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>Often found in</th>
+<th>Warning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Script counts</td>
+<td><code>README.md</code>, <code>CATEGORY_MANIFEST.md</code>, <code>MASTER_INDEX.md</code></td>
+<td>Numbers may <strong>differ</strong> (definition of “script” vs “file”).</td>
+</tr>
+<tr>
+<td>Inventory CSV</td>
+<td><code>DOCUMENTATION/MASTER_INVENTORY.csv</code>, root CSVs</td>
+<td>May be <strong>stale</strong> if not regenerated.</td>
+</tr>
+<tr>
+<td>Tier scans</td>
+<td><code>compare_master_vs_home.py</code></td>
+<td>Uses <strong>valuable extension</strong> filter; not all <code>.py</code> if extension list differs.</td>
+</tr>
+<tr>
+<td>Revenue estimates</td>
+<td>Various MD</td>
+<td><strong>Illustrative</strong> unless tied to a priced listing.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Rule:</strong> For <strong>public</strong> claims, prefer <strong>verified bundles</strong> over empire-wide estimates.</p>
+<hr />
+<h2>15. Versioning &amp; Git policy</h2>
+<table>
+<thead>
+<tr>
+<th>Asset type</th>
+<th>Policy</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Major site or product line</td>
+<td>New folders: <code>*_v2</code>, <code>ORIGINAL_PRODUCTS_v2</code>, etc.; <strong>do not</strong> silently overwrite v1.</td>
+</tr>
+<tr>
+<td><code>avatararts_site</code></td>
+<td>Lives in repo; site rebuild refreshes <code>dist/</code>.</td>
+</tr>
+<tr>
+<td>Large scan CSVs</td>
+<td>May be <strong>gitignored</strong> at root; see <code>.gitignore</code>.</td>
+</tr>
+<tr>
+<td>Remote</td>
+<td><code>origin</code> on GitHub as configured; push after meaningful commits.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>16. Risks &amp; exclusions</h2>
+<table>
+<thead>
+<tr>
+<th>Area</th>
+<th>Risk</th>
+<th>Mitigation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>~/github/</code> clones</td>
+<td>License / attribution</td>
+<td>Sell only <strong>your</strong> authored deltas.</td>
+</tr>
+<tr>
+<td><code>userscripts</code></td>
+<td>Site ToS</td>
+<td>Curate; disclose scope.</td>
+</tr>
+<tr>
+<td>Chat / transcript exports</td>
+<td>Privacy</td>
+<td>Do not bundle as product.</td>
+</tr>
+<tr>
+<td>Dotdirs (<code>.cursor</code>, <code>.secrets</code>)</td>
+<td>Secrets</td>
+<td>Sell <strong>templates</strong>, not live dumps.</td>
+</tr>
+<tr>
+<td>Third-party in corpus</td>
+<td>Noise</td>
+<td>Filter into <code>FINISHED_PRODUCTS</code> only after vetting.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>17. Glossary</h2>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Definition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>AEO / SEO</strong></td>
+<td>Answer-engine / search optimization (context for listings).</td>
+</tr>
+<tr>
+<td><strong>SKU</strong></td>
+<td>Stock-keeping unit: one sellable product entry.</td>
+</tr>
+<tr>
+<td><strong>Gumroad / Codester / etc.</strong></td>
+<td>Distribution channels.</td>
+</tr>
+<tr>
+<td><strong>MCP</strong></td>
+<td>Model Context Protocol (hooks ecosystem; related projects on <code>~/</code>).</td>
+</tr>
+<tr>
+<td><strong>Git AI</strong></td>
+<td>Optional attribution tooling in <code>~/.git-ai</code> (not shipped in this repo).</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>18. Relation map (what points to what)</h2>
+<pre><code class="language-text">README.md
+  ├── DOCUMENTATION/* (strategy, analysis)
+  ├── GAP_PRODUCTS → niche-market → SEARCH_SUPPLY_GAP_MATRIX
+  ├── UNIQUE_PRODUCTS
+  ├── FINISHED_PRODUCTS → build_finished_products.py
+  ├── ORIGINAL_PRODUCTS_v2 → avatararts_site (product pages)
+  ├── avatararts_site → dist (deploy)
+  ├── SELLABLE_HOME_QUEUE → tier_a / tier_b JSON → compare_master_vs_home.py
+  └── MARKETPLACE_IMPROVEMENTS_ROADMAP.md (future phases)
+</code></pre>
+<hr />
+<h2>Appendix A — Notion import checklist</h2>
+<ul>
+<li>[ ] Create parent page <strong>“Python Marketplace Empire.”</strong></li>
+<li>[ ] Child page <strong>“Layers”</strong> → paste <a href="#3-database-repository-layers">Database: repository layers</a>.</li>
+<li>[ ] Child page <strong>“SKUs”</strong> → paste product tables from sections 4–8.</li>
+<li>[ ] Child page <strong>“Home queues”</strong> → section 9 + link to <code>SELLABLE_HOME_QUEUE/README.md</code>.</li>
+<li>[ ] Child page <strong>“Workflows”</strong> → section 13.</li>
+<li>[ ] Pin <strong>this file</strong> or split into subpages at each <code>##</code>.</li>
+</ul>
+<hr />
+<h2>Appendix B — Single-row “empire record” (rollup)</h2>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Workspace</strong></td>
+<td><code>/Users/steven/PYTHON_MARKETPLACE_MASTER</code></td>
+</tr>
+<tr>
+<td><strong>Primary outputs</strong></td>
+<td>Scripts inventory, gap utilities, finished zips, original v2 line, static site</td>
+</tr>
+<tr>
+<td><strong>External integration</strong></td>
+<td><code>~/</code> Tier A/B paths; <code>python-marketplace-inventory</code></td>
+</tr>
+<tr>
+<td><strong>North-star</strong></td>
+<td>Ship <strong>usable</strong> units; treat corpus as <strong>fuel</strong>, not the listing</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<p><em>This document is the extended Notion-oriented map for the marketplace empire. Update section 10 when new <code>DOCUMENTATION/*.md</code> files are added; update product tables when SKUs change.</em></p>
+
+    </article>
+  </div>
+</body>
+</html>

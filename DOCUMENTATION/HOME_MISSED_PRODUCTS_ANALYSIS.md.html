@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Home directory (`~/`) — missed sellable products (reanalysis)</title>
+  <style>
+    :root {
+      --bg: #f6f1e8;
+      --paper: #fffdf8;
+      --ink: #1f2933;
+      --muted: #5c6773;
+      --line: #e6dcc9;
+      --accent: #0f766e;
+      --accent-soft: #dff5f2;
+      --code: #f4efe5;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at top right, #f4e7cf 0, transparent 28%),
+        linear-gradient(180deg, #fbf7ef 0%, var(--bg) 100%);
+      font-family: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", serif;
+      line-height: 1.65;
+    }
+    .shell {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 32px 20px 80px;
+    }
+    .masthead {
+      margin-bottom: 24px;
+      padding: 24px 28px;
+      background: rgba(255, 253, 248, 0.88);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      backdrop-filter: blur(8px);
+    }
+    .eyebrow {
+      margin: 0 0 10px;
+      color: var(--accent);
+      font: 600 12px/1.2 ui-monospace, "SFMono-Regular", Menlo, monospace;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    h1 {
+      margin: 0;
+      font-size: clamp(2rem, 4vw, 3.4rem);
+      line-height: 1.05;
+    }
+    .meta {
+      margin-top: 14px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+    .meta a {
+      color: var(--accent);
+    }
+    article {
+      padding: 32px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      box-shadow: 0 10px 30px rgba(94, 82, 64, 0.08);
+      overflow-wrap: anywhere;
+    }
+    article > :first-child {
+      margin-top: 0;
+    }
+    h1, h2, h3, h4 {
+      line-height: 1.15;
+      margin-top: 1.4em;
+      margin-bottom: 0.5em;
+    }
+    p, li {
+      font-size: 1.02rem;
+    }
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+    code {
+      padding: 0.15em 0.4em;
+      background: var(--code);
+      border-radius: 6px;
+      font: 0.92em ui-monospace, "SFMono-Regular", Menlo, monospace;
+    }
+    pre {
+      overflow-x: auto;
+      padding: 16px 18px;
+      background: #1f2933;
+      color: #f8fafc;
+      border-radius: 14px;
+    }
+    pre code {
+      background: transparent;
+      padding: 0;
+      color: inherit;
+    }
+    blockquote {
+      margin: 1.25rem 0;
+      padding: 0.75rem 1rem;
+      border-left: 4px solid var(--accent);
+      background: var(--accent-soft);
+      color: #153b39;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1.25rem 0;
+      font-size: 0.97rem;
+    }
+    th, td {
+      padding: 10px 12px;
+      border: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: #f7f0e2;
+    }
+    img {
+      max-width: 100%;
+      height: auto;
+    }
+    ul, ol {
+      padding-left: 1.4rem;
+    }
+    @media (max-width: 700px) {
+      .shell {
+        padding: 16px 12px 56px;
+      }
+      .masthead, article {
+        padding: 20px;
+        border-radius: 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <section class="masthead">
+      <p class="eyebrow">PYTHON MARKETPLACE MASTER</p>
+      <h1>Home directory (`~/`) — missed sellable products (reanalysis)</h1>
+      <div class="meta">
+        Source: <a href="HOME_MISSED_PRODUCTS_ANALYSIS.md">DOCUMENTATION/HOME_MISSED_PRODUCTS_ANALYSIS.md</a><br>
+        Generated: 2026-04-26 14:18:46 EDT<br>
+        <a href="../HTML_EXPORT_INDEX.html">HTML export index</a>
+      </div>
+    </section>
+    <article>
+<h1>Home directory (<code>~/</code>) — missed sellable products (reanalysis)</h1>
+<p><strong>Date:</strong> 2026-04-10<br />
+<strong>Method:</strong> Inventory of top-level <code>~/</code> directories + shallow project markers (<code>pyproject.toml</code>, <code>package.json</code>, <code>setup.py</code>), cross-checked against <strong><code>PYTHON_MARKETPLACE_MASTER</code></strong> (including <code>ORIGINAL_PRODUCTS_v2/</code>, <code>GAP_PRODUCTS/</code>, <code>UNIQUE_PRODUCTS/</code>, <code>avatararts_site/</code>) and <strong><code>DOCUMENTATION/TIER_A_PACKAGE_QUEUE.md</code></strong>.</p>
+<p><strong>Not counted as “missed products”:</strong> <code>Library/</code>, <code>Applications/</code>, <code>google-cloud-sdk/</code>, most of <code>~/github/*</code> (third-party OSS clones), <code>node_modules/</code>, chat exports (<code>AI_Chats/</code>, <code>agent-transcripts/</code>), raw <code>.cache</code>/tooling unless repackaged as a <strong>template</strong> or <strong>course</strong>.</p>
+<hr />
+<h2>What is already “claimed” by the repo</h2>
+<table>
+<thead>
+<tr>
+<th>Layer</th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong><code>ORIGINAL_PRODUCTS_v2/</code></strong></td>
+<td>10 packaged SKUs with <code>src/main.py</code>, <code>outputs/</code>, README</td>
+</tr>
+<tr>
+<td><strong><code>GAP_PRODUCTS/</code></strong>, <strong><code>UNIQUE_PRODUCTS/</code></strong></td>
+<td>Runnable micro-products</td>
+</tr>
+<tr>
+<td><strong><code>avatararts_site/</code></strong></td>
+<td>Static marketing / product pages → <code>dist/</code></td>
+</tr>
+<tr>
+<td><strong>Tier A queue</strong></td>
+<td>10 <strong>external</strong> home paths slated to package (see <code>TIER_A_PACKAGE_QUEUE.md</code>)</td>
+</tr>
+</tbody>
+</table>
+<p>Anything <strong>outside</strong> those that is <strong>distinct, shippable, and yours</strong> is a <strong>miss</strong> relative to current listings.</p>
+<hr />
+<h2>Tier B — high-value misses (not in Tier A, strong SKU potential)</h2>
+<table>
+<thead>
+<tr>
+<th>Location</th>
+<th style="text-align:right">~Size</th>
+<th>Why it’s a miss</th>
+<th>Suggested SKU shape</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong><code>~/MarketMaster/</code></strong></td>
+<td style="text-align:right">~797 MB</td>
+<td>Marketplace-focused docs, assets, strategy; overlaps <strong>narrative</strong> with MASTER but <strong>not</strong> the same tree</td>
+<td><strong>Curated doc bundle</strong> (PDF/HTML) or “MarketMaster starter pack” with index + license</td>
+</tr>
+<tr>
+<td><strong><code>~/MasterxEo/</code></strong></td>
+<td style="text-align:right">~3 GB</td>
+<td>Large ecosystem / business documentation corpus</td>
+<td><strong>Phased releases</strong> (e.g. “Operations bundle”, “Notion export pack”) — not one giant ZIP</td>
+</tr>
+<tr>
+<td><strong><code>~/AutoTagger/</code></strong></td>
+<td style="text-align:right">~206 MB</td>
+<td>File tagging / intelligence — clear <strong>tool</strong> story</td>
+<td>Single <strong>product</strong>: engine + README + sample dataset policy</td>
+</tr>
+<tr>
+<td><strong><code>~/pythons/projects/*</code></strong> (excluding Tier A <code>remove-bg-cli</code>)</td>
+<td style="text-align:right">part of 1.3 GB</td>
+<td>Many standalone projects under monorepo</td>
+<td><strong>One SKU per project</strong> (e.g. <code>suno-to-google-sheets</code>, <code>YT-Comment-Bot-master</code>, client SEO folders) after license scrub</td>
+</tr>
+<tr>
+<td><strong><code>~/userscripts/</code></strong></td>
+<td style="text-align:right">~36 MB</td>
+<td>Browser automation</td>
+<td><strong>Bundle only</strong> where <strong>ToS-safe</strong> and original; avoid site-specific scrapers as commodity</td>
+</tr>
+<tr>
+<td><strong><code>~/zombot-simple-gallery/</code></strong>, <strong><code>~/my-simple/</code></strong></td>
+<td style="text-align:right">small</td>
+<td>Gallery / simple app <strong>variants</strong> next to <code>~/simplegallery</code> (Tier A)</td>
+<td>“Gallery template family” cross-sell or merge into one canonical gallery SKU</td>
+</tr>
+<tr>
+<td><strong><code>~/mcphooker-lite/</code></strong>, <strong><code>~/autotagger-lite/</code></strong>, <strong><code>~/file-tracker/</code></strong></td>
+<td style="text-align:right">tiny</td>
+<td>“Lite” variants of larger ideas</td>
+<td><strong>Micro-SKUs</strong> ($9–$29) or merge into parent products</td>
+</tr>
+<tr>
+<td><strong><code>~/sora-remover/</code></strong></td>
+<td style="text-align:right">small</td>
+<td>Niche video utility</td>
+<td>Single <strong>utility</strong> listing if deps and scope are clear</td>
+</tr>
+<tr>
+<td><strong><code>~/python-marketplace-inventory/</code></strong></td>
+<td style="text-align:right">small</td>
+<td>Seller tooling (<code>compare_master_vs_home.py</code>, etc.)</td>
+<td><strong>Meta-product</strong> for sellers: “inventory + gap report” script pack</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>Tier C — valuable but needs extra work before listing</h2>
+<table>
+<thead>
+<tr>
+<th>Location</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong><code>~/Development/</code></strong></td>
+<td>Often WIP; only list when one app has clean README + license + build.</td>
+</tr>
+<tr>
+<td><strong><code>~/github/</code></strong> (mixed)</td>
+<td>Mostly <strong>forks/clones</strong> — sell only <strong>your</strong> repos (e.g. custom wrappers). Verify authorship before any listing.</td>
+</tr>
+<tr>
+<td><strong><code>~/iterm2/</code></strong> (~4 GB)</td>
+<td>Ecosystem mirror + docs — <strong>extract</strong> skills/playbooks; do not upload whole tree.</td>
+</tr>
+<tr>
+<td><strong><code>~/Epstein/</code></strong></td>
+<td>Niche RAG stack — <strong>review naming, ethics, and rights</strong> before any public product.</td>
+</tr>
+<tr>
+<td><strong><code>~/nocTurneMeLoDieS*</code>, <code>~/Music/</code></strong> projects</td>
+<td>Music / HTML archives — niche; consider <strong>artist-specific</strong> bundles, not generic Python empire.</td>
+</tr>
+<tr>
+<td><strong><code>~/Sora/</code>, <code>~/sora_outputs*</code></strong></td>
+<td>Prompt/config JSON — possible <strong>prompt packs</strong>; keep <strong>platform ToS</strong> in mind.</td>
+</tr>
+<tr>
+<td><strong><code>~/kimi/</code>, <code>~/grok/</code></strong></td>
+<td>Mostly exports — <strong>not</strong> code products unless distilled into templates.</td>
+</tr>
+<tr>
+<td><strong><code>~/uv-demo/</code>, <code>~/test/</code>, <code>~/tester/</code></strong></td>
+<td>Demos/tests — usually <strong>not</strong> buyer-ready without polish.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>Dot-directories (<code>.cursor</code>, <code>.git-ai</code>, <code>.codex</code>, …)</h2>
+<p>These are <strong>environment and credentials</strong>, not products. Sellable <strong>derivatives</strong>: sanitized <strong>config templates</strong>, <strong>skills packs</strong> (no secrets), or a <strong>short course</strong> (“how I wire agents + Git AI”). Do not zip live <code>~/.cursor</code> as a SKU.</p>
+<hr />
+<h2>Top 5 “next miss” picks (actionable)</h2>
+<ol>
+<li><strong><code>~/MarketMaster</code></strong> — biggest <strong>documentation / strategy</strong> asset not yet a single named Gumroad SKU.</li>
+<li><strong><code>~/AutoTagger</code></strong> — clearest <strong>standalone tool</strong> outside Tier A.</li>
+<li><strong><code>~/pythons/projects/</code></strong> — pick <strong>2–3</strong> best-scoped projects (rename, README, license) as separate listings.</li>
+<li><strong><code>~/userscripts</code></strong> — one <strong>curated, ToS-safe</strong> bundle with a clear audience.</li>
+<li><strong><code>~/python-marketplace-inventory</code></strong> — meta: <strong>“gap scanner”</strong> for other sellers (pairs with MASTER story).</li>
+</ol>
+<hr />
+<h2>Automation</h2>
+<ul>
+<li><strong>Tier A–scoped gap scan:</strong><br />
+<code>python3 ~/python-marketplace-inventory/compare_master_vs_home.py --tier-a</code><br />
+→ <code>HOME_COMPARISON_REPORT_TIER_A.md</code></li>
+<li><strong>Tier B–scoped gap scan</strong> (missed-home queue — see <code>DOCUMENTATION/tier_b_scan_paths.json</code>, <code>SELLABLE_HOME_QUEUE/</code>):<br />
+<code>python3 ~/python-marketplace-inventory/compare_master_vs_home.py --tier-b</code><br />
+→ <code>HOME_COMPARISON_REPORT_TIER_B.md</code></li>
+<li><strong>Full home comparison</strong> (noisy): same script <strong>without</strong> <code>--tier-a</code> / <code>--tier-b</code> — use sparingly.</li>
+</ul>
+<hr />
+<h2>Summary</h2>
+<p>Your <strong>Tier A queue</strong> and <strong><code>ORIGINAL_PRODUCTS_v2</code></strong> already cover a lot of <strong>execution</strong>. The largest <strong>remaining</strong> monetization surface is <strong>documentation-heavy trees</strong> (<code>MarketMaster</code>, <code>MasterxEo</code>), <strong>AutoTagger</strong>, <strong>extra <code>~/pythons/projects</code></strong>, and <strong>small lite utilities</strong> — not more raw file count in <code>~/github</code> clones.</p>
+<p><em>This is a planning document; dollar figures elsewhere in the repo are illustrative unless tied to a specific priced listing.</em></p>
+
+    </article>
+  </div>
+</body>
+</html>

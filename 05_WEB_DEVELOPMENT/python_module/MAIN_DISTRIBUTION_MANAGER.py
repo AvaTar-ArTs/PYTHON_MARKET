@@ -57,7 +57,14 @@ class AvatarArtsDistributionManager:
             "distrokid": {
                 "api_key": os.getenv("DISTROKID_API_KEY"),
                 "auto_submit": True,
-                "default_channels": ["spotify", "apple_music", "soundcloud", "youtube_music", "amazon_music", "tidal"],
+                "default_channels": [
+                    "spotify",
+                    "apple_music",
+                    "soundcloud",
+                    "youtube_music",
+                    "amazon_music",
+                    "tidal",
+                ],
             },
             "spotify": {
                 "client_id": os.getenv("SPOTIFY_CLIENT_ID"),
@@ -91,8 +98,16 @@ class AvatarArtsDistributionManager:
                     "track_count": 47,
                     "primary_theme": "nature_mythology",
                 },
-                "summer_remixes": {"name": "Summer Remixes", "track_count": 34, "primary_theme": "emotional_journey"},
-                "hero_collections": {"name": "Hero Collections", "track_count": 30, "primary_theme": "hero_mythology"},
+                "summer_remixes": {
+                    "name": "Summer Remixes",
+                    "track_count": 34,
+                    "primary_theme": "emotional_journey",
+                },
+                "hero_collections": {
+                    "name": "Hero Collections",
+                    "track_count": 30,
+                    "primary_theme": "hero_mythology",
+                },
                 "junkyard_symphonies": {
                     "name": "Junkyard Symphonies",
                     "track_count": 50,
@@ -127,7 +142,9 @@ class AvatarArtsDistributionManager:
         spotify_client_id = self.config["spotify"]["client_id"]
         spotify_client_secret = self.config["spotify"]["client_secret"]
         if spotify_client_id and spotify_client_secret:
-            self.spotify_manager = AvatarArtsSpotifyManager(spotify_client_id, spotify_client_secret)
+            self.spotify_manager = AvatarArtsSpotifyManager(
+                spotify_client_id, spotify_client_secret
+            )
             logger.info("Spotify manager initialized")
         else:
             logger.warning("Spotify credentials not found in environment")
@@ -137,7 +154,9 @@ class AvatarArtsDistributionManager:
         sc_client_secret = self.config["soundcloud"]["client_secret"]
         sc_access_token = self.config["soundcloud"]["access_token"]
         if sc_client_id and sc_client_secret and sc_access_token:
-            self.soundcloud_manager = AvatarArtsSoundCloudManager(sc_client_id, sc_client_secret, sc_access_token)
+            self.soundcloud_manager = AvatarArtsSoundCloudManager(
+                sc_client_id, sc_client_secret, sc_access_token
+            )
             logger.info("SoundCloud manager initialized")
         else:
             logger.warning("SoundCloud credentials not found in environment")
@@ -155,7 +174,8 @@ class AvatarArtsDistributionManager:
         start_time = datetime.now()
 
         report = DistributionReport(
-            report_id=f"distribution_report_{start_time.strftime('%Y%m%d_%H%M%S')}", timestamp=start_time.isoformat()
+            report_id=f"distribution_report_{start_time.strftime('%Y%m%d_%H%M%S')}",
+            timestamp=start_time.isoformat(),
         )
 
         try:
@@ -165,7 +185,10 @@ class AvatarArtsDistributionManager:
                 distrokid_results = await self._run_distrokid_sync()
                 report.distrokid_status = distrokid_results
             else:
-                report.distrokid_status = {"status": "not_configured", "message": "DistroKid API key not configured"}
+                report.distrokid_status = {
+                    "status": "not_configured",
+                    "message": "DistroKid API key not configured",
+                }
 
             # Run Spotify sync
             if self.spotify_manager:
@@ -173,7 +196,10 @@ class AvatarArtsDistributionManager:
                 spotify_results = await self._run_spotify_sync()
                 report.spotify_status = spotify_results
             else:
-                report.spotify_status = {"status": "not_configured", "message": "Spotify credentials not configured"}
+                report.spotify_status = {
+                    "status": "not_configured",
+                    "message": "Spotify credentials not configured",
+                }
 
             # Run SoundCloud sync
             if self.soundcloud_manager:
@@ -187,13 +213,17 @@ class AvatarArtsDistributionManager:
                 }
 
             # Generate cross-platform insights
-            report.cross_platform_insights = await self._generate_cross_platform_insights()
+            report.cross_platform_insights = (
+                await self._generate_cross_platform_insights()
+            )
 
             # Generate overall performance metrics
             report.overall_performance = await self._generate_overall_performance()
 
             processing_time = (datetime.now() - start_time).total_seconds()
-            logger.info(f"Full distribution sync completed in {processing_time:.2f} seconds")
+            logger.info(
+                f"Full distribution sync completed in {processing_time:.2f} seconds"
+            )
 
         except Exception as e:
             error_msg = f"Distribution sync failed: {str(e)}"
@@ -219,7 +249,9 @@ class AvatarArtsDistributionManager:
                 "channels_active": self.config["distrokid"]["default_channels"],
             }
 
-            logger.info(f"DistroKid sync completed: {len(new_submissions)} new submissions")
+            logger.info(
+                f"DistroKid sync completed: {len(new_submissions)} new submissions"
+            )
             return results
 
         except Exception as e:
@@ -261,7 +293,9 @@ class AvatarArtsDistributionManager:
         """Run SoundCloud-specific sync operations"""
         try:
             # Analyze SoundCloud presence
-            presence_analysis = await self.soundcloud_manager.analyze_soundcloud_presence()
+            presence_analysis = (
+                await self.soundcloud_manager.analyze_soundcloud_presence()
+            )
 
             # Upload new content
             new_uploads = await self.soundcloud_manager.upload_new_content()
@@ -285,7 +319,9 @@ class AvatarArtsDistributionManager:
                 "last_sync": datetime.now().isoformat(),
             }
 
-            logger.info(f"SoundCloud sync completed: {len(new_uploads)} uploads, {len(new_playlists)} playlists")
+            logger.info(
+                f"SoundCloud sync completed: {len(new_uploads)} uploads, {len(new_playlists)} playlists"
+            )
             return results
 
         except Exception as e:
@@ -295,7 +331,11 @@ class AvatarArtsDistributionManager:
     async def _generate_cross_platform_insights(self) -> Dict[str, Any]:
         """Generate insights across all platforms"""
         insights = {
-            "platform_synergy": {"cross_platform_content": 0, "thematic_consistency": 0.0, "audience_overlap": 0.0},
+            "platform_synergy": {
+                "cross_platform_content": 0,
+                "thematic_consistency": 0.0,
+                "audience_overlap": 0.0,
+            },
             "distribution_efficiency": {
                 "content_coverage": 0.0,
                 "platform_utilization": 0.0,
@@ -306,7 +346,11 @@ class AvatarArtsDistributionManager:
                 "thematic_performance_correlation": {},
                 "engagement_correlation": {},
             },
-            "recommendations": {"distribution_strategy": [], "content_promotion": [], "platform_optimization": []},
+            "recommendations": {
+                "distribution_strategy": [],
+                "content_promotion": [],
+                "platform_optimization": [],
+            },
             "generated_at": datetime.now().isoformat(),
         }
 
@@ -330,7 +374,11 @@ class AvatarArtsDistributionManager:
             "total_content_distributed": 0,
             "platform_coverage": 0.0,
             "estimated_monthly_revenue": 0.0,
-            "engagement_metrics": {"total_plays": 0, "total_likes": 0, "total_followers": 0},
+            "engagement_metrics": {
+                "total_plays": 0,
+                "total_likes": 0,
+                "total_followers": 0,
+            },
             "thematic_distribution": {},
             "special_collections_status": {},
             "system_health": "operational",
@@ -377,9 +425,21 @@ class AvatarArtsDistributionManager:
                 "distribution_rate": 0.0,
             },
             "platform_status": {
-                "distrokid": {"status": "inactive", "last_sync": None, "content_count": 0},
-                "spotify": {"status": "inactive", "last_sync": None, "content_count": 0},
-                "soundcloud": {"status": "inactive", "last_sync": None, "content_count": 0},
+                "distrokid": {
+                    "status": "inactive",
+                    "last_sync": None,
+                    "content_count": 0,
+                },
+                "spotify": {
+                    "status": "inactive",
+                    "last_sync": None,
+                    "content_count": 0,
+                },
+                "soundcloud": {
+                    "status": "inactive",
+                    "last_sync": None,
+                    "content_count": 0,
+                },
             },
             "thematic_performance": {},
             "special_collections": {},
@@ -468,11 +528,15 @@ class AvatarArtsDistributionManager:
         ]
 
         # System health
-        dashboard["system_health"] = "operational" if active_platforms > 0 else "needs_attention"
+        dashboard["system_health"] = (
+            "operational" if active_platforms > 0 else "needs_attention"
+        )
 
         return dashboard
 
-    async def schedule_distribution_task(self, task_type: str, schedule_time: datetime) -> str:
+    async def schedule_distribution_task(
+        self, task_type: str, schedule_time: datetime
+    ) -> str:
         """Schedule a distribution task for later execution"""
         task_id = f"dist_task_{schedule_time.strftime('%Y%m%d_%H%M%S')}_{task_type}"
 
@@ -494,15 +558,27 @@ class AvatarArtsDistributionManager:
                     "pricing_tiers": {
                         "starter": {
                             "price": 29,
-                            "features": ["Basic organization", "Limited AI analysis", "Email support"],
+                            "features": [
+                                "Basic organization",
+                                "Limited AI analysis",
+                                "Email support",
+                            ],
                         },
                         "professional": {
                             "price": 99,
-                            "features": ["Advanced AI analysis", "Cross-platform integration", "Priority support"],
+                            "features": [
+                                "Advanced AI analysis",
+                                "Cross-platform integration",
+                                "Priority support",
+                            ],
                         },
                         "enterprise": {
                             "price": 299,
-                            "features": ["Full nocTurneMeLoDieS V4 access", "Custom automation", "Dedicated support"],
+                            "features": [
+                                "Full nocTurneMeLoDieS V4 access",
+                                "Custom automation",
+                                "Dedicated support",
+                            ],
                         },
                     }
                 },
@@ -510,23 +586,44 @@ class AvatarArtsDistributionManager:
                     "pricing_tiers": {
                         "creative_pro": {
                             "price": 49,
-                            "features": ["Thematic organization", "Content analysis", "Basic automation"],
+                            "features": [
+                                "Thematic organization",
+                                "Content analysis",
+                                "Basic automation",
+                            ],
                         },
                         "creative_suite": {
                             "price": 149,
-                            "features": ["All creative tools", "AI enhancement", "Advanced automation"],
+                            "features": [
+                                "All creative tools",
+                                "AI enhancement",
+                                "Advanced automation",
+                            ],
                         },
                         "creative_enterprise": {
                             "price": 399,
-                            "features": ["White-label solution", "Custom development", "Unlimited support"],
+                            "features": [
+                                "White-label solution",
+                                "Custom development",
+                                "Unlimited support",
+                            ],
                         },
                     }
                 },
             },
             "implementation_timeline": {
-                "phase_1": {"duration": "Days 1-30", "focus": "Platform setup and basic product listings"},
-                "phase_2": {"duration": "Days 31-60", "focus": "Launch top 2 revenue verticals"},
-                "phase_3": {"duration": "Days 61-90", "focus": "Optimize all 7 business verticals"},
+                "phase_1": {
+                    "duration": "Days 1-30",
+                    "focus": "Platform setup and basic product listings",
+                },
+                "phase_2": {
+                    "duration": "Days 31-60",
+                    "focus": "Launch top 2 revenue verticals",
+                },
+                "phase_3": {
+                    "duration": "Days 61-90",
+                    "focus": "Optimize all 7 business verticals",
+                },
                 "target_monthly_revenue": "$100K+ by month 12",
             },
             "avatararts_specific_advantages": [
@@ -563,9 +660,13 @@ async def main():
             {
                 "report_id": report.report_id,
                 "timestamp": report.timestamp,
-                "distrokid_status": report.distrokid_status.get("status", "not_configured"),
+                "distrokid_status": report.distrokid_status.get(
+                    "status", "not_configured"
+                ),
                 "spotify_status": report.spotify_status.get("status", "not_configured"),
-                "soundcloud_status": report.soundcloud_status.get("status", "not_configured"),
+                "soundcloud_status": report.soundcloud_status.get(
+                    "status", "not_configured"
+                ),
                 "overall_performance": report.overall_performance,
             },
             indent=2,

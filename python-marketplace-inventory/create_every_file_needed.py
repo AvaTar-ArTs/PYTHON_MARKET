@@ -35,7 +35,6 @@ Files created per product:
 
 import os
 from pathlib import Path
-from datetime import datetime
 
 # ============================================================
 # Configuration
@@ -67,7 +66,6 @@ from .config import Config
 
 __all__ = ["App", "Config"]
 ''',
-
     "src/main.py": '''"""
 {product_name} - Main Application Module
 ==========================================
@@ -157,7 +155,6 @@ def main():
 if __name__ == "__main__":
     main()
 ''',
-
     "src/config.py": '''"""
 {product_name} - Configuration Module
 ==========================================
@@ -228,7 +225,6 @@ class Config:
     def __repr__(self) -> str:
         return f"Config({{self._config}})"
 ''',
-
     "src/utils.py": '''"""
 {product_name} - Utility Functions
 ==========================================
@@ -294,10 +290,8 @@ def ensure_dir(dir_path: Path) -> Path:
     dir_path.mkdir(parents=True, exist_ok=True)
     return dir_path
 ''',
-
     "tests/__init__.py": '''"""Tests for {product_name}."""
 ''',
-
     "tests/test_main.py": '''"""
 Tests for {product_name} Main Module
 ==========================================
@@ -357,8 +351,7 @@ class TestConfig:
         config_dict = config.to_dict()
         assert isinstance(config_dict, dict)
 ''',
-
-    "pyproject.toml": '''[build-system]
+    "pyproject.toml": """[build-system]
 requires = ["setuptools>=68.0", "wheel"]
 build-backend = "setuptools.build_meta"
 
@@ -413,8 +406,7 @@ target-version = ["py38"]
 python_version = "3.8"
 warn_return_any = true
 warn_unused_configs = true
-''',
-
+""",
     "setup.py": '''"""
 Setup script for {product_name}
 ==========================================
@@ -446,8 +438,7 @@ setup(
     }},
 )
 ''',
-
-    ".gitignore": '''# Byte-compiled / optimized / DLL files
+    ".gitignore": """# Byte-compiled / optimized / DLL files
 __pycache__/
 *.py[cod]
 *$py.class
@@ -521,9 +512,8 @@ Thumbs.db
 data/
 output/
 *.log
-''',
-
-    "Makefile": '''# Makefile for {product_name}
+""",
+    "Makefile": """# Makefile for {product_name}
 
 .PHONY: help install test lint clean build dist
 
@@ -560,9 +550,8 @@ run: ## Run application
 
 example: ## Run example
 	python examples/basic_usage.py
-''',
-
-    "Dockerfile": '''# Dockerfile for {product_name}
+""",
+    "Dockerfile": """# Dockerfile for {product_name}
 FROM python:3.11-slim
 
 WORKDIR /app
@@ -579,9 +568,8 @@ RUN pip install -e .
 
 # Run application
 CMD ["python", "-m", "src.main"]
-''',
-
-    "docker-compose.yml": '''version: '3.8'
+""",
+    "docker-compose.yml": """version: '3.8'
 
 services:
   app:
@@ -592,9 +580,8 @@ services:
     environment:
       - DEBUG=false
       - LOG_LEVEL=info
-''',
-
-    ".github/workflows/ci.yml": '''name: CI
+""",
+    ".github/workflows/ci.yml": """name: CI
 
 on:
   push:
@@ -631,8 +618,7 @@ jobs:
       run: |
         black src/ tests/ --check
         flake8 src/ tests/
-''',
-
+""",
     "examples/advanced_usage.py": '''#!/usr/bin/env python3
 """
 {product_name} - Advanced Usage Example
@@ -690,8 +676,7 @@ def main():
 if __name__ == "__main__":
     main()
 ''',
-
-    "docs/INSTALLATION.md": '''# Installation Guide - {product_name}
+    "docs/INSTALLATION.md": """# Installation Guide - {product_name}
 
 ## Prerequisites
 
@@ -797,9 +782,8 @@ python examples/basic_usage.py
 ---
 
 *For support, contact: support@yourdomain.com*
-''',
-
-    "docs/API_REFERENCE.md": '''# API Reference - {product_name}
+""",
+    "docs/API_REFERENCE.md": """# API Reference - {product_name}
 
 ## Overview
 
@@ -928,9 +912,8 @@ Save data to JSON file.
 ---
 
 *For more examples, see the examples/ folder*
-''',
-
-    "docs/DEPLOYMENT.md": '''# Deployment Guide - {product_name}
+""",
+    "docs/DEPLOYMENT.md": """# Deployment Guide - {product_name}
 
 ## Overview
 
@@ -1050,9 +1033,8 @@ docker logs {package_name}
 ---
 
 *For support, contact: support@yourdomain.com*
-''',
-
-    "scripts/uninstall.sh": '''#!/bin/bash
+""",
+    "scripts/uninstall.sh": """#!/bin/bash
 # Uninstall Script for {product_name}
 # =====================================
 
@@ -1085,9 +1067,8 @@ echo "✅ Uninstallation complete!"
 echo ""
 echo "📝 Note: Data and output directories were not removed."
 echo "   To remove them manually: rm -rf data/ output/"
-''',
-
-    "scripts/test.sh": '''#!/bin/bash
+""",
+    "scripts/test.sh": """#!/bin/bash
 # Test Script for {product_name}
 # =================================
 
@@ -1110,9 +1091,8 @@ else
     echo "❌ Some tests failed!"
     exit 1
 fi
-''',
-
-    "scripts/build.sh": '''#!/bin/bash
+""",
+    "scripts/build.sh": """#!/bin/bash
 # Build Script for {product_name}
 # =================================
 
@@ -1136,9 +1116,8 @@ echo "✅ Build complete!"
 echo ""
 echo "📁 Distribution files are in: dist/"
 ls -lh dist/
-''',
-
-    "MANIFEST.in": '''include README.md
+""",
+    "MANIFEST.in": """include README.md
 include LICENSE.md
 include CHANGELOG.md
 include requirements.txt
@@ -1152,12 +1131,10 @@ recursive-include scripts *.sh
 
 exclude .gitignore
 exclude .DS_Store
-''',
-
-    "VERSION": '''{version}
-''',
-
-    "CONTRIBUTING.md": '''# Contributing to {product_name}
+""",
+    "VERSION": """{version}
+""",
+    "CONTRIBUTING.md": """# Contributing to {product_name}
 
 Thank you for your interest in contributing!
 
@@ -1211,9 +1188,8 @@ Please use the GitHub issue tracker to report bugs or request features.
 ---
 
 *Thank you for contributing!*
-''',
-
-    "SECURITY.md": '''# Security Policy
+""",
+    "SECURITY.md": """# Security Policy
 
 ## Reporting a Vulnerability
 
@@ -1243,9 +1219,8 @@ We will respond within 48 hours.
 ---
 
 *Thank you for helping keep {product_name} secure!*
-''',
-
-    "CODE_OF_CONDUCT.md": '''# Code of Conduct
+""",
+    "CODE_OF_CONDUCT.md": """# Code of Conduct
 
 ## Our Pledge
 
@@ -1267,7 +1242,7 @@ Instances of abusive, harassing, or otherwise unacceptable behavior may be repor
 ---
 
 *This Code of Conduct is adapted from the Contributor Covenant.*
-''',
+""",
 }
 
 
@@ -1363,82 +1338,88 @@ PRODUCT_METADATA = {
 # File Creation Engine
 # ============================================================
 
+
 class CompleteFileCreator:
     """Create every file needed for complete products."""
-    
+
     def __init__(self):
         self.products_processed = 0
         self.files_created = 0
         self.total_size = 0
-    
+
     def create_all_files(self):
         """Create all files for all products."""
-        
-        print("="*70)
+
+        print("=" * 70)
         print("📦 CREATING EVERY FILE NEEDED")
-        print("="*70)
-        
+        print("=" * 70)
+
         for product_dir in sorted(PRODUCTS_DIR.iterdir()):
             if product_dir.is_dir() and product_dir.name != "PROPRIETARY_PRODUCTS":
                 if product_dir.name in PRODUCT_METADATA:
                     self.create_product_files(product_dir)
-        
-        print("\n" + "="*70)
+
+        print("\n" + "=" * 70)
         print("✅ ALL FILES CREATED!")
-        print("="*70)
+        print("=" * 70)
         print(f"\n📦 Products Processed: {self.products_processed}")
         print(f"📄 Files Created: {self.files_created}")
         print(f"💾 Total Size: {self.total_size / (1024*1024):.1f} MB")
-        print("="*70)
-    
+        print("=" * 70)
+
     def create_product_files(self, product_dir: Path):
         """Create all files for a product."""
-        
+
         product_name = product_dir.name
         metadata = PRODUCT_METADATA[product_name]
-        
+
         print(f"\n📂 Processing: {metadata['name']}")
-        
+
         # Create directories
         (product_dir / "tests").mkdir(exist_ok=True)
         (product_dir / ".github" / "workflows").mkdir(parents=True, exist_ok=True)
-        
+
         # Create each file
         for file_path, template in FILE_TEMPLATES.items():
             # Format template with correct keys
             format_dict = {
-                "product_name": metadata['name'],
-                "tagline": metadata['tagline'],
-                "package_name": metadata['package_name'],
-                "script_name": metadata['script_name'],
-                "version": metadata['version'],
-                "dependencies": metadata['dependencies'],
+                "product_name": metadata["name"],
+                "tagline": metadata["tagline"],
+                "package_name": metadata["package_name"],
+                "script_name": metadata["script_name"],
+                "version": metadata["version"],
+                "dependencies": metadata["dependencies"],
             }
             content = template.format(**format_dict)
-            
+
             # Write file
             full_path = product_dir / file_path
             full_path.parent.mkdir(parents=True, exist_ok=True)
-            
-            with open(full_path, 'w', encoding='utf-8') as f:
+
+            with open(full_path, "w", encoding="utf-8") as f:
                 f.write(content)
-            
+
             self.files_created += 1
-            self.total_size += len(content.encode('utf-8'))
-        
+            self.total_size += len(content.encode("utf-8"))
+
         # Make scripts executable
-        for script in ["scripts/install.sh", "scripts/uninstall.sh", "scripts/test.sh", "scripts/build.sh"]:
+        for script in [
+            "scripts/install.sh",
+            "scripts/uninstall.sh",
+            "scripts/test.sh",
+            "scripts/build.sh",
+        ]:
             script_path = product_dir / script
             if script_path.exists():
                 os.chmod(script_path, 0o755)
-        
+
         self.products_processed += 1
         print(f"   ✅ Created {len(FILE_TEMPLATES)} files")
 
 
 def main():
     """Create all files."""
-    
+
     creator = CompleteFileCreator()
     creator.create_all_files()
 

@@ -32,79 +32,105 @@ TIER_B_PATHS_JSON = MASTER_DIR / "DOCUMENTATION" / "tier_b_scan_paths.json"
 # Directories to EXCLUDE (system/cache/dependency files)
 EXCLUDE_DIRS = {
     # System
-    'Library', 'Applications', 'Public', 'Movies', 'Music', 'Pictures',
-    'Desktop', '.Trash',
-    
+    "Library",
+    "Applications",
+    "Public",
+    "Movies",
+    "Music",
+    "Pictures",
+    "Desktop",
+    ".Trash",
     # Package managers & dependencies
-    'node_modules', '.nvm', '.npm', '.npm-global', '.cargo', '.rustup',
-    '.rbenv', '.bun', '.bundle', '.gem', '.mamba', '.pixi', '.conda',
-    '.oh-my-zsh', 'google-cloud-sdk',
-    
+    "node_modules",
+    ".nvm",
+    ".npm",
+    ".npm-global",
+    ".cargo",
+    ".rustup",
+    ".rbenv",
+    ".bun",
+    ".bundle",
+    ".gem",
+    ".mamba",
+    ".pixi",
+    ".conda",
+    ".oh-my-zsh",
+    "google-cloud-sdk",
     # Virtual environments
-    '.venv', '.venv_dev', 'site-packages', 'dist-packages',
-    
+    ".venv",
+    ".venv_dev",
+    "site-packages",
+    "dist-packages",
     # Cache/Build
-    '.cache', 'build', 'dist', '.eggs', '__pycache__', '.pytest_cache',
-    '.mypy_cache', '.tox', '.nox',
-    
+    ".cache",
+    "build",
+    "dist",
+    ".eggs",
+    "__pycache__",
+    ".pytest_cache",
+    ".mypy_cache",
+    ".tox",
+    ".nox",
     # IDE/Editor extensions
-    '.vscode/extensions', '.cursor/extensions', '.local/share/uv',
-    
+    ".vscode/extensions",
+    ".cursor/extensions",
+    ".local/share/uv",
     # Docker/Containers
-    '.docker',
-    
+    ".docker",
     # SSH/Security
-    '.ssh', '.gnupg', '.secrets',
-    
+    ".ssh",
+    ".gnupg",
+    ".secrets",
     # Logs/Backups
-    'backups', 'logs', '.update_logs',
-    
+    "backups",
+    "logs",
+    ".update_logs",
     # Browser data
-    'chromium',
-    
+    "chromium",
     # Already in MASTER
-    'PYTHON_MARKETPLACE_MASTER',
-    'python-marketplace-inventory',
+    "PYTHON_MARKETPLACE_MASTER",
+    "python-marketplace-inventory",
 }
 
 # File extensions we care about (monetizable content)
 VALUABLE_EXTENSIONS = {
-    '.py': 'Python Script',
-    '.sh': 'Shell Script',
-    '.bash': 'Bash Script',
-    '.zsh': 'Zsh Script',
-    '.js': 'JavaScript',
-    '.ts': 'TypeScript',
-    '.jsx': 'React JS',
-    '.tsx': 'React TS',
-    '.html': 'HTML',
-    '.htm': 'HTML',
-    '.css': 'CSS',
-    '.scss': 'SCSS',
-    '.json': 'JSON Data',
-    '.yaml': 'YAML',
-    '.yml': 'YAML',
-    '.toml': 'TOML',
-    '.md': 'Markdown',
-    '.txt': 'Text',
-    '.csv': 'CSV Data',
-    '.sql': 'SQL',
-    '.ipynb': 'Jupyter Notebook',
-    '.xml': 'XML',
-    '.jinja': 'Jinja Template',
-    '.jinja2': 'Jinja2 Template',
+    ".py": "Python Script",
+    ".sh": "Shell Script",
+    ".bash": "Bash Script",
+    ".zsh": "Zsh Script",
+    ".js": "JavaScript",
+    ".ts": "TypeScript",
+    ".jsx": "React JS",
+    ".tsx": "React TS",
+    ".html": "HTML",
+    ".htm": "HTML",
+    ".css": "CSS",
+    ".scss": "SCSS",
+    ".json": "JSON Data",
+    ".yaml": "YAML",
+    ".yml": "YAML",
+    ".toml": "TOML",
+    ".md": "Markdown",
+    ".txt": "Text",
+    ".csv": "CSV Data",
+    ".sql": "SQL",
+    ".ipynb": "Jupyter Notebook",
+    ".xml": "XML",
+    ".jinja": "Jinja Template",
+    ".jinja2": "Jinja2 Template",
 }
 
 # ============================================================
 # Analysis Functions
 # ============================================================
 
+
 def get_file_hash(file_path: Path) -> str:
     """Get MD5 hash for deduplication."""
     try:
         hasher = hashlib.md5()
-        with open(file_path, 'rb') as f:
-            for chunk in iter(lambda: f.read(8192), b''):
+        with open(file_path, "rb") as f:
+            for chunk in iter(lambda: f.read(8192), b""):
                 hasher.update(chunk)
         return hasher.hexdigest()
     except:
@@ -115,49 +141,51 @@ def should_exclude_dir(dir_name: str, dir_path: Path) -> bool:
     """Check if directory should be excluded."""
     if dir_name in EXCLUDE_DIRS:
         return True
-    
+
     path_str = str(dir_path)
     for pattern in EXCLUDE_DIRS:
         if pattern in path_str:
             return True
-    
+
     return False
 
 
 def scan_directory_for_valuable_files(dir_path: Path) -> dict:
     """Scan directory for valuable/monetizable files."""
     files = {}
-    
+
     if not dir_path.exists():
         return files
-    
+
     for root, dirs, filenames in os.walk(dir_path, topdown=True):
         root_path = Path(root)
-        
+
         # Filter excluded directories
         dirs[:] = [d for d in dirs if not should_exclude_dir(d, root_path / d)]
-        
+
         for filename in filenames:
             file_path = root_path / filename
             ext = file_path.suffix.lower()
-            
+
             if ext in VALUABLE_EXTENSIONS:
                 try:
                     rel_path = file_path.relative_to(dir_path)
                     file_size = file_path.stat().st_size
                     file_hash = get_file_hash(file_path)
-                    
+
                     files[str(rel_path)] = {
-                        'full_path': str(file_path),
-                        'size': file_size,
-                        'hash': file_hash,
-                        'extension': ext,
-                        'file_type': VALUABLE_EXTENSIONS[ext],
-                        'modified': datetime.fromtimestamp(file_path.stat().st_mtime).strftime('%Y-%m-%d'),
+                        "full_path": str(file_path),
+                        "size": file_size,
+                        "hash": file_hash,
+                        "extension": ext,
+                        "file_type": VALUABLE_EXTENSIONS[ext],
+                        "modified": datetime.fromtimestamp(
+                            file_path.stat().st_mtime
+                        ).strftime("%Y-%m-%d"),
                     }
-                except Exception as e:
+                except Exception:
                     pass
-    
+
     return files
 
 
@@ -212,7 +240,11 @@ def compare_master_vs_tier_a():
     home_files = scan_tier_a_subtrees(tier_bases)
     print(f"   ✅ Found {len(home_files):,} valuable files under Tier A paths")
 
-    master_hashes = {info["hash"]: rel_path for rel_path, info in master_files.items() if info["hash"]}
+    master_hashes = {
+        info["hash"]: rel_path
+        for rel_path, info in master_files.items()
+        if info["hash"]
+    }
 
     not_in_master = []
     for rel_path, info in home_files.items():
@@ -227,9 +259,15 @@ def compare_master_vs_tier_a():
 
     missing_by_dir = defaultdict(list)
     for item in not_in_master:
-        top = item["rel_path"].split("/")[0] if "/" in item["rel_path"] else item["rel_path"]
+        top = (
+            item["rel_path"].split("/")[0]
+            if "/" in item["rel_path"]
+            else item["rel_path"]
+        )
         missing_by_dir[top].append(item)
-    missing_by_dir = dict(sorted(missing_by_dir.items(), key=lambda x: len(x[1]), reverse=True))
+    missing_by_dir = dict(
+        sorted(missing_by_dir.items(), key=lambda x: len(x[1]), reverse=True)
+    )
 
     missing_by_type = defaultdict(int)
     for item in not_in_master:
@@ -302,7 +340,11 @@ def compare_master_vs_tier_b():
     home_files = scan_tier_a_subtrees(tier_bases)
     print(f"   ✅ Found {len(home_files):,} valuable files under Tier B paths")
 
-    master_hashes = {info["hash"]: rel_path for rel_path, info in master_files.items() if info["hash"]}
+    master_hashes = {
+        info["hash"]: rel_path
+        for rel_path, info in master_files.items()
+        if info["hash"]
+    }
 
     not_in_master = []
     for rel_path, info in home_files.items():
@@ -317,9 +359,15 @@ def compare_master_vs_tier_b():
 
     missing_by_dir = defaultdict(list)
     for item in not_in_master:
-        top = item["rel_path"].split("/")[0] if "/" in item["rel_path"] else item["rel_path"]
+        top = (
+            item["rel_path"].split("/")[0]
+            if "/" in item["rel_path"]
+            else item["rel_path"]
+        )
         missing_by_dir[top].append(item)
-    missing_by_dir = dict(sorted(missing_by_dir.items(), key=lambda x: len(x[1]), reverse=True))
+    missing_by_dir = dict(
+        sorted(missing_by_dir.items(), key=lambda x: len(x[1]), reverse=True)
+    )
 
     missing_by_type = defaultdict(int)
     for item in not_in_master:
@@ -365,79 +413,93 @@ def compare_master_vs_tier_b():
 
 def compare_master_vs_home():
     """Compare MASTER against entire home directory."""
-    
-    print("="*70)
+
+    print("=" * 70)
     print("🔍 ADVANCED COMPARISON - MASTER vs ENTIRE HOME")
-    print("="*70)
-    
+    print("=" * 70)
+
     # Scan MASTER
     print("\n📂 Scanning MASTER...")
     master_files = scan_directory_for_valuable_files(MASTER_DIR)
     print(f"   ✅ Found {len(master_files):,} valuable files in MASTER")
-    
+
     # Scan entire home
     print("\n📂 Scanning entire home directory...")
     home_files = scan_directory_for_valuable_files(HOME)
     print(f"   ✅ Found {len(home_files):,} valuable files in ~/")
-    
+
     # Create hash sets for comparison
-    master_hashes = {info['hash']: rel_path for rel_path, info in master_files.items() if info['hash']}
-    home_hashes = {info['hash']: rel_path for rel_path, info in home_files.items() if info['hash']}
-    
+    master_hashes = {
+        info["hash"]: rel_path
+        for rel_path, info in master_files.items()
+        if info["hash"]
+    }
+    home_hashes = {
+        info["hash"]: rel_path for rel_path, info in home_files.items() if info["hash"]
+    }
+
     # Find files NOT in MASTER
     not_in_master = []
     for rel_path, info in home_files.items():
-        if info['hash'] and info['hash'] not in master_hashes:
-            not_in_master.append({
-                'rel_path': rel_path,
-                'info': info,
-            })
-    
+        if info["hash"] and info["hash"] not in master_hashes:
+            not_in_master.append(
+                {
+                    "rel_path": rel_path,
+                    "info": info,
+                }
+            )
+
     # Find duplicates (same content in multiple places)
     hash_locations = defaultdict(list)
     for rel_path, info in {**master_files, **home_files}.items():
-        if info['hash']:
-            hash_locations[info['hash']].append(rel_path)
-    
+        if info["hash"]:
+            hash_locations[info["hash"]].append(rel_path)
+
     duplicates = {h: locs for h, locs in hash_locations.items() if len(locs) > 1}
-    
+
     # Categorize missing files by directory
     missing_by_dir = defaultdict(list)
     for item in not_in_master:
-        dir_name = item['rel_path'].split('/')[0] if '/' in item['rel_path'] else 'root'
+        dir_name = item["rel_path"].split("/")[0] if "/" in item["rel_path"] else "root"
         missing_by_dir[dir_name].append(item)
-    
+
     # Sort by file count
-    missing_by_dir = dict(sorted(missing_by_dir.items(), key=lambda x: len(x[1]), reverse=True))
-    
+    missing_by_dir = dict(
+        sorted(missing_by_dir.items(), key=lambda x: len(x[1]), reverse=True)
+    )
+
     # Calculate totals
-    total_missing_size = sum(item['info']['size'] for item in not_in_master)
-    
+    total_missing_size = sum(item["info"]["size"] for item in not_in_master)
+
     # Print summary
-    print("\n" + "="*70)
+    print("\n" + "=" * 70)
     print("📊 COMPARISON RESULTS")
-    print("="*70)
-    
+    print("=" * 70)
+
     print(f"\n📁 MASTER contains: {len(master_files):,} valuable files")
     print(f"📁 Home contains: {len(home_files):,} valuable files")
-    print(f"🆕 NOT in MASTER: {len(not_in_master):,} files ({total_missing_size / (1024*1024):.1f} MB)")
+    print(
+        f"🆕 NOT in MASTER: {len(not_in_master):,} files ({total_missing_size / (1024*1024):.1f} MB)"
+    )
     print(f"🔄 Duplicates found: {len(duplicates)} content hashes")
-    
+
     # Top directories with missing files
-    print(f"\n📂 Top Directories with Content NOT in MASTER:")
+    print("\n📂 Top Directories with Content NOT in MASTER:")
     for dir_name, items in list(missing_by_dir.items())[:20]:
-        dir_size = sum(item['info']['size'] for item in items)
+        dir_size = sum(item["info"]["size"] for item in items)
         print(f"   {dir_name:40s} {len(items):,} files ({dir_size / 1024:.1f} KB)")
-    
+
     # File type breakdown of missing
     missing_by_type = defaultdict(int)
     for item in not_in_master:
-        missing_by_type[item['info']['file_type']] += 1
-    
-    print(f"\n📄 Missing Files by Type:")
-    for ftype, count in sorted(missing_by_type.items(), key=lambda x: x[1], reverse=True)[:15]:
+        missing_by_type[item["info"]["file_type"]] += 1
+
+    print("\n📄 Missing Files by Type:")
+    for ftype, count in sorted(
+        missing_by_type.items(), key=lambda x: x[1], reverse=True
+    )[:15]:
         print(f"   {ftype:30s} {count:,}")
-    
+
     # Generate report
     generate_comparison_report(
         master_files,
@@ -450,7 +512,7 @@ def compare_master_vs_home():
         title="MASTER vs ENTIRE HOME",
         intro_note="Full home scan (excluding EXCLUDE_DIRS). Focused scans: `--tier-a` or `--tier-b`.",
     )
-    
+
     return not_in_master, duplicates
 
 
@@ -470,93 +532,115 @@ def generate_comparison_report(
     if report_path is None:
         report_path = MASTER_DIR / "HOME_COMPARISON_REPORT.md"
 
-    with open(report_path, 'w', encoding='utf-8') as f:
+    with open(report_path, "w", encoding="utf-8") as f:
         f.write(f"# 🔍 {title} - COMPARISON REPORT\n\n")
         f.write(f"**Date:** {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}\n\n")
         if intro_note:
             f.write(f"**Scope:** {intro_note}\n\n")
-        
+
         f.write("---\n\n")
         f.write("## 📊 EXECUTIVE SUMMARY\n\n")
-        f.write(f"| Metric | Value |\n")
-        f.write(f"|--------|-------|\n")
+        f.write("| Metric | Value |\n")
+        f.write("|--------|-------|\n")
         f.write(f"| **Files in MASTER** | {len(master_files):,} |\n")
         f.write(f"| **Files in Home** | {len(home_files):,} |\n")
         f.write(f"| **NOT in MASTER** | {len(not_in_master):,} |\n")
-        f.write(f"| **Missing Size** | {sum(i['info']['size'] for i in not_in_master) / (1024*1024):.1f} MB |\n")
+        f.write(
+            f"| **Missing Size** | {sum(i['info']['size'] for i in not_in_master) / (1024*1024):.1f} MB |\n"
+        )
         f.write(f"| **Duplicate Content Hashes** | {len(duplicates)} |\n\n")
-        
+
         f.write("---\n\n")
         f.write("## 📂 CONTENT NOT IN MASTER - BY DIRECTORY\n\n")
-        
+
         for dir_name, items in list(missing_by_dir.items())[:30]:
-            dir_size = sum(item['info']['size'] for item in items)
-            
-            f.write(f"### {dir_name} ({len(items):,} files, {dir_size / 1024:.1f} KB)\n\n")
+            dir_size = sum(item["info"]["size"] for item in items)
+
+            f.write(
+                f"### {dir_name} ({len(items):,} files, {dir_size / 1024:.1f} KB)\n\n"
+            )
             f.write("| File | Type | Size | Modified |\n")
             f.write("|------|------|------|----------|\n")
-            
+
             # Sort by size (largest first)
-            sorted_items = sorted(items, key=lambda x: x['info']['size'], reverse=True)
-            
+            sorted_items = sorted(items, key=lambda x: x["info"]["size"], reverse=True)
+
             for item in sorted_items[:20]:  # Show top 20
-                info = item['info']
+                info = item["info"]
                 f.write(f"| `{item['rel_path'].split('/')[-1]}` | ")
                 f.write(f"{info['file_type']} | ")
                 f.write(f"{info['size'] / 1024:.1f} KB | ")
                 f.write(f"{info['modified']} |\n")
-            
+
             if len(sorted_items) > 20:
                 f.write(f"\n... and {len(sorted_items) - 20} more files\n")
-            
+
             f.write("\n")
-        
+
         f.write("---\n\n")
         f.write("## 📄 MISSING FILES BY TYPE\n\n")
         f.write("| File Type | Count |\n")
         f.write("|-----------|-------|\n")
-        for ftype, count in sorted(missing_by_type.items(), key=lambda x: x[1], reverse=True):
+        for ftype, count in sorted(
+            missing_by_type.items(), key=lambda x: x[1], reverse=True
+        ):
             f.write(f"| {ftype} | {count:,} |\n")
-        
+
         f.write("\n---\n\n")
         f.write("## 🔄 DUPLICATE CONTENT\n\n")
-        
+
         f.write(f"Found {len(duplicates)} content hashes with duplicates:\n\n")
         f.write("| Content Hash | Locations |\n")
         f.write("|--------------|-----------|\n")
-        
+
         for hash_val, locations in list(duplicates.items())[:20]:
             locs_str = ", ".join([f"`{loc.split('/')[-1]}`" for loc in locations[:3]])
             if len(locations) > 3:
                 locs_str += f" (+{len(locations)-3} more)"
             f.write(f"| `{hash_val[:12]}...` | {locs_str} |\n")
-        
+
         f.write("\n---\n\n")
         f.write("## 🎯 RECOMMENDATIONS\n\n")
-        
+
         f.write("### High-Priority Directories to Review:\n\n")
-        
+
         # Identify high-value directories
-        high_value_dirs = ['pythons', 'MasterxEo', 'MarketMaster', 'github', 
-                          'Development', 'scripts', 'ice-tracker', 'upWork',
-                          'AutoTagger', 'iterm2', 'grok', 'kimi', 'Sora']
-        
+        high_value_dirs = [
+            "pythons",
+            "MasterxEo",
+            "MarketMaster",
+            "github",
+            "Development",
+            "scripts",
+            "ice-tracker",
+            "upWork",
+            "AutoTagger",
+            "iterm2",
+            "grok",
+            "kimi",
+            "Sora",
+        ]
+
         for dir_name in high_value_dirs:
             if dir_name in missing_by_dir:
                 items = missing_by_dir[dir_name]
-                dir_size = sum(item['info']['size'] for item in items)
-                f.write(f"- **{dir_name}**: {len(items):,} files ({dir_size / 1024:.1f} KB) - Review and add to MASTER\n")
-        
+                dir_size = sum(item["info"]["size"] for item in items)
+                f.write(
+                    f"- **{dir_name}**: {len(items):,} files ({dir_size / 1024:.1f} KB) - Review and add to MASTER\n"
+                )
+
         f.write("\n### Actions:\n\n")
         f.write("1. Review directories above for marketplace-ready content\n")
         f.write("2. Copy valuable files to appropriate MASTER categories\n")
         f.write("3. Remove duplicates to save space\n")
         f.write("4. Re-run comparison to verify completeness\n\n")
-        
+
         f.write("---\n\n")
-        f.write(f"**Report generated:** {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}\n")
+        f.write(
+            f"**Report generated:** {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}\n"
+        )
         f.write(f"**Report saved:** {report_path}\n")
-    
+
     print(f"\n📄 Full report saved: {report_path}")
 
 

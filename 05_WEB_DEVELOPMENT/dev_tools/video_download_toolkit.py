@@ -1,6 +1,4 @@
 import os
-from typing import List
-from PIL.Image import Image
 from camel.toolkits import VideoDownloaderToolkit as BaseVideoDownloaderToolkit
 
 from app.component.environment import env

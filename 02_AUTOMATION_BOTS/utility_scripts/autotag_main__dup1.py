@@ -12,6 +12,7 @@ from datetime import datetime
 import json
 import csv
 
+
 def run_autotag_phase(phase_script, description, input_path=None, output_path=None):
     """Run a single phase of the AutoTag process"""
     print(f"\n{'='*60}")
@@ -48,39 +49,54 @@ def run_autotag_phase(phase_script, description, input_path=None, output_path=No
         print(f"Error output: {e.stderr}")
         return False
 
+
 def convert_json_to_csv(json_file_path, csv_file_path):
     """Convert the JSON output to CSV format for easier viewing"""
     try:
-        with open(json_file_path, 'r', encoding='utf-8') as f:
+        with open(json_file_path, "r", encoding="utf-8") as f:
             data = json.load(f)
 
-        if 'automation_tools' in data and data['automation_tools']:
-            tools = data['automation_tools']
+        if "automation_tools" in data and data["automation_tools"]:
+            tools = data["automation_tools"]
 
             # Define the CSV headers based on the fields in the JSON
             headers = [
-                'name', 'path', 'size_mb', 'created', 'modified', 'primary_type',
-                'description', 'intelligent_category', 'confidence_score',
-                'predicted_business_value', 'integration_potential_has_potential'
+                "name",
+                "path",
+                "size_mb",
+                "created",
+                "modified",
+                "primary_type",
+                "description",
+                "intelligent_category",
+                "confidence_score",
+                "predicted_business_value",
+                "integration_potential_has_potential",
             ]
 
-            with open(csv_file_path, 'w', newline='', encoding='utf-8') as csvfile:
+            with open(csv_file_path, "w", newline="", encoding="utf-8") as csvfile:
                 writer = csv.DictWriter(csvfile, fieldnames=headers)
                 writer.writeheader()
 
                 for tool in tools:
                     row = {
-                        'name': tool.get('name', ''),
-                        'path': tool.get('path', ''),
-                        'size_mb': tool.get('size_mb', 0),
-                        'created': tool.get('created', ''),
-                        'modified': tool.get('modified', ''),
-                        'primary_type': tool.get('primary_type', ''),
-                        'description': tool.get('description', '')[:200],  # Limit description length
-                        'intelligent_category': tool.get('intelligent_category', ''),
-                        'confidence_score': tool.get('confidence_score', 0),
-                        'predicted_business_value': tool.get('predicted_business_value', 0),
-                        'integration_potential_has_potential': tool.get('integration_potential', {}).get('has_potential', False)
+                        "name": tool.get("name", ""),
+                        "path": tool.get("path", ""),
+                        "size_mb": tool.get("size_mb", 0),
+                        "created": tool.get("created", ""),
+                        "modified": tool.get("modified", ""),
+                        "primary_type": tool.get("primary_type", ""),
+                        "description": tool.get("description", "")[
+                            :200
+                        ],  # Limit description length
+                        "intelligent_category": tool.get("intelligent_category", ""),
+                        "confidence_score": tool.get("confidence_score", 0),
+                        "predicted_business_value": tool.get(
+                            "predicted_business_value", 0
+                        ),
+                        "integration_potential_has_potential": tool.get(
+                            "integration_potential", {}
+                        ).get("has_potential", False),
                     }
                     writer.writerow(row)
 
@@ -94,36 +110,50 @@ def convert_json_to_csv(json_file_path, csv_file_path):
         print(f"Error converting JSON to CSV: {str(e)}")
         return False
 
+
 def open_file(file_path):
     """Open the file using the default application"""
     try:
-        if sys.platform.startswith('darwin'):  # macOS
-            subprocess.run(['open', file_path], check=True)
-        elif sys.platform.startswith('win'):   # Windows
+        if sys.platform.startswith("darwin"):  # macOS
+            subprocess.run(["open", file_path], check=True)
+        elif sys.platform.startswith("win"):  # Windows
             os.startfile(file_path)
-        elif sys.platform.startswith('linux'):  # Linux
-            subprocess.run(['xdg-open', file_path], check=True)
+        elif sys.platform.startswith("linux"):  # Linux
+            subprocess.run(["xdg-open", file_path], check=True)
         print(f"Opened file: {file_path}")
     except Exception as e:
         print(f"Could not open file automatically: {str(e)}")
         print(f"You can manually open the file: {file_path}")
 
+
 def main():
-    parser = argparse.ArgumentParser(description='AutoTag - AVATARARTS Automation Tagging System')
-    parser.add_argument('--target', required=True, help='Path to directory to index')
+    parser = argparse.ArgumentParser(
+        description="AutoTag - AVATARARTS Automation Tagging System"
+    )
+    parser.add_argument("--target", required=True, help="Path to directory to index")
     repo_root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-    parser.add_argument('--output-dir', default=os.path.join(repo_root, 'output'), help='Output directory for results')
-    parser.add_argument('--name', default='autotag_run', help='Name for this indexing run')
-    parser.add_argument('--no-open', action='store_true', help='Skip opening the output file after completion')
+    parser.add_argument(
+        "--output-dir",
+        default=os.path.join(repo_root, "output"),
+        help="Output directory for results",
+    )
+    parser.add_argument(
+        "--name", default="autotag_run", help="Name for this indexing run"
+    )
+    parser.add_argument(
+        "--no-open",
+        action="store_true",
+        help="Skip opening the output file after completion",
+    )
 
     args = parser.parse_args()
 
     print("🚀 AutoTag - AVATARARTS Automation Tagging System")
-    print("="*60)
+    print("=" * 60)
     print(f"Target directory: {args.target}")
     print(f"Output directory: {args.output_dir}")
     print(f"Run name: {args.name}")
-    print("="*60)
+    print("=" * 60)
 
     # Create output directory for this run
     run_output_dir = os.path.join(args.output_dir, args.name)
@@ -132,15 +162,21 @@ def main():
     # Define the phase scripts
     base_script_dir = os.path.dirname(os.path.abspath(__file__))
     phases = [
-        (os.path.join(base_script_dir, "phase1_rapid_scan.py"),
-         "Phase 1: Rapid Initial Scan",
-         {"--path": args.target}),
-        (os.path.join(base_script_dir, "phase2_intelligent_organization.py"),
-         "Phase 2: Intelligent Organization",
-         {}),
-        (os.path.join(base_script_dir, "phase3_advanced_intelligence.py"),
-         "Phase 3: Advanced Intelligence",
-         {})
+        (
+            os.path.join(base_script_dir, "phase1_rapid_scan.py"),
+            "Phase 1: Rapid Initial Scan",
+            {"--path": args.target},
+        ),
+        (
+            os.path.join(base_script_dir, "phase2_intelligent_organization.py"),
+            "Phase 2: Intelligent Organization",
+            {},
+        ),
+        (
+            os.path.join(base_script_dir, "phase3_advanced_intelligence.py"),
+            "Phase 3: Advanced Intelligence",
+            {},
+        ),
     ]
 
     # Run each phase
@@ -208,7 +244,7 @@ def main():
         final_json_path = phase_outputs[-1]  # Last phase output (Phase 3)
         csv_output_path = os.path.join(run_output_dir, f"{args.name}_results.csv")
 
-        print(f"\nConverting results to CSV format...")
+        print("\nConverting results to CSV format...")
         if convert_json_to_csv(final_json_path, csv_output_path):
             print(f"CSV results saved to: {csv_output_path}")
 
@@ -224,7 +260,8 @@ def main():
         print("about all automation tools with predictive insights.")
     else:
         print("❌ Some phases failed. Please check the error messages above.")
-    print("="*60)
+    print("=" * 60)
+
 
 if __name__ == "__main__":
     main()

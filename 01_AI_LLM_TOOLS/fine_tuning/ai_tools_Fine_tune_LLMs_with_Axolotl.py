@@ -11,17 +11,17 @@ For more information about the AVATARARTS project, see the main documentation.
 # <a href="https://colab.research.google.com/github/mlabonne/llm-course/blob/main/Fine_tune_LLMs_with_Axolotl.ipynb" target="_parent"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open In Colab"/></a>
 
 # # Fine-tune LLMs with Axolotl
-# 
+#
 # > 🗣️ [Large Language Model Course](https://github.com/mlabonne/llm-course)
-# 
+#
 # ❤️ Created by [@maximelabonne](https://twitter.com/maximelabonne), based on [Giorgio](https://github.com/g-i-o-r-g-i-o)'s notebook and Axolotl's [example](https://github.com/OpenAccess-AI-Collective/axolotl/blob/main/examples/colab-notebooks/colab-axolotl-example.ipynb).
 
 # In[ ]:
 
 
-get_ipython().system('git clone -q https://github.com/OpenAccess-AI-Collective/axolotl')
-get_ipython().run_line_magic('cd', 'axolotl')
-get_ipython().system('pip install -qqq packaging huggingface_hub --progress-bar off')
+get_ipython().system("git clone -q https://github.com/OpenAccess-AI-Collective/axolotl")
+get_ipython().run_line_magic("cd", "axolotl")
+get_ipython().system("pip install -qqq packaging huggingface_hub --progress-bar off")
 get_ipython().system("pip install -qqq -e '.[flash-attn,deepspeed]' --progress-bar off")
 
 
@@ -108,23 +108,25 @@ special_tokens:
 yaml_dict = yaml.safe_load(yaml_string)
 
 # Specify your file path
-yaml_file = 'config.yaml'
+yaml_file = "config.yaml"
 
 # Write the YAML file
-with open(yaml_file, 'w') as file:
+with open(yaml_file, "w") as file:
     yaml.dump(yaml_dict, file)
 
 
 # In[6]:
 
 
-get_ipython().system('accelerate launch -m axolotl.cli.train config.yaml')
+get_ipython().system("accelerate launch -m axolotl.cli.train config.yaml")
 
 
 # In[10]:
 
 
-get_ipython().system('python3 -m axolotl.cli.merge_lora config.yaml --lora_model_dir="./qlora-out"')
+get_ipython().system(
+    'python3 -m axolotl.cli.merge_lora config.yaml --lora_model_dir="./qlora-out"'
+)
 
 
 # In[13]:
@@ -147,4 +149,3 @@ api.upload_folder(
     repo_id=new_model,
     folder_path="qlora-out/merged",
 )
-

@@ -24,7 +24,9 @@ class AvatarArtsDistributionManager:
 
     def __init__(self, config: Dict[str, Any]):
         self.config = config
-        self.local_storage_path = Path(config.get("local_storage_path", "/Users/steven/Music/nocTurneMeLoDieS"))
+        self.local_storage_path = Path(
+            config.get("local_storage_path", "/Users/steven/Music/nocTurneMeLoDieS")
+        )
 
         # Initialize platform managers
         self.distrokid_manager = DistroKidIntegrationManager(
@@ -40,7 +42,9 @@ class AvatarArtsDistributionManager:
         )
 
         # Directory for storing integration logs
-        self.integration_logs_dir = self.local_storage_path / "AVATARARTS_DISTRIBUTION_LOGS"
+        self.integration_logs_dir = (
+            self.local_storage_path / "AVATARARTS_DISTRIBUTION_LOGS"
+        )
         self.integration_logs_dir.mkdir(parents=True, exist_ok=True)
 
     async def initialize_all_platforms(self):
@@ -49,7 +53,9 @@ class AvatarArtsDistributionManager:
 
         # Initialize all managers in parallel
         await asyncio.gather(
-            self.distrokid_manager.initialize(), self.spotify_manager.initialize(), self.soundcloud_manager.initialize()
+            self.distrokid_manager.initialize(),
+            self.spotify_manager.initialize(),
+            self.soundcloud_manager.initialize(),
         )
 
         logger.info("All platform integrations initialized successfully")
@@ -78,7 +84,9 @@ class AvatarArtsDistributionManager:
                     "status": distrokid_result.status,
                     "estimated_release_date": distrokid_result.estimated_release_date,
                 }
-                logger.info(f"DistroKid distribution successful: {distrokid_result.submission_id}")
+                logger.info(
+                    f"DistroKid distribution successful: {distrokid_result.submission_id}"
+                )
             except Exception as e:
                 error_msg = f"DistroKid distribution failed: {str(e)}"
                 logger.error(error_msg)
@@ -87,17 +95,25 @@ class AvatarArtsDistributionManager:
 
             # For Spotify and SoundCloud, we'll handle individual tracks from the album
             album_dir = Path(album_path)
-            audio_files = list(album_dir.glob("*.mp3")) + list(album_dir.glob("*.wav")) + list(album_dir.glob("*.flac"))
+            audio_files = (
+                list(album_dir.glob("*.mp3"))
+                + list(album_dir.glob("*.wav"))
+                + list(album_dir.glob("*.flac"))
+            )
 
             # Upload to SoundCloud
             try:
-                soundcloud_result = await self.soundcloud_manager.upload_album_content(album_path)
+                soundcloud_result = await self.soundcloud_manager.upload_album_content(
+                    album_path
+                )
                 results["soundcloud_result"] = {
                     "success": True,
                     "tracks_found": soundcloud_result["tracks_found"],
                     "tracks_uploaded": soundcloud_result["tracks_uploaded"],
                 }
-                logger.info(f"SoundCloud upload successful: {soundcloud_result['tracks_uploaded']} tracks uploaded")
+                logger.info(
+                    f"SoundCloud upload successful: {soundcloud_result['tracks_uploaded']} tracks uploaded"
+                )
             except Exception as e:
                 error_msg = f"SoundCloud upload failed: {str(e)}"
                 logger.error(error_msg)
@@ -112,7 +128,10 @@ class AvatarArtsDistributionManager:
         results["end_time"] = datetime.now().isoformat()
 
         # Log distribution result
-        log_file = self.integration_logs_dir / f"distribution_{datetime.now().strftime('%Y%m%d_%H%M%S')}.json"
+        log_file = (
+            self.integration_logs_dir
+            / f"distribution_{datetime.now().strftime('%Y%m%d_%H%M%S')}.json"
+        )
         with open(log_file, "w") as f:
             json.dump(results, f, indent=2)
 
@@ -149,12 +168,18 @@ class AvatarArtsDistributionManager:
                 results["albums_processed"] += 1
 
                 # Update platform-specific counters
-                if distribution_result["distrokid_result"] and distribution_result["distrokid_result"]["success"]:
+                if (
+                    distribution_result["distrokid_result"]
+                    and distribution_result["distrokid_result"]["success"]
+                ):
                     results["platform_distributions"]["distrokid"]["submitted"] += 1
                 else:
                     results["platform_distributions"]["distrokid"]["failed"] += 1
 
-                if distribution_result["soundcloud_result"] and distribution_result["soundcloud_result"]["success"]:
+                if (
+                    distribution_result["soundcloud_result"]
+                    and distribution_result["soundcloud_result"]["success"]
+                ):
                     results["platform_distributions"]["soundcloud"]["uploaded"] += 1
                 else:
                     results["platform_distributions"]["soundcloud"]["failed"] += 1
@@ -171,7 +196,9 @@ class AvatarArtsDistributionManager:
         # Create thematic playlists on Spotify
         try:
             spotify_results = await self.spotify_manager.create_theme_based_playlists()
-            results["platform_distributions"]["spotify"]["playlists_created"] = spotify_results["playlists_created"]
+            results["platform_distributions"]["spotify"]["playlists_created"] = (
+                spotify_results["playlists_created"]
+            )
         except Exception as e:
             error_msg = f"Spotify playlist creation failed: {str(e)}"
             logger.error(error_msg)
@@ -182,12 +209,15 @@ class AvatarArtsDistributionManager:
 
         # Save comprehensive results
         summary_file = (
-            self.integration_logs_dir / f"auto_distribution_summary_{datetime.now().strftime('%Y%m%d_%H%M%S')}.json"
+            self.integration_logs_dir
+            / f"auto_distribution_summary_{datetime.now().strftime('%Y%m%d_%H%M%S')}.json"
         )
         with open(summary_file, "w") as f:
             json.dump(results, f, indent=2)
 
-        logger.info(f"Auto-distribution completed: {results['albums_distributed']} albums distributed")
+        logger.info(
+            f"Auto-distribution completed: {results['albums_distributed']} albums distributed"
+        )
         return results
 
     async def monitor_all_platforms(self) -> Dict[str, Any]:
@@ -233,7 +263,10 @@ class AvatarArtsDistributionManager:
             results["errors"].append(error_msg)
 
         # Save monitoring results
-        monitor_file = self.integration_logs_dir / f"monitoring_{datetime.now().strftime('%Y%m%d_%H%M%S')}.json"
+        monitor_file = (
+            self.integration_logs_dir
+            / f"monitoring_{datetime.now().strftime('%Y%m%d_%H%M%S')}.json"
+        )
         with open(monitor_file, "w") as f:
             json.dump(results, f, indent=2)
 
@@ -246,7 +279,11 @@ class AvatarArtsDistributionManager:
 
         summary = {
             "timestamp": datetime.now().isoformat(),
-            "platform_integrations": {"distrokid": None, "spotify": None, "soundcloud": None},
+            "platform_integrations": {
+                "distrokid": None,
+                "spotify": None,
+                "soundcloud": None,
+            },
             "overall_stats": {
                 "total_albums_distributed": 0,
                 "active_submissions": 0,
@@ -258,17 +295,23 @@ class AvatarArtsDistributionManager:
 
         # Get individual platform summaries
         try:
-            summary["platform_integrations"]["distrokid"] = await self.distrokid_manager.get_artist_performance()
+            summary["platform_integrations"][
+                "distrokid"
+            ] = await self.distrokid_manager.get_artist_performance()
         except Exception as e:
             logger.error(f"Error getting DistroKid summary: {str(e)}")
 
         try:
-            summary["platform_integrations"]["spotify"] = await self.spotify_manager.get_integration_summary()
+            summary["platform_integrations"][
+                "spotify"
+            ] = await self.spotify_manager.get_integration_summary()
         except Exception as e:
             logger.error(f"Error getting Spotify summary: {str(e)}")
 
         try:
-            summary["platform_integrations"]["soundcloud"] = await self.soundcloud_manager.get_integration_summary()
+            summary["platform_integrations"][
+                "soundcloud"
+            ] = await self.soundcloud_manager.get_integration_summary()
         except Exception as e:
             logger.error(f"Error getting SoundCloud summary: {str(e)}")
 
@@ -282,7 +325,9 @@ class AvatarArtsDistributionManager:
 
         # Get recent activity logs
         log_files = list(self.integration_logs_dir.glob("*.json"))
-        recent_logs = sorted(log_files, key=lambda x: x.stat().st_mtime, reverse=True)[:10]
+        recent_logs = sorted(log_files, key=lambda x: x.stat().st_mtime, reverse=True)[
+            :10
+        ]
 
         for log_file in recent_logs:
             try:
@@ -292,8 +337,12 @@ class AvatarArtsDistributionManager:
                         {
                             "file": log_file.name,
                             "activity_type": log_file.stem.split("_")[0],
-                            "timestamp": log_data.get("start_time", log_file.stat().st_mtime),
-                            "summary": {k: v for k, v in log_data.items() if k not in ["errors"]},
+                            "timestamp": log_data.get(
+                                "start_time", log_file.stat().st_mtime
+                            ),
+                            "summary": {
+                                k: v for k, v in log_data.items() if k not in ["errors"]
+                            },
                         }
                     )
             except Exception as e:
@@ -301,7 +350,8 @@ class AvatarArtsDistributionManager:
 
         # Save comprehensive summary
         summary_file = (
-            self.integration_logs_dir / f"comprehensive_summary_{datetime.now().strftime('%Y%m%d_%H%M%S')}.json"
+            self.integration_logs_dir
+            / f"comprehensive_summary_{datetime.now().strftime('%Y%m%d_%H%M%S')}.json"
         )
         with open(summary_file, "w") as f:
             json.dump(summary, f, indent=2)

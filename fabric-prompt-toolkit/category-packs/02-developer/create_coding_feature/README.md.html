@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Create Coding Feature</title>
+  <style>
+    :root {
+      --bg: #f6f1e8;
+      --paper: #fffdf8;
+      --ink: #1f2933;
+      --muted: #5c6773;
+      --line: #e6dcc9;
+      --accent: #0f766e;
+      --accent-soft: #dff5f2;
+      --code: #f4efe5;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at top right, #f4e7cf 0, transparent 28%),
+        linear-gradient(180deg, #fbf7ef 0%, var(--bg) 100%);
+      font-family: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", serif;
+      line-height: 1.65;
+    }
+    .shell {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 32px 20px 80px;
+    }
+    .masthead {
+      margin-bottom: 24px;
+      padding: 24px 28px;
+      background: rgba(255, 253, 248, 0.88);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      backdrop-filter: blur(8px);
+    }
+    .eyebrow {
+      margin: 0 0 10px;
+      color: var(--accent);
+      font: 600 12px/1.2 ui-monospace, "SFMono-Regular", Menlo, monospace;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    h1 {
+      margin: 0;
+      font-size: clamp(2rem, 4vw, 3.4rem);
+      line-height: 1.05;
+    }
+    .meta {
+      margin-top: 14px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+    .meta a {
+      color: var(--accent);
+    }
+    article {
+      padding: 32px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      box-shadow: 0 10px 30px rgba(94, 82, 64, 0.08);
+      overflow-wrap: anywhere;
+    }
+    article > :first-child {
+      margin-top: 0;
+    }
+    h1, h2, h3, h4 {
+      line-height: 1.15;
+      margin-top: 1.4em;
+      margin-bottom: 0.5em;
+    }
+    p, li {
+      font-size: 1.02rem;
+    }
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+    code {
+      padding: 0.15em 0.4em;
+      background: var(--code);
+      border-radius: 6px;
+      font: 0.92em ui-monospace, "SFMono-Regular", Menlo, monospace;
+    }
+    pre {
+      overflow-x: auto;
+      padding: 16px 18px;
+      background: #1f2933;
+      color: #f8fafc;
+      border-radius: 14px;
+    }
+    pre code {
+      background: transparent;
+      padding: 0;
+      color: inherit;
+    }
+    blockquote {
+      margin: 1.25rem 0;
+      padding: 0.75rem 1rem;
+      border-left: 4px solid var(--accent);
+      background: var(--accent-soft);
+      color: #153b39;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1.25rem 0;
+      font-size: 0.97rem;
+    }
+    th, td {
+      padding: 10px 12px;
+      border: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: #f7f0e2;
+    }
+    img {
+      max-width: 100%;
+      height: auto;
+    }
+    ul, ol {
+      padding-left: 1.4rem;
+    }
+    @media (max-width: 700px) {
+      .shell {
+        padding: 16px 12px 56px;
+      }
+      .masthead, article {
+        padding: 20px;
+        border-radius: 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <section class="masthead">
+      <p class="eyebrow">PYTHON MARKETPLACE MASTER</p>
+      <h1>Create Coding Feature</h1>
+      <div class="meta">
+        Source: <a href="README.md">fabric-prompt-toolkit/category-packs/02-developer/create_coding_feature/README.md</a><br>
+        Generated: 2026-04-26 14:18:46 EDT<br>
+        <a href="../../../../HTML_EXPORT_INDEX.html">HTML export index</a>
+      </div>
+    </section>
+    <article>
+<h1>Create Coding Feature</h1>
+<p>Generate code changes to an existing coding project using AI.</p>
+<h2>Installation</h2>
+<p>After installing the <code>code_helper</code> binary:</p>
+<pre><code class="language-bash">go install github.com/danielmiessler/fabric/cmd/code_helper@latest
+</code></pre>
+<h2>Usage</h2>
+<p>The create_coding_feature allows you to apply AI-suggested code changes directly to your project files. Use it like this:</p>
+<pre><code class="language-bash">code_helper [project_directory] &quot;[instructions for code changes]&quot; | fabric --pattern create_coding_feature
+</code></pre>
+<p>For example:</p>
+<pre><code class="language-bash">code_helper . &quot;Create a simple Hello World C program in file main.c&quot; | fabric --pattern create_coding_feature
+</code></pre>
+<h2>How It Works</h2>
+<ol>
+<li><code>code_helper</code> scans your project directory and creates a JSON representation</li>
+<li>The AI model analyzes your project structure and instructions</li>
+<li>AI generates file changes in a standard format</li>
+<li>Fabric parses these changes and prompts you to confirm</li>
+<li>If confirmed, changes are applied to your project files</li>
+</ol>
+<h2>Example Workflow</h2>
+<pre><code class="language-bash"># Request AI to create a Hello World program
+code_helper . &quot;Create a simple Hello World C program in file main.c&quot; | fabric --pattern create_coding_feature
+
+# Review the changes made to your project
+git diff
+
+# Run/test the code
+make check
+
+# If satisfied, commit the changes
+git add &lt;changed files&gt;
+git commit -s -m &quot;Add Hello World program&quot;
+</code></pre>
+<h3>Security Enhancement Example</h3>
+<pre><code class="language-bash">code_helper . &quot;Ensure that all user input is validated and sanitized before being used in the program.&quot; | fabric --pattern create_coding_feature
+git diff
+make check
+git add &lt;changed files&gt;
+git commit -s -m &quot;Security fixes: Input validation&quot;
+</code></pre>
+<h2>Important Notes</h2>
+<ul>
+<li><strong>Always run from project root</strong>: File changes are applied relative to your current directory</li>
+<li><strong>Use with version control</strong>: It's highly recommended to use this feature in a clean git repository so you can review and revert
+changes. You will <em>not</em> be asked to approve each change.</li>
+</ul>
+<h2>Security Features</h2>
+<ul>
+<li>Path validation to prevent directory traversal attempts</li>
+<li>File size limits to prevent excessive file generation</li>
+<li>Operation validation (only create/update operations allowed)</li>
+<li>User confirmation required before applying changes</li>
+</ul>
+<h2>Suggestions for Future Improvements</h2>
+<ul>
+<li>Add a dry-run mode to show changes without applying them</li>
+<li>Enhance reporting with detailed change summaries</li>
+<li>Support for file deletions with safety checks</li>
+<li>Add configuration options for project-specific rules</li>
+<li>Provide rollback capability for applied changes</li>
+<li>Add support for project-specific validation rules</li>
+<li>Enhance script generation with conditional logic</li>
+<li>Include detailed logging for API responses</li>
+<li>Consider adding a GUI for ease of use</li>
+</ul>
+
+    </article>
+  </div>
+</body>
+</html>

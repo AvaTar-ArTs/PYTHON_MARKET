@@ -25,7 +25,9 @@ def load_suno_metadata_from_csv(csv_path):
                     # Clean the title for use as a directory/file name
                     clean_title = re.sub(r"[^\w\s-]", "_", title)
                     clean_title = re.sub(r"\s+", "_", clean_title.strip())
-                    clean_title = clean_title.replace("__", "_")  # Remove double underscores
+                    clean_title = clean_title.replace(
+                        "__", "_"
+                    )  # Remove double underscores
                     metadata[song_id] = clean_title
 
     return metadata
@@ -103,12 +105,16 @@ def rename_untitled_files_with_metadata():
                             # Handle potential naming conflicts for the file
                             file_counter = 1
                             while new_filepath.exists():
-                                new_filename = f"{target_dir.name}_{file_counter}{mp3_file.suffix}"
+                                new_filename = (
+                                    f"{target_dir.name}_{file_counter}{mp3_file.suffix}"
+                                )
                                 new_filepath = mp3_file.parent / new_filename
                                 file_counter += 1
 
                             shutil.move(str(mp3_file), str(new_filepath))
-                            print(f"  ✓ Renamed file: {mp3_file.name} -> {new_filename}")
+                            print(
+                                f"  ✓ Renamed file: {mp3_file.name} -> {new_filename}"
+                            )
 
                         renamed_count += 1
                     except Exception as e:
@@ -136,12 +142,16 @@ def rename_untitled_files_with_metadata():
         f.write(f"- **Directories renamed**: {renamed_count}\n")
         f.write(f"- **Directories failed to rename**: {failed_count}\n\n")
         f.write("## Process\n\n")
-        f.write("This script identified 'Untitled' directories with UUID suffixes and renamed them\n")
+        f.write(
+            "This script identified 'Untitled' directories with UUID suffixes and renamed them\n"
+        )
         f.write("using proper song titles from the suno export CSV metadata.\n\n")
         f.write("## Benefits Achieved\n\n")
         f.write("- Replaced cryptic 'Untitled' names with meaningful song titles\n")
         f.write("- Maintained proper organization while improving file naming\n")
-        f.write("- Made it easier to identify songs by their directory and file names\n\n")
+        f.write(
+            "- Made it easier to identify songs by their directory and file names\n\n"
+        )
         f.write("## Example Mappings\n\n")
         f.write("Based on the metadata, examples of renamed items include:\n")
         f.write("- Untitled_B56eaca9 -> Sail_to_You_(Andean_DemBow)\n")
@@ -202,7 +212,9 @@ def verify_all_mp3s_named():
             print(f"  ... and {len(uuid_named_mp3s) - 10} more")
 
     # Create verification report
-    verification_report_path = base_path / "DOCUMENTATION" / "mp3_naming_verification_report.md"
+    verification_report_path = (
+        base_path / "DOCUMENTATION" / "mp3_naming_verification_report.md"
+    )
 
     with open(verification_report_path, "w") as f:
         f.write("# nocTurneMeLoDieS - MP3 Naming Verification Report\n\n")
@@ -211,7 +223,9 @@ def verify_all_mp3s_named():
         f.write(f"- **Total MP3 files**: {len(all_mp3s)}\n")
         f.write(f"- **Properly named MP3 files**: {properly_named_mp3s}\n")
         f.write(f"- **UUID-named MP3 files remaining**: {len(uuid_named_mp3s)}\n")
-        f.write(f"- **Success rate**: {((properly_named_mp3s / len(all_mp3s)) * 100):.2f}%\n\n")
+        f.write(
+            f"- **Success rate**: {((properly_named_mp3s / len(all_mp3s)) * 100):.2f}%\n\n"
+        )
 
         if uuid_named_mp3s:
             f.write("## Remaining UUID-named files\n\n")
@@ -219,8 +233,12 @@ def verify_all_mp3s_named():
                 f.write(f"- {mp3_file.name} (in {mp3_file.parent.name})\n")
         else:
             f.write("## Status\n\n")
-            f.write("**✅ All MP3 files have been successfully renamed with proper titles!**\n\n")
-            f.write("The music collection is now fully organized with meaningful names instead of cryptic UUIDs.\n")
+            f.write(
+                "**✅ All MP3 files have been successfully renamed with proper titles!**\n\n"
+            )
+            f.write(
+                "The music collection is now fully organized with meaningful names instead of cryptic UUIDs.\n"
+            )
 
     print(f"Verification report saved to: {verification_report_path}")
 
@@ -228,7 +246,9 @@ def verify_all_mp3s_named():
         "total_mp3s": len(all_mp3s),
         "properly_named": properly_named_mp3s,
         "uuid_named_remaining": len(uuid_named_mp3s),
-        "success_rate": ((properly_named_mp3s / len(all_mp3s)) * 100 if all_mp3s > 0 else 0),
+        "success_rate": (
+            (properly_named_mp3s / len(all_mp3s)) * 100 if all_mp3s > 0 else 0
+        ),
         "verification_report": str(verification_report_path),
     }
 
@@ -245,10 +265,16 @@ if __name__ == "__main__":
     print(f"- Directories failed: {rename_results['directories_failed']}")
     print(f"- Total MP3s: {verification_results['total_mp3s']}")
     print(f"- Properly named MP3s: {verification_results['properly_named']}")
-    print(f"- UUID-named MP3s remaining: {verification_results['uuid_named_remaining']}")
+    print(
+        f"- UUID-named MP3s remaining: {verification_results['uuid_named_remaining']}"
+    )
     print(f"- Success rate: {verification_results['success_rate']:.2f}%")
 
     if verification_results["success_rate"] >= 95.0:
-        print("\n🎉 OVERALL SUCCESS: Music collection is now properly named with meaningful titles!")
+        print(
+            "\n🎉 OVERALL SUCCESS: Music collection is now properly named with meaningful titles!"
+        )
     else:
-        print(f"\n⚠️  There are still {verification_results['uuid_named_remaining']} files that need naming.")
+        print(
+            f"\n⚠️  There are still {verification_results['uuid_named_remaining']} files that need naming."
+        )

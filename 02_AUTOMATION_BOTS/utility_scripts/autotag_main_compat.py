@@ -83,10 +83,12 @@ def convert_json_to_csv(json_file_path, csv_file_path):
                         "description": (tool.get("description", "") or "")[:200],
                         "intelligent_category": tool.get("intelligent_category", ""),
                         "confidence_score": tool.get("confidence_score", 0),
-                        "predicted_business_value": tool.get("predicted_business_value", 0),
-                        "integration_potential_has_potential": tool.get("integration_potential", {}).get(
-                            "has_potential", False
+                        "predicted_business_value": tool.get(
+                            "predicted_business_value", 0
                         ),
+                        "integration_potential_has_potential": tool.get(
+                            "integration_potential", {}
+                        ).get("has_potential", False),
                     }
                     writer.writerow(row)
 
@@ -123,8 +125,14 @@ def main():
         default=os.path.join(_repo_root(), "output"),
         help="Output directory for results",
     )
-    parser.add_argument("--name", default="autotag_run", help="Name for this indexing run")
-    parser.add_argument("--no-open", action="store_true", help="Skip opening the output file after completion")
+    parser.add_argument(
+        "--name", default="autotag_run", help="Name for this indexing run"
+    )
+    parser.add_argument(
+        "--no-open",
+        action="store_true",
+        help="Skip opening the output file after completion",
+    )
 
     args = parser.parse_args()
 
@@ -155,7 +163,14 @@ def main():
 
     # Phase 2
     output_path = os.path.join(run_output_dir, "{0}_phase2.json".format(args.name))
-    cmd = [sys.executable, phase2, "--input", phase_outputs[-1], "--output", output_path]
+    cmd = [
+        sys.executable,
+        phase2,
+        "--input",
+        phase_outputs[-1],
+        "--output",
+        output_path,
+    ]
     if not run_phase(cmd, "Phase 2: Intelligent Organization (Compat)"):
         print("Phase 2 failed. Aborting.")
         sys.exit(1)
@@ -163,7 +178,14 @@ def main():
 
     # Phase 3
     output_path = os.path.join(run_output_dir, "{0}_phase3.json".format(args.name))
-    cmd = [sys.executable, phase3, "--input", phase_outputs[-1], "--output", output_path]
+    cmd = [
+        sys.executable,
+        phase3,
+        "--input",
+        phase_outputs[-1],
+        "--output",
+        output_path,
+    ]
     if not run_phase(cmd, "Phase 3: Advanced Intelligence (Compat)"):
         print("Phase 3 failed. Aborting.")
         sys.exit(1)

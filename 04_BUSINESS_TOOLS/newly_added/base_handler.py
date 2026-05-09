@@ -9,7 +9,6 @@ from bfcl_eval.constants.default_prompts import (
     MAXIMUM_STEP_LIMIT,
 )
 from bfcl_eval.constants.enums import ModelStyle, ReturnFormat
-from bfcl_eval.constants.eval_config import RESULT_PATH
 from bfcl_eval.constants.executable_backend_config import (
     OMIT_STATE_INFO_CLASSES,
     STATELESS_CLASSES,
@@ -89,7 +88,9 @@ class BaseHandler:
                     test_entry, include_input_log, exclude_state_log
                 )
             else:
-                return self.inference_single_turn_prompting(test_entry, include_input_log)
+                return self.inference_single_turn_prompting(
+                    test_entry, include_input_log
+                )
 
     @final
     def inference_multi_turn_FC(
@@ -127,7 +128,9 @@ class BaseHandler:
             involved_classes,
             self.model_name_underline_replaced,
             test_entry_id,
-            long_context=("long_context" in test_category or "composite" in test_category),
+            long_context=(
+                "long_context" in test_category or "composite" in test_category
+            ),
             is_evaL_run=False,
         )
 
@@ -147,7 +150,10 @@ class BaseHandler:
         if not exclude_state_log:
             state_log = []
             for class_name, class_instance in involved_instances.items():
-                if class_name in STATELESS_CLASSES or class_name in OMIT_STATE_INFO_CLASSES:
+                if (
+                    class_name in STATELESS_CLASSES
+                    or class_name in OMIT_STATE_INFO_CLASSES
+                ):
                     continue
                 # Avoid modification in future turns
                 class_instance = deepcopy(class_instance)
@@ -239,8 +245,12 @@ class BaseHandler:
                 )
 
                 # Process the metadata
-                current_turn_input_token_count.append(model_response_data["input_token"])
-                current_turn_output_token_count.append(model_response_data["output_token"])
+                current_turn_input_token_count.append(
+                    model_response_data["input_token"]
+                )
+                current_turn_output_token_count.append(
+                    model_response_data["output_token"]
+                )
                 current_turn_latency.append(query_latency)
 
                 current_turn_response.append(model_responses)
@@ -275,7 +285,7 @@ class BaseHandler:
                         current_step_inference_log.append(
                             {
                                 "role": "handler_log",
-                                "content": f"Empty response from the model. Proceed to next turn.",
+                                "content": "Empty response from the model. Proceed to next turn.",
                                 "model_response_decoded": decoded_model_responses,
                             }
                         )
@@ -286,7 +296,7 @@ class BaseHandler:
                     current_step_inference_log.append(
                         {
                             "role": "handler_log",
-                            "content": f"Error decoding the model response. Proceed to next turn.",
+                            "content": "Error decoding the model response. Proceed to next turn.",
                             "error": str(e),
                         }
                     )
@@ -424,7 +434,9 @@ class BaseHandler:
             involved_classes,
             self.model_name_underline_replaced,
             test_entry_id,
-            long_context=("long_context" in test_category or "composite" in test_category),
+            long_context=(
+                "long_context" in test_category or "composite" in test_category
+            ),
             is_evaL_run=False,
         )
 
@@ -444,7 +456,10 @@ class BaseHandler:
         if not exclude_state_log:
             state_log = []
             for class_name, class_instance in involved_instances.items():
-                if class_name in STATELESS_CLASSES or class_name in OMIT_STATE_INFO_CLASSES:
+                if (
+                    class_name in STATELESS_CLASSES
+                    or class_name in OMIT_STATE_INFO_CLASSES
+                ):
                     continue
                 # Avoid modification in future turns
                 class_instance = deepcopy(class_instance)
@@ -531,8 +546,12 @@ class BaseHandler:
                 )
 
                 # Process the metadata
-                current_turn_input_token_count.append(model_response_data["input_token"])
-                current_turn_output_token_count.append(model_response_data["output_token"])
+                current_turn_input_token_count.append(
+                    model_response_data["input_token"]
+                )
+                current_turn_output_token_count.append(
+                    model_response_data["output_token"]
+                )
                 current_turn_latency.append(query_latency)
 
                 current_turn_response.append(model_responses)
@@ -561,13 +580,15 @@ class BaseHandler:
                         }
                     )
 
-                    model_response_data["model_responses_decoded"] = decoded_model_responses
+                    model_response_data["model_responses_decoded"] = (
+                        decoded_model_responses
+                    )
                     if is_empty_execute_response(decoded_model_responses):
                         print("Empty response from the model. Proceed to next turn.")
                         current_step_inference_log.append(
                             {
                                 "role": "handler_log",
-                                "content": f"Empty response from the model. Proceed to next turn.",
+                                "content": "Empty response from the model. Proceed to next turn.",
                                 "model_response_decoded": decoded_model_responses,
                             }
                         )
@@ -578,7 +599,7 @@ class BaseHandler:
                     current_step_inference_log.append(
                         {
                             "role": "handler_log",
-                            "content": f"Error decoding the model response. Proceed to next turn.",
+                            "content": "Error decoding the model response. Proceed to next turn.",
                             "error": str(e),
                         }
                     )
@@ -902,7 +923,10 @@ class BaseHandler:
         raise NotImplementedError
 
     def _add_execution_results_FC(
-        self, inference_data: dict, execution_results: list[str], model_response_data: dict
+        self,
+        inference_data: dict,
+        execution_results: list[str],
+        model_response_data: dict,
     ) -> dict:
         """
         Add the execution results to the chat history to prepare for the next turn of query.
@@ -984,7 +1008,10 @@ class BaseHandler:
         raise NotImplementedError
 
     def _add_execution_results_prompting(
-        self, inference_data: dict, execution_results: list[str], model_response_data: dict
+        self,
+        inference_data: dict,
+        execution_results: list[str],
+        model_response_data: dict,
     ) -> dict:
         """
         Add the execution results to the chat history to prepare for the next turn of query.

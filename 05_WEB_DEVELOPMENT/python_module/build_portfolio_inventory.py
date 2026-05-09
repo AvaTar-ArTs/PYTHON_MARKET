@@ -329,8 +329,7 @@ def parse_pyproject(path: Path) -> dict:
         for a in authors:
             if isinstance(a, dict):
                 parts.append(
-                    a.get("name", "")
-                    + (f" <{a['email']}>" if a.get("email") else "")
+                    a.get("name", "") + (f" <{a['email']}>" if a.get("email") else "")
                 )
         out["authors"] = "; ".join(parts)
     out["requires_python"] = proj.get("requires-python") or ""
@@ -410,9 +409,7 @@ def count_py_files(root: Path, max_depth: int = 3) -> int:
             continue
         filter_walk_dirnames(dpath, dirnames)
         n += sum(
-            1
-            for f in filenames
-            if f.endswith(".py") and not is_system_metadata_file(f)
+            1 for f in filenames if f.endswith(".py") and not is_system_metadata_file(f)
         )
     return n
 
@@ -514,7 +511,9 @@ def infer_vertical(rel_posix: str, markers: set[str], package_name: str) -> str:
     tags = []
     if any(x in low for x in ("fastapi", "flask", "django")):
         tags.append("web_backend")
-    if any(x in low for x in ("rag", "embedding", "llm", "crew", "openai", "anthropic")):
+    if any(
+        x in low for x in ("rag", "embedding", "llm", "crew", "openai", "anthropic")
+    ):
         tags.append("ai_ml")
     if any(x in low for x in ("spotify", "soundcloud", "distrokid", "suno", "music")):
         tags.append("music_apis")
@@ -527,8 +526,7 @@ def infer_vertical(rel_posix: str, markers: set[str], package_name: str) -> str:
     if "pyproject.toml" in markers:
         tags.append("packaged")
     if any(
-        m in markers
-        for m in ("tox.ini", "poetry.lock", "Pipfile.lock", "setup.cfg")
+        m in markers for m in ("tox.ini", "poetry.lock", "Pipfile.lock", "setup.cfg")
     ):
         tags.append("packaging_tooling")
     if any(m in markers for m in ("environment.yml", "environment.yaml", "conda.yml")):
@@ -698,7 +696,9 @@ def write_everything_csvs(
         fw.writeheader()
         dw.writeheader()
 
-        for dirpath, dirnames, filenames in os.walk(HOME, topdown=True, followlinks=False):
+        for dirpath, dirnames, filenames in os.walk(
+            HOME, topdown=True, followlinks=False
+        ):
             dpath = Path(dirpath)
             if should_skip_dir(dpath):
                 dirnames[:] = []
@@ -758,7 +758,9 @@ def write_everything_csvs(
 
 
 def parse_args(argv: list[str]) -> argparse.Namespace:
-    p = argparse.ArgumentParser(description="Python portfolio / full-home inventory CSVs.")
+    p = argparse.ArgumentParser(
+        description="Python portfolio / full-home inventory CSVs."
+    )
     p.add_argument(
         "--curated-only",
         action="store_true",

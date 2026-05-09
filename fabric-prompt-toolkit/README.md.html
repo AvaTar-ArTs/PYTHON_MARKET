@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>🧵 Fabric Prompt Engineering Toolkit</title>
+  <style>
+    :root {
+      --bg: #f6f1e8;
+      --paper: #fffdf8;
+      --ink: #1f2933;
+      --muted: #5c6773;
+      --line: #e6dcc9;
+      --accent: #0f766e;
+      --accent-soft: #dff5f2;
+      --code: #f4efe5;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at top right, #f4e7cf 0, transparent 28%),
+        linear-gradient(180deg, #fbf7ef 0%, var(--bg) 100%);
+      font-family: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", serif;
+      line-height: 1.65;
+    }
+    .shell {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 32px 20px 80px;
+    }
+    .masthead {
+      margin-bottom: 24px;
+      padding: 24px 28px;
+      background: rgba(255, 253, 248, 0.88);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      backdrop-filter: blur(8px);
+    }
+    .eyebrow {
+      margin: 0 0 10px;
+      color: var(--accent);
+      font: 600 12px/1.2 ui-monospace, "SFMono-Regular", Menlo, monospace;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    h1 {
+      margin: 0;
+      font-size: clamp(2rem, 4vw, 3.4rem);
+      line-height: 1.05;
+    }
+    .meta {
+      margin-top: 14px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+    .meta a {
+      color: var(--accent);
+    }
+    article {
+      padding: 32px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      box-shadow: 0 10px 30px rgba(94, 82, 64, 0.08);
+      overflow-wrap: anywhere;
+    }
+    article > :first-child {
+      margin-top: 0;
+    }
+    h1, h2, h3, h4 {
+      line-height: 1.15;
+      margin-top: 1.4em;
+      margin-bottom: 0.5em;
+    }
+    p, li {
+      font-size: 1.02rem;
+    }
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+    code {
+      padding: 0.15em 0.4em;
+      background: var(--code);
+      border-radius: 6px;
+      font: 0.92em ui-monospace, "SFMono-Regular", Menlo, monospace;
+    }
+    pre {
+      overflow-x: auto;
+      padding: 16px 18px;
+      background: #1f2933;
+      color: #f8fafc;
+      border-radius: 14px;
+    }
+    pre code {
+      background: transparent;
+      padding: 0;
+      color: inherit;
+    }
+    blockquote {
+      margin: 1.25rem 0;
+      padding: 0.75rem 1rem;
+      border-left: 4px solid var(--accent);
+      background: var(--accent-soft);
+      color: #153b39;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1.25rem 0;
+      font-size: 0.97rem;
+    }
+    th, td {
+      padding: 10px 12px;
+      border: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: #f7f0e2;
+    }
+    img {
+      max-width: 100%;
+      height: auto;
+    }
+    ul, ol {
+      padding-left: 1.4rem;
+    }
+    @media (max-width: 700px) {
+      .shell {
+        padding: 16px 12px 56px;
+      }
+      .masthead, article {
+        padding: 20px;
+        border-radius: 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <section class="masthead">
+      <p class="eyebrow">PYTHON MARKETPLACE MASTER</p>
+      <h1>🧵 Fabric Prompt Engineering Toolkit</h1>
+      <div class="meta">
+        Source: <a href="README.md">fabric-prompt-toolkit/README.md</a><br>
+        Generated: 2026-04-26 14:18:46 EDT<br>
+        <a href="../HTML_EXPORT_INDEX.html">HTML export index</a>
+      </div>
+    </section>
+    <article>
+<h1>🧵 Fabric Prompt Engineering Toolkit</h1>
+<p><strong>228 Production-Tested AI Prompt Patterns + 9 Reasoning Strategies</strong></p>
+<hr />
+<h2>Quick Start</h2>
+<h3>Option 1: Standalone Use (No Installation Required)</h3>
+<ol>
+<li>Browse the <code>patterns/</code> directory</li>
+<li>Open any pattern folder (e.g., <code>patterns/extract_wisdom/</code>)</li>
+<li>Copy the contents of <code>system.md</code></li>
+<li>Paste as system prompt in your AI tool (Claude, ChatGPT, Gemini, etc.)</li>
+<li>Paste your content as the user message</li>
+<li>Get expert-level output</li>
+</ol>
+<h3>Option 2: With Fabric CLI</h3>
+<pre><code class="language-bash"># Install Fabric (if not already installed)
+# Follow instructions at https://github.com/danielmiessler/fabric
+
+# Copy patterns to your Fabric directory
+cp -r patterns/* ~/.config/fabric/patterns/
+
+# Use a pattern
+cat your-content.md | fabric --pattern extract_wisdom
+</code></pre>
+<hr />
+<h2>Directory Structure</h2>
+<pre><code>fabric-prompt-toolkit/
+├── README.md                    # This file
+├── SALES_PAGE.md                # Product sales copy
+├── INSTALLATION_GUIDE.md        # Detailed setup instructions
+├── QUICK_START.md               # 5-minute getting started
+├── PATTERN_REFERENCE.md         # Complete pattern catalog
+│
+├── patterns/                    # 228 prompt patterns
+│   ├── 01-coding-development/   # 24 patterns
+│   ├── 02-cybersecurity/        # 22 patterns
+│   ├── 03-analysis/             # 27 patterns
+│   ├── 04-content-creation/     # 20 patterns
+│   ├── 05-extraction/           # 35 patterns
+│   ├── 06-summarization/        # 14 patterns
+│   ├── 07-business-strategy/    # 10 patterns
+│   ├── 08-visualization/        # 9 patterns
+│   ├── 09-education/            # 11 patterns
+│   ├── 10-writing-improvement/  # 8 patterns
+│   ├── 11-philosophy/           # 12 patterns
+│   ├── 12-self-improvement/     # 16 patterns
+│   ├── 13-rating-evaluation/    # 7 patterns
+│   ├── 14-translation/          # 3 patterns
+│   └── 15-utility/              # 13 patterns
+│
+├── strategies/                  # 9 reasoning strategies
+│   ├── standard.json
+│   ├── cot.json                 # Chain-of-Thought
+│   ├── tot.json                 # Tree-of-Thought
+│   ├── self-consistent.json
+│   ├── reflexion.json
+│   ├── aot.json                 # Atom-of-Thought
+│   ├── ltm.json                 # Least-to-Most
+│   ├── self-refine.json
+│   └── cod.json                 # Chain-of-Draft
+│
+└── bonus/
+    ├── prompt_engineering_guide.md
+    ├── official_pattern_template.md
+    └── pattern_explanations.md
+</code></pre>
+<hr />
+<h2>Pattern Format</h2>
+<p>Every pattern follows this structure:</p>
+<pre><code class="language-markdown"># IDENTITY
+Who the AI should be (e.g., &quot;You are an expert cybersecurity analyst...&quot;)
+
+# GOALS (optional)
+What the exercise aims to accomplish
+
+# STEPS
+Detailed, sequential instructions for the AI to follow
+
+# OUTPUT SECTIONS
+Structure of the expected output
+
+# OUTPUT INSTRUCTIONS
+Formatting constraints (Markdown, bullet counts, word limits, etc.)
+
+# INPUT
+Placeholder for user-provided content
+</code></pre>
+<hr />
+<h2>Popular Patterns to Start With</h2>
+<table>
+<thead>
+<tr>
+<th>Pattern</th>
+<th>Category</th>
+<th>Use For</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>extract_wisdom</code></td>
+<td>Extraction</td>
+<td>Get insights from any content</td>
+</tr>
+<tr>
+<td><code>create_hormozi_offer</code></td>
+<td>Business</td>
+<td>Create irresistible offers</td>
+</tr>
+<tr>
+<td><code>analyze_prose</code></td>
+<td>Analysis</td>
+<td>Rate writing quality</td>
+</tr>
+<tr>
+<td><code>humanize</code></td>
+<td>Writing</td>
+<td>Make AI text sound human</td>
+</tr>
+<tr>
+<td><code>coding_master</code></td>
+<td>Development</td>
+<td>Explain coding concepts</td>
+</tr>
+<tr>
+<td><code>rate_value</code></td>
+<td>Rating</td>
+<td>Evaluate content value</td>
+</tr>
+<tr>
+<td><code>find_logical_fallacies</code></td>
+<td>Analysis</td>
+<td>Identify argument flaws</td>
+</tr>
+<tr>
+<td><code>write_hackerone_report</code></td>
+<td>Security</td>
+<td>Bug bounty reports</td>
+</tr>
+<tr>
+<td><code>summarize</code></td>
+<td>Summarization</td>
+<td>Quick content summaries</td>
+</tr>
+<tr>
+<td><code>create_prd</code></td>
+<td>Development</td>
+<td>Product requirements docs</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>Tips for Best Results</h2>
+<ol>
+<li><strong>Choose the right pattern</strong> — Browse <code>PATTERN_REFERENCE.md</code> for descriptions</li>
+<li><strong>Use with the right AI</strong> — Claude excels at analysis, ChatGPT at creativity</li>
+<li><strong>Provide clear input</strong> — Better input = better output</li>
+<li><strong>Experiment with strategies</strong> — Try <code>cot</code> (Chain-of-Thought) for complex tasks</li>
+<li><strong>Combine patterns</strong> — Use <code>extract_wisdom</code> then <code>summarize</code> for deep insights</li>
+</ol>
+<hr />
+<h2>Support</h2>
+<ul>
+<li><strong>Documentation</strong>: See <code>INSTALLATION_GUIDE.md</code> and <code>QUICK_START.md</code></li>
+<li><strong>Pattern Reference</strong>: See <code>PATTERN_REFERENCE.md</code> for all 228 patterns</li>
+<li><strong>Email</strong>: [Your support email]</li>
+</ul>
+<hr />
+<p><strong>Enjoy your prompt engineering toolkit! 🎉</strong></p>
+
+    </article>
+  </div>
+</body>
+</html>

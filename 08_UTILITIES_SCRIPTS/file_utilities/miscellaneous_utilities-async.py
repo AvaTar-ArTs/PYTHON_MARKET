@@ -1,4 +1,5 @@
 import logging
+
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
 import asyncio
@@ -151,7 +152,7 @@ async def main() -> None:
 
 
 try:
-        asyncio.run(main())
+    asyncio.run(main())
 except KeyboardInterrupt:
     logger.info("Execution interrupted by user")
     sys.exit(1)

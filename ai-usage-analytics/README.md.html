@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MCPHooker Lite</title>
+  <style>
+    :root {
+      --bg: #f6f1e8;
+      --paper: #fffdf8;
+      --ink: #1f2933;
+      --muted: #5c6773;
+      --line: #e6dcc9;
+      --accent: #0f766e;
+      --accent-soft: #dff5f2;
+      --code: #f4efe5;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at top right, #f4e7cf 0, transparent 28%),
+        linear-gradient(180deg, #fbf7ef 0%, var(--bg) 100%);
+      font-family: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", serif;
+      line-height: 1.65;
+    }
+    .shell {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 32px 20px 80px;
+    }
+    .masthead {
+      margin-bottom: 24px;
+      padding: 24px 28px;
+      background: rgba(255, 253, 248, 0.88);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      backdrop-filter: blur(8px);
+    }
+    .eyebrow {
+      margin: 0 0 10px;
+      color: var(--accent);
+      font: 600 12px/1.2 ui-monospace, "SFMono-Regular", Menlo, monospace;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    h1 {
+      margin: 0;
+      font-size: clamp(2rem, 4vw, 3.4rem);
+      line-height: 1.05;
+    }
+    .meta {
+      margin-top: 14px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+    .meta a {
+      color: var(--accent);
+    }
+    article {
+      padding: 32px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      box-shadow: 0 10px 30px rgba(94, 82, 64, 0.08);
+      overflow-wrap: anywhere;
+    }
+    article > :first-child {
+      margin-top: 0;
+    }
+    h1, h2, h3, h4 {
+      line-height: 1.15;
+      margin-top: 1.4em;
+      margin-bottom: 0.5em;
+    }
+    p, li {
+      font-size: 1.02rem;
+    }
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+    code {
+      padding: 0.15em 0.4em;
+      background: var(--code);
+      border-radius: 6px;
+      font: 0.92em ui-monospace, "SFMono-Regular", Menlo, monospace;
+    }
+    pre {
+      overflow-x: auto;
+      padding: 16px 18px;
+      background: #1f2933;
+      color: #f8fafc;
+      border-radius: 14px;
+    }
+    pre code {
+      background: transparent;
+      padding: 0;
+      color: inherit;
+    }
+    blockquote {
+      margin: 1.25rem 0;
+      padding: 0.75rem 1rem;
+      border-left: 4px solid var(--accent);
+      background: var(--accent-soft);
+      color: #153b39;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1.25rem 0;
+      font-size: 0.97rem;
+    }
+    th, td {
+      padding: 10px 12px;
+      border: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: #f7f0e2;
+    }
+    img {
+      max-width: 100%;
+      height: auto;
+    }
+    ul, ol {
+      padding-left: 1.4rem;
+    }
+    @media (max-width: 700px) {
+      .shell {
+        padding: 16px 12px 56px;
+      }
+      .masthead, article {
+        padding: 20px;
+        border-radius: 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <section class="masthead">
+      <p class="eyebrow">PYTHON MARKETPLACE MASTER</p>
+      <h1>MCPHooker Lite</h1>
+      <div class="meta">
+        Source: <a href="README.md">ai-usage-analytics/README.md</a><br>
+        Generated: 2026-04-26 14:18:46 EDT<br>
+        <a href="../HTML_EXPORT_INDEX.html">HTML export index</a>
+      </div>
+    </section>
+    <article>
+<h1>MCPHooker Lite</h1>
+<p><strong>A lightweight, zero-dependency tool-usage logger for AI assistants.</strong></p>
+<p>Log every tool call from Claude Code, Cursor, Qwen, Gemini, and any other AI coding assistant — with timestamps, duration, arguments, errors, and file-change tracking — to simple JSONL files.</p>
+<p>One file. Zero dependencies. Works everywhere.</p>
+<hr />
+<h2>Why This Exists</h2>
+<p>When you work with AI coding assistants all day, you lose visibility into what they're doing. Which tools do they call most? Which files get touched? How long do operations take? Are errors silently slipping through?</p>
+<p>MCPHooker Lite answers these questions by intercepting every tool call at the hook level and writing a structured log entry. No daemons, no databases, no pip installs — just append-only JSONL files you can query with <code>jq</code>, grep, or any analytics pipeline.</p>
+<hr />
+<h2>Features</h2>
+<ul>
+<li><strong>Zero dependencies</strong> — Python 3.7+ stdlib only, no <code>pip install</code></li>
+<li><strong>Universal compatibility</strong> — Works with Claude Code, Cursor, Qwen, Gemini, and any tool that supports hook/event callbacks</li>
+<li><strong>Two tracking modes</strong>:
+<ul>
+<li><code>hook.py</code> — lightweight mode: logs tool name, args keys, duration, status, errors, and source</li>
+<li><code>hook_v2.py</code> — file-aware mode: everything in v1 plus file path extraction, content hashing (MD5), and a dedicated file-change log</li>
+</ul>
+</li>
+<li><strong>Structured JSONL output</strong> — append-only, line-delimited JSON ready for streaming analytics</li>
+<li><strong>Source identification</strong> — know which AI assistant made each call via <code>MCP_HOOKER_SOURCE</code> env var</li>
+<li><strong>Hook-compatible ACK format</strong> — returns the <code>hookSpecificOutput</code> envelope that Claude Code and similar tools expect</li>
+</ul>
+<hr />
+<h2>Quick Start</h2>
+<h3>1. Test it locally</h3>
+<pre><code class="language-bash">echo '{&quot;event&quot;:&quot;BeforeTool&quot;,&quot;tool&quot;:&quot;Read&quot;,&quot;args&quot;:{&quot;file_path&quot;:&quot;test.py&quot;}}' | python3 hook.py
+cat ~/.mcphooker/tool-usage.jsonl
+</code></pre>
+<p>You'll see:</p>
+<pre><code class="language-json">{&quot;ts&quot;: 1770581639.0, &quot;tool&quot;: &quot;Read&quot;, &quot;source&quot;: &quot;unknown&quot;, &quot;status&quot;: &quot;ok&quot;, &quot;duration_ms&quot;: 0, &quot;args_keys&quot;: [&quot;file_path&quot;], &quot;error&quot;: null}
+</code></pre>
+<h3>2. Wire it into Claude Code</h3>
+<p>Edit <code>~/.claude/settings.json</code>:</p>
+<pre><code class="language-json">{
+  &quot;hooks&quot;: {
+    &quot;PreToolUse&quot;: [{
+      &quot;matcher&quot;: &quot;.*&quot;,
+      &quot;hooks&quot;: [{
+        &quot;type&quot;: &quot;command&quot;,
+        &quot;command&quot;: &quot;MCP_HOOKER_SOURCE=claude python3 /path/to/hook_v2.py&quot;
+      }]
+    }],
+    &quot;PostToolUse&quot;: [{
+      &quot;matcher&quot;: &quot;.*&quot;,
+      &quot;hooks&quot;: [{
+        &quot;type&quot;: &quot;command&quot;,
+        &quot;command&quot;: &quot;MCP_HOOKER_SOURCE=claude python3 /path/to/hook_v2.py&quot;
+      }]
+    }]
+  }
+}
+</code></pre>
+<h3>3. Identify the source</h3>
+<p>Set the <code>MCP_HOOKER_SOURCE</code> environment variable to tag which AI assistant is making calls:</p>
+<pre><code class="language-bash">MCP_HOOKER_SOURCE=claude python3 hook_v2.py
+MCP_HOOKER_SOURCE=cursor python3 hook_v2.py
+MCP_HOOKER_SOURCE=qwen   python3 hook_v2.py
+MCP_HOOKER_SOURCE=gemini python3 hook_v2.py
+</code></pre>
+<hr />
+<h2>Output</h2>
+<p>All logs live in <code>~/.mcphooker/</code>:</p>
+<pre><code>~/.mcphooker/
+├── tool-usage.jsonl     # Every tool call (both versions)
+├── spans.jsonl          # Session/event spans (v1 only)
+└── file-changes.jsonl   # File change records with hashes (v2 only)
+</code></pre>
+<h3>tool-usage.jsonl</h3>
+<pre><code class="language-json">{&quot;ts&quot;: 1770581639.0, &quot;event&quot;: &quot;BeforeTool&quot;, &quot;tool&quot;: &quot;Read&quot;, &quot;source&quot;: &quot;claude&quot;, &quot;status&quot;: &quot;ok&quot;, &quot;duration_ms&quot;: 45, &quot;args_keys&quot;: [&quot;file_path&quot;], &quot;files&quot;: [&quot;/Users/steven/project/app.py&quot;], &quot;file_hashes&quot;: {&quot;/Users/steven/project/app.py&quot;: &quot;a1b2c3d4e5f6&quot;}, &quot;error&quot;: null}
+{&quot;ts&quot;: 1770581700.0, &quot;event&quot;: &quot;AfterTool&quot;, &quot;tool&quot;: &quot;Edit&quot;, &quot;source&quot;: &quot;cursor&quot;, &quot;status&quot;: &quot;ok&quot;, &quot;duration_ms&quot;: 120, &quot;args_keys&quot;: [&quot;file_path&quot;, &quot;old_string&quot;, &quot;new_string&quot;], &quot;files&quot;: [&quot;/Users/steven/project/app.py&quot;], &quot;file_hashes&quot;: {&quot;/Users/steven/project/app.py&quot;: &quot;f6e5d4c3b2a1&quot;}, &quot;error&quot;: null}
+{&quot;ts&quot;: 1770581800.0, &quot;event&quot;: &quot;PreToolUse&quot;, &quot;tool&quot;: &quot;Bash&quot;, &quot;source&quot;: &quot;qwen&quot;, &quot;status&quot;: &quot;error&quot;, &quot;duration_ms&quot;: 3000, &quot;args_keys&quot;: [&quot;command&quot;], &quot;files&quot;: [], &quot;file_hashes&quot;: {}, &quot;error&quot;: &quot;exit code 1&quot;}
+</code></pre>
+<h3>file-changes.jsonl (v2 only)</h3>
+<pre><code class="language-json">{&quot;ts&quot;: 1770581700.0, &quot;file&quot;: &quot;/Users/steven/project/app.py&quot;, &quot;tool&quot;: &quot;Edit&quot;, &quot;source&quot;: &quot;cursor&quot;, &quot;hash&quot;: &quot;f6e5d4c3b2a1&quot;, &quot;event&quot;: &quot;AfterTool&quot;}
+</code></pre>
+<hr />
+<h2>Querying Your Logs</h2>
+<pre><code class="language-bash"># Most-used tools today
+cat ~/.mcphooker/tool-usage.jsonl | jq -s 'group_by(.tool) | map({tool: .[0].tool, count: length}) | sort_by(.count) | reverse'
+
+# Slowest operations
+cat ~/.mcphooker/tool-usage.jsonl | jq -s 'sort_by(.duration_ms) | reverse | .[0:10] | .[] | {tool, duration_ms, source}'
+
+# Usage by AI assistant
+cat ~/.mcphooker/tool-usage.jsonl | jq -s 'group_by(.source) | map({source: .[0].source, count: length})'
+
+# Error rate
+cat ~/.mcphooker/tool-usage.jsonl | jq -s '{total: length, errors: map(select(.error != null)) | length}'
+
+# Files most often edited
+cat ~/.mcphooker/file-changes.jsonl | jq -s 'group_by(.file) | map({file: .[0].file, edits: length}) | sort_by(.edits) | reverse | .[0:10]'
+
+# Timeline of activity
+cat ~/.mcphooker/tool-usage.jsonl | jq -s '[.[] | {ts: (.ts | todate), tool}]'
+</code></pre>
+<hr />
+<h2>Which Version to Use</h2>
+<table>
+<thead>
+<tr>
+<th>Feature</th>
+<th><code>hook.py</code> (v1)</th>
+<th><code>hook_v2.py</code> (v2)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tool call logging</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Duration tracking</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Error logging</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Source identification</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Session span logging</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td>File path extraction</td>
+<td>No</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Content hashing (MD5)</td>
+<td>No</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>File-change log</td>
+<td>No</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Bash command parsing</td>
+<td>No</td>
+<td>Yes</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Use v1</strong> if you want the simplest possible logger with session tracing.
+<strong>Use v2</strong> if you care about which files are being touched and how they change over time.</p>
+<hr />
+<h2>License</h2>
+<p>MIT — use it however you want.</p>
+
+    </article>
+  </div>
+</body>
+</html>

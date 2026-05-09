@@ -1,5 +1,15 @@
 # Reanalysis: components you listed (roles, overlap, priorities)
 
+<!-- ARTIFACT_METADATA:START -->
+**Last verified:** 2026-04-26
+**Source artifacts:**
+- `COMPREHENSIVE_CONTENT_SCAN.csv`
+- `COMPREHENSIVE_SCAN_RESULTS.csv`
+- `COMPREHENSIVE_SCAN_SUMMARY.md`
+- `CONTENT_SCAN_SUMMARY.md`
+- `DISCOVERED_CONTENT.csv`
+<!-- ARTIFACT_METADATA:END -->
+
 Single map of **scripts, CSVs, HTML/MD, and folders** in `PYTHON_MARKETPLACE_MASTER`—what each layer does, how it connects, and what to trust for **selling** vs **research**.
 
 ---
@@ -24,7 +34,7 @@ Single map of **scripts, CSVs, HTML/MD, and folders** in `PYTHON_MARKETPLACE_MAS
 | Item | Role |
 |------|------|
 | `comprehensive_scan.py`, `comprehensive_content_scan.py`, `scan_python_inventory.py` | Walk disks/repos; emit large CSVs / summaries. |
-| `COMPREHENSIVE_SCAN_RESULTS.csv`, `COMPREHENSIVE_CONTENT_SCAN.csv`, `DISCOVERED_CONTENT.csv` | Full blast **content** scans. |
+| `COMPREHENSIVE_CONTENT_SCAN.csv`, `COMPREHENSIVE_SCAN_RESULTS.csv`, `DISCOVERED_CONTENT.csv`, `CONTENT_SCAN_SUMMARY.md`, `COMPREHENSIVE_SCAN_SUMMARY.md` | Full blast **content** scans. |
 | `all-files-inventory.csv`, `all-directories-inventory.csv` | File/dir counts and paths. |
 | `marketplace_inventory.csv`, `*_CLEANED.csv`, `*_REMOVED.csv` | Filtered views of “yours” vs noise. |
 | `YOUR_PYTHON_SCRIPTS.csv`, `pyfiles.csv`, `pyfiles_merged.csv`, `python-source-files.csv`, `python-portfolio-inventory.csv` | Python-focused extracts. |

@@ -3,7 +3,9 @@ import os
 import time
 from typing import Any, Dict, Optional
 
-LOG_PATH = os.environ.get("MCP_HOOKER_TOOL_LOG", "/Users/steven/mcPHooker/logs/tool-usage.jsonl")
+LOG_PATH = os.environ.get(
+    "MCP_HOOKER_TOOL_LOG", "/Users/steven/mcPHooker/logs/tool-usage.jsonl"
+)
 
 
 def _ensure_log_dir(path: str) -> None:
@@ -17,7 +19,13 @@ def _shape_args(args: Dict[str, Any]) -> Dict[str, Any]:
     return {"args_keys": keys, "args_size": len(keys)}
 
 
-def track_tool(tool_name: str, args: Dict[str, Any], status: str, duration_ms: int, error: Optional[str]) -> None:
+def track_tool(
+    tool_name: str,
+    args: Dict[str, Any],
+    status: str,
+    duration_ms: int,
+    error: Optional[str],
+) -> None:
     _ensure_log_dir(LOG_PATH)
     record = {
         "tool": tool_name,

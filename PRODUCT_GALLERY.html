@@ -1,0 +1,1003 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Python Marketplace Product Gallery</title>
+  <style>
+    :root {
+      --paper: #f5efe6;
+      --panel: rgba(255, 252, 246, 0.92);
+      --ink: #1a2428;
+      --muted: #607171;
+      --line: rgba(214, 199, 176, 0.9);
+      --teal: #0f766e;
+      --sand: #bc7a2d;
+      --shadow: rgba(57, 43, 24, 0.14);
+      --hero: linear-gradient(135deg, rgba(255,255,255,0.84), rgba(244,233,213,0.96));
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      font-family: "Palatino Linotype", "Book Antiqua", "Iowan Old Style", serif;
+      background:
+        radial-gradient(circle at top left, rgba(15,118,110,0.14), transparent 28%),
+        radial-gradient(circle at bottom right, rgba(188,122,45,0.16), transparent 30%),
+        linear-gradient(180deg, #fbf7ef 0%, var(--paper) 100%);
+    }
+    .shell {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 26px 18px 70px;
+    }
+    .hero {
+      padding: 28px;
+      border-radius: 30px;
+      border: 1px solid var(--line);
+      background: var(--hero);
+      box-shadow: 0 18px 48px var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      width: 280px;
+      height: 280px;
+      right: -80px;
+      top: -80px;
+      background: radial-gradient(circle, rgba(15,118,110,0.16), transparent 62%);
+    }
+    .eyebrow {
+      margin: 0 0 10px;
+      color: var(--teal);
+      font: 700 12px/1 ui-monospace, Menlo, monospace;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+    h1 {
+      margin: 0;
+      font-size: clamp(2.4rem, 5vw, 4.5rem);
+      line-height: .95;
+      max-width: 12ch;
+    }
+    .lead {
+      max-width: 60ch;
+      margin-top: 14px;
+      color: var(--muted);
+      font-size: 1.08rem;
+    }
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 12px;
+      margin-top: 22px;
+    }
+    .hero-stat {
+      padding: 14px 16px;
+      border-radius: 18px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,0.7);
+    }
+    .hero-stat small {
+      display: block;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      margin-bottom: 4px;
+    }
+    .group {
+      margin-top: 24px;
+      padding: 22px;
+      border-radius: 26px;
+      border: 1px solid var(--line);
+      background: rgba(255,252,246,0.8);
+      box-shadow: 0 12px 28px var(--shadow);
+    }
+    .group-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+    .group-head h2 {
+      margin: 0;
+      font-size: 1.5rem;
+    }
+    .group-head p {
+      margin: 0;
+      color: var(--muted);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 18px;
+    }
+    .card {
+      display: grid;
+      gap: 0;
+      overflow: hidden;
+      border-radius: 22px;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,0.82);
+      box-shadow: 0 14px 28px rgba(57,43,24,0.12);
+    }
+    .card-media {
+      position: relative;
+      background: linear-gradient(180deg, #efe6d6, #f8f2e8);
+    }
+    .card-media img {
+      display: block;
+      width: 100%;
+      height: 290px;
+      object-fit: cover;
+      object-position: top center;
+    }
+    .media-overlay {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      padding: .26rem .62rem;
+      border-radius: 999px;
+      background: rgba(15,118,110,0.92);
+      color: #f7fffe;
+      font: 700 .72rem/1 ui-monospace, Menlo, monospace;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+    }
+    .pill.soft {
+      background: rgba(255,255,255,0.9);
+      color: var(--sand);
+    }
+    .card-body {
+      padding: 18px;
+    }
+    .kicker {
+      margin: 0 0 8px;
+      color: var(--sand);
+      font: 700 12px/1 ui-monospace, Menlo, monospace;
+      letter-spacing: .09em;
+      text-transform: uppercase;
+    }
+    .card-body h3 {
+      margin: 0;
+      font-size: 1.35rem;
+      line-height: 1.05;
+    }
+    .meta {
+      margin: 10px 0 0;
+      color: var(--muted);
+      overflow-wrap: anywhere;
+    }
+    code {
+      padding: .12em .35em;
+      border-radius: 6px;
+      background: #efe5d4;
+      font: .9em ui-monospace, Menlo, monospace;
+    }
+    .stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+      color: var(--muted);
+      font-size: .92rem;
+    }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 16px;
+    }
+    .actions a {
+      color: var(--teal);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(15,118,110,0.25);
+      padding-bottom: 2px;
+    }
+    .actions a:hover {
+      border-color: var(--teal);
+    }
+    @media (max-width: 700px) {
+      .shell { padding: 14px 10px 50px; }
+      .hero, .group { padding: 18px; border-radius: 20px; }
+      .card-media img { height: 240px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <section class="hero">
+      <p class="eyebrow">PYTHON MARKETPLACE MASTER</p>
+      <h1>Product Gallery</h1>
+      <p class="lead">
+        A public-facing showcase of the packaged Python product catalog, built from real Carbon code renders,
+        downloadable zip bundles, and per-product release spec sheets.
+      </p>
+      <div class="hero-stats">
+        <div class="hero-stat"><small>Products</small><strong>26</strong></div>
+        <div class="hero-stat"><small>Rendered Assets</small><strong>26</strong></div>
+        <div class="hero-stat"><small>Generated</small><strong>2026-04-26 14:39:49 EDT</strong></div>
+      </div>
+    </section>
+    
+            <section class="group">
+              <div class="group-head">
+                <h2>GAP PRODUCTS</h2>
+                <p>3 products</p>
+              </div>
+              <div class="grid">
+                
+        <article class="card">
+          <div class="card-media">
+            <a href="RELEASES/GAP_PRODUCTS/csv_safe_merge/SPEC_SHEET.html">
+              <img src="PRODUCT_ASSETS/_thumbnails/GAP_PRODUCTS__csv_safe_merge.png" alt="CSV Safe Merge (CLI) code preview">
+            </a>
+            <div class="media-overlay">
+              <span class="pill">GAP PRODUCTS</span>
+              <span class="pill soft">bundle_created_with_assets</span>
+            </div>
+          </div>
+          <div class="card-body">
+            <p class="kicker">GAP PRODUCTS</p>
+            <h3>CSV Safe Merge (CLI)</h3>
+            <p class="meta"><code>GAP_PRODUCTS/csv_safe_merge</code></p>
+            <div class="stats">
+              <span>11 files</span>
+              <span>1 asset</span>
+              <span>8299 bytes</span>
+            </div>
+            <div class="actions">
+              <a href="GAP_PRODUCTS/csv_safe_merge/PRODUCT_PAGE.html">Product page</a>
+              <a href="RELEASES/GAP_PRODUCTS/csv_safe_merge/SPEC_SHEET.html">Spec sheet</a>
+              <a href="RELEASES/GAP_PRODUCTS/csv_safe_merge/csv_safe_merge.zip">Download zip</a>
+              <a href="PRODUCT_ASSETS/GAP_PRODUCTS/csv_safe_merge/csv_safe_merge.png">Full image</a>
+            </div>
+          </div>
+        </article>
+        
+        <article class="card">
+          <div class="card-media">
+            <a href="RELEASES/GAP_PRODUCTS/directory_tree_csv/SPEC_SHEET.html">
+              <img src="PRODUCT_ASSETS/_thumbnails/GAP_PRODUCTS__directory_tree_csv.png" alt="Directory tree → CSV code preview">
+            </a>
+            <div class="media-overlay">
+              <span class="pill">GAP PRODUCTS</span>
+              <span class="pill soft">bundle_created_with_assets</span>
+            </div>
+          </div>
+          <div class="card-body">
+            <p class="kicker">GAP PRODUCTS</p>
+            <h3>Directory tree → CSV</h3>
+            <p class="meta"><code>GAP_PRODUCTS/directory_tree_csv</code></p>
+            <div class="stats">
+              <span>11 files</span>
+              <span>1 asset</span>
+              <span>7515 bytes</span>
+            </div>
+            <div class="actions">
+              <a href="GAP_PRODUCTS/directory_tree_csv/PRODUCT_PAGE.html">Product page</a>
+              <a href="RELEASES/GAP_PRODUCTS/directory_tree_csv/SPEC_SHEET.html">Spec sheet</a>
+              <a href="RELEASES/GAP_PRODUCTS/directory_tree_csv/directory_tree_csv.zip">Download zip</a>
+              <a href="PRODUCT_ASSETS/GAP_PRODUCTS/directory_tree_csv/tree_to_csv.png">Full image</a>
+            </div>
+          </div>
+        </article>
+        
+        <article class="card">
+          <div class="card-media">
+            <a href="RELEASES/GAP_PRODUCTS/llm_prompt_batch/SPEC_SHEET.html">
+              <img src="PRODUCT_ASSETS/_thumbnails/GAP_PRODUCTS__llm_prompt_batch.png" alt="LLM Prompt Batch Runner code preview">
+            </a>
+            <div class="media-overlay">
+              <span class="pill">GAP PRODUCTS</span>
+              <span class="pill soft">bundle_created_with_assets</span>
+            </div>
+          </div>
+          <div class="card-body">
+            <p class="kicker">GAP PRODUCTS</p>
+            <h3>LLM Prompt Batch Runner</h3>
+            <p class="meta"><code>GAP_PRODUCTS/llm_prompt_batch</code></p>
+            <div class="stats">
+              <span>10 files</span>
+              <span>1 asset</span>
+              <span>9352 bytes</span>
+            </div>
+            <div class="actions">
+              <a href="GAP_PRODUCTS/llm_prompt_batch/PRODUCT_PAGE.html">Product page</a>
+              <a href="RELEASES/GAP_PRODUCTS/llm_prompt_batch/SPEC_SHEET.html">Spec sheet</a>
+              <a href="RELEASES/GAP_PRODUCTS/llm_prompt_batch/llm_prompt_batch.zip">Download zip</a>
+              <a href="PRODUCT_ASSETS/GAP_PRODUCTS/llm_prompt_batch/run_prompts.png">Full image</a>
+            </div>
+          </div>
+        </article>
+        
+              </div>
+            </section>
+            
+            <section class="group">
+              <div class="group-head">
+                <h2>ORIGINAL PRODUCTS v1</h2>
+                <p>10 products</p>
+              </div>
+              <div class="grid">
+                
+        <article class="card">
+          <div class="card-media">
+            <a href="RELEASES/ORIGINAL_PRODUCTS_v1/ai_ready_packager/SPEC_SHEET.html">
+              <img src="PRODUCT_ASSETS/_thumbnails/ORIGINAL_PRODUCTS_v1__ai_ready_packager.png" alt="AI-Ready Knowledge Packager code preview">
+            </a>
+            <div class="media-overlay">
+              <span class="pill">ORIGINAL PRODUCTS v1</span>
+              <span class="pill soft">bundle_created_with_assets</span>
+            </div>
+          </div>
+          <div class="card-body">
+            <p class="kicker">ORIGINAL PRODUCTS v1</p>
+            <h3>AI-Ready Knowledge Packager</h3>
+            <p class="meta"><code>ORIGINAL_PRODUCTS_v1/ai_ready_packager</code></p>
+            <div class="stats">
+              <span>10 files</span>
+              <span>1 asset</span>
+              <span>6453 bytes</span>
+            </div>
+            <div class="actions">
+              <a href="ORIGINAL_PRODUCTS_v1/ai_ready_packager/PRODUCT_PAGE.html">Product page</a>
+              <a href="RELEASES/ORIGINAL_PRODUCTS_v1/ai_ready_packager/SPEC_SHEET.html">Spec sheet</a>
+              <a href="RELEASES/ORIGINAL_PRODUCTS_v1/ai_ready_packager/ai_ready_packager.zip">Download zip</a>
+              <a href="PRODUCT_ASSETS/ORIGINAL_PRODUCTS_v1/ai_ready_packager/main.png">Full image</a>
+            </div>
+          </div>
+        </article>
+        
+        <article class="card">
+          <div class="card-media">
+            <a href="RELEASES/ORIGINAL_PRODUCTS_v1/auto_tagging_studio/SPEC_SHEET.html">
+              <img src="PRODUCT_ASSETS/_thumbnails/ORIGINAL_PRODUCTS_v1__auto_tagging_studio.png" alt="Auto-Tagging Studio (Local) code preview">
+            </a>
+            <div class="media-overlay">
+              <span class="pill">ORIGINAL PRODUCTS v1</span>
+              <span class="pill soft">bundle_created_with_assets</span>
+            </div>
+          </div>
+          <div class="card-body">
+            <p class="kicker">ORIGINAL PRODUCTS v1</p>
+            <h3>Auto-Tagging Studio (Local)</h3>
+            <p class="meta"><code>ORIGINAL_PRODUCTS_v1/auto_tagging_studio</code></p>
+            <div class="stats">
+              <span>10 files</span>
+              <span>1 asset</span>
+              <span>6461 bytes</span>
+            </div>
+            <div class="actions">
+              <a href="ORIGINAL_PRODUCTS_v1/auto_tagging_studio/PRODUCT_PAGE.html">Product page</a>
+              <a href="RELEASES/ORIGINAL_PRODUCTS_v1/auto_tagging_studio/SPEC_SHEET.html">Spec sheet</a>
+              <a href="RELEASES/ORIGINAL_PRODUCTS_v1/auto_tagging_studio/auto_tagging_studio.zip">Download zip</a>
+              <a href="PRODUCT_ASSETS/ORIGINAL_PRODUCTS_v1/auto_tagging_studio/main.png">Full image</a>
+            </div>
+          </div>
+        </article>
+        
+        <article class="card">
+          <div class="card-media">
+            <a href="RELEASES/ORIGINAL_PRODUCTS_v1/client_project_auto_reporter/SPEC_SHEET.html">
+              <img src="PRODUCT_ASSETS/_thumbnails/ORIGINAL_PRODUCTS_v1__client_project_auto_reporter.png" alt="Client Project Auto-Reporter code preview">
+            </a>
+            <div class="media-overlay">
+              <span class="pill">ORIGINAL PRODUCTS v1</span>
+              <span class="pill soft">bundle_created_with_assets</span>
+            </div>
+          </div>
+          <div class="card-body">
+            <p class="kicker">ORIGINAL PRODUCTS v1</p>
+            <h3>Client Project Auto-Reporter</h3>
+            <p class="meta"><code>ORIGINAL_PRODUCTS_v1/client_project_auto_reporter</code></p>
+            <div class="stats">
+              <span>10 files</span>
+              <span>1 asset</span>
+              <span>6454 bytes</span>
+            </div>
+            <div class="actions">
+              <a href="ORIGINAL_PRODUCTS_v1/client_project_auto_reporter/PRODUCT_PAGE.html">Product page</a>
+              <a href="RELEASES/ORIGINAL_PRODUCTS_v1/client_project_auto_reporter/SPEC_SHEET.html">Spec sheet</a>
+              <a href="RELEASES/ORIGINAL_PRODUCTS_v1/client_project_auto_reporter/client_project_auto_reporter.zip">Download zip</a>
+              <a href="PRODUCT_ASSETS/ORIGINAL_PRODUCTS_v1/client_project_auto_reporter/main.png">Full image</a>
+            </div>
+          </div>
+        </article>
+        
+        <article class="card">
+          <div class="card-media">
+            <a href="RELEASES/ORIGINAL_PRODUCTS_v1/competitor_change_tracker/SPEC_SHEET.html">
+              <img src="PRODUCT_ASSETS/_thumbnails/ORIGINAL_PRODUCTS_v1__competitor_change_tracker.png" alt="Competitor Change Tracker code preview">
+            </a>
+            <div class="media-overlay">
+              <span class="pill">ORIGINAL PRODUCTS v1</span>
+              <span class="pill soft">bundle_created_with_assets</span>
+            </div>
+          </div>
+          <div class="card-body">
+            <p class="kicker">ORIGINAL PRODUCTS v1</p>
+            <h3>Competitor Change Tracker</h3>
+            <p class="meta"><code>ORIGINAL_PRODUCTS_v1/competitor_change_tracker</code></p>
+            <div class="stats">
+              <span>10 files</span>
+              <span>1 asset</span>
+              <span>6406 bytes</span>
+            </div>
+            <div class="actions">
+              <a href="ORIGINAL_PRODUCTS_v1/competitor_change_tracker/PRODUCT_PAGE.html">Product page</a>
+              <a href="RELEASES/ORIGINAL_PRODUCTS_v1/competitor_change_tracker/SPEC_SHEET.html">Spec sheet</a>
+              <a href="RELEASES/ORIGINAL_PRODUCTS_v1/competitor_change_tracker/competitor_change_tracker.zip">Download zip</a>
+              <a href="PRODUCT_ASSETS/ORIGINAL_PRODUCTS_v1/competitor_change_tracker/main.png">Full image</a>
+            </div>
+          </div>
+        </article>
+        
+        <article class="card">
+          <div class="card-media">
+            <a href="RELEASES/ORIGINAL_PRODUCTS_v1/content_recycling_machine/SPEC_SHEET.html">
+              <img src="PRODUCT_ASSETS/_thumbnails/ORIGINAL_PRODUCTS_v1__content_recycling_machine.png" alt="Content Recycling Machine code preview">
+            </a>
+            <div class="media-overlay">
+              <span class="pill">ORIGINAL PRODUCTS v1</span>
+              <span class="pill soft">bundle_created_with_assets</span>
+            </div>
+          </div>
+          <div class="card-body">
+            <p class="kicker">ORIGINAL PRODUCTS v1</p>
+            <h3>Content Recycling Machine</h3>
+            <p class="meta"><code>ORIGINAL_PRODUCTS_v1/content_recycling_machine</code></p>
+            <div class="stats">
+              <span>10 files</span>
+              <span>1 asset</span>
+              <span>6421 bytes</span>
+            </div>
+            <div class="actions">
+              <a href="ORIGINAL_PRODUCTS_v1/content_recycling_machine/PRODUCT_PAGE.html">Product page</a>
+              <a href="RELEASES/ORIGINAL_PRODUCTS_v1/content_recycling_machine/SPEC_SHEET.html">Spec sheet</a>
+              <a href="RELEASES/ORIGINAL_PRODUCTS_v1/content_recycling_machine/content_recycling_machine.zip">Download zip</a>
+              <a href="PRODUCT_ASSETS/ORIGINAL_PRODUCTS_v1/content_recycling_machine/main.png">Full image</a>
+            </div>
+          </div>
+        </article>
+        
+        <article class="card">
+          <div class="card-media">
+            <a href="RELEASES/ORIGINAL_PRODUCTS_v1/csv_federation_tool/SPEC_SHEET.html">
+              <img src="PRODUCT_ASSETS/_thumbnails/ORIGINAL_PRODUCTS_v1__csv_federation_tool.png" alt="CSV Federation Tool code preview">
+            </a>
+            <div class="media-overlay">
+              <span class="pill">ORIGINAL PRODUCTS v1</span>
+              <span class="pill soft">bundle_created_with_assets</span>
+            </div>
+          </div>
+          <div class="card-body">
+            <p class="kicker">ORIGINAL PRODUCTS v1</p>
+            <h3>CSV Federation Tool</h3>
+            <p class="meta"><code>ORIGINAL_PRODUCTS_v1/csv_federation_tool</code></p>
+            <div class="stats">
+              <span>10 files</span>
+              <span>1 asset</span>
+              <span>6430 bytes</span>
+            </div>
+            <div class="actions">
+              <a href="ORIGINAL_PRODUCTS_v1/csv_federation_tool/PRODUCT_PAGE.html">Product page</a>
+              <a href="RELEASES/ORIGINAL_PRODUCTS_v1/csv_federation_tool/SPEC_SHEET.html">Spec sheet</a>
+              <a href="RELEASES/ORIGINAL_PRODUCTS_v1/csv_federation_tool/csv_federation_tool.zip">Download zip</a>
+              <a href="PRODUCT_ASSETS/ORIGINAL_PRODUCTS_v1/csv_federation_tool/main.png">Full image</a>
+            </div>
+          </div>
+        </article>
+        
+        <article class="card">
+          <div class="card-media">
+            <a href="RELEASES/ORIGINAL_PRODUCTS_v1/data_reliability_radar/SPEC_SHEET.html">
+              <img src="PRODUCT_ASSETS/_thumbnails/ORIGINAL_PRODUCTS_v1__data_reliability_radar.png" alt="Data Reliability Radar code preview">
+            </a>
+            <div class="media-overlay">
+              <span class="pill">ORIGINAL PRODUCTS v1</span>
+              <span class="pill soft">bundle_created_with_assets</span>
+            </div>
+          </div>
+          <div class="card-body">
+            <p class="kicker">ORIGINAL PRODUCTS v1</p>
+            <h3>Data Reliability Radar</h3>
+            <p class="meta"><code>ORIGINAL_PRODUCTS_v1/data_reliability_radar</code></p>
+            <div class="stats">
+              <span>10 files</span>
+              <span>1 asset</span>
+              <span>6443 bytes</span>
+            </div>
+            <div class="actions">
+              <a href="ORIGINAL_PRODUCTS_v1/data_reliability_radar/PRODUCT_PAGE.html">Product page</a>
+              <a href="RELEASES/ORIGINAL_PRODUCTS_v1/data_reliability_radar/SPEC_SHEET.html">Spec sheet</a>
+              <a href="RELEASES/ORIGINAL_PRODUCTS_v1/data_reliability_radar/data_reliability_radar.zip">Download zip</a>
+              <a href="PRODUCT_ASSETS/ORIGINAL_PRODUCTS_v1/data_reliability_radar/main.png">Full image</a>
+            </div>
+          </div>
+        </article>
+        
+        <article class="card">
+          <div class="card-media">
+            <a href="RELEASES/ORIGINAL_PRODUCTS_v1/evidence_snapshot_engine/SPEC_SHEET.html">
+              <img src="PRODUCT_ASSETS/_thumbnails/ORIGINAL_PRODUCTS_v1__evidence_snapshot_engine.png" alt="Evidence Snapshot Engine code preview">
+            </a>
+            <div class="media-overlay">
+              <span class="pill">ORIGINAL PRODUCTS v1</span>
+              <span class="pill soft">bundle_created_with_assets</span>
+            </div>
+          </div>
+          <div class="card-body">
+            <p class="kicker">ORIGINAL PRODUCTS v1</p>
+            <h3>Evidence Snapshot Engine</h3>
+            <p class="meta"><code>ORIGINAL_PRODUCTS_v1/evidence_snapshot_engine</code></p>
+            <div class="stats">
+              <span>10 files</span>
+              <span>1 asset</span>
+              <span>6499 bytes</span>
+            </div>
+            <div class="actions">
+              <a href="ORIGINAL_PRODUCTS_v1/evidence_snapshot_engine/PRODUCT_PAGE.html">Product page</a>
+              <a href="RELEASES/ORIGINAL_PRODUCTS_v1/evidence_snapshot_engine/SPEC_SHEET.html">Spec sheet</a>
+              <a href="RELEASES/ORIGINAL_PRODUCTS_v1/evidence_snapshot_engine/evidence_snapshot_engine.zip">Download zip</a>
+              <a href="PRODUCT_ASSETS/ORIGINAL_PRODUCTS_v1/evidence_snapshot_engine/main.png">Full image</a>
+            </div>
+          </div>
+        </article>
+        
+        <article class="card">
+          <div class="card-media">
+            <a href="RELEASES/ORIGINAL_PRODUCTS_v1/inbox_to_insights/SPEC_SHEET.html">
+              <img src="PRODUCT_ASSETS/_thumbnails/ORIGINAL_PRODUCTS_v1__inbox_to_insights.png" alt="Inbox to Insights Pipeline code preview">
+            </a>
+            <div class="media-overlay">
+              <span class="pill">ORIGINAL PRODUCTS v1</span>
+              <span class="pill soft">bundle_created_with_assets</span>
+            </div>
+          </div>
+          <div class="card-body">
+            <p class="kicker">ORIGINAL PRODUCTS v1</p>
+            <h3>Inbox to Insights Pipeline</h3>
+            <p class="meta"><code>ORIGINAL_PRODUCTS_v1/inbox_to_insights</code></p>
+            <div class="stats">
+              <span>10 files</span>
+              <span>1 asset</span>
+              <span>6497 bytes</span>
+            </div>
+            <div class="actions">
+              <a href="ORIGINAL_PRODUCTS_v1/inbox_to_insights/PRODUCT_PAGE.html">Product page</a>
+              <a href="RELEASES/ORIGINAL_PRODUCTS_v1/inbox_to_insights/SPEC_SHEET.html">Spec sheet</a>
+              <a href="RELEASES/ORIGINAL_PRODUCTS_v1/inbox_to_insights/inbox_to_insights.zip">Download zip</a>
+              <a href="PRODUCT_ASSETS/ORIGINAL_PRODUCTS_v1/inbox_to_insights/main.png">Full image</a>
+            </div>
+          </div>
+        </article>
+        
+        <article class="card">
+          <div class="card-media">
+            <a href="RELEASES/ORIGINAL_PRODUCTS_v1/media_provenance_vault/SPEC_SHEET.html">
+              <img src="PRODUCT_ASSETS/_thumbnails/ORIGINAL_PRODUCTS_v1__media_provenance_vault.png" alt="Media Provenance Vault code preview">
+            </a>
+            <div class="media-overlay">
+              <span class="pill">ORIGINAL PRODUCTS v1</span>
+              <span class="pill soft">bundle_created_with_assets</span>
+            </div>
+          </div>
+          <div class="card-body">
+            <p class="kicker">ORIGINAL PRODUCTS v1</p>
+            <h3>Media Provenance Vault</h3>
+            <p class="meta"><code>ORIGINAL_PRODUCTS_v1/media_provenance_vault</code></p>
+            <div class="stats">
+              <span>10 files</span>
+              <span>1 asset</span>
+              <span>6406 bytes</span>
+            </div>
+            <div class="actions">
+              <a href="ORIGINAL_PRODUCTS_v1/media_provenance_vault/PRODUCT_PAGE.html">Product page</a>
+              <a href="RELEASES/ORIGINAL_PRODUCTS_v1/media_provenance_vault/SPEC_SHEET.html">Spec sheet</a>
+              <a href="RELEASES/ORIGINAL_PRODUCTS_v1/media_provenance_vault/media_provenance_vault.zip">Download zip</a>
+              <a href="PRODUCT_ASSETS/ORIGINAL_PRODUCTS_v1/media_provenance_vault/main.png">Full image</a>
+            </div>
+          </div>
+        </article>
+        
+              </div>
+            </section>
+            
+            <section class="group">
+              <div class="group-head">
+                <h2>ORIGINAL PRODUCTS v2</h2>
+                <p>10 products</p>
+              </div>
+              <div class="grid">
+                
+        <article class="card">
+          <div class="card-media">
+            <a href="RELEASES/ORIGINAL_PRODUCTS_v2/audit_trail_for_ai/SPEC_SHEET.html">
+              <img src="PRODUCT_ASSETS/_thumbnails/ORIGINAL_PRODUCTS_v2__audit_trail_for_ai.png" alt="Audit Trail for AI Outputs code preview">
+            </a>
+            <div class="media-overlay">
+              <span class="pill">ORIGINAL PRODUCTS v2</span>
+              <span class="pill soft">bundle_created_with_assets</span>
+            </div>
+          </div>
+          <div class="card-body">
+            <p class="kicker">ORIGINAL PRODUCTS v2</p>
+            <h3>Audit Trail for AI Outputs</h3>
+            <p class="meta"><code>ORIGINAL_PRODUCTS_v2/audit_trail_for_ai</code></p>
+            <div class="stats">
+              <span>13 files</span>
+              <span>1 asset</span>
+              <span>7399 bytes</span>
+            </div>
+            <div class="actions">
+              <a href="ORIGINAL_PRODUCTS_v2/audit_trail_for_ai/PRODUCT_PAGE.html">Product page</a>
+              <a href="RELEASES/ORIGINAL_PRODUCTS_v2/audit_trail_for_ai/SPEC_SHEET.html">Spec sheet</a>
+              <a href="RELEASES/ORIGINAL_PRODUCTS_v2/audit_trail_for_ai/audit_trail_for_ai.zip">Download zip</a>
+              <a href="PRODUCT_ASSETS/ORIGINAL_PRODUCTS_v2/audit_trail_for_ai/main.png">Full image</a>
+            </div>
+          </div>
+        </article>
+        
+        <article class="card">
+          <div class="card-media">
+            <a href="RELEASES/ORIGINAL_PRODUCTS_v2/bundle_builder/SPEC_SHEET.html">
+              <img src="PRODUCT_ASSETS/_thumbnails/ORIGINAL_PRODUCTS_v2__bundle_builder.png" alt="Bundle Builder for Marketplaces code preview">
+            </a>
+            <div class="media-overlay">
+              <span class="pill">ORIGINAL PRODUCTS v2</span>
+              <span class="pill soft">bundle_created_with_assets</span>
+            </div>
+          </div>
+          <div class="card-body">
+            <p class="kicker">ORIGINAL PRODUCTS v2</p>
+            <h3>Bundle Builder for Marketplaces</h3>
+            <p class="meta"><code>ORIGINAL_PRODUCTS_v2/bundle_builder</code></p>
+            <div class="stats">
+              <span>13 files</span>
+              <span>1 asset</span>
+              <span>6976 bytes</span>
+            </div>
+            <div class="actions">
+              <a href="ORIGINAL_PRODUCTS_v2/bundle_builder/PRODUCT_PAGE.html">Product page</a>
+              <a href="RELEASES/ORIGINAL_PRODUCTS_v2/bundle_builder/SPEC_SHEET.html">Spec sheet</a>
+              <a href="RELEASES/ORIGINAL_PRODUCTS_v2/bundle_builder/bundle_builder.zip">Download zip</a>
+              <a href="PRODUCT_ASSETS/ORIGINAL_PRODUCTS_v2/bundle_builder/main.png">Full image</a>
+            </div>
+          </div>
+        </article>
+        
+        <article class="card">
+          <div class="card-media">
+            <a href="RELEASES/ORIGINAL_PRODUCTS_v2/client_value_digest/SPEC_SHEET.html">
+              <img src="PRODUCT_ASSETS/_thumbnails/ORIGINAL_PRODUCTS_v2__client_value_digest.png" alt="Client Value Digest code preview">
+            </a>
+            <div class="media-overlay">
+              <span class="pill">ORIGINAL PRODUCTS v2</span>
+              <span class="pill soft">bundle_created_with_assets</span>
+            </div>
+          </div>
+          <div class="card-body">
+            <p class="kicker">ORIGINAL PRODUCTS v2</p>
+            <h3>Client Value Digest</h3>
+            <p class="meta"><code>ORIGINAL_PRODUCTS_v2/client_value_digest</code></p>
+            <div class="stats">
+              <span>13 files</span>
+              <span>1 asset</span>
+              <span>7013 bytes</span>
+            </div>
+            <div class="actions">
+              <a href="ORIGINAL_PRODUCTS_v2/client_value_digest/PRODUCT_PAGE.html">Product page</a>
+              <a href="RELEASES/ORIGINAL_PRODUCTS_v2/client_value_digest/SPEC_SHEET.html">Spec sheet</a>
+              <a href="RELEASES/ORIGINAL_PRODUCTS_v2/client_value_digest/client_value_digest.zip">Download zip</a>
+              <a href="PRODUCT_ASSETS/ORIGINAL_PRODUCTS_v2/client_value_digest/main.png">Full image</a>
+            </div>
+          </div>
+        </article>
+        
+        <article class="card">
+          <div class="card-media">
+            <a href="RELEASES/ORIGINAL_PRODUCTS_v2/doc_contradiction_finder/SPEC_SHEET.html">
+              <img src="PRODUCT_ASSETS/_thumbnails/ORIGINAL_PRODUCTS_v2__doc_contradiction_finder.png" alt="Doc Contradiction Finder code preview">
+            </a>
+            <div class="media-overlay">
+              <span class="pill">ORIGINAL PRODUCTS v2</span>
+              <span class="pill soft">bundle_created_with_assets</span>
+            </div>
+          </div>
+          <div class="card-body">
+            <p class="kicker">ORIGINAL PRODUCTS v2</p>
+            <h3>Doc Contradiction Finder</h3>
+            <p class="meta"><code>ORIGINAL_PRODUCTS_v2/doc_contradiction_finder</code></p>
+            <div class="stats">
+              <span>13 files</span>
+              <span>1 asset</span>
+              <span>7152 bytes</span>
+            </div>
+            <div class="actions">
+              <a href="ORIGINAL_PRODUCTS_v2/doc_contradiction_finder/PRODUCT_PAGE.html">Product page</a>
+              <a href="RELEASES/ORIGINAL_PRODUCTS_v2/doc_contradiction_finder/SPEC_SHEET.html">Spec sheet</a>
+              <a href="RELEASES/ORIGINAL_PRODUCTS_v2/doc_contradiction_finder/doc_contradiction_finder.zip">Download zip</a>
+              <a href="PRODUCT_ASSETS/ORIGINAL_PRODUCTS_v2/doc_contradiction_finder/main.png">Full image</a>
+            </div>
+          </div>
+        </article>
+        
+        <article class="card">
+          <div class="card-media">
+            <a href="RELEASES/ORIGINAL_PRODUCTS_v2/policy_packager/SPEC_SHEET.html">
+              <img src="PRODUCT_ASSETS/_thumbnails/ORIGINAL_PRODUCTS_v2__policy_packager.png" alt="Policy Packager code preview">
+            </a>
+            <div class="media-overlay">
+              <span class="pill">ORIGINAL PRODUCTS v2</span>
+              <span class="pill soft">bundle_created_with_assets</span>
+            </div>
+          </div>
+          <div class="card-body">
+            <p class="kicker">ORIGINAL PRODUCTS v2</p>
+            <h3>Policy Packager</h3>
+            <p class="meta"><code>ORIGINAL_PRODUCTS_v2/policy_packager</code></p>
+            <div class="stats">
+              <span>13 files</span>
+              <span>1 asset</span>
+              <span>7074 bytes</span>
+            </div>
+            <div class="actions">
+              <a href="ORIGINAL_PRODUCTS_v2/policy_packager/PRODUCT_PAGE.html">Product page</a>
+              <a href="RELEASES/ORIGINAL_PRODUCTS_v2/policy_packager/SPEC_SHEET.html">Spec sheet</a>
+              <a href="RELEASES/ORIGINAL_PRODUCTS_v2/policy_packager/policy_packager.zip">Download zip</a>
+              <a href="PRODUCT_ASSETS/ORIGINAL_PRODUCTS_v2/policy_packager/main.png">Full image</a>
+            </div>
+          </div>
+        </article>
+        
+        <article class="card">
+          <div class="card-media">
+            <a href="RELEASES/ORIGINAL_PRODUCTS_v2/reputation_risk_radar/SPEC_SHEET.html">
+              <img src="PRODUCT_ASSETS/_thumbnails/ORIGINAL_PRODUCTS_v2__reputation_risk_radar.png" alt="Reputation Risk Radar code preview">
+            </a>
+            <div class="media-overlay">
+              <span class="pill">ORIGINAL PRODUCTS v2</span>
+              <span class="pill soft">bundle_created_with_assets</span>
+            </div>
+          </div>
+          <div class="card-body">
+            <p class="kicker">ORIGINAL PRODUCTS v2</p>
+            <h3>Reputation Risk Radar</h3>
+            <p class="meta"><code>ORIGINAL_PRODUCTS_v2/reputation_risk_radar</code></p>
+            <div class="stats">
+              <span>13 files</span>
+              <span>1 asset</span>
+              <span>7094 bytes</span>
+            </div>
+            <div class="actions">
+              <a href="ORIGINAL_PRODUCTS_v2/reputation_risk_radar/PRODUCT_PAGE.html">Product page</a>
+              <a href="RELEASES/ORIGINAL_PRODUCTS_v2/reputation_risk_radar/SPEC_SHEET.html">Spec sheet</a>
+              <a href="RELEASES/ORIGINAL_PRODUCTS_v2/reputation_risk_radar/reputation_risk_radar.zip">Download zip</a>
+              <a href="PRODUCT_ASSETS/ORIGINAL_PRODUCTS_v2/reputation_risk_radar/main.png">Full image</a>
+            </div>
+          </div>
+        </article>
+        
+        <article class="card">
+          <div class="card-media">
+            <a href="RELEASES/ORIGINAL_PRODUCTS_v2/signal_to_schedule/SPEC_SHEET.html">
+              <img src="PRODUCT_ASSETS/_thumbnails/ORIGINAL_PRODUCTS_v2__signal_to_schedule.png" alt="Signal-to-Schedule Engine code preview">
+            </a>
+            <div class="media-overlay">
+              <span class="pill">ORIGINAL PRODUCTS v2</span>
+              <span class="pill soft">bundle_created_with_assets</span>
+            </div>
+          </div>
+          <div class="card-body">
+            <p class="kicker">ORIGINAL PRODUCTS v2</p>
+            <h3>Signal-to-Schedule Engine</h3>
+            <p class="meta"><code>ORIGINAL_PRODUCTS_v2/signal_to_schedule</code></p>
+            <div class="stats">
+              <span>13 files</span>
+              <span>1 asset</span>
+              <span>7370 bytes</span>
+            </div>
+            <div class="actions">
+              <a href="ORIGINAL_PRODUCTS_v2/signal_to_schedule/PRODUCT_PAGE.html">Product page</a>
+              <a href="RELEASES/ORIGINAL_PRODUCTS_v2/signal_to_schedule/SPEC_SHEET.html">Spec sheet</a>
+              <a href="RELEASES/ORIGINAL_PRODUCTS_v2/signal_to_schedule/signal_to_schedule.zip">Download zip</a>
+              <a href="PRODUCT_ASSETS/ORIGINAL_PRODUCTS_v2/signal_to_schedule/main.png">Full image</a>
+            </div>
+          </div>
+        </article>
+        
+        <article class="card">
+          <div class="card-media">
+            <a href="RELEASES/ORIGINAL_PRODUCTS_v2/smart_folder_briefcase/SPEC_SHEET.html">
+              <img src="PRODUCT_ASSETS/_thumbnails/ORIGINAL_PRODUCTS_v2__smart_folder_briefcase.png" alt="Smart Folder Briefcase code preview">
+            </a>
+            <div class="media-overlay">
+              <span class="pill">ORIGINAL PRODUCTS v2</span>
+              <span class="pill soft">bundle_created_with_assets</span>
+            </div>
+          </div>
+          <div class="card-body">
+            <p class="kicker">ORIGINAL PRODUCTS v2</p>
+            <h3>Smart Folder Briefcase</h3>
+            <p class="meta"><code>ORIGINAL_PRODUCTS_v2/smart_folder_briefcase</code></p>
+            <div class="stats">
+              <span>13 files</span>
+              <span>1 asset</span>
+              <span>7034 bytes</span>
+            </div>
+            <div class="actions">
+              <a href="ORIGINAL_PRODUCTS_v2/smart_folder_briefcase/PRODUCT_PAGE.html">Product page</a>
+              <a href="RELEASES/ORIGINAL_PRODUCTS_v2/smart_folder_briefcase/SPEC_SHEET.html">Spec sheet</a>
+              <a href="RELEASES/ORIGINAL_PRODUCTS_v2/smart_folder_briefcase/smart_folder_briefcase.zip">Download zip</a>
+              <a href="PRODUCT_ASSETS/ORIGINAL_PRODUCTS_v2/smart_folder_briefcase/main.png">Full image</a>
+            </div>
+          </div>
+        </article>
+        
+        <article class="card">
+          <div class="card-media">
+            <a href="RELEASES/ORIGINAL_PRODUCTS_v2/voice_asset_cleaner/SPEC_SHEET.html">
+              <img src="PRODUCT_ASSETS/_thumbnails/ORIGINAL_PRODUCTS_v2__voice_asset_cleaner.png" alt="Voice Asset Cleaner code preview">
+            </a>
+            <div class="media-overlay">
+              <span class="pill">ORIGINAL PRODUCTS v2</span>
+              <span class="pill soft">bundle_created_with_assets</span>
+            </div>
+          </div>
+          <div class="card-body">
+            <p class="kicker">ORIGINAL PRODUCTS v2</p>
+            <h3>Voice Asset Cleaner</h3>
+            <p class="meta"><code>ORIGINAL_PRODUCTS_v2/voice_asset_cleaner</code></p>
+            <div class="stats">
+              <span>13 files</span>
+              <span>1 asset</span>
+              <span>6951 bytes</span>
+            </div>
+            <div class="actions">
+              <a href="ORIGINAL_PRODUCTS_v2/voice_asset_cleaner/PRODUCT_PAGE.html">Product page</a>
+              <a href="RELEASES/ORIGINAL_PRODUCTS_v2/voice_asset_cleaner/SPEC_SHEET.html">Spec sheet</a>
+              <a href="RELEASES/ORIGINAL_PRODUCTS_v2/voice_asset_cleaner/voice_asset_cleaner.zip">Download zip</a>
+              <a href="PRODUCT_ASSETS/ORIGINAL_PRODUCTS_v2/voice_asset_cleaner/main.png">Full image</a>
+            </div>
+          </div>
+        </article>
+        
+        <article class="card">
+          <div class="card-media">
+            <a href="RELEASES/ORIGINAL_PRODUCTS_v2/workflow_lint/SPEC_SHEET.html">
+              <img src="PRODUCT_ASSETS/_thumbnails/ORIGINAL_PRODUCTS_v2__workflow_lint.png" alt="Workflow Lint code preview">
+            </a>
+            <div class="media-overlay">
+              <span class="pill">ORIGINAL PRODUCTS v2</span>
+              <span class="pill soft">bundle_created_with_assets</span>
+            </div>
+          </div>
+          <div class="card-body">
+            <p class="kicker">ORIGINAL PRODUCTS v2</p>
+            <h3>Workflow Lint</h3>
+            <p class="meta"><code>ORIGINAL_PRODUCTS_v2/workflow_lint</code></p>
+            <div class="stats">
+              <span>13 files</span>
+              <span>1 asset</span>
+              <span>7118 bytes</span>
+            </div>
+            <div class="actions">
+              <a href="ORIGINAL_PRODUCTS_v2/workflow_lint/PRODUCT_PAGE.html">Product page</a>
+              <a href="RELEASES/ORIGINAL_PRODUCTS_v2/workflow_lint/SPEC_SHEET.html">Spec sheet</a>
+              <a href="RELEASES/ORIGINAL_PRODUCTS_v2/workflow_lint/workflow_lint.zip">Download zip</a>
+              <a href="PRODUCT_ASSETS/ORIGINAL_PRODUCTS_v2/workflow_lint/main.png">Full image</a>
+            </div>
+          </div>
+        </article>
+        
+              </div>
+            </section>
+            
+            <section class="group">
+              <div class="group-head">
+                <h2>UNIQUE PRODUCTS</h2>
+                <p>3 products</p>
+              </div>
+              <div class="grid">
+                
+        <article class="card">
+          <div class="card-media">
+            <a href="RELEASES/UNIQUE_PRODUCTS/csv_schema_diff/SPEC_SHEET.html">
+              <img src="PRODUCT_ASSETS/_thumbnails/UNIQUE_PRODUCTS__csv_schema_diff.png" alt="CSV schema diff code preview">
+            </a>
+            <div class="media-overlay">
+              <span class="pill">UNIQUE PRODUCTS</span>
+              <span class="pill soft">bundle_created_with_assets</span>
+            </div>
+          </div>
+          <div class="card-body">
+            <p class="kicker">UNIQUE PRODUCTS</p>
+            <h3>CSV schema diff</h3>
+            <p class="meta"><code>UNIQUE_PRODUCTS/csv_schema_diff</code></p>
+            <div class="stats">
+              <span>11 files</span>
+              <span>1 asset</span>
+              <span>8653 bytes</span>
+            </div>
+            <div class="actions">
+              <a href="UNIQUE_PRODUCTS/csv_schema_diff/PRODUCT_PAGE.html">Product page</a>
+              <a href="RELEASES/UNIQUE_PRODUCTS/csv_schema_diff/SPEC_SHEET.html">Spec sheet</a>
+              <a href="RELEASES/UNIQUE_PRODUCTS/csv_schema_diff/csv_schema_diff.zip">Download zip</a>
+              <a href="PRODUCT_ASSETS/UNIQUE_PRODUCTS/csv_schema_diff/csv_schema_diff.png">Full image</a>
+            </div>
+          </div>
+        </article>
+        
+        <article class="card">
+          <div class="card-media">
+            <a href="RELEASES/UNIQUE_PRODUCTS/import_requirements_audit/SPEC_SHEET.html">
+              <img src="PRODUCT_ASSETS/_thumbnails/UNIQUE_PRODUCTS__import_requirements_audit.png" alt="Import vs requirements audit code preview">
+            </a>
+            <div class="media-overlay">
+              <span class="pill">UNIQUE PRODUCTS</span>
+              <span class="pill soft">bundle_created_with_assets</span>
+            </div>
+          </div>
+          <div class="card-body">
+            <p class="kicker">UNIQUE PRODUCTS</p>
+            <h3>Import vs requirements audit</h3>
+            <p class="meta"><code>UNIQUE_PRODUCTS/import_requirements_audit</code></p>
+            <div class="stats">
+              <span>11 files</span>
+              <span>1 asset</span>
+              <span>9587 bytes</span>
+            </div>
+            <div class="actions">
+              <a href="UNIQUE_PRODUCTS/import_requirements_audit/PRODUCT_PAGE.html">Product page</a>
+              <a href="RELEASES/UNIQUE_PRODUCTS/import_requirements_audit/SPEC_SHEET.html">Spec sheet</a>
+              <a href="RELEASES/UNIQUE_PRODUCTS/import_requirements_audit/import_requirements_audit.zip">Download zip</a>
+              <a href="PRODUCT_ASSETS/UNIQUE_PRODUCTS/import_requirements_audit/audit_imports.png">Full image</a>
+            </div>
+          </div>
+        </article>
+        
+        <article class="card">
+          <div class="card-media">
+            <a href="RELEASES/UNIQUE_PRODUCTS/token_budget_estimator/SPEC_SHEET.html">
+              <img src="PRODUCT_ASSETS/_thumbnails/UNIQUE_PRODUCTS__token_budget_estimator.png" alt="Token &amp; budget estimator (batch prompts) code preview">
+            </a>
+            <div class="media-overlay">
+              <span class="pill">UNIQUE PRODUCTS</span>
+              <span class="pill soft">bundle_created_with_assets</span>
+            </div>
+          </div>
+          <div class="card-body">
+            <p class="kicker">UNIQUE PRODUCTS</p>
+            <h3>Token &amp; budget estimator (batch prompts)</h3>
+            <p class="meta"><code>UNIQUE_PRODUCTS/token_budget_estimator</code></p>
+            <div class="stats">
+              <span>10 files</span>
+              <span>1 asset</span>
+              <span>8560 bytes</span>
+            </div>
+            <div class="actions">
+              <a href="UNIQUE_PRODUCTS/token_budget_estimator/PRODUCT_PAGE.html">Product page</a>
+              <a href="RELEASES/UNIQUE_PRODUCTS/token_budget_estimator/SPEC_SHEET.html">Spec sheet</a>
+              <a href="RELEASES/UNIQUE_PRODUCTS/token_budget_estimator/token_budget_estimator.zip">Download zip</a>
+              <a href="PRODUCT_ASSETS/UNIQUE_PRODUCTS/token_budget_estimator/token_estimator.png">Full image</a>
+            </div>
+          </div>
+        </article>
+        
+              </div>
+            </section>
+            
+  </div>
+</body>
+</html>

@@ -1,4 +1,5 @@
 import logging
+
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
 #!/usr/bin/env python3
@@ -153,7 +154,7 @@ def generate_final_summary():
 
 
 try:
-        generate_final_summary()
+    generate_final_summary()
 except KeyboardInterrupt:
     logger.info("Execution interrupted by user")
     sys.exit(1)

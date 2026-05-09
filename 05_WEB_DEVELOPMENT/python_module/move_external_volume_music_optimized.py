@@ -10,7 +10,9 @@ import shutil
 from pathlib import Path
 
 # Configure logging
-logging.basicConfig(level=logging.INFO, format="%(asctime)s - %(levelname)s - %(message)s")
+logging.basicConfig(
+    level=logging.INFO, format="%(asctime)s - %(levelname)s - %(message)s"
+)
 logger = logging.getLogger(__name__)
 
 
@@ -165,7 +167,9 @@ class MusicVolumeOrganizer:
             # Recycled symphony
             "Recycled_Symphony": ["Recycled-Symphony2.mp3"],
             # Shadow messages
-            "Shadow_Messages226": ["Shadow-Messages.mp3"],  # Using an existing album name pattern
+            "Shadow_Messages226": [
+                "Shadow-Messages.mp3"
+            ],  # Using an existing album name pattern
             # Alley king
             "The_Alley_King": ["The-Alley-King.mp3"],
             # Marching
@@ -190,7 +194,9 @@ class MusicVolumeOrganizer:
             # Bite in the night
             "Bite_In_The_Night_Collection": ["Bite in the Night.mp3"],
             # Virtual pulse
-            "Virtual_Pulse": ["Virtual Pulse.mp3"],  # Creating new album if doesn't exist
+            "Virtual_Pulse": [
+                "Virtual Pulse.mp3"
+            ],  # Creating new album if doesn't exist
             # Neon whisper
             "Neon_Whisper": [  # Creating new album if doesn't exist
                 "Neon Whisper.mp3",
@@ -253,7 +259,10 @@ class MusicVolumeOrganizer:
                     # Try to find a file with similar name (case-insensitive)
                     found_file = None
                     for file_in_dir in source_path.iterdir():
-                        if file_in_dir.is_file() and expected_file.lower() in file_in_dir.name.lower():
+                        if (
+                            file_in_dir.is_file()
+                            and expected_file.lower() in file_in_dir.name.lower()
+                        ):
                             found_file = file_in_dir
                             break
 
@@ -327,7 +336,9 @@ class MusicVolumeOrganizer:
                     logger.error(f"Failed to move {src} to {dst}: {str(e)}")
                     failed_moves += 1
 
-            logger.info(f"Move operation completed: {successful_moves} successful, {failed_moves} failed")
+            logger.info(
+                f"Move operation completed: {successful_moves} successful, {failed_moves} failed"
+            )
 
     def get_statistics(self):
         """Get statistics about the source files."""
@@ -354,7 +365,9 @@ def main():
     stats = organizer.get_statistics()
     print("Source Directory Statistics:")
     for dir_path, dir_stats in stats.items():
-        print(f"  {dir_path}: {dir_stats['expected_count']} expected, {dir_stats['actual_count']} actual files")
+        print(
+            f"  {dir_path}: {dir_stats['expected_count']} expected, {dir_stats['actual_count']} actual files"
+        )
 
     print("\nRunning in DRY RUN mode to show planned operations...")
     organizer.run(dry_run=True)

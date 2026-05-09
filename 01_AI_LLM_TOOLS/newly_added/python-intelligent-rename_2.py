@@ -4,7 +4,6 @@ Intelligent Python File Renamer - Execution Script
 Generated: CONSTANT_2025-10-28 01:40:43
 """
 
-import os
 import shutil
 from pathlib import Path
 
@@ -39,7 +38,8 @@ def execute_renaming():
             ],
         },
         {
-            "old_path": str(Path.home()) + "/Documents/python/base_from_csv-processor.py",
+            "old_path": str(Path.home())
+            + "/Documents/python/base_from_csv-processor.py",
             "old_name": "base_from_csv-processor.py",
             "new_name": "FileManagementProcessCleanIgnorableNamespaces.py",
             "purpose": "file_management",
@@ -119,7 +119,8 @@ def execute_renaming():
             ],
         },
         {
-            "old_path": str(Path.home()) + "/Documents/python/Instagram Report Bot2_from_api-development_1.py",
+            "old_path": str(Path.home())
+            + "/Documents/python/Instagram Report Bot2_from_api-development_1.py",
             "old_name": "Instagram Report Bot2_from_api-development_1.py",
             "new_name": "FileManagement_1.py",
             "purpose": "file_management",
@@ -140,7 +141,8 @@ def execute_renaming():
             ],
         },
         {
-            "old_path": str(Path.home()) + "/Documents/python/analyze-youtube-reader.py",
+            "old_path": str(Path.home())
+            + "/Documents/python/analyze-youtube-reader.py",
             "old_name": "analyze-youtube-reader.py",
             "new_name": "FileManagementAnalyzeAnalyzeRepositories.py",
             "purpose": "file_management",
@@ -169,7 +171,8 @@ def execute_renaming():
             ],
         },
         {
-            "old_path": str(Path.home()) + "/Documents/python/analyze-prompt (1) 2_1_2.py",
+            "old_path": str(Path.home())
+            + "/Documents/python/analyze-prompt (1) 2_1_2.py",
             "old_name": "analyze-prompt (1) 2_1_2.py",
             "new_name": "FileManagementAnalyzeAnalyzeTextForSectionAudio_1.py",
             "purpose": "file_management",
@@ -266,7 +269,8 @@ def execute_renaming():
             ],
         },
         {
-            "old_path": str(Path.home()) + "/Documents/python/batch-img_from_image-converter_1.py",
+            "old_path": str(Path.home())
+            + "/Documents/python/batch-img_from_image-converter_1.py",
             "old_name": "batch-img_from_image-converter_1.py",
             "new_name": "FileManagementProcessProcessBatch.py",
             "purpose": "file_management",
@@ -571,7 +575,8 @@ def execute_renaming():
             "key_functions": ["remove_old_files", "main"],
         },
         {
-            "old_path": str(Path.home()) + "/Documents/python/100sort_from_general-scripts.py",
+            "old_path": str(Path.home())
+            + "/Documents/python/100sort_from_general-scripts.py",
             "old_name": "100sort_from_general-scripts.py",
             "new_name": "FileManagementGenerate_1.py",
             "purpose": "file_management",
@@ -612,7 +617,8 @@ def execute_renaming():
             ],
         },
         {
-            "old_path": str(Path.home()) + "/Documents/python/50_from_ai-image-generator.py",
+            "old_path": str(Path.home())
+            + "/Documents/python/50_from_ai-image-generator.py",
             "old_name": "50_from_ai-image-generator.py",
             "new_name": "FileManagementGenerateData_1.py",
             "purpose": "file_management",
@@ -769,7 +775,8 @@ def execute_renaming():
             ],
         },
         {
-            "old_path": str(Path.home()) + "/Documents/python/compress-youtube-reader.py",
+            "old_path": str(Path.home())
+            + "/Documents/python/compress-youtube-reader.py",
             "old_name": "compress-youtube-reader.py",
             "new_name": "FileManagementProcessTestObjectCleanupOnReadErrorData.py",
             "purpose": "file_management",
@@ -889,7 +896,8 @@ def execute_renaming():
             ],
         },
         {
-            "old_path": str(Path.home()) + "/Documents/python/comment_your_feed_from_social-media-automation.py",
+            "old_path": str(Path.home())
+            + "/Documents/python/comment_your_feed_from_social-media-automation.py",
             "old_name": "comment_your_feed_from_social-media-automation.py",
             "new_name": "FileManagementMerge_1.py",
             "purpose": "file_management",
@@ -913,7 +921,8 @@ def execute_renaming():
             ],
         },
         {
-            "old_path": str(Path.home()) + "/Documents/python/analyze-instagram-reader.py",
+            "old_path": str(Path.home())
+            + "/Documents/python/analyze-instagram-reader.py",
             "old_name": "analyze-instagram-reader.py",
             "new_name": "FileManagementAnalyzeAnalyzeComplexityData.py",
             "purpose": "file_management",
@@ -986,7 +995,8 @@ def execute_renaming():
             ],
         },
         {
-            "old_path": str(Path.home()) + "/Documents/python/dupes_from_file-organizer_1_2.py",
+            "old_path": str(Path.home())
+            + "/Documents/python/dupes_from_file-organizer_1_2.py",
             "old_name": "dupes_from_file-organizer_1_2.py",
             "new_name": "FileManagementGenerateGenerateDetailedDuplicateReportData.py",
             "purpose": "file_management",
@@ -1000,7 +1010,8 @@ def execute_renaming():
             ],
         },
         {
-            "old_path": str(Path.home()) + "/Documents/python/merge_backup/analyze-prompt-1.py",
+            "old_path": str(Path.home())
+            + "/Documents/python/merge_backup/analyze-prompt-1.py",
             "old_name": "analyze-prompt-1.py",
             "new_name": "FileManagementAnalyzeAnalyzeTextForSectionAudio_1.py",
             "purpose": "file_management",
@@ -1013,7 +1024,8 @@ def execute_renaming():
             ],
         },
         {
-            "old_path": str(Path.home()) + "/Documents/python/merge_backup/analyze-prompt.py",
+            "old_path": str(Path.home())
+            + "/Documents/python/merge_backup/analyze-prompt.py",
             "old_name": "analyze-prompt.py",
             "new_name": "FileManagementAnalyzeAnalyzeTextForSectionAudio_1.py",
             "purpose": "file_management",
@@ -1026,7 +1038,8 @@ def execute_renaming():
             ],
         },
         {
-            "old_path": str(Path.home()) + "/Documents/python/rename/nanobanana_prompt_analyzer.py",
+            "old_path": str(Path.home())
+            + "/Documents/python/rename/nanobanana_prompt_analyzer.py",
             "old_name": "nanobanana_prompt_analyzer.py",
             "new_name": "FileManagementAnalyzeAnalyzeDocumentsAudio.py",
             "purpose": "file_management",
@@ -1057,7 +1070,8 @@ def execute_renaming():
             ],
         },
         {
-            "old_path": str(Path.home()) + "/Documents/python/rename/deep_content_renamer.py",
+            "old_path": str(Path.home())
+            + "/Documents/python/rename/deep_content_renamer.py",
             "old_name": "deep_content_renamer.py",
             "new_name": "FileManagementAnalyzeAnalyzeFileDeeplyVideo.py",
             "purpose": "file_management",
@@ -1074,7 +1088,8 @@ def execute_renaming():
             ],
         },
         {
-            "old_path": str(Path.home()) + "/Documents/python/rename/duplicate_cleaner.py",
+            "old_path": str(Path.home())
+            + "/Documents/python/rename/duplicate_cleaner.py",
             "old_name": "duplicate_cleaner.py",
             "new_name": "FileManagementAnalyzeGenerateTargetNameAudio.py",
             "purpose": "file_management",
@@ -1101,7 +1116,8 @@ def execute_renaming():
             ],
         },
         {
-            "old_path": str(Path.home()) + "/Documents/python/rename/content_aware_renamer.py",
+            "old_path": str(Path.home())
+            + "/Documents/python/rename/content_aware_renamer.py",
             "old_name": "content_aware_renamer.py",
             "new_name": "FileManagementAnalyzeCleanFilename_1.py",
             "purpose": "file_management",
@@ -1120,7 +1136,8 @@ def execute_renaming():
             ],
         },
         {
-            "old_path": str(Path.home()) + "/Documents/python/rename/thinketh_renamer.py",
+            "old_path": str(Path.home())
+            + "/Documents/python/rename/thinketh_renamer.py",
             "old_name": "thinketh_renamer.py",
             "new_name": "FileManagementAnalyzeCleanFilename_1.py",
             "purpose": "file_management",
@@ -1139,7 +1156,8 @@ def execute_renaming():
             ],
         },
         {
-            "old_path": str(Path.home()) + "/Documents/python/rename/intelligent_renamer.py",
+            "old_path": str(Path.home())
+            + "/Documents/python/rename/intelligent_renamer.py",
             "old_name": "intelligent_renamer.py",
             "new_name": "FileManagementAnalyzeAnalyzeFileContentVideo_1.py",
             "purpose": "file_management",
@@ -1155,7 +1173,8 @@ def execute_renaming():
             ],
         },
         {
-            "old_path": str(Path.home()) + "/Documents/python/rename/run_advanced_cleanup.py",
+            "old_path": str(Path.home())
+            + "/Documents/python/rename/run_advanced_cleanup.py",
             "old_name": "run_advanced_cleanup.py",
             "new_name": "FileManagementAnalyze_1.py",
             "purpose": "file_management",
@@ -1163,7 +1182,8 @@ def execute_renaming():
             "key_functions": ["main"],
         },
         {
-            "old_path": str(Path.home()) + "/Documents/python/rename/advanced_cleanup_renamer.py",
+            "old_path": str(Path.home())
+            + "/Documents/python/rename/advanced_cleanup_renamer.py",
             "old_name": "advanced_cleanup_renamer.py",
             "new_name": "FileManagementAnalyzeGenerateSimpleTargetName.py",
             "purpose": "file_management",
@@ -1187,7 +1207,8 @@ def execute_renaming():
             ],
         },
         {
-            "old_path": str(Path.home()) + "/Documents/python/rename/intelligent_file_merger.py",
+            "old_path": str(Path.home())
+            + "/Documents/python/rename/intelligent_file_merger.py",
             "old_name": "intelligent_file_merger.py",
             "new_name": "FileManagementAnalyzeAnalyzeFileContent.py",
             "purpose": "file_management",
@@ -1209,7 +1230,8 @@ def execute_renaming():
             ],
         },
         {
-            "old_path": str(Path.home()) + "/Documents/python/rename/simple_python_renamer.py",
+            "old_path": str(Path.home())
+            + "/Documents/python/rename/simple_python_renamer.py",
             "old_name": "simple_python_renamer.py",
             "new_name": "FileManagementAnalyzeAnalyzeFileContentAudio_1.py",
             "purpose": "file_management",
@@ -1325,7 +1347,8 @@ def execute_renaming():
             ],
         },
         {
-            "old_path": str(Path.home()) + "/Documents/python/YouTube Livestream Botter.py",
+            "old_path": str(Path.home())
+            + "/Documents/python/YouTube Livestream Botter.py",
             "old_name": "YouTube Livestream Botter.py",
             "new_name": "ApiIntegrationGenerateVideo.py",
             "purpose": "api_integration",
@@ -1577,7 +1600,8 @@ def execute_renaming():
             ],
         },
         {
-            "old_path": str(Path.home()) + "/Documents/python/convert_instagram_from_utilities.py",
+            "old_path": str(Path.home())
+            + "/Documents/python/convert_instagram_from_utilities.py",
             "old_name": "convert_instagram_from_utilities.py",
             "new_name": "DataProcessingConvertData.py",
             "purpose": "data_processing",
@@ -1759,7 +1783,8 @@ def execute_renaming():
             "key_functions": ["extract_product_info_to_csv"],
         },
         {
-            "old_path": str(Path.home()) + "/Documents/python/check_bounding_boxes_test.py",
+            "old_path": str(Path.home())
+            + "/Documents/python/check_bounding_boxes_test.py",
             "old_name": "check_bounding_boxes_test.py",
             "new_name": "DataProcessingProcessData_1.py",
             "purpose": "data_processing",
@@ -1779,7 +1804,8 @@ def execute_renaming():
             ],
         },
         {
-            "old_path": str(Path.home()) + "/Documents/python/create_csv_from_json-leonardo.py",
+            "old_path": str(Path.home())
+            + "/Documents/python/create_csv_from_json-leonardo.py",
             "old_name": "create_csv_from_json-leonardo.py",
             "new_name": "DataProcessingProcessProcessJsonToCsvData.py",
             "purpose": "data_processing",
@@ -1832,7 +1858,8 @@ def execute_renaming():
             ],
         },
         {
-            "old_path": str(Path.home()) + "/Documents/python/collection_from_utilities.py",
+            "old_path": str(Path.home())
+            + "/Documents/python/collection_from_utilities.py",
             "old_name": "collection_from_utilities.py",
             "new_name": "UtilitiesProcess_1.py",
             "purpose": "utilities",
@@ -1848,7 +1875,8 @@ def execute_renaming():
             "key_functions": ["calculator"],
         },
         {
-            "old_path": str(Path.home()) + "/Documents/python/advanced_miniforge_loader.py",
+            "old_path": str(Path.home())
+            + "/Documents/python/advanced_miniforge_loader.py",
             "old_name": "advanced_miniforge_loader.py",
             "new_name": "UtilitiesAnalyzeAnalyzeCondaEnvironments.py",
             "purpose": "utilities",
@@ -1927,7 +1955,8 @@ def execute_renaming():
             "key_functions": [],
         },
         {
-            "old_path": str(Path.home()) + "/Documents/python/analyze_text_from_api-development_1.py",
+            "old_path": str(Path.home())
+            + "/Documents/python/analyze_text_from_api-development_1.py",
             "old_name": "analyze_text_from_api-development_1.py",
             "new_name": "AiMlAnalyzeAnalyzeText_1.py",
             "purpose": "ai_ml",
@@ -2034,7 +2063,8 @@ def execute_renaming():
             ],
         },
         {
-            "old_path": str(Path.home()) + "/Documents/python/rename/run_simple_renamer.py",
+            "old_path": str(Path.home())
+            + "/Documents/python/rename/run_simple_renamer.py",
             "old_name": "run_simple_renamer.py",
             "new_name": "AiMlAnalyze_1.py",
             "purpose": "ai_ml",
@@ -2058,7 +2088,8 @@ def execute_renaming():
             "key_functions": ["functionStories", "botlogin", "stories"],
         },
         {
-            "old_path": str(Path.home()) + "/Documents/python/bot_follow_from_video-editor_1.py",
+            "old_path": str(Path.home())
+            + "/Documents/python/bot_follow_from_video-editor_1.py",
             "old_name": "bot_follow_from_video-editor_1.py",
             "new_name": "AutomationProcess_1.py",
             "purpose": "automation",
@@ -2087,7 +2118,8 @@ def execute_renaming():
             ],
         },
         {
-            "old_path": str(Path.home()) + "/Documents/python/cli.py_02_from_ai-image-generator.py",
+            "old_path": str(Path.home())
+            + "/Documents/python/cli.py_02_from_ai-image-generator.py",
             "old_name": "cli.py_02_from_ai-image-generator.py",
             "new_name": "AutomationProcessProcessImage.py",
             "purpose": "automation",
@@ -2118,7 +2150,8 @@ def execute_renaming():
             "key_functions": [],
         },
         {
-            "old_path": str(Path.home()) + "/Documents/python/botInstagram_from_ai-text-generator.py",
+            "old_path": str(Path.home())
+            + "/Documents/python/botInstagram_from_ai-text-generator.py",
             "old_name": "botInstagram_from_ai-text-generator.py",
             "new_name": "AutomationProcess_1.py",
             "purpose": "automation",
@@ -2126,7 +2159,8 @@ def execute_renaming():
             "key_functions": [],
         },
         {
-            "old_path": str(Path.home()) + "/Documents/python/basic_follow-unfollow_activity_from_ai-image-generator.py",
+            "old_path": str(Path.home())
+            + "/Documents/python/basic_follow-unfollow_activity_from_ai-image-generator.py",
             "old_name": "basic_follow-unfollow_activity_from_ai-image-generator.py",
             "new_name": "AutomationProcessImage_1.py",
             "purpose": "automation",
@@ -2156,7 +2190,8 @@ def execute_renaming():
             "key_functions": ["__init__", "__repr__"],
         },
         {
-            "old_path": str(Path.home()) + "/Documents/python/comment_medias_by_location_from_bot-automation.py",
+            "old_path": str(Path.home())
+            + "/Documents/python/comment_medias_by_location_from_bot-automation.py",
             "old_name": "comment_medias_by_location_from_bot-automation.py",
             "new_name": "AutomationMerge.py",
             "purpose": "automation",
@@ -2235,7 +2270,8 @@ def execute_renaming():
             ],
         },
         {
-            "old_path": str(Path.home()) + "/Documents/python/extract-instagram-config.py",
+            "old_path": str(Path.home())
+            + "/Documents/python/extract-instagram-config.py",
             "old_name": "extract-instagram-config.py",
             "new_name": "ImageProcessingAnalyzeDeepMergeImage.py",
             "purpose": "image_processing",
@@ -2297,7 +2333,8 @@ def execute_renaming():
             "key_functions": ["upscale_and_compress_image", "compress_image_to_size"],
         },
         {
-            "old_path": str(Path.home()) + "/Documents/python/rename/ocr_gpt_renamer.py",
+            "old_path": str(Path.home())
+            + "/Documents/python/rename/ocr_gpt_renamer.py",
             "old_name": "ocr_gpt_renamer.py",
             "new_name": "ImageProcessingProcessPreprocessForOcrVideo.py",
             "purpose": "image_processing",
@@ -2583,7 +2620,7 @@ def execute_renaming():
             # Rename file
             try:
                 old_path.rename(new_path)
-                logger.info(f"     ✅ Renamed successfully")
+                logger.info("     ✅ Renamed successfully")
             except OSError as e:
                 logger.info(f"     ❌ Error renaming: {e}")
         else:

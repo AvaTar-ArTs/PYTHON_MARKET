@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>`/extractwisdom`</title>
+  <style>
+    :root {
+      --bg: #f6f1e8;
+      --paper: #fffdf8;
+      --ink: #1f2933;
+      --muted: #5c6773;
+      --line: #e6dcc9;
+      --accent: #0f766e;
+      --accent-soft: #dff5f2;
+      --code: #f4efe5;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at top right, #f4e7cf 0, transparent 28%),
+        linear-gradient(180deg, #fbf7ef 0%, var(--bg) 100%);
+      font-family: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", serif;
+      line-height: 1.65;
+    }
+    .shell {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 32px 20px 80px;
+    }
+    .masthead {
+      margin-bottom: 24px;
+      padding: 24px 28px;
+      background: rgba(255, 253, 248, 0.88);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      backdrop-filter: blur(8px);
+    }
+    .eyebrow {
+      margin: 0 0 10px;
+      color: var(--accent);
+      font: 600 12px/1.2 ui-monospace, "SFMono-Regular", Menlo, monospace;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    h1 {
+      margin: 0;
+      font-size: clamp(2rem, 4vw, 3.4rem);
+      line-height: 1.05;
+    }
+    .meta {
+      margin-top: 14px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+    .meta a {
+      color: var(--accent);
+    }
+    article {
+      padding: 32px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      box-shadow: 0 10px 30px rgba(94, 82, 64, 0.08);
+      overflow-wrap: anywhere;
+    }
+    article > :first-child {
+      margin-top: 0;
+    }
+    h1, h2, h3, h4 {
+      line-height: 1.15;
+      margin-top: 1.4em;
+      margin-bottom: 0.5em;
+    }
+    p, li {
+      font-size: 1.02rem;
+    }
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+    code {
+      padding: 0.15em 0.4em;
+      background: var(--code);
+      border-radius: 6px;
+      font: 0.92em ui-monospace, "SFMono-Regular", Menlo, monospace;
+    }
+    pre {
+      overflow-x: auto;
+      padding: 16px 18px;
+      background: #1f2933;
+      color: #f8fafc;
+      border-radius: 14px;
+    }
+    pre code {
+      background: transparent;
+      padding: 0;
+      color: inherit;
+    }
+    blockquote {
+      margin: 1.25rem 0;
+      padding: 0.75rem 1rem;
+      border-left: 4px solid var(--accent);
+      background: var(--accent-soft);
+      color: #153b39;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1.25rem 0;
+      font-size: 0.97rem;
+    }
+    th, td {
+      padding: 10px 12px;
+      border: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: #f7f0e2;
+    }
+    img {
+      max-width: 100%;
+      height: auto;
+    }
+    ul, ol {
+      padding-left: 1.4rem;
+    }
+    @media (max-width: 700px) {
+      .shell {
+        padding: 16px 12px 56px;
+      }
+      .masthead, article {
+        padding: 20px;
+        border-radius: 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <section class="masthead">
+      <p class="eyebrow">PYTHON MARKETPLACE MASTER</p>
+      <h1>`/extractwisdom`</h1>
+      <div class="meta">
+        Source: <a href="README.md">fabric-prompt-toolkit/patterns/extract_wisdom/README.md</a><br>
+        Generated: 2026-04-26 14:18:46 EDT<br>
+        <a href="../../../HTML_EXPORT_INDEX.html">HTML export index</a>
+      </div>
+    </section>
+    <article>
+<div align="center">
+<img src="https://beehiiv-images-production.s3.amazonaws.com/uploads/asset/file/2012aa7c-a939-4262-9647-7ab614e02601/extwis-logo-miessler.png?t=1704502975" alt="extwislogo" width="400" height="400"/>
+<h1><code>/extractwisdom</code></h1>
+<h4><code>extractwisdom</code> is a <a href="https://github.com/danielmiessler/fabric" target="_blank">Fabric</a> pattern that <em>extracts wisdom</em> from any text.</h4>
+<p><a href="#description">Description</a> •
+<a href="#functionality">Functionality</a> •
+<a href="#usage">Usage</a> •
+<a href="#output">Output</a> •
+<a href="#meta">Meta</a></p>
+</div>
+<br />
+<h2>Description</h2>
+<p><strong><code>extractwisdom</code> addresses the problem of <strong>too much content</strong> and too little time.</strong></p>
+<p><em>Not only that, but it's also too easy to forget the stuff we read, watch, or listen to.</em></p>
+<p>This pattern <em>extracts wisdom</em> from any content that can be translated into text, for example:</p>
+<ul>
+<li>Podcast transcripts</li>
+<li>Academic papers</li>
+<li>Essays</li>
+<li>Blog posts</li>
+<li>Really, anything you can get into text!</li>
+</ul>
+<h2>Functionality</h2>
+<p>When you use <code>extractwisdom</code>, it pulls the following content from the input.</p>
+<ul>
+<li><code>IDEAS</code>
+<ul>
+<li>Extracts the best ideas from the content, i.e., what you might have taken notes on if you were doing so manually.</li>
+</ul>
+</li>
+<li><code>QUOTES</code>
+<ul>
+<li>Some of the best quotes from the content.</li>
+</ul>
+</li>
+<li><code>REFERENCES</code>
+<ul>
+<li>External writing, art, and other content referenced positively during the content that might be worth following up on.</li>
+</ul>
+</li>
+<li><code>HABITS</code>
+<ul>
+<li>Habits of the speakers that could be worth replicating.</li>
+</ul>
+</li>
+<li><code>RECOMMENDATIONS</code>
+<ul>
+<li>A list of things that the content recommends Habits of the speakers.</li>
+</ul>
+</li>
+</ul>
+<h3>Use cases</h3>
+<p><code>extractwisdom</code> output can help you in multiple ways, including:</p>
+<ol>
+<li><code>Time Filtering</code><br />
+Allows you to quickly see if content is worth an in-depth review or not.</li>
+<li><code>Note Taking</code><br />
+Can be used as a substitute for taking time-consuming, manual notes on the content.</li>
+</ol>
+<h2>Usage</h2>
+<p>You can reference the <code>extractwisdom</code> <strong>system</strong> and <strong>user</strong> content directly like so.</p>
+<h3>Pull the <em>system</em> prompt directly</h3>
+<pre><code class="language-sh">curl -sS https://github.com/danielmiessler/fabric/blob/main/extract-wisdom/dmiessler/extract-wisdom-1.0.0/system.md
+</code></pre>
+<h3>Pull the <em>user</em> prompt directly</h3>
+<pre><code class="language-sh">curl -sS https://github.com/danielmiessler/fabric/blob/main/extract-wisdom/dmiessler/extract-wisdom-1.0.0/user.md
+</code></pre>
+<h2>Output</h2>
+<p>Here's an abridged output example from <code>extractwisdom</code> (limited to only 10 items per section).</p>
+<pre><code class="language-markdown">## SUMMARY:
+
+The content features a conversation between two individuals discussing various topics, including the decline of Western culture, the importance of beauty and subtlety in life, the impact of technology and AI, the resonance of Rilke's poetry, the value of deep reading and revisiting texts, the captivating nature of Ayn Rand's writing, the role of philosophy in understanding the world, and the influence of drugs on society. They also touch upon creativity, attention spans, and the importance of introspection.
+
+## IDEAS:
+
+1. Western culture is perceived to be declining due to a loss of values and an embrace of mediocrity.
+2. Mass media and technology have contributed to shorter attention spans and a need for constant stimulation.
+3. Rilke's poetry resonates due to its focus on beauty and ecstasy in everyday objects.
+4. Subtlety is often overlooked in modern society due to sensory overload.
+5. The role of technology in shaping music and performance art is significant.
+6. Reading habits have shifted from deep, repetitive reading to consuming large quantities of new material.
+7. Revisiting influential books as one ages can lead to new insights based on accumulated wisdom and experiences.
+8. Fiction can vividly illustrate philosophical concepts through characters and narratives.
+9. Many influential thinkers have backgrounds in philosophy, highlighting its importance in shaping reasoning skills.
+10. Philosophy is seen as a bridge between theology and science, asking questions that both fields seek to answer.
+
+## QUOTES:
+
+1. &quot;You can't necessarily think yourself into the answers. You have to create space for the answers to come to you.&quot;
+2. &quot;The West is dying and we are killing her.&quot;
+3. &quot;The American Dream has been replaced by mass packaged mediocrity porn, encouraging us to revel like happy pigs in our own meekness.&quot;
+4. &quot;There's just not that many people who have the courage to reach beyond consensus and go explore new ideas.&quot;
+5. &quot;I'll start watching Netflix when I've read the whole of human history.&quot;
+6. &quot;Rilke saw beauty in everything... He sees it's in one little thing, a representation of all things that are beautiful.&quot;
+7. &quot;Vanilla is a very subtle flavor... it speaks to sort of the sensory overload of the modern age.&quot;
+8. &quot;When you memorize chapters [of the Bible], it takes a few months, but you really understand how things are structured.&quot;
+9. &quot;As you get older, if there's books that moved you when you were younger, it's worth going back and rereading them.&quot;
+10. &quot;She [Ayn Rand] took complicated philosophy and embodied it in a way that anybody could resonate with.&quot;
+
+## HABITS:
+
+1. Avoiding mainstream media consumption for deeper engagement with historical texts and personal research.
+2. Regularly revisiting influential books from youth to gain new insights with age.
+3. Engaging in deep reading practices rather than skimming or speed-reading material.
+4. Memorizing entire chapters or passages from significant texts for better understanding.
+5. Disengaging from social media and fast-paced news cycles for more focused thought processes.
+6. Walking long distances as a form of meditation and reflection.
+7. Creating space for thoughts to solidify through introspection and stillness.
+8. Embracing emotions such as grief or anger fully rather than suppressing them.
+9. Seeking out varied experiences across different careers and lifestyles.
+10. Prioritizing curiosity-driven research without specific goals or constraints.
+
+## FACTS:
+
+1. The West is perceived as declining due to cultural shifts away from traditional values.
+2. Attention spans have shortened due to technological advancements and media consumption habits.
+3. Rilke's poetry emphasizes finding beauty in everyday objects through detailed observation.
+4. Modern society often overlooks subtlety due to sensory overload from various stimuli.
+5. Reading habits have evolved from deep engagement with texts to consuming large quantities quickly.
+6. Revisiting influential books can lead to new insights based on accumulated life experiences.
+7. Fiction can effectively illustrate philosophical concepts through character development and narrative arcs.
+8. Philosophy plays a significant role in shaping reasoning skills and understanding complex ideas.
+9. Creativity may be stifled by cultural nihilism and protectionist attitudes within society.
+10. Short-term thinking undermines efforts to create lasting works of beauty or significance.
+
+## REFERENCES:
+
+1. Rainer Maria Rilke's poetry
+2. Netflix
+3. Underworld concert
+4. Katy Perry's theatrical performances
+5. Taylor Swift's performances
+6. Bible study
+7. Atlas Shrugged by Ayn Rand
+8. Robert Pirsig's writings
+9. Bertrand Russell's definition of philosophy
+10. Nietzsche's walks
+</code></pre>
+<p>This allows you to quickly extract what's valuable and meaningful from the content for the use cases above.</p>
+<h2>Meta</h2>
+<ul>
+<li><strong>Author</strong>: Daniel Miessler</li>
+<li><strong>Version Information</strong>: Daniel's main <code>extractwisdom</code> version.</li>
+<li><strong>Published</strong>: January 5, 2024</li>
+</ul>
+
+    </article>
+  </div>
+</body>
+</html>

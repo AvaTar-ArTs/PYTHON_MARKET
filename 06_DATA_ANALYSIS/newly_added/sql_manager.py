@@ -72,10 +72,16 @@ class HFDatasetSQL:
         """Configure DuckDB connection for HF access."""
         # Set HF token if available (for private datasets)
         if self.token:
-            self.conn.execute(f"CREATE SECRET hf_token (TYPE HUGGINGFACE, TOKEN '{self.token}');")
+            self.conn.execute(
+                f"CREATE SECRET hf_token (TYPE HUGGINGFACE, TOKEN '{self.token}');"
+            )
 
     def _build_hf_path(
-        self, dataset_id: str, split: str = "*", config: Optional[str] = None, revision: str = "~parquet"
+        self,
+        dataset_id: str,
+        split: str = "*",
+        config: Optional[str] = None,
+        revision: str = "~parquet",
     ) -> str:
         """
         Build the hf:// path for a dataset.
@@ -186,7 +192,9 @@ class HFDatasetSQL:
             print(f"   SQL: {processed_sql[:200]}...")
             raise
 
-    def query_raw(self, sql: str, output_format: str = "dict") -> Union[List[Dict], Any]:
+    def query_raw(
+        self, sql: str, output_format: str = "dict"
+    ) -> Union[List[Dict], Any]:
         """
         Execute raw SQL query without path substitution.
 
@@ -213,7 +221,9 @@ class HFDatasetSQL:
             rows = result.fetchall()
             return [dict(zip(columns, row)) for row in rows]
 
-    def describe(self, dataset_id: str, split: str = "train", config: Optional[str] = None) -> List[Dict[str, str]]:
+    def describe(
+        self, dataset_id: str, split: str = "train", config: Optional[str] = None
+    ) -> List[Dict[str, str]]:
         """
         Get schema/structure of a dataset.
 
@@ -266,7 +276,11 @@ class HFDatasetSQL:
         return self.query_raw(sql)
 
     def count(
-        self, dataset_id: str, split: str = "train", config: Optional[str] = None, where: Optional[str] = None
+        self,
+        dataset_id: str,
+        split: str = "train",
+        config: Optional[str] = None,
+        where: Optional[str] = None,
     ) -> int:
         """
         Count rows in a dataset, optionally with filter.
@@ -290,7 +304,12 @@ class HFDatasetSQL:
         return result[0] if result else 0
 
     def unique_values(
-        self, dataset_id: str, column: str, split: str = "train", config: Optional[str] = None, limit: int = 100
+        self,
+        dataset_id: str,
+        column: str,
+        split: str = "train",
+        config: Optional[str] = None,
+        limit: int = 100,
     ) -> List[Any]:
         """
         Get unique values in a column.
@@ -313,7 +332,12 @@ class HFDatasetSQL:
         return [row[0] for row in result]
 
     def histogram(
-        self, dataset_id: str, column: str, split: str = "train", config: Optional[str] = None, bins: int = 10
+        self,
+        dataset_id: str,
+        column: str,
+        split: str = "train",
+        config: Optional[str] = None,
+        bins: int = 10,
     ) -> List[Dict]:
         """
         Get value distribution/histogram for a column.
@@ -425,8 +449,12 @@ class HFDatasetSQL:
         Returns:
             Joined data
         """
-        left_path = self._build_hf_path(left_dataset, split=left_split, config=left_config)
-        right_path = self._build_hf_path(right_dataset, split=right_split, config=right_config)
+        left_path = self._build_hf_path(
+            left_dataset, split=left_split, config=left_config
+        )
+        right_path = self._build_hf_path(
+            right_dataset, split=right_split, config=right_config
+        )
 
         sql = f"""
         SELECT {select}
@@ -497,7 +525,9 @@ class HFDatasetSQL:
         Returns:
             Path to created file
         """
-        results = self.query(dataset_id, sql or "SELECT * FROM data", split=split, config=config)
+        results = self.query(
+            dataset_id, sql or "SELECT * FROM data", split=split, config=config
+        )
 
         with open(output_path, "w") as f:
             for row in results:
@@ -536,10 +566,14 @@ class HFDatasetSQL:
         try:
             from datasets import Dataset
         except ImportError:
-            raise ImportError("datasets library required for push_to_hub. Install with: pip install datasets")
+            raise ImportError(
+                "datasets library required for push_to_hub. Install with: pip install datasets"
+            )
 
         # Execute query
-        results = self.query(dataset_id, sql or "SELECT * FROM data", split=split, config=config)
+        results = self.query(
+            dataset_id, sql or "SELECT * FROM data", split=split, config=config
+        )
 
         if not results:
             print("❌ No results to push")
@@ -561,7 +595,13 @@ class HFDatasetSQL:
         print(f"✅ Pushed {len(results)} rows to {url}")
         return url
 
-    def create_view(self, name: str, dataset_id: str, split: str = "train", config: Optional[str] = None):
+    def create_view(
+        self,
+        name: str,
+        dataset_id: str,
+        split: str = "train",
+        config: Optional[str] = None,
+    ):
         """
         Create a DuckDB view for easier querying.
 
@@ -598,7 +638,9 @@ class HFDatasetSQL:
                 "likes": info.likes,
                 "tags": info.tags,
                 "created_at": str(info.created_at) if info.created_at else None,
-                "last_modified": str(info.last_modified) if info.last_modified else None,
+                "last_modified": (
+                    str(info.last_modified) if info.last_modified else None
+                ),
             }
 
             # Try to get config/split info from card data
@@ -657,21 +699,36 @@ Examples:
 
     # Common arguments
     def add_common_args(p):
-        p.add_argument("--dataset", "-d", required=True, help="Dataset ID (e.g., cais/mmlu)")
-        p.add_argument("--split", "-s", default="train", help="Dataset split (default: train)")
+        p.add_argument(
+            "--dataset", "-d", required=True, help="Dataset ID (e.g., cais/mmlu)"
+        )
+        p.add_argument(
+            "--split", "-s", default="train", help="Dataset split (default: train)"
+        )
         p.add_argument("--config", "-c", help="Dataset config/subset")
 
     # Query command
     query_parser = subparsers.add_parser("query", help="Execute SQL query on dataset")
     add_common_args(query_parser)
-    query_parser.add_argument("--sql", required=True, help="SQL query (use 'data' as table name)")
+    query_parser.add_argument(
+        "--sql", required=True, help="SQL query (use 'data' as table name)"
+    )
     query_parser.add_argument("--limit", "-l", type=int, help="Limit results")
-    query_parser.add_argument("--format", choices=["json", "table", "csv"], default="json", help="Output format")
+    query_parser.add_argument(
+        "--format",
+        choices=["json", "table", "csv"],
+        default="json",
+        help="Output format",
+    )
     query_parser.add_argument("--push-to", help="Push results to this Hub repo")
-    query_parser.add_argument("--private", action="store_true", help="Make pushed repo private")
+    query_parser.add_argument(
+        "--private", action="store_true", help="Make pushed repo private"
+    )
 
     # Sample command
-    sample_parser = subparsers.add_parser("sample", help="Get random sample from dataset")
+    sample_parser = subparsers.add_parser(
+        "sample", help="Get random sample from dataset"
+    )
     add_common_args(sample_parser)
     sample_parser.add_argument("--n", type=int, default=10, help="Number of samples")
     sample_parser.add_argument("--seed", type=int, help="Random seed")
@@ -695,10 +752,14 @@ Examples:
     unique_parser = subparsers.add_parser("unique", help="Get unique values in column")
     add_common_args(unique_parser)
     unique_parser.add_argument("--column", required=True, help="Column name")
-    unique_parser.add_argument("--limit", "-l", type=int, default=100, help="Max values")
+    unique_parser.add_argument(
+        "--limit", "-l", type=int, default=100, help="Max values"
+    )
 
     # Transform command
-    transform_parser = subparsers.add_parser("transform", help="Filter and transform dataset")
+    transform_parser = subparsers.add_parser(
+        "transform", help="Filter and transform dataset"
+    )
     add_common_args(transform_parser)
     transform_parser.add_argument("--select", default="*", help="SELECT clause")
     transform_parser.add_argument("--where", "-w", help="WHERE clause")
@@ -712,16 +773,28 @@ Examples:
     add_common_args(export_parser)
     export_parser.add_argument("--sql", help="SQL query (defaults to SELECT *)")
     export_parser.add_argument("--output", "-o", required=True, help="Output file path")
-    export_parser.add_argument("--format", choices=["parquet", "jsonl"], default="parquet", help="Output format")
+    export_parser.add_argument(
+        "--format",
+        choices=["parquet", "jsonl"],
+        default="parquet",
+        help="Output format",
+    )
 
     # Info command
     info_parser = subparsers.add_parser("info", help="Get dataset information")
     info_parser.add_argument("--dataset", "-d", required=True, help="Dataset ID")
 
     # Raw SQL command
-    raw_parser = subparsers.add_parser("raw", help="Execute raw SQL with full hf:// paths")
+    raw_parser = subparsers.add_parser(
+        "raw", help="Execute raw SQL with full hf:// paths"
+    )
     raw_parser.add_argument("--sql", required=True, help="Complete SQL query")
-    raw_parser.add_argument("--format", choices=["json", "table", "csv"], default="json", help="Output format")
+    raw_parser.add_argument(
+        "--format",
+        choices=["json", "table", "csv"],
+        default="json",
+        help="Output format",
+    )
 
     args = parser.parse_args()
 
@@ -730,17 +803,34 @@ Examples:
 
     try:
         if args.command == "query":
-            results = sql.query(args.dataset, args.sql, split=args.split, config=args.config, limit=args.limit)
+            results = sql.query(
+                args.dataset,
+                args.sql,
+                split=args.split,
+                config=args.config,
+                limit=args.limit,
+            )
 
             if getattr(args, "push_to", None):
                 sql.push_to_hub(
-                    args.dataset, args.push_to, sql=args.sql, split=args.split, config=args.config, private=args.private
+                    args.dataset,
+                    args.push_to,
+                    sql=args.sql,
+                    split=args.split,
+                    config=args.config,
+                    private=args.private,
                 )
             else:
                 _print_results(results, args.format)
 
         elif args.command == "sample":
-            results = sql.sample(args.dataset, n=args.n, split=args.split, config=args.config, seed=args.seed)
+            results = sql.sample(
+                args.dataset,
+                n=args.n,
+                split=args.split,
+                config=args.config,
+                seed=args.seed,
+            )
             _print_results(results, "json")
 
         elif args.command == "describe":
@@ -748,16 +838,28 @@ Examples:
             _print_results(schema, "table")
 
         elif args.command == "count":
-            count = sql.count(args.dataset, split=args.split, config=args.config, where=args.where)
+            count = sql.count(
+                args.dataset, split=args.split, config=args.config, where=args.where
+            )
             print(f"Count: {count:,}")
 
         elif args.command == "histogram":
-            results = sql.histogram(args.dataset, args.column, split=args.split, config=args.config, bins=args.bins)
+            results = sql.histogram(
+                args.dataset,
+                args.column,
+                split=args.split,
+                config=args.config,
+                bins=args.bins,
+            )
             _print_results(results, "table")
 
         elif args.command == "unique":
             values = sql.unique_values(
-                args.dataset, args.column, split=args.split, config=args.config, limit=args.limit
+                args.dataset,
+                args.column,
+                split=args.split,
+                config=args.config,
+                limit=args.limit,
             )
             for v in values:
                 print(v)
@@ -786,15 +888,33 @@ Examples:
                 if args.limit:
                     query_sql += f" LIMIT {args.limit}"
 
-                sql.push_to_hub(args.dataset, args.push_to, sql=query_sql, split=args.split, config=args.config)
+                sql.push_to_hub(
+                    args.dataset,
+                    args.push_to,
+                    sql=query_sql,
+                    split=args.split,
+                    config=args.config,
+                )
             else:
                 _print_results(results, "json")
 
         elif args.command == "export":
             if args.format == "parquet":
-                sql.export_to_parquet(args.dataset, args.output, sql=args.sql, split=args.split, config=args.config)
+                sql.export_to_parquet(
+                    args.dataset,
+                    args.output,
+                    sql=args.sql,
+                    split=args.split,
+                    config=args.config,
+                )
             else:
-                sql.export_to_jsonl(args.dataset, args.output, sql=args.sql, split=args.split, config=args.config)
+                sql.export_to_jsonl(
+                    args.dataset,
+                    args.output,
+                    sql=args.sql,
+                    split=args.split,
+                    config=args.config,
+                )
 
         elif args.command == "info":
             info = sql.info(args.dataset)
@@ -828,7 +948,10 @@ def _print_results(results: List[Dict], format: str):
         if results:
             keys = list(results[0].keys())
             # Calculate column widths
-            widths = {k: max(len(str(k)), max(len(str(r.get(k, ""))) for r in results)) for k in keys}
+            widths = {
+                k: max(len(str(k)), max(len(str(r.get(k, ""))) for r in results))
+                for k in keys
+            }
 
             # Header
             header = " | ".join(str(k).ljust(widths[k]) for k in keys)

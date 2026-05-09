@@ -129,13 +129,17 @@ def normalize_song_name(name):
     name = Path(name).stem
 
     # Handle UUID filenames by looking them up in metadata
-    uuid_pattern = re.match(r"^([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})", name.lower())
+    uuid_pattern = re.match(
+        r"^([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})", name.lower()
+    )
     if uuid_pattern:
         # This would be handled by metadata lookup
         return "UUID_TRACKS"  # Placeholder for UUID-based tracks
 
     # Remove emoji prefixes
-    name = re.sub(r"^[\U0001F300-\U0001F9FF\U00002600-\U000027BF🎵🔔⭐️✨💯🙂🇧🇷]+\s*", "", name)
+    name = re.sub(
+        r"^[\U0001F300-\U0001F9FF\U00002600-\U000027BF🎵🔔⭐️✨💯🙂🇧🇷]+\s*", "", name
+    )
 
     # Normalize apostrophes and special characters
     name = name.replace("’", "'").replace("‘", "'").replace("`", "'")
@@ -157,7 +161,10 @@ def categorize_file(file_path):
     # Audio files
     if extension in [".mp3", ".wav", ".flac", ".m4a", ".aac", ".ogg"]:
         # Look for thematic patterns in the filename
-        if any(theme in filename for theme in ["alley", "in this alley", "this alley", "alley where"]):
+        if any(
+            theme in filename
+            for theme in ["alley", "in this alley", "this alley", "alley where"]
+        ):
             return "MUSIC/COLLECTIONS", "In_This_Alley_Where_I_Hide"
         elif any(theme in filename for theme in ["willow", "whisp", "willow whispers"]):
             return "MUSIC/COLLECTIONS", "Willow_Whispers"
@@ -165,13 +172,22 @@ def categorize_file(file_path):
             return "MUSIC/COLLECTIONS", "Summer_Love"
         elif any(theme in filename for theme in ["junk", "junkyard", "symphony"]):
             return "MUSIC/COLLECTIONS", "Junkyard_Symphony"
-        elif any(theme in filename for theme in ["hero", "heroes", "rise", "villain", "villains"]):
+        elif any(
+            theme in filename
+            for theme in ["hero", "heroes", "rise", "villain", "villains"]
+        ):
             return "MUSIC/COLLECTIONS", "Heroes_Rise_Villains_Overthrow"
-        elif any(theme in filename for theme in ["trash", "raccoon", "raccoon", "trashcat"]):
+        elif any(
+            theme in filename for theme in ["trash", "raccoon", "raccoon", "trashcat"]
+        ):
             return "MUSIC/COLLECTIONS", "TrashCat_Collections"
-        elif any(theme in filename for theme in ["echo", "echoes", "moonlight", "moon"]):
+        elif any(
+            theme in filename for theme in ["echo", "echoes", "moonlight", "moon"]
+        ):
             return "MUSIC/COLLECTIONS", "Echoes_of_Moonlight"
-        elif any(theme in filename for theme in ["heart", "heartbreak", "heartbeat", "dark"]):
+        elif any(
+            theme in filename for theme in ["heart", "heartbreak", "heartbeat", "dark"]
+        ):
             return "MUSIC/COLLECTIONS", "Heartbeats_in_the_Dark"
         elif any(theme in filename for theme in ["love", "loves", "imperfection"]):
             return "MUSIC/COLLECTIONS", "Love_in_Imperfection"
@@ -182,11 +198,17 @@ def categorize_file(file_path):
     elif extension in [".py", ".sh", ".js", ".ts"]:
         if any(keyword in filename for keyword in ["audio", "mp3", "music", "sound"]):
             return "SCRIPTS/AUDIO_PROCESSING", None
-        elif any(keyword in filename for keyword in ["file", "move", "organize", "rename"]):
+        elif any(
+            keyword in filename for keyword in ["file", "move", "organize", "rename"]
+        ):
             return "SCRIPTS/FILE_MANAGEMENT", None
-        elif any(keyword in filename for keyword in ["csv", "data", "analyze", "analysis"]):
+        elif any(
+            keyword in filename for keyword in ["csv", "data", "analyze", "analysis"]
+        ):
             return "SCRIPTS/DATA_ANALYSIS", None
-        elif any(keyword in filename for keyword in ["web", "html", "gallery", "discography"]):
+        elif any(
+            keyword in filename for keyword in ["web", "html", "gallery", "discography"]
+        ):
             return "SCRIPTS/WEB_GENERATION", None
         else:
             return "SCRIPTS/UTILITIES", None
@@ -298,34 +320,66 @@ def apply_organization_plan():
             # Determine category based on directory name
             if any(keyword in dir_name for keyword in ["suno", "export", "json"]):
                 target_dir = base_path / "DATA" / "JSON"
-            elif any(keyword in dir_name for keyword in ["analysis", "transcript", "report"]):
+            elif any(
+                keyword in dir_name for keyword in ["analysis", "transcript", "report"]
+            ):
                 target_dir = base_path / "ANALYSIS" / "REPORTS"
-            elif any(keyword in dir_name for keyword in ["script", "python", "pythons"]):
+            elif any(
+                keyword in dir_name for keyword in ["script", "python", "pythons"]
+            ):
                 target_dir = base_path / "SCRIPTS" / "UTILITIES"
             elif any(keyword in dir_name for keyword in ["html", "web", "discography"]):
                 target_dir = base_path / "WEB_ASSETS" / "HTML"
-            elif any(keyword in dir_name for keyword in ["image", "img", "pic", "gallery"]):
+            elif any(
+                keyword in dir_name for keyword in ["image", "img", "pic", "gallery"]
+            ):
                 target_dir = base_path / "WEB_ASSETS" / "IMAGES"
             elif any(keyword in dir_name for keyword in ["csv", "data"]):
                 target_dir = base_path / "DATA" / "CSV"
             elif any(keyword in dir_name for keyword in ["doc", "document", "readme"]):
                 target_dir = base_path / "DOCUMENTATION" / "PROJECT_DOCS"
-            elif any(keyword in dir_name for keyword in ["archive", "backup", "snapshot"]):
+            elif any(
+                keyword in dir_name for keyword in ["archive", "backup", "snapshot"]
+            ):
                 target_dir = base_path / "ARCHIVES" / "BACKUP_SETS"
-            elif any(keyword in dir_name for keyword in ["alley", "in this alley", "this alley", "alley where"]):
-                target_dir = base_path / "MUSIC" / "COLLECTIONS" / "In_This_Alley_Where_I_Hide"
-            elif any(keyword in dir_name for keyword in ["willow", "whisp", "willow whispers"]):
+            elif any(
+                keyword in dir_name
+                for keyword in ["alley", "in this alley", "this alley", "alley where"]
+            ):
+                target_dir = (
+                    base_path / "MUSIC" / "COLLECTIONS" / "In_This_Alley_Where_I_Hide"
+                )
+            elif any(
+                keyword in dir_name
+                for keyword in ["willow", "whisp", "willow whispers"]
+            ):
                 target_dir = base_path / "MUSIC" / "COLLECTIONS" / "Willow_Whispers"
             elif any(keyword in dir_name for keyword in ["summer", "summer love"]):
                 target_dir = base_path / "MUSIC" / "COLLECTIONS" / "Summer_Love"
-            elif any(keyword in dir_name for keyword in ["junk", "junkyard", "symphony"]):
+            elif any(
+                keyword in dir_name for keyword in ["junk", "junkyard", "symphony"]
+            ):
                 target_dir = base_path / "MUSIC" / "COLLECTIONS" / "Junkyard_Symphony"
-            elif any(keyword in dir_name for keyword in ["hero", "heroes", "rise", "villain", "villains"]):
-                target_dir = base_path / "MUSIC" / "COLLECTIONS" / "Heroes_Rise_Villains_Overthrow"
-            elif any(keyword in dir_name for keyword in ["trash", "raccoon", "trashcat"]):
-                target_dir = base_path / "MUSIC" / "COLLECTIONS" / "TrashCat_Collections"
+            elif any(
+                keyword in dir_name
+                for keyword in ["hero", "heroes", "rise", "villain", "villains"]
+            ):
+                target_dir = (
+                    base_path
+                    / "MUSIC"
+                    / "COLLECTIONS"
+                    / "Heroes_Rise_Villains_Overthrow"
+                )
+            elif any(
+                keyword in dir_name for keyword in ["trash", "raccoon", "trashcat"]
+            ):
+                target_dir = (
+                    base_path / "MUSIC" / "COLLECTIONS" / "TrashCat_Collections"
+                )
             else:
-                target_dir = base_path / "ARCHIVES" / "LEGACY_CONTENT"  # Default for unrecognized directories
+                target_dir = (
+                    base_path / "ARCHIVES" / "LEGACY_CONTENT"
+                )  # Default for unrecognized directories
 
             target_dir.mkdir(parents=True, exist_ok=True)
 
@@ -358,7 +412,9 @@ def apply_organization_plan():
                 pass
 
     # Create final summary
-    summary_path = base_path / "DOCUMENTATION" / "PROJECT_ORGANIZATION_COMPLETE_SUMMARY.md"
+    summary_path = (
+        base_path / "DOCUMENTATION" / "PROJECT_ORGANIZATION_COMPLETE_SUMMARY.md"
+    )
     summary_path.parent.mkdir(parents=True, exist_ok=True)
 
     with open(summary_path, "w") as f:

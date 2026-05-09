@@ -4,9 +4,9 @@ Build manifest (path, type, size, ext) and totals from a fulltree path list.
 Called by iterm2_tree_summary.sh to avoid 40k+ stat subshells; much faster.
 Usage: iterm2_tree_summary_helper.py <root_dir> <fulltree.txt> <manifest.tsv> <totals.tmp> <ext_sorted.tmp>
 """
-import os
 import sys
 from pathlib import Path
+
 
 def main():
     root = Path(sys.argv[1]).resolve()
@@ -51,6 +51,7 @@ def main():
     with ext_sorted_path.open("w") as out:
         for ext, cnt in sorted(ext_count.items(), key=lambda x: -x[1]):
             out.write(f"{cnt} {ext}\n")
+
 
 if __name__ == "__main__":
     main()

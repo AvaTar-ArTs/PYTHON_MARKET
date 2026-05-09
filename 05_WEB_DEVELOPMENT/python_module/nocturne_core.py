@@ -113,7 +113,9 @@ class NocturneCore:
                     }
 
                     results["content_found"].append(content_item)
-                    results["categories"][category] = results["categories"].get(category, 0) + 1
+                    results["categories"][category] = (
+                        results["categories"].get(category, 0) + 1
+                    )
 
                     # Store in database
                     self.store_content(content_item)
@@ -142,20 +144,30 @@ class NocturneCore:
                     content = f.read(2000).lower()
 
                 # Lyrics detection
-                if any(word in content for word in ["verse", "chorus", "lyrics", "melody"]):
+                if any(
+                    word in content for word in ["verse", "chorus", "lyrics", "melody"]
+                ):
                     insights.append("Contains lyrical content")
-                    if any(word in content for word in ["night", "moon", "stars", "dream"]):
+                    if any(
+                        word in content for word in ["night", "moon", "stars", "dream"]
+                    ):
                         insights.append("Nocturne themes detected")
                         return "lyrics", "nocturne_lyrics", insights
                     return "lyrics", "song_lyrics", insights
 
                 # Musical analysis detection
-                if any(word in content for word in ["harmony", "chord", "tempo", "key", "melody"]):
+                if any(
+                    word in content
+                    for word in ["harmony", "chord", "tempo", "key", "melody"]
+                ):
                     insights.append("Musical theory content")
                     return "analysis", "musical_analysis", insights
 
                 # AI prompts detection
-                if any(word in content for word in ["prompt", "generate", "create", "render"]):
+                if any(
+                    word in content
+                    for word in ["prompt", "generate", "create", "render"]
+                ):
                     insights.append("AI generation prompts")
                     return "prompts", "ai_prompts", insights
 
@@ -187,7 +199,9 @@ class NocturneCore:
         }
 
         # Basic thematic analysis
-        nocturne_content = [c for c in content_list if c.get("category") == "nocturne_lyrics"]
+        nocturne_content = [
+            c for c in content_list if c.get("category") == "nocturne_lyrics"
+        ]
         musical_content = [c for c in content_list if "music" in c.get("category", "")]
 
         insights["thematic_analysis"] = {
@@ -348,7 +362,8 @@ class NocturneCore:
         """
         )
         summary["recent_activity"] = [
-            {"name": row[0], "category": row[1], "created": row[2]} for row in cursor.fetchall()
+            {"name": row[0], "category": row[1], "created": row[2]}
+            for row in cursor.fetchall()
         ]
 
         conn.close()
@@ -362,7 +377,9 @@ class NocturneCore:
 
 
 def main():
-    parser = argparse.ArgumentParser(description="NocturneCore - Streamlined AI Content Intelligence")
+    parser = argparse.ArgumentParser(
+        description="NocturneCore - Streamlined AI Content Intelligence"
+    )
     parser.add_argument(
         "command",
         choices=["scan", "insights", "query", "summary"],
@@ -392,7 +409,10 @@ def main():
 
     elif args.command == "query":
         results = core.query_content(args.category, args.limit)
-        print(f"📊 Found {len(results)} items" + (f" in category '{args.category}'" if args.category else ""))
+        print(
+            f"📊 Found {len(results)} items"
+            + (f" in category '{args.category}'" if args.category else "")
+        )
 
         for item in results:
             print(f"  • {item['name']} ({item['category']})")

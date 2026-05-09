@@ -183,7 +183,11 @@ def dedupe_report() -> dict:
                     "sha256": h,
                     "size_bytes": size,
                     "count": len(ps),
-                    "paths": [str(x) for x in sorted(ps)],
+                    # Mirror-relative paths avoid repeating the full absolute prefix per file.
+                    "paths": [
+                        str(p.relative_to(MIRROR)) if p.is_relative_to(MIRROR) else str(p)
+                        for p in sorted(ps)
+                    ],
                     "wasted_bytes": size * (len(ps) - 1),
                 }
             )
@@ -192,6 +196,7 @@ def dedupe_report() -> dict:
     return {
         "generated_utc": datetime.now(timezone.utc).isoformat(),
         "mirror_root": str(MIRROR),
+        "paths_relative_to": "mirror_root",
         "duplicate_file_groups": len(duplicate_groups),
         "approx_wasted_bytes_if_all_unique_elsewhere": wasted,
         "groups": sorted(duplicate_groups, key=lambda g: -g["wasted_bytes"])[:500],

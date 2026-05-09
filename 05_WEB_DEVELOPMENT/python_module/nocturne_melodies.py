@@ -291,7 +291,9 @@ class NocturneMelodies:
         # Save comprehensive results
         self._save_musical_analysis(results)
 
-        print(f"\n✅ Analysis Complete: {len(discovered_content)} musical items analyzed")
+        print(
+            f"\n✅ Analysis Complete: {len(discovered_content)} musical items analyzed"
+        )
         return results
 
     def _discover_musical_content(self, target_path: str) -> list[dict[str, Any]]:
@@ -319,10 +321,16 @@ class NocturneMelodies:
                             "file_name": file,
                             "extension": ext,
                             "size_bytes": stat.st_size,
-                            "modified": datetime.fromtimestamp(stat.st_mtime).isoformat(),
+                            "modified": datetime.fromtimestamp(
+                                stat.st_mtime
+                            ).isoformat(),
                             "content_preview": content_preview,
-                            "musical_type": self._classify_musical_type(file_path, content_preview),
-                            "nocturne_potential": self._assess_nocturne_potential(content_preview),
+                            "musical_type": self._classify_musical_type(
+                                file_path, content_preview
+                            ),
+                            "nocturne_potential": self._assess_nocturne_potential(
+                                content_preview
+                            ),
                         }
 
                         musical_content.append(musical_item)
@@ -397,16 +405,23 @@ class NocturneMelodies:
             return "audio_recording"
 
         # Lyrics and text content
-        if any(word in content_lower for word in ["verse", "chorus", "lyrics", "melody"]):
+        if any(
+            word in content_lower for word in ["verse", "chorus", "lyrics", "melody"]
+        ):
             return "lyrics_composition"
 
-        if any(word in content_lower for word in ["harmony", "chord", "progression", "key"]):
+        if any(
+            word in content_lower for word in ["harmony", "chord", "progression", "key"]
+        ):
             return "musical_theory"
 
         if any(word in content_lower for word in ["nocturne", "serenade", "lullaby"]):
             return "nocturne_composition"
 
-        if any(word in content_lower for word in ["analysis", "interpretation", "technique"]):
+        if any(
+            word in content_lower
+            for word in ["analysis", "interpretation", "technique"]
+        ):
             return "musical_analysis"
 
         return "musical_content"
@@ -438,7 +453,9 @@ class NocturneMelodies:
         # Normalize score (0-1)
         return min(matches / 5.0, 1.0)
 
-    def _analyze_nocturne_themes(self, content_list: list[dict]) -> list[dict[str, Any]]:
+    def _analyze_nocturne_themes(
+        self, content_list: list[dict]
+    ) -> list[dict[str, Any]]:
         """Analyze nocturne themes across content"""
         themes_found = []
 
@@ -459,7 +476,10 @@ class NocturneMelodies:
             if any(word in content for word in ["peace", "serenity", "calm"]):
                 themes.append({"theme": "serene", "intensity": 0.75})
 
-            if any(word in content for word in ["reflection", "introspection", "melancholy"]):
+            if any(
+                word in content
+                for word in ["reflection", "introspection", "melancholy"]
+            ):
                 themes.append({"theme": "introspective", "intensity": 0.8})
 
             if themes:
@@ -467,13 +487,16 @@ class NocturneMelodies:
                     {
                         "content": item["file_name"],
                         "nocturne_themes": themes,
-                        "overall_nocturne_score": sum(t["intensity"] for t in themes) / len(themes),
+                        "overall_nocturne_score": sum(t["intensity"] for t in themes)
+                        / len(themes),
                     }
                 )
 
         return themes_found
 
-    def _analyze_melodic_intelligence(self, content_list: list[dict]) -> list[dict[str, Any]]:
+    def _analyze_melodic_intelligence(
+        self, content_list: list[dict]
+    ) -> list[dict[str, Any]]:
         """Analyze melodic intelligence in content"""
         melodic_insights = []
 
@@ -492,11 +515,15 @@ class NocturneMelodies:
                 insights["rhythmic_elements"] = True
 
             # Extract key signatures, tempos if present
-            key_match = re.search(r"key[:\s]+([A-G][#b]?(?:\s+major|\s+minor)?)", content, re.IGNORECASE)
+            key_match = re.search(
+                r"key[:\s]+([A-G][#b]?(?:\s+major|\s+minor)?)", content, re.IGNORECASE
+            )
             if key_match:
                 insights["key_signature"] = key_match.group(1).strip()
 
-            tempo_match = re.search(r"tempo[:\s]+(\d+(?:\s*bpm)?)", content, re.IGNORECASE)
+            tempo_match = re.search(
+                r"tempo[:\s]+(\d+(?:\s*bpm)?)", content, re.IGNORECASE
+            )
             if tempo_match:
                 insights["tempo"] = tempo_match.group(1).strip()
 
@@ -534,7 +561,9 @@ class NocturneMelodies:
                         rhyme_words.append(last_word)
 
             if len(rhyme_words) >= 3:
-                insights["rhyme_potential"] = len(set(rhyme_words[-3:])) < 3  # Simple rhyme detection
+                insights["rhyme_potential"] = (
+                    len(set(rhyme_words[-3:])) < 3
+                )  # Simple rhyme detection
 
             # Emotional and thematic analysis
             emotional_words = [
@@ -547,12 +576,16 @@ class NocturneMelodies:
                 "fear",
                 "joy",
             ]
-            emotional_count = sum(1 for word in emotional_words if word in content.lower())
+            emotional_count = sum(
+                1 for word in emotional_words if word in content.lower()
+            )
             insights["emotional_intensity"] = min(emotional_count / 3.0, 1.0)
 
             # Metaphorical language
             metaphor_indicators = ["like", "as", "metaphor", "symbol", "represents"]
-            metaphor_count = sum(1 for word in metaphor_indicators if word in content.lower())
+            metaphor_count = sum(
+                1 for word in metaphor_indicators if word in content.lower()
+            )
             insights["metaphorical_density"] = min(metaphor_count / 2.0, 1.0)
 
             if insights:
@@ -561,7 +594,8 @@ class NocturneMelodies:
                         "content": item["file_name"],
                         "lyrical_insights": insights,
                         "poetic_depth_score": sum(
-                            insights.get(k, 0) for k in ["emotional_intensity", "metaphorical_density"]
+                            insights.get(k, 0)
+                            for k in ["emotional_intensity", "metaphorical_density"]
                         )
                         / 2.0,
                     }
@@ -580,7 +614,9 @@ class NocturneMelodies:
         }
 
         # Analyze overall context
-        all_content = " ".join(item.get("content_preview", "") for item in content_list).lower()
+        all_content = " ".join(
+            item.get("content_preview", "") for item in content_list
+        ).lower()
 
         # Atmospheric qualities
         if "atmospheric" in all_content or "ethereal" in all_content:
@@ -737,7 +773,9 @@ class NocturneMelodies:
         cursor.execute("SELECT COUNT(*) FROM musical_content")
         report["musical_content_indexed"] = cursor.fetchone()[0]
 
-        cursor.execute("SELECT nocturne_category, COUNT(*) FROM musical_content GROUP BY nocturne_category")
+        cursor.execute(
+            "SELECT nocturne_category, COUNT(*) FROM musical_content GROUP BY nocturne_category"
+        )
         report["nocturne_categories"] = dict(cursor.fetchall())
 
         cursor.execute("SELECT COUNT(*) FROM melodic_analysis")
@@ -761,7 +799,9 @@ class NocturneMelodies:
 
 
 def main():
-    parser = argparse.ArgumentParser(description="NocturneMelodies - AI-Powered Musical Content Intelligence")
+    parser = argparse.ArgumentParser(
+        description="NocturneMelodies - AI-Powered Musical Content Intelligence"
+    )
     parser.add_argument("command", choices=["analyze", "report"], help="Command to run")
     parser.add_argument("--target", help="Target directory for musical analysis")
 
@@ -775,7 +815,9 @@ def main():
             sys.exit(1)
 
         results = system.analyze_musical_content(args.target)
-        print(f"🎵 NocturneMelodies analysis complete: {results['total_content_analyzed']} musical items processed")
+        print(
+            f"🎵 NocturneMelodies analysis complete: {results['total_content_analyzed']} musical items processed"
+        )
 
     elif args.command == "report":
         report = system.generate_nocturne_report()

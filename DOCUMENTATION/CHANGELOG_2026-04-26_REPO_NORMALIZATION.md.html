@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Repo Normalization Changelog</title>
+  <style>
+    :root {
+      --bg: #f6f1e8;
+      --paper: #fffdf8;
+      --ink: #1f2933;
+      --muted: #5c6773;
+      --line: #e6dcc9;
+      --accent: #0f766e;
+      --accent-soft: #dff5f2;
+      --code: #f4efe5;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at top right, #f4e7cf 0, transparent 28%),
+        linear-gradient(180deg, #fbf7ef 0%, var(--bg) 100%);
+      font-family: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", serif;
+      line-height: 1.65;
+    }
+    .shell {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 32px 20px 80px;
+    }
+    .masthead {
+      margin-bottom: 24px;
+      padding: 24px 28px;
+      background: rgba(255, 253, 248, 0.88);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      backdrop-filter: blur(8px);
+    }
+    .eyebrow {
+      margin: 0 0 10px;
+      color: var(--accent);
+      font: 600 12px/1.2 ui-monospace, "SFMono-Regular", Menlo, monospace;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    h1 {
+      margin: 0;
+      font-size: clamp(2rem, 4vw, 3.4rem);
+      line-height: 1.05;
+    }
+    .meta {
+      margin-top: 14px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+    .meta a {
+      color: var(--accent);
+    }
+    article {
+      padding: 32px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      box-shadow: 0 10px 30px rgba(94, 82, 64, 0.08);
+      overflow-wrap: anywhere;
+    }
+    article > :first-child {
+      margin-top: 0;
+    }
+    h1, h2, h3, h4 {
+      line-height: 1.15;
+      margin-top: 1.4em;
+      margin-bottom: 0.5em;
+    }
+    p, li {
+      font-size: 1.02rem;
+    }
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+    code {
+      padding: 0.15em 0.4em;
+      background: var(--code);
+      border-radius: 6px;
+      font: 0.92em ui-monospace, "SFMono-Regular", Menlo, monospace;
+    }
+    pre {
+      overflow-x: auto;
+      padding: 16px 18px;
+      background: #1f2933;
+      color: #f8fafc;
+      border-radius: 14px;
+    }
+    pre code {
+      background: transparent;
+      padding: 0;
+      color: inherit;
+    }
+    blockquote {
+      margin: 1.25rem 0;
+      padding: 0.75rem 1rem;
+      border-left: 4px solid var(--accent);
+      background: var(--accent-soft);
+      color: #153b39;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1.25rem 0;
+      font-size: 0.97rem;
+    }
+    th, td {
+      padding: 10px 12px;
+      border: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: #f7f0e2;
+    }
+    img {
+      max-width: 100%;
+      height: auto;
+    }
+    ul, ol {
+      padding-left: 1.4rem;
+    }
+    @media (max-width: 700px) {
+      .shell {
+        padding: 16px 12px 56px;
+      }
+      .masthead, article {
+        padding: 20px;
+        border-radius: 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <section class="masthead">
+      <p class="eyebrow">PYTHON MARKETPLACE MASTER</p>
+      <h1>Repo Normalization Changelog</h1>
+      <div class="meta">
+        Source: <a href="CHANGELOG_2026-04-26_REPO_NORMALIZATION.md">DOCUMENTATION/CHANGELOG_2026-04-26_REPO_NORMALIZATION.md</a><br>
+        Generated: 2026-04-26 14:18:46 EDT<br>
+        <a href="../HTML_EXPORT_INDEX.html">HTML export index</a>
+      </div>
+    </section>
+    <article>
+<h1>Repo Normalization Changelog</h1>
+<p><strong>Date:</strong> 2026-04-26<br />
+<strong>Scope:</strong> <code>PYTHON_MARKETPLACE_MASTER</code> repo normalization, path alignment, duplicate-surface cleanup, and documentation hardening.</p>
+<h2>Summary</h2>
+<p>This maintenance pass focused on four high-signal problems:</p>
+<ol>
+<li>Active marketplace automation still referenced the older <code>PYTHON_MARKETPLACE_EMPIRE</code> root.</li>
+<li><code>FINISHED_PRODUCTS</code> contained duplicate-name variants that made the sellable surface noisy and hard to trust.</li>
+<li>Legacy external-workflow scripts looked current even though they operate on older out-of-repo paths.</li>
+<li>Primary docs did not clearly describe the repo's mixed live state, including quarantines and generated artifacts.</li>
+</ol>
+<p>The result is a cleaner operational baseline:</p>
+<ul>
+<li>Active uploader/orchestrator scripts now resolve the current repo root and support <code>MARKETPLACE_ROOT</code>.</li>
+<li>Safe duplicate-name variants with docs-only drift were quarantined with restore manifests.</li>
+<li>Legacy tools were labeled as historical/external workflows instead of implied current defaults.</li>
+<li>Main docs now point to the canonical repo path and surface the quarantine records.</li>
+</ul>
+<h2>Change Set A: Path normalization</h2>
+<h3>Why</h3>
+<p>Several marketplace scripts still hardcoded <code>/Users/steven/PYTHON_MARKETPLACE_EMPIRE</code>, which risked reading stale inputs, writing outputs to the wrong tree, or confusing future maintenance.</p>
+<h3>Updated Python scripts</h3>
+<ul>
+<li><a href="../run_all_marketplaces.py">run_all_marketplaces.py</a></li>
+<li><a href="../AUTOMATED_LISTING_UPLOADER.py">AUTOMATED_LISTING_UPLOADER.py</a></li>
+<li><a href="../upwork_uploader.py">upwork_uploader.py</a></li>
+<li><a href="../gumroad_uploader.py">gumroad_uploader.py</a></li>
+<li><a href="../fiverr_uploader.py">fiverr_uploader.py</a></li>
+<li><a href="../codester_uploader.py">codester_uploader.py</a></li>
+<li><a href="../create_comprehensive_package.py">create_comprehensive_package.py</a></li>
+<li><a href="../UPWORK/upwork_uploader.py">UPWORK/upwork_uploader.py</a></li>
+<li><a href="../GUMROAD/gumroad_uploader.py">GUMROAD/gumroad_uploader.py</a></li>
+<li><a href="../FIVERR/fiverr_uploader.py">FIVERR/fiverr_uploader.py</a></li>
+<li><a href="../CODESTER/codester_uploader.py">CODESTER/codester_uploader.py</a></li>
+</ul>
+<h3>Pattern introduced</h3>
+<ul>
+<li>Replace hardcoded empire-root paths with a repo-root resolver derived from <code>Path(__file__).resolve()</code>.</li>
+<li>Allow manual override with the <code>MARKETPLACE_ROOT</code> environment variable.</li>
+</ul>
+<h3>Backup and restore</h3>
+<ul>
+<li>External backup snapshot: <code>/Volumes/2T-Xx/PYTHON_MARKETPLACE_MASTER_backups/2026-04-26_repo_normalization/path-fix-20260426_134221</code></li>
+<li>Detailed before/after ledger: <a href="path_fix_before_after_20260426_134221.csv">path_fix_before_after_20260426_134221.csv</a></li>
+</ul>
+<h3>Validation</h3>
+<ul>
+<li><code>python3 -m py_compile</code> passed for the patched Python files in this path-fix set.</li>
+</ul>
+<h2>Change Set B: Documentation alignment</h2>
+<h3>Why</h3>
+<p>The main docs described a cleaner, smaller, more static repo than the live tree. The live repo now includes operational tooling, generated reports, and product quarantine state that needed to be discoverable.</p>
+<h3>Updated docs</h3>
+<ul>
+<li><a href="../README.md.html">README.md</a></li>
+<li><a href="../QUICK_START.md.html">QUICK_START.md</a></li>
+<li><a href="../EMPIRE_OVERVIEW.md.html">EMPIRE_OVERVIEW.md</a></li>
+<li><a href="../COMPLETE_INDEX.md.html">COMPLETE_INDEX.md</a></li>
+<li><a href="../COMPLETE_MARKETPLACE_INDEX.md.html">COMPLETE_MARKETPLACE_INDEX.md</a></li>
+<li><a href="../MARKETPLACE_SCRIPTS_README.md.html">MARKETPLACE_SCRIPTS_README.md</a></li>
+<li><a href="../MASTER_INDEX.md.html">MASTER_INDEX.md</a></li>
+</ul>
+<h3>Notable doc changes</h3>
+<ul>
+<li>Added or reinforced the canonical local path: <code>/Users/steven/PYTHON_MARKETPLACE_MASTER/</code></li>
+<li>Documented current quarantine state and linked the quarantine records</li>
+<li>Clarified that <code>MASTER_INDEX.md</code> is a point-in-time snapshot rather than a live canonical count</li>
+<li>Marked <code>master_merge.py</code> as a legacy destructive rebuild path</li>
+</ul>
+<h2>Change Set C: Duplicate-product review and quarantine</h2>
+<h3>Why</h3>
+<p><code>FINISHED_PRODUCTS</code> contained duplicate-name or suffix-variant folders that diluted storefront confidence and made it harder to identify the real active SKU surface.</p>
+<h3>Analysis artifacts created</h3>
+<ul>
+<li><a href="finished_products_duplicate_content_report_20260426_134711.csv">finished_products_duplicate_content_report_20260426_134711.csv</a></li>
+<li><a href="finished_products_identical_folders_20260426_134711.csv">finished_products_identical_folders_20260426_134711.csv</a></li>
+<li><a href="finished_products_semantic_diff_report_20260426_134711.csv">finished_products_semantic_diff_report_20260426_134711.csv</a></li>
+<li><a href="finished_products_quarantine_preview_20260426_134711.md.html">finished_products_quarantine_preview_20260426_134711.md</a></li>
+<li><a href="finished_products_quarantine_moves_20260426_134711.csv">finished_products_quarantine_moves_20260426_134711.csv</a></li>
+</ul>
+<h3>Backup copy of review artifacts</h3>
+<ul>
+<li>External backup copy: <code>/Volumes/2T-Xx/PYTHON_MARKETPLACE_MASTER_backups/2026-04-26_repo_normalization/finished-products-review-20260426_134711</code></li>
+</ul>
+<h3>Review outcome</h3>
+<ul>
+<li><code>22</code> canonical keep folders identified</li>
+<li><code>41</code> duplicate-name variants reviewed</li>
+<li><code>29</code> variants classified as safe docs-only quarantine candidates after semantic comparison</li>
+<li><code>0</code> byte-identical folders auto-quarantined purely by hash match</li>
+</ul>
+<h3>Quarantine move</h3>
+<p>Docs-only variants were moved to:</p>
+<ul>
+<li><a href="../FINISHED_PRODUCTS/_QUARANTINE_DOCS_ONLY_20260426_134711">FINISHED_PRODUCTS/_QUARANTINE_DOCS_ONLY_20260426_134711</a></li>
+</ul>
+<h3>Remaining review queue</h3>
+<h4><code>manual_review_light</code></h4>
+<ul>
+<li><code>01_AI_LLM_TOOLS/instagram-social-platforms-instagram-scraper__dup2</code></li>
+<li><code>01_AI_LLM_TOOLS/simplify_1</code></li>
+<li><code>01_AI_LLM_TOOLS/simplify_2</code></li>
+<li><code>05_WEB_DEVELOPMENT/instagram-social-platforms-instagram-scraper_2</code></li>
+</ul>
+<h4><code>manual_review_code</code></h4>
+<ul>
+<li><code>01_AI_LLM_TOOLS/social_automation_instagram-social-platforms-instagram-scraper_1</code></li>
+<li><code>01_AI_LLM_TOOLS/social_automation_instagram-social-platforms-instagram-scraper__dup1</code></li>
+<li><code>08_UTILITIES_SCRIPTS/simplify_1</code></li>
+<li><code>08_UTILITIES_SCRIPTS/simplify_2</code></li>
+</ul>
+<h4><code>keep_separate_for_now</code></h4>
+<ul>
+<li><code>04_BUSINESS_TOOLS/heavenly_hands_leads_1</code></li>
+<li><code>04_BUSINESS_TOOLS/heavenly_hands_leads_1_1</code></li>
+<li><code>08_UTILITIES_SCRIPTS/simplify_1_1</code></li>
+<li><code>08_UTILITIES_SCRIPTS/simplify_3</code></li>
+</ul>
+<h3>Restore path</h3>
+<p>All quarantined folder restore commands are recorded in:</p>
+<ul>
+<li><a href="finished_products_quarantine_moves_20260426_134711.csv">finished_products_quarantine_moves_20260426_134711.csv</a></li>
+</ul>
+<h2>Change Set D: Legacy-tool labeling</h2>
+<h3>Why</h3>
+<p>Some scripts still serve a historical purpose, but they point at older external empire/inventory directories and should not be mistaken for current in-repo defaults.</p>
+<h3>Updated legacy files</h3>
+<ul>
+<li><a href="../analyze_empire_versions.py">analyze_empire_versions.py</a></li>
+<li><a href="../verify_before_delete.py">verify_before_delete.py</a></li>
+<li><a href="../rebuild_marketplace_inventory_v2.py">rebuild_marketplace_inventory_v2.py</a></li>
+<li><a href="../EMPIRE_VERSIONS_ANALYSIS.md.html">EMPIRE_VERSIONS_ANALYSIS.md</a></li>
+</ul>
+<h3>What changed</h3>
+<ul>
+<li>Added clear legacy or historical-workflow labeling</li>
+<li>Clarified that these operate on older external <code>PYTHON_MARKETPLACE_EMPIRE*</code> and inventory locations</li>
+<li>Clarified that they are reference workflows, not the default operational path for <code>PYTHON_MARKETPLACE_MASTER</code></li>
+</ul>
+<h3>Validation</h3>
+<ul>
+<li><code>python3 -m py_compile</code> passed for the updated legacy Python scripts</li>
+</ul>
+<h2>What was intentionally not changed</h2>
+<ul>
+<li>No destructive deletion was performed for the remaining <code>FINISHED_PRODUCTS</code> review queue.</li>
+<li>No semantic code variants were auto-merged.</li>
+<li>No broader dirty-worktree files outside these maintenance threads were normalized in this pass.</li>
+</ul>
+<h2>Operational impact</h2>
+<h3>Immediate improvements</h3>
+<ul>
+<li>Marketplace automation now targets the correct repo by default.</li>
+<li>Duplicate-product noise is lower without losing recoverability.</li>
+<li>Legacy scripts are less likely to be run by accident.</li>
+<li>Main docs now reflect the repo's actual operating state more honestly.</li>
+</ul>
+<h3>Residual risks</h3>
+<ul>
+<li>The repo still contains unrelated dirty-worktree files outside this normalization pass.</li>
+<li><code>FINISHED_PRODUCTS</code> still has 12 review items that need human judgment.</li>
+<li>Some broad count-based docs remain historical snapshots rather than live inventory.</li>
+</ul>
+<h2>Suggested next steps</h2>
+<ol>
+<li>Resolve the remaining 12 <code>FINISHED_PRODUCTS</code> review items.</li>
+<li>Add changelog entries for future product-surface edits instead of relying on ad hoc notes.</li>
+<li>Consider moving heavyweight generated artifacts into a more clearly scoped <code>artifacts/</code> or <code>research/</code> area over time.</li>
+<li>Create a buyer-facing SKU shortlist doc that points only to the strongest current products.</li>
+</ol>
+
+    </article>
+  </div>
+</body>
+</html>

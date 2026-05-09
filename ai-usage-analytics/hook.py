@@ -23,11 +23,20 @@ LOG_DIR = Path.home() / ".mcphooker"
 TOOL_LOG = LOG_DIR / "tool-usage.jsonl"
 SPAN_LOG = LOG_DIR / "spans.jsonl"
 
+
 def ensure_log_dir():
     """Create log directory if needed."""
     LOG_DIR.mkdir(exist_ok=True)
 
-def log_tool(tool: str, args: dict, status: str = "ok", duration_ms: int = 0, error: str = None, source: str = "unknown"):
+
+def log_tool(
+    tool: str,
+    args: dict,
+    status: str = "ok",
+    duration_ms: int = 0,
+    error: str = None,
+    source: str = "unknown",
+):
     """Append tool usage record to JSONL log."""
     ensure_log_dir()
     record = {
@@ -42,6 +51,7 @@ def log_tool(tool: str, args: dict, status: str = "ok", duration_ms: int = 0, er
     with open(TOOL_LOG, "a") as f:
         f.write(json.dumps(record) + "\n")
 
+
 def log_span(name: str, attrs: dict = None, duration_ms: int = 0):
     """Append span record for tracing."""
     ensure_log_dir()
@@ -54,6 +64,7 @@ def log_span(name: str, attrs: dict = None, duration_ms: int = 0):
     with open(SPAN_LOG, "a") as f:
         f.write(json.dumps(record) + "\n")
 
+
 def read_input():
     """Read JSON from stdin."""
     try:
@@ -64,22 +75,19 @@ def read_input():
     except json.JSONDecodeError:
         return {"raw": raw, "error": "invalid_json"}
 
+
 def handle_event(payload: dict) -> dict:
     """Process hook event and log appropriately."""
     # Detect event type (different tools use different field names)
     event = (
-        payload.get("event") or
-        payload.get("hookEventName") or
-        payload.get("type") or
-        "Unknown"
+        payload.get("event")
+        or payload.get("hookEventName")
+        or payload.get("type")
+        or "Unknown"
     )
 
     # Detect source (which AI tool sent this)
-    source = (
-        payload.get("source") or
-        os.environ.get("MCP_HOOKER_SOURCE") or
-        "unknown"
-    )
+    source = payload.get("source") or os.environ.get("MCP_HOOKER_SOURCE") or "unknown"
 
     # Log based on event type
     if event in ("BeforeTool", "AfterTool", "PreToolUse", "PostToolUse"):
@@ -102,7 +110,9 @@ def handle_event(payload: dict) -> dict:
 
     else:
         # Log unknown events too
-        log_span(f"event.{event}", {"source": source, "payload_keys": list(payload.keys())})
+        log_span(
+            f"event.{event}", {"source": source, "payload_keys": list(payload.keys())}
+        )
 
     # Return ACK (Claude Code expects this format)
     return {
@@ -112,6 +122,7 @@ def handle_event(payload: dict) -> dict:
         }
     }
 
+
 def main():
     """Main entry point."""
     payload = read_input()
@@ -119,6 +130,7 @@ def main():
     # Output must be valid JSON to stdout
     sys.stdout.write(json.dumps(result))
     sys.stdout.flush()
+
 
 if __name__ == "__main__":
     main()

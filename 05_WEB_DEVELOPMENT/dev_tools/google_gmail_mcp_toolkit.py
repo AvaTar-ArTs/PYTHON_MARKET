@@ -24,7 +24,10 @@ class GoogleGmailMCPToolkit(BaseToolkit, AbstractToolkit):
                     "gmail": {
                         "command": bun(),
                         "args": ["x", "-y", "@gongrzhe/server-gmail-autoauth-mcp"],
-                        "env": {"GMAIL_CREDENTIALS_PATH": credentials_path, **(input_env or {})},
+                        "env": {
+                            "GMAIL_CREDENTIALS_PATH": credentials_path,
+                            **(input_env or {}),
+                        },
                     }
                 }
             },
@@ -41,10 +44,14 @@ class GoogleGmailMCPToolkit(BaseToolkit, AbstractToolkit):
         return self._mcp_toolkit.get_tools()
 
     @classmethod
-    async def get_can_use_tools(cls, api_task_id: str, input_env: dict[str, str] | None = None) -> list[FunctionTool]:
+    async def get_can_use_tools(
+        cls, api_task_id: str, input_env: dict[str, str] | None = None
+    ) -> list[FunctionTool]:
         if env("GMAIL_CREDENTIALS_PATH") is None:
             return []
-        toolkit = cls(api_task_id, env_or_fail("GMAIL_CREDENTIALS_PATH"), 180, input_env)
+        toolkit = cls(
+            api_task_id, env_or_fail("GMAIL_CREDENTIALS_PATH"), 180, input_env
+        )
         await toolkit.connect()
         tools = []
         for item in toolkit.get_tools():

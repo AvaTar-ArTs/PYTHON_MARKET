@@ -28,7 +28,9 @@ def multi_turn_checker(
     for turn_index, single_turn_ground_truth_list in enumerate(
         multi_turn_ground_truth_list
     ):
-        single_turn_model_response_list = multi_turn_model_result_list_decoded[turn_index]
+        single_turn_model_response_list = multi_turn_model_result_list_decoded[
+            turn_index
+        ]
 
         # Note that we combine all the sub-step results into a single list, for easier comparison
         single_turn_model_execution_results = []
@@ -36,7 +38,7 @@ def multi_turn_checker(
         single_turn_ground_truth_execution_results = []
         model_instances = {}  # Will be overwritten in the for loop
         single_step_model_execution_results = []  # Will be overwritten in the for loop
-    
+
         for single_step_model_response in single_turn_model_response_list:
             single_step_model_execution_results, model_instances = (
                 execute_multi_turn_func_call(
@@ -51,8 +53,12 @@ def multi_turn_checker(
                     is_evaL_run=True,
                 )
             )
-            single_turn_model_execution_results.extend(single_step_model_execution_results)
-            single_turn_model_execution_results_uncombined.append(single_step_model_execution_results)
+            single_turn_model_execution_results.extend(
+                single_step_model_execution_results
+            )
+            single_turn_model_execution_results_uncombined.append(
+                single_step_model_execution_results
+            )
 
         # Execute the ground truth function calls
         single_turn_ground_truth_execution_results, ground_truth_instances = (
@@ -140,7 +146,9 @@ def multi_turn_irrelevance_checker(
     for turn_index, single_turn_ground_truth_list in enumerate(
         multi_turn_ground_truth_list
     ):
-        single_turn_model_response_list = multi_turn_model_result_list_decoded[turn_index]
+        single_turn_model_response_list = multi_turn_model_result_list_decoded[
+            turn_index
+        ]
         if len(single_turn_ground_truth_list) == 0:
             if is_empty_execute_response(single_turn_model_response_list):
                 continue
@@ -235,7 +243,9 @@ def method_invoke_order_checker(model_instances: dict, ground_truth_instances: d
         ground_truth_invoke_order = ground_truth_instance.get_method_called()
 
         # Extract the method names
-        model_invoke_order = [method_call["method"] for method_call in model_invoke_order]
+        model_invoke_order = [
+            method_call["method"] for method_call in model_invoke_order
+        ]
         ground_truth_invoke_order = [
             method_call["method"] for method_call in ground_truth_invoke_order
         ]
@@ -274,7 +284,10 @@ def _compare_instances(model_obect, ground_truth_object):
 
         if model_attr != ground_truth_attr:
             valid = False
-            differences[attr_name] = {"model": model_attr, "ground_truth": ground_truth_attr}
+            differences[attr_name] = {
+                "model": model_attr,
+                "ground_truth": ground_truth_attr,
+            }
 
     return valid, differences
 
@@ -298,7 +311,7 @@ def _is_subsequence_unordered(list1, list2) -> tuple[bool, list]:
     """
     # Copy list2 to avoid modifying the original list during checks
     list2_copy = list2[:]
-    
+
     # Check each item in list1 to see if it exists in list2_copy
     missing_elements = []
     for item in list1:
@@ -308,7 +321,7 @@ def _is_subsequence_unordered(list1, list2) -> tuple[bool, list]:
         except ValueError:
             # If item is not found, add it to missing_elements
             missing_elements.append(item)
-    
+
     # If there are missing elements, list1 is not a subsequence of list2
     is_subsequence = len(missing_elements) == 0
     return is_subsequence, missing_elements

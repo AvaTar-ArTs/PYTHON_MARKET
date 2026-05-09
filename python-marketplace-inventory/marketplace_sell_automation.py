@@ -29,6 +29,7 @@ import sys
 import time
 from pathlib import Path
 from typing import Any
+
 DEFAULT_CSV = Path(__file__).resolve().parent / "TOP_MARKETABLE_SCRIPTS.csv"
 
 

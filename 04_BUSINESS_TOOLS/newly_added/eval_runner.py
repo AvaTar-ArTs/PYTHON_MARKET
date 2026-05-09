@@ -10,7 +10,6 @@ from bfcl_eval.eval_checker.ast_eval.ast_checker import ast_checker
 from bfcl_eval.eval_checker.eval_runner_helper import *
 from bfcl_eval.eval_checker.multi_turn_eval.multi_turn_checker import (
     multi_turn_checker,
-    multi_turn_irrelevance_checker,
 )
 from bfcl_eval.eval_checker.multi_turn_eval.multi_turn_utils import (
     is_empty_execute_response,
@@ -36,7 +35,9 @@ def get_handler(model_name: str) -> BaseHandler:
 def _subset_entries_by_model_ids(
     model_result_entries: list[dict],
     prompt_entries: list[dict],
-    ground_truth_entries: list[dict] = None,  # Irrelevance entries don't have ground truth
+    ground_truth_entries: list[
+        dict
+    ] = None,  # Irrelevance entries don't have ground truth
     allow_missing: bool = False,
 ):
     """
@@ -119,7 +120,7 @@ def _evaluate_single_agentic_entry(
                 last_unsuccessful_decoding_message = model_result_item
                 continue
             model_result_list_decoded.append(decoded_result)
-        except Exception as e:
+        except Exception:
             last_unsuccessful_decoding_message = model_result_item
             continue
 
@@ -229,11 +230,13 @@ def _evaluate_single_multi_turn_entry(
                     # Empty output is not considered as a valid function call
                     continue
                 single_turn_model_result_list_decoded.append(decoded_result)
-            except Exception as e:
+            except Exception:
                 # Ignore any failed decoding and continue to the next message
                 # We only care about the decoded function call, not the error message or if the model is chatting
                 continue
-        multi_turn_model_result_list_decoded.append(single_turn_model_result_list_decoded)
+        multi_turn_model_result_list_decoded.append(
+            single_turn_model_result_list_decoded
+        )
 
     # Check if the model output the correct function calls
     accuracy_checker_result = multi_turn_checker(
@@ -304,7 +307,9 @@ def _evaluate_single_relevance_entry(
             "decoded_result": decoded_result,
         }
         if "irrelevance" in test_category:
-            temp["error"] = ["Valid syntax. Successfully decode AST when it should not."]
+            temp["error"] = [
+                "Valid syntax. Successfully decode AST when it should not."
+            ]
             temp["error_type"] = "irrelevance_error:decoder_success"
         else:
             temp["error"] = [
@@ -372,7 +377,11 @@ def _evaluate_single_ast_entry(
         possible_answer_item,
         language,
         # format sensitivity has parallel, multiple cases which is encoded in index
-        test_category if test_category != 'format_sensitivity' else index.split(':')[-1],
+        (
+            test_category
+            if test_category != "format_sensitivity"
+            else index.split(":")[-1]
+        ),
         model_name,
     )
 
@@ -904,7 +913,9 @@ if __name__ == "__main__":
 
     args = parser.parse_args()
 
-    load_dotenv(dotenv_path=DOTENV_PATH, verbose=True, override=True)  # Load the .env file
+    load_dotenv(
+        dotenv_path=DOTENV_PATH, verbose=True, override=True
+    )  # Load the .env file
     main(
         args.model,
         args.test_category,

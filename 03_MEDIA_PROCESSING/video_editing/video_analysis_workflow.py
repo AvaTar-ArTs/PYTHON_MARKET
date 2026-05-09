@@ -8,13 +8,11 @@ Enhanced Video Analysis Workflow
 """
 
 import argparse
-import json
 import logging
 import logging.handlers
 import os
 import subprocess
 import sys
-import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime
 from pathlib import Path
@@ -56,20 +54,19 @@ class VideoAnalyzer:
         try:
             cmd = [
                 "ffmpeg",
-                "-i", str(video_path),
+                "-i",
+                str(video_path),
                 "-vn",  # No video
-                "-acodec", "libmp3lame",
-                "-ab", "192k",
-                "-ar", "44100",
+                "-acodec",
+                "libmp3lame",
+                "-ab",
+                "192k",
+                "-ar",
+                "44100",
                 "-y",  # Overwrite
-                str(audio_path)
+                str(audio_path),
             ]
-            result = subprocess.run(
-                cmd,
-                capture_output=True,
-                text=True,
-                check=True
-            )
+            result = subprocess.run(cmd, capture_output=True, text=True, check=True)
             logging.info(f"Audio extracted: {audio_path}")
             return True
         except subprocess.CalledProcessError as e:
@@ -87,7 +84,7 @@ class VideoAnalyzer:
                     model="whisper-1",
                     file=audio_file,
                     response_format="verbose_json",
-                    timestamp_granularities=["segment"]
+                    timestamp_granularities=["segment"],
                 )
             logging.info(f"Transcription completed: {audio_path.name}")
             return transcript
@@ -99,9 +96,9 @@ class VideoAnalyzer:
         """Format transcript with timestamps."""
         formatted = []
         for segment in transcript_data.segments:
-            start = segment['start']
-            end = segment['end']
-            text = segment['text'].strip()
+            start = segment["start"]
+            end = segment["end"]
+            text = segment["text"].strip()
 
             # Format timestamps as MM:SS
             start_min = int(start // 60)
@@ -124,7 +121,9 @@ class VideoAnalyzer:
 
     def save_transcript(self, transcript_text, video_path):
         """Save transcript to file."""
-        transcript_path = self.output_dirs["transcripts"] / f"{video_path.stem}_transcript.txt"
+        transcript_path = (
+            self.output_dirs["transcripts"] / f"{video_path.stem}_transcript.txt"
+        )
         with open(transcript_path, "w") as f:
             f.write(transcript_text)
         logging.info(f"Transcript saved: {transcript_path}")
@@ -161,7 +160,9 @@ ANALYSIS:
         # Check if already analyzed
         analysis_path = self.output_dirs["analysis"] / f"{video_path.stem}_analysis.txt"
         if analysis_path.exists() and not force:
-            logging.info(f"Already analyzed (use --force to reprocess): {video_path.name}")
+            logging.info(
+                f"Already analyzed (use --force to reprocess): {video_path.name}"
+            )
             return analysis_path
 
         logging.info(f"Processing: {video_path.name}")
@@ -184,7 +185,9 @@ ANALYSIS:
             # Step 3: Analyze content
             analysis = self.analyze_content(transcript_text, video_path.name)
             if not analysis:
-                logging.warning(f"Analysis function not implemented for: {video_path.name}")
+                logging.warning(
+                    f"Analysis function not implemented for: {video_path.name}"
+                )
                 return None
 
             # Save analysis
@@ -213,12 +216,21 @@ def get_analyze_content_prompt(transcript_text, video_name):
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Analyze video files: transcribe and analyze content")
+    parser = argparse.ArgumentParser(
+        description="Analyze video files: transcribe and analyze content"
+    )
     parser.add_argument("videos", nargs="+", help="Video files to analyze")
-    parser.add_argument("--force", action="store_true", help="Reprocess already analyzed videos")
-    parser.add_argument("--max-workers", type=int, default=3, help="Max concurrent processes")
-    parser.add_argument("--log-file", default="/Users/steven/Movies/logs/video_analysis.log",
-                        help="Log file path")
+    parser.add_argument(
+        "--force", action="store_true", help="Reprocess already analyzed videos"
+    )
+    parser.add_argument(
+        "--max-workers", type=int, default=3, help="Max concurrent processes"
+    )
+    parser.add_argument(
+        "--log-file",
+        default="/Users/steven/Movies/logs/video_analysis.log",
+        help="Log file path",
+    )
 
     args = parser.parse_args()
 
@@ -231,8 +243,8 @@ def main():
         format="%(asctime)s [%(levelname)s] %(message)s",
         handlers=[
             logging.FileHandler(args.log_file),
-            logging.StreamHandler(sys.stdout)
-        ]
+            logging.StreamHandler(sys.stdout),
+        ],
     )
 
     # Initialize analyzer
@@ -262,7 +274,9 @@ def main():
 
     # Summary
     successful = sum(1 for _, result in results if result)
-    logging.info(f"Completed: {successful}/{len(args.videos)} videos analyzed successfully")
+    logging.info(
+        f"Completed: {successful}/{len(args.videos)} videos analyzed successfully"
+    )
 
 
 if __name__ == "__main__":

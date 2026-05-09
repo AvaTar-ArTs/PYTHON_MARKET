@@ -1,0 +1,1101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>🔍 DEEP DIVE ANALYSIS - CSV vs ACTUAL STRUCTURE</title>
+  <style>
+    :root {
+      --bg: #f6f1e8;
+      --paper: #fffdf8;
+      --ink: #1f2933;
+      --muted: #5c6773;
+      --line: #e6dcc9;
+      --accent: #0f766e;
+      --accent-soft: #dff5f2;
+      --code: #f4efe5;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at top right, #f4e7cf 0, transparent 28%),
+        linear-gradient(180deg, #fbf7ef 0%, var(--bg) 100%);
+      font-family: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", serif;
+      line-height: 1.65;
+    }
+    .shell {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 32px 20px 80px;
+    }
+    .masthead {
+      margin-bottom: 24px;
+      padding: 24px 28px;
+      background: rgba(255, 253, 248, 0.88);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      backdrop-filter: blur(8px);
+    }
+    .eyebrow {
+      margin: 0 0 10px;
+      color: var(--accent);
+      font: 600 12px/1.2 ui-monospace, "SFMono-Regular", Menlo, monospace;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    h1 {
+      margin: 0;
+      font-size: clamp(2rem, 4vw, 3.4rem);
+      line-height: 1.05;
+    }
+    .meta {
+      margin-top: 14px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+    .meta a {
+      color: var(--accent);
+    }
+    article {
+      padding: 32px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      box-shadow: 0 10px 30px rgba(94, 82, 64, 0.08);
+      overflow-wrap: anywhere;
+    }
+    article > :first-child {
+      margin-top: 0;
+    }
+    h1, h2, h3, h4 {
+      line-height: 1.15;
+      margin-top: 1.4em;
+      margin-bottom: 0.5em;
+    }
+    p, li {
+      font-size: 1.02rem;
+    }
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+    code {
+      padding: 0.15em 0.4em;
+      background: var(--code);
+      border-radius: 6px;
+      font: 0.92em ui-monospace, "SFMono-Regular", Menlo, monospace;
+    }
+    pre {
+      overflow-x: auto;
+      padding: 16px 18px;
+      background: #1f2933;
+      color: #f8fafc;
+      border-radius: 14px;
+    }
+    pre code {
+      background: transparent;
+      padding: 0;
+      color: inherit;
+    }
+    blockquote {
+      margin: 1.25rem 0;
+      padding: 0.75rem 1rem;
+      border-left: 4px solid var(--accent);
+      background: var(--accent-soft);
+      color: #153b39;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1.25rem 0;
+      font-size: 0.97rem;
+    }
+    th, td {
+      padding: 10px 12px;
+      border: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: #f7f0e2;
+    }
+    img {
+      max-width: 100%;
+      height: auto;
+    }
+    ul, ol {
+      padding-left: 1.4rem;
+    }
+    @media (max-width: 700px) {
+      .shell {
+        padding: 16px 12px 56px;
+      }
+      .masthead, article {
+        padding: 20px;
+        border-radius: 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <section class="masthead">
+      <p class="eyebrow">PYTHON MARKETPLACE MASTER</p>
+      <h1>🔍 DEEP DIVE ANALYSIS - CSV vs ACTUAL STRUCTURE</h1>
+      <div class="meta">
+        Source: <a href="DEEP_DIVE_ANALYSIS.md">DEEP_DIVE_ANALYSIS.md</a><br>
+        Generated: 2026-04-26 14:18:46 EDT<br>
+        <a href="HTML_EXPORT_INDEX.html">HTML export index</a>
+      </div>
+    </section>
+    <article>
+<h1>🔍 DEEP DIVE ANALYSIS - CSV vs ACTUAL STRUCTURE</h1>
+<p><strong>Date:</strong> 2026-04-10 22:02:44
+<strong>CSV File:</strong> <code>REORGANIZATION_PREVIEW.csv</code>
+<strong>Actual Directory:</strong> <code>/Users/steven/PYTHON_MARKETPLACE_MASTER/</code></p>
+<hr />
+<h2>📊 EXECUTIVE SUMMARY</h2>
+<p><strong>CSV Plan Items:</strong> 61
+<strong>Actual Directories:</strong> 31
+<strong>Actual Files (root):</strong> 87
+<strong>Missing from Actual:</strong> 1
+<strong>Missing from CSV:</strong> 15
+<strong>Discrepancies:</strong> 0</p>
+<hr />
+<h2>📁 ACTUAL CURRENT STRUCTURE</h2>
+<table>
+<thead>
+<tr>
+<th>Directory</th>
+<th>Files</th>
+<th>Subdirectories</th>
+<th>Sample Files</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>01_AI_LLM_TOOLS</code></td>
+<td>745</td>
+<td>ai_collection, content_generation, ai_project, fine_tuning, llm_training_framework (+8 more)</td>
+<td>.DS_Store, README.md, CATEGORY_MANIFEST.md</td>
+</tr>
+<tr>
+<td><code>02_AUTOMATION_BOTS</code></td>
+<td>295</td>
+<td>utility_scripts, youtube_automation, instagram_automation, file_management, newly_added (+2 more)</td>
+<td>.DS_Store, README.md, CATEGORY_MANIFEST.md</td>
+</tr>
+<tr>
+<td><code>03_MEDIA_PROCESSING</code></td>
+<td>302</td>
+<td>image_upscaling, newly_added, gallery_systems, auto_tagging, audio_transcription (+3 more)</td>
+<td>.DS_Store, README.md, CATEGORY_MANIFEST.md</td>
+</tr>
+<tr>
+<td><code>04_BUSINESS_TOOLS</code></td>
+<td>60</td>
+<td>analytics_dashboards, newly_added, lead_generation</td>
+<td>.DS_Store, README.md, CATEGORY_MANIFEST.md</td>
+</tr>
+<tr>
+<td><code>05_WEB_DEVELOPMENT</code></td>
+<td>401</td>
+<td>python_module, newly_added, dev_tools, api_services, website_generators (+2 more)</td>
+<td>.DS_Store, README.md, CATEGORY_MANIFEST.md</td>
+</tr>
+<tr>
+<td><code>06_DATA_ANALYSIS</code></td>
+<td>159</td>
+<td>research, data_cleaners, csv_tools, newly_added</td>
+<td>.DS_Store, README.md, CATEGORY_MANIFEST.md</td>
+</tr>
+<tr>
+<td><code>07_MARKETING_SEO</code></td>
+<td>79</td>
+<td>newly_added, seo_tools</td>
+<td>.DS_Store, README.md, CATEGORY_MANIFEST.md</td>
+</tr>
+<tr>
+<td><code>08_UTILITIES_SCRIPTS</code></td>
+<td>103</td>
+<td>file_utilities, newly_added</td>
+<td>.DS_Store, README.md, CATEGORY_MANIFEST.md</td>
+</tr>
+<tr>
+<td><code>AUTO_LISTINGS</code></td>
+<td>1,133</td>
+<td>LISTING_DATA, PACKAGES</td>
+<td>.DS_Store</td>
+</tr>
+<tr>
+<td><code>CODESTER</code></td>
+<td>5</td>
+<td></td>
+<td>.DS_Store, codester_uploader.py, run.sh (+2 more)</td>
+</tr>
+<tr>
+<td><code>DOCUMENTATION</code></td>
+<td>15</td>
+<td>samples</td>
+<td>REPO_COMPONENTS_REANALYSIS.md, listings_database.db, HOME_MISSED_PRODUCTS_ANALYSIS.md (+7 more)</td>
+</tr>
+<tr>
+<td><code>FINISHED_PRODUCTS</code></td>
+<td>391</td>
+<td>01_AI_LLM_TOOLS, 08_UTILITIES_SCRIPTS, 06_DATA_ANALYSIS, 07_MARKETING_SEO, 05_WEB_DEVELOPMENT (+4 more)</td>
+<td>.DS_Store, PRODUCTS_INDEX.csv, README.md (+1 more)</td>
+</tr>
+<tr>
+<td><code>FIVERR</code></td>
+<td>5</td>
+<td></td>
+<td>.DS_Store, fiverr_uploader.py, run.sh (+2 more)</td>
+</tr>
+<tr>
+<td><code>GAP_PRODUCTS</code></td>
+<td>19</td>
+<td>directory_tree_csv, media_inventory_manifest, csv_safe_merge, llm_prompt_batch</td>
+<td>.DS_Store, README.md</td>
+</tr>
+<tr>
+<td><code>GIT_REPO</code></td>
+<td>1</td>
+<td></td>
+<td>README.md</td>
+</tr>
+<tr>
+<td><code>GUMROAD</code></td>
+<td>5</td>
+<td></td>
+<td>.DS_Store, run.sh, README.md (+2 more)</td>
+</tr>
+<tr>
+<td><code>MARKETPLACE_LISTINGS</code></td>
+<td>3</td>
+<td></td>
+<td>GUMROAD_LISTINGS.md, FIVERR_LISTINGS.md, UPWORK_LISTINGS.md</td>
+</tr>
+<tr>
+<td><code>NEWLY_ADDED_SCRIPTS</code></td>
+<td>1</td>
+<td></td>
+<td>added_scripts.csv</td>
+</tr>
+<tr>
+<td><code>NEW_CONTENT_GENERATED</code></td>
+<td>24</td>
+<td>3D_MODELS, IMAGE_PROMPTS, NFT_TOOLS, CRYPTO_TOOLS, MUSIC_AUDIO (+4 more)</td>
+<td>.DS_Store, GENERATED_CONTENT_INDEX.md</td>
+</tr>
+<tr>
+<td><code>ORIGINAL_PRODUCTS_v1</code></td>
+<td>51</td>
+<td>media_provenance_vault, evidence_snapshot_engine, data_reliability_radar, ai_ready_packager, csv_federation_tool (+5 more)</td>
+<td>.DS_Store</td>
+</tr>
+<tr>
+<td><code>ORIGINAL_PRODUCTS_v2</code></td>
+<td>111</td>
+<td>signal_to_schedule, doc_contradiction_finder, reputation_risk_radar, bundle_builder, voice_asset_cleaner (+5 more)</td>
+<td>.DS_Store</td>
+</tr>
+<tr>
+<td><code>SELLABLE_HOME_QUEUE</code></td>
+<td>12</td>
+<td>09_seller_gap_scanner, 03_autotagger, 02_masterxeo_phased, 08_sora_remover, 05_userscripts_curated (+4 more)</td>
+<td>.DS_Store, TIER_C_WATCHLIST.md, README.md</td>
+</tr>
+<tr>
+<td><code>SELLFY</code></td>
+<td>5</td>
+<td></td>
+<td>.DS_Store, run.sh, README.md (+2 more)</td>
+</tr>
+<tr>
+<td><code>SEO_OPTIMIZED_LISTINGS</code></td>
+<td>202</td>
+<td>GUMROAD, UPWORK, FIVERR, REPORTS</td>
+<td>.DS_Store</td>
+</tr>
+<tr>
+<td><code>UNIQUE_PRODUCTS</code></td>
+<td>14</td>
+<td>import_requirements_audit, token_budget_estimator, csv_schema_diff</td>
+<td>.DS_Store, README.md</td>
+</tr>
+<tr>
+<td><code>UPWORK</code></td>
+<td>5</td>
+<td></td>
+<td>upwork_uploader.py, .DS_Store, run.sh (+2 more)</td>
+</tr>
+<tr>
+<td><code>avatararts_site</code></td>
+<td>56</td>
+<td>dist, content, templates, assets</td>
+<td>site.json, .DS_Store, README.md (+1 more)</td>
+</tr>
+<tr>
+<td><code>backup</code></td>
+<td>9</td>
+<td></td>
+<td>YOUR_SCRIPTS_REPORT_OLD_20260410_190806.md, YOUR_PYTHON_SCRIPTS_OLD_20260410_190806.csv, COMPLETE_ANALYSIS_SUMMARY_OLD_20260410_190806.md (+6 more)</td>
+</tr>
+<tr>
+<td><code>niche-market</code></td>
+<td>23</td>
+<td>llm-batch-builders, _TEMPLATE, podcast-audio-ops, seo-folder-audits, ecommerce-csv-operations</td>
+<td>niches.json, .DS_Store, README.md</td>
+</tr>
+<tr>
+<td><code>products</code></td>
+<td>5</td>
+<td>fabric-prompt-toolkit</td>
+<td>.DS_Store</td>
+</tr>
+<tr>
+<td><code>review</code></td>
+<td>20</td>
+<td>compare_all</td>
+<td>summaries.csv, extra_paths_python.csv, projects_sorted_by_largefiles.csv (+6 more)</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>📋 CSV PLAN VALIDATION</h2>
+<h3>✅ Items Found in Both CSV and Actual</h3>
+<table>
+<thead>
+<tr>
+<th>CSV Source</th>
+<th>Actual Dir</th>
+<th>CSV Files</th>
+<th>Actual Files</th>
+<th>Match?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>01_AI_LLM_TOOLS</code></td>
+<td><code>01_AI_LLM_TOOLS</code></td>
+<td>745</td>
+<td>745</td>
+<td>✅</td>
+</tr>
+<tr>
+<td><code>01_AI_LLM_TOOLS</code></td>
+<td><code>01_AI_LLM_TOOLS</code></td>
+<td>TBD</td>
+<td>745</td>
+<td>✅</td>
+</tr>
+<tr>
+<td><code>01_AI_LLM_TOOLS</code></td>
+<td><code>01_AI_LLM_TOOLS</code></td>
+<td>TBD</td>
+<td>745</td>
+<td>✅</td>
+</tr>
+<tr>
+<td><code>01_AI_LLM_TOOLS</code></td>
+<td><code>01_AI_LLM_TOOLS</code></td>
+<td>TBD</td>
+<td>745</td>
+<td>✅</td>
+</tr>
+<tr>
+<td><code>01_AI_LLM_TOOLS</code></td>
+<td><code>01_AI_LLM_TOOLS</code></td>
+<td>TBD</td>
+<td>745</td>
+<td>✅</td>
+</tr>
+<tr>
+<td><code>NEW_CONTENT/NFT_TOOLS</code></td>
+<td><code>NEW_CONTENT_GENERATED</code></td>
+<td>TBD</td>
+<td>24</td>
+<td>✅</td>
+</tr>
+<tr>
+<td><code>02_AUTOMATION_BOTS</code></td>
+<td><code>02_AUTOMATION_BOTS</code></td>
+<td>295</td>
+<td>295</td>
+<td>✅</td>
+</tr>
+<tr>
+<td><code>02_AUTOMATION_BOTS</code></td>
+<td><code>02_AUTOMATION_BOTS</code></td>
+<td>TBD</td>
+<td>295</td>
+<td>✅</td>
+</tr>
+<tr>
+<td><code>02_AUTOMATION_BOTS</code></td>
+<td><code>02_AUTOMATION_BOTS</code></td>
+<td>TBD</td>
+<td>295</td>
+<td>✅</td>
+</tr>
+<tr>
+<td><code>NEW_CONTENT/MARKETING_TOOLS</code></td>
+<td><code>NEW_CONTENT_GENERATED</code></td>
+<td>2</td>
+<td>24</td>
+<td>⚠️</td>
+</tr>
+<tr>
+<td><code>03_MEDIA_PROCESSING</code></td>
+<td><code>03_MEDIA_PROCESSING</code></td>
+<td>TBD</td>
+<td>302</td>
+<td>✅</td>
+</tr>
+<tr>
+<td><code>03_MEDIA_PROCESSING</code></td>
+<td><code>03_MEDIA_PROCESSING</code></td>
+<td>TBD</td>
+<td>302</td>
+<td>✅</td>
+</tr>
+<tr>
+<td><code>03_MEDIA_PROCESSING</code></td>
+<td><code>03_MEDIA_PROCESSING</code></td>
+<td>302</td>
+<td>302</td>
+<td>✅</td>
+</tr>
+<tr>
+<td><code>03_MEDIA_PROCESSING</code></td>
+<td><code>03_MEDIA_PROCESSING</code></td>
+<td>TBD</td>
+<td>302</td>
+<td>✅</td>
+</tr>
+<tr>
+<td><code>NEW_CONTENT/MUSIC_AUDIO</code></td>
+<td><code>NEW_CONTENT_GENERATED</code></td>
+<td>2</td>
+<td>24</td>
+<td>⚠️</td>
+</tr>
+<tr>
+<td><code>08_UTILITIES_SCRIPTS</code></td>
+<td><code>08_UTILITIES_SCRIPTS</code></td>
+<td>TBD</td>
+<td>103</td>
+<td>✅</td>
+</tr>
+<tr>
+<td><code>08_UTILITIES_SCRIPTS</code></td>
+<td><code>08_UTILITIES_SCRIPTS</code></td>
+<td>103</td>
+<td>103</td>
+<td>✅</td>
+</tr>
+<tr>
+<td><code>08_UTILITIES_SCRIPTS</code></td>
+<td><code>08_UTILITIES_SCRIPTS</code></td>
+<td>TBD</td>
+<td>103</td>
+<td>✅</td>
+</tr>
+<tr>
+<td><code>08_UTILITIES_SCRIPTS</code></td>
+<td><code>08_UTILITIES_SCRIPTS</code></td>
+<td>TBD</td>
+<td>103</td>
+<td>✅</td>
+</tr>
+<tr>
+<td><code>08_UTILITIES_SCRIPTS</code></td>
+<td><code>08_UTILITIES_SCRIPTS</code></td>
+<td>TBD</td>
+<td>103</td>
+<td>✅</td>
+</tr>
+<tr>
+<td><code>NEW_CONTENT/DATABASE_SCHEMAS</code></td>
+<td><code>NEW_CONTENT_GENERATED</code></td>
+<td>2</td>
+<td>24</td>
+<td>⚠️</td>
+</tr>
+<tr>
+<td><code>05_WEB_DEVELOPMENT</code></td>
+<td><code>05_WEB_DEVELOPMENT</code></td>
+<td>401</td>
+<td>401</td>
+<td>✅</td>
+</tr>
+<tr>
+<td><code>05_WEB_DEVELOPMENT</code></td>
+<td><code>05_WEB_DEVELOPMENT</code></td>
+<td>TBD</td>
+<td>401</td>
+<td>✅</td>
+</tr>
+<tr>
+<td><code>05_WEB_DEVELOPMENT</code></td>
+<td><code>05_WEB_DEVELOPMENT</code></td>
+<td>TBD</td>
+<td>401</td>
+<td>✅</td>
+</tr>
+<tr>
+<td><code>05_WEB_DEVELOPMENT</code></td>
+<td><code>05_WEB_DEVELOPMENT</code></td>
+<td>TBD</td>
+<td>401</td>
+<td>✅</td>
+</tr>
+<tr>
+<td><code>06_DATA_ANALYSIS</code></td>
+<td><code>06_DATA_ANALYSIS</code></td>
+<td>159</td>
+<td>159</td>
+<td>✅</td>
+</tr>
+<tr>
+<td><code>06_DATA_ANALYSIS</code></td>
+<td><code>06_DATA_ANALYSIS</code></td>
+<td>TBD</td>
+<td>159</td>
+<td>✅</td>
+</tr>
+<tr>
+<td><code>06_DATA_ANALYSIS</code></td>
+<td><code>06_DATA_ANALYSIS</code></td>
+<td>TBD</td>
+<td>159</td>
+<td>✅</td>
+</tr>
+<tr>
+<td><code>06_DATA_ANALYSIS</code></td>
+<td><code>06_DATA_ANALYSIS</code></td>
+<td>TBD</td>
+<td>159</td>
+<td>✅</td>
+</tr>
+<tr>
+<td><code>07_MARKETING_SEO</code></td>
+<td><code>07_MARKETING_SEO</code></td>
+<td>79</td>
+<td>79</td>
+<td>✅</td>
+</tr>
+<tr>
+<td><code>07_MARKETING_SEO</code></td>
+<td><code>07_MARKETING_SEO</code></td>
+<td>TBD</td>
+<td>79</td>
+<td>✅</td>
+</tr>
+<tr>
+<td><code>07_MARKETING_SEO</code></td>
+<td><code>07_MARKETING_SEO</code></td>
+<td>TBD</td>
+<td>79</td>
+<td>✅</td>
+</tr>
+<tr>
+<td><code>07_MARKETING_SEO</code></td>
+<td><code>07_MARKETING_SEO</code></td>
+<td>TBD</td>
+<td>79</td>
+<td>✅</td>
+</tr>
+<tr>
+<td><code>NEW_CONTENT/IMAGE_PROMPTS</code></td>
+<td><code>NEW_CONTENT_GENERATED</code></td>
+<td>2</td>
+<td>24</td>
+<td>⚠️</td>
+</tr>
+<tr>
+<td><code>NEW_CONTENT/3D_MODELS</code></td>
+<td><code>NEW_CONTENT_GENERATED</code></td>
+<td>4</td>
+<td>24</td>
+<td>⚠️</td>
+</tr>
+<tr>
+<td><code>NEW_CONTENT/GAME_ASSETS</code></td>
+<td><code>NEW_CONTENT_GENERATED</code></td>
+<td>3</td>
+<td>24</td>
+<td>⚠️</td>
+</tr>
+<tr>
+<td><code>NEW_CONTENT/GAME_ASSETS</code></td>
+<td><code>NEW_CONTENT_GENERATED</code></td>
+<td>TBD</td>
+<td>24</td>
+<td>✅</td>
+</tr>
+<tr>
+<td><code>04_BUSINESS_TOOLS</code></td>
+<td><code>04_BUSINESS_TOOLS</code></td>
+<td>60</td>
+<td>60</td>
+<td>✅</td>
+</tr>
+<tr>
+<td><code>04_BUSINESS_TOOLS</code></td>
+<td><code>04_BUSINESS_TOOLS</code></td>
+<td>TBD</td>
+<td>60</td>
+<td>✅</td>
+</tr>
+<tr>
+<td><code>04_BUSINESS_TOOLS</code></td>
+<td><code>04_BUSINESS_TOOLS</code></td>
+<td>TBD</td>
+<td>60</td>
+<td>✅</td>
+</tr>
+<tr>
+<td><code>04_BUSINESS_TOOLS</code></td>
+<td><code>04_BUSINESS_TOOLS</code></td>
+<td>TBD</td>
+<td>60</td>
+<td>✅</td>
+</tr>
+<tr>
+<td><code>NEW_CONTENT/NFT_TOOLS</code></td>
+<td><code>NEW_CONTENT_GENERATED</code></td>
+<td>3</td>
+<td>24</td>
+<td>⚠️</td>
+</tr>
+<tr>
+<td><code>NEW_CONTENT/CRYPTO_TOOLS</code></td>
+<td><code>NEW_CONTENT_GENERATED</code></td>
+<td>2</td>
+<td>24</td>
+<td>⚠️</td>
+</tr>
+<tr>
+<td><code>NEW_CONTENT/NFT_TOOLS</code></td>
+<td><code>NEW_CONTENT_GENERATED</code></td>
+<td>TBD</td>
+<td>24</td>
+<td>✅</td>
+</tr>
+<tr>
+<td><code>GUMROAD</code></td>
+<td><code>GUMROAD</code></td>
+<td>5</td>
+<td>5</td>
+<td>✅</td>
+</tr>
+<tr>
+<td><code>UPWORK</code></td>
+<td><code>UPWORK</code></td>
+<td>5</td>
+<td>5</td>
+<td>✅</td>
+</tr>
+<tr>
+<td><code>FIVERR</code></td>
+<td><code>FIVERR</code></td>
+<td>5</td>
+<td>5</td>
+<td>✅</td>
+</tr>
+<tr>
+<td><code>CODESTER</code></td>
+<td><code>CODESTER</code></td>
+<td>5</td>
+<td>5</td>
+<td>✅</td>
+</tr>
+<tr>
+<td><code>SELLFY</code></td>
+<td><code>SELLFY</code></td>
+<td>5</td>
+<td>5</td>
+<td>✅</td>
+</tr>
+<tr>
+<td><code>SEO_OPTIMIZED_LISTINGS</code></td>
+<td><code>SEO_OPTIMIZED_LISTINGS</code></td>
+<td>TBD</td>
+<td>202</td>
+<td>✅</td>
+</tr>
+<tr>
+<td><code>SEO_OPTIMIZED_LISTINGS</code></td>
+<td><code>SEO_OPTIMIZED_LISTINGS</code></td>
+<td>TBD</td>
+<td>202</td>
+<td>✅</td>
+</tr>
+<tr>
+<td><code>SEO_OPTIMIZED_LISTINGS</code></td>
+<td><code>SEO_OPTIMIZED_LISTINGS</code></td>
+<td>TBD</td>
+<td>202</td>
+<td>✅</td>
+</tr>
+<tr>
+<td><code>DOCUMENTATION</code></td>
+<td><code>DOCUMENTATION</code></td>
+<td>TBD</td>
+<td>15</td>
+<td>✅</td>
+</tr>
+<tr>
+<td><code>DOCUMENTATION</code></td>
+<td><code>DOCUMENTATION</code></td>
+<td>13</td>
+<td>15</td>
+<td>⚠️</td>
+</tr>
+<tr>
+<td><code>DOCUMENTATION</code></td>
+<td><code>DOCUMENTATION</code></td>
+<td>TBD</td>
+<td>15</td>
+<td>✅</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Matched:</strong> 55 of 61 CSV items</p>
+<hr />
+<h2>⚠️ ITEMS IN CSV BUT NOT FOUND IN ACTUAL</h2>
+<p>These items are in the CSV plan but don't exist in the actual directory:</p>
+<table>
+<thead>
+<tr>
+<th>CSV Source</th>
+<th>New Location</th>
+<th>Priority</th>
+<th>Issue</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>compare_master_vs_home.py</code></td>
+<td><code>TOOLS_UTILITIES/analyzers</code></td>
+<td>LOW</td>
+<td>Source directory not found</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>🆕 ITEMS IN ACTUAL BUT NOT IN CSV</h2>
+<p>These directories exist but aren't in the reorganization plan:</p>
+<table>
+<thead>
+<tr>
+<th>Directory</th>
+<th>Files</th>
+<th>Recommendation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>AUTO_LISTINGS</code></td>
+<td>1,133</td>
+<td>Add to plan</td>
+</tr>
+<tr>
+<td><code>FINISHED_PRODUCTS</code></td>
+<td>391</td>
+<td>Add to plan</td>
+</tr>
+<tr>
+<td><code>GAP_PRODUCTS</code></td>
+<td>19</td>
+<td>Add to plan</td>
+</tr>
+<tr>
+<td><code>GIT_REPO</code></td>
+<td>1</td>
+<td>Add to plan</td>
+</tr>
+<tr>
+<td><code>MARKETPLACE_LISTINGS</code></td>
+<td>3</td>
+<td>Add to plan</td>
+</tr>
+<tr>
+<td><code>NEWLY_ADDED_SCRIPTS</code></td>
+<td>1</td>
+<td>Add to plan</td>
+</tr>
+<tr>
+<td><code>ORIGINAL_PRODUCTS_v1</code></td>
+<td>51</td>
+<td>Add to plan</td>
+</tr>
+<tr>
+<td><code>ORIGINAL_PRODUCTS_v2</code></td>
+<td>111</td>
+<td>Add to plan</td>
+</tr>
+<tr>
+<td><code>SELLABLE_HOME_QUEUE</code></td>
+<td>12</td>
+<td>Add to plan</td>
+</tr>
+<tr>
+<td><code>UNIQUE_PRODUCTS</code></td>
+<td>14</td>
+<td>Add to plan</td>
+</tr>
+<tr>
+<td><code>avatararts_site</code></td>
+<td>56</td>
+<td>Add to plan</td>
+</tr>
+<tr>
+<td><code>backup</code></td>
+<td>9</td>
+<td>Add to plan</td>
+</tr>
+<tr>
+<td><code>niche-market</code></td>
+<td>23</td>
+<td>Add to plan</td>
+</tr>
+<tr>
+<td><code>products</code></td>
+<td>5</td>
+<td>Add to plan</td>
+</tr>
+<tr>
+<td><code>review</code></td>
+<td>20</td>
+<td>Add to plan</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>📊 FILE COUNT DISCREPANCIES</h2>
+<p>Directories where CSV file count differs from actual:</p>
+<table>
+<thead>
+<tr>
+<th>Directory</th>
+<th>CSV Count</th>
+<th>Actual Count</th>
+<th>Difference</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>(Detailed comparison requires manual review)</td>
+<td>-</td>
+<td>-</td>
+<td>-</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>🎯 RECOMMENDATIONS</h2>
+<h3>1. Update CSV with Missing Items</h3>
+<p>Add these directories to the reorganization plan:</p>
+<ul>
+<li><code>AUTO_LISTINGS</code> (1,133 files)</li>
+<li><code>FINISHED_PRODUCTS</code> (391 files)</li>
+<li><code>GAP_PRODUCTS</code> (19 files)</li>
+<li><code>GIT_REPO</code> (1 files)</li>
+<li><code>MARKETPLACE_LISTINGS</code> (3 files)</li>
+<li><code>NEWLY_ADDED_SCRIPTS</code> (1 files)</li>
+<li><code>ORIGINAL_PRODUCTS_v1</code> (51 files)</li>
+<li><code>ORIGINAL_PRODUCTS_v2</code> (111 files)</li>
+<li><code>SELLABLE_HOME_QUEUE</code> (12 files)</li>
+<li><code>UNIQUE_PRODUCTS</code> (14 files)</li>
+<li><code>avatararts_site</code> (56 files)</li>
+<li><code>backup</code> (9 files)</li>
+<li><code>niche-market</code> (23 files)</li>
+<li><code>products</code> (5 files)</li>
+<li><code>review</code> (20 files)</li>
+</ul>
+<h3>2. Verify File Counts</h3>
+<p>Several CSV entries show 'TBD' for file counts. These should be updated:</p>
+<ul>
+<li><strong>TBD entries:</strong> 33</li>
+<li><strong>Action:</strong> Run actual file counts and update CSV</li>
+</ul>
+<h3>3. Clean Up Duplicate/Copy Folders</h3>
+<p>The following duplicate folders should be deleted before reorganization:</p>
+<p>✅ No duplicate folders found!</p>
+<h3>4. Root-Level Files</h3>
+<p>These root-level files need to be organized:</p>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Size</th>
+<th>Recommended Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>.DS_Store</code></td>
+<td>18.0 KB</td>
+<td>Move to TOOLS_UTILITIES</td>
+</tr>
+<tr>
+<td><code>.gitignore</code></td>
+<td>0.5 KB</td>
+<td>Move to TOOLS_UTILITIES</td>
+</tr>
+<tr>
+<td><code>AUTOMATED_LISTING_UPLOADER.py</code></td>
+<td>48.8 KB</td>
+<td>Move to TOOLS_UTILITIES</td>
+</tr>
+<tr>
+<td><code>AUTOMATION_GUIDE.md</code></td>
+<td>9.8 KB</td>
+<td>Move to TOOLS_UTILITIES</td>
+</tr>
+<tr>
+<td><code>COMMERCIAL_ANALYSIS.md</code></td>
+<td>10.9 KB</td>
+<td>Move to TOOLS_UTILITIES</td>
+</tr>
+<tr>
+<td><code>COMPLETE_ANALYSIS_SUMMARY.md</code></td>
+<td>0.3 KB</td>
+<td>Move to TOOLS_UTILITIES</td>
+</tr>
+<tr>
+<td><code>COMPLETE_INDEX.md</code></td>
+<td>9.1 KB</td>
+<td>Move to TOOLS_UTILITIES</td>
+</tr>
+<tr>
+<td><code>COMPLETE_MARKETPLACE_INDEX.md</code></td>
+<td>9.3 KB</td>
+<td>Move to TOOLS_UTILITIES</td>
+</tr>
+<tr>
+<td><code>COMPREHENSIVE_CONTENT_SCAN.csv</code></td>
+<td>20794.3 KB</td>
+<td>Move to TOOLS_UTILITIES</td>
+</tr>
+<tr>
+<td><code>COMPREHENSIVE_CONTENT_SCAN_RESULTS.md</code></td>
+<td>6.1 KB</td>
+<td>Move to TOOLS_UTILITIES</td>
+</tr>
+<tr>
+<td><code>COMPREHENSIVE_MARKETPLACE_GUIDE.html</code></td>
+<td>18.0 KB</td>
+<td>Move to TOOLS_UTILITIES</td>
+</tr>
+<tr>
+<td><code>COMPREHENSIVE_MARKETPLACE_GUIDE_v2.html</code></td>
+<td>26.8 KB</td>
+<td>Move to TOOLS_UTILITIES</td>
+</tr>
+<tr>
+<td><code>COMPREHENSIVE_SCAN_RESULTS.csv</code></td>
+<td>3279.9 KB</td>
+<td>Move to TOOLS_UTILITIES</td>
+</tr>
+<tr>
+<td><code>COMPREHENSIVE_SCAN_SUMMARY.md</code></td>
+<td>5.7 KB</td>
+<td>Move to TOOLS_UTILITIES</td>
+</tr>
+<tr>
+<td><code>CONTENT_SCAN_SUMMARY.md</code></td>
+<td>2.2 KB</td>
+<td>Move to TOOLS_UTILITIES</td>
+</tr>
+<tr>
+<td><code>COPIED_FILES_INDEX.csv</code></td>
+<td>185.5 KB</td>
+<td>Move to TOOLS_UTILITIES</td>
+</tr>
+<tr>
+<td><code>DISCOVERED_CONTENT.csv</code></td>
+<td>20794.3 KB</td>
+<td>Move to TOOLS_UTILITIES</td>
+</tr>
+<tr>
+<td><code>EMPIRE_OVERVIEW.md</code></td>
+<td>10.4 KB</td>
+<td>Move to TOOLS_UTILITIES</td>
+</tr>
+<tr>
+<td><code>EMPIRE_VERSIONS_ANALYSIS.md</code></td>
+<td>9.7 KB</td>
+<td>Move to TOOLS_UTILITIES</td>
+</tr>
+<tr>
+<td><code>HOME_COMPARISON_REPORT.md</code></td>
+<td>22.3 KB</td>
+<td>Move to TOOLS_UTILITIES</td>
+</tr>
+</tbody>
+</table>
+<p>... and 67 more files</p>
+<hr />
+<h2>📈 REORGANIZATION READINESS SCORE</h2>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>Score</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>CSV Completeness</strong></td>
+<td>98%</td>
+<td>✅</td>
+</tr>
+<tr>
+<td><strong>Missing Sources</strong></td>
+<td>1</td>
+<td>⚠️</td>
+</tr>
+<tr>
+<td><strong>Missing from Plan</strong></td>
+<td>15</td>
+<td>⚠️</td>
+</tr>
+<tr>
+<td><strong>Duplicate Folders</strong></td>
+<td>0</td>
+<td>✅</td>
+</tr>
+<tr>
+<td><strong>OVERALL READINESS</strong></td>
+<td>66%</td>
+<td>⚠️ NEEDS WORK</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>🚀 NEXT STEPS</h2>
+<ol>
+<li><strong>Review this report</strong> carefully</li>
+<li><strong>Update CSV</strong> with missing items and actual file counts</li>
+<li><strong>Delete duplicate</strong> <code>* copy</code> folders</li>
+<li><strong>Organize root-level</strong> files into appropriate categories</li>
+<li><strong>Re-run analysis</strong> to verify completeness</li>
+<li><strong>Proceed with reorganization</strong> when readiness score &gt; 90%</li>
+</ol>
+<hr />
+<p><strong>Analysis completed:</strong> 2026-04-10 22:02:44
+<strong>Report saved:</strong> /Users/steven/PYTHON_MARKETPLACE_MASTER/DEEP_DIVE_ANALYSIS.md</p>
+
+    </article>
+  </div>
+</body>
+</html>

@@ -1,5 +1,14 @@
 # Deep-dive: tagged artifacts — roles, clusters, and trust model
 
+<!-- ARTIFACT_METADATA:START -->
+**Last verified:** 2026-04-26
+**Source artifacts:**
+- `COMPREHENSIVE_CONTENT_SCAN.csv`
+- `COMPREHENSIVE_SCAN_RESULTS.csv`
+- `CONTENT_SCAN_SUMMARY.md`
+- `DISCOVERED_CONTENT.csv`
+<!-- ARTIFACT_METADATA:END -->
+
 **Scope:** The `@` list you provided (root scripts, CSVs, HTML/MD guides, comparison reports, dot-directories, and top-level project folders) inside **`PYTHON_MARKETPLACE_MASTER`**.
 
 **Goal:** One place to see **what each cluster does**, **what overlaps**, **what Git tracks**, and **what to trust** for selling vs research.
@@ -15,7 +24,9 @@ These paths are **intentionally untracked** when present (regeneratable scans; k
 | `/all-files-inventory.csv` |
 | `/all-directories-inventory.csv` |
 | `/COMPREHENSIVE_CONTENT_SCAN.csv` |
+| `/COMPREHENSIVE_SCAN_RESULTS.csv` |
 | `/DISCOVERED_CONTENT.csv` |
+| `/CONTENT_SCAN_SUMMARY.md` |
 | `/python-source-files.csv` |
 | `/SCRIPT_ANALYSIS_REPORT.csv` |
 | `/marketplace_inventory.csv` (+ `_CLEANED` / `_REMOVED`) |
@@ -47,7 +58,7 @@ These paths are **intentionally untracked** when present (regeneratable scans; k
 | Artifact | Role |
 |----------|------|
 | `comprehensive_scan.py`, `comprehensive_content_scan.py`, `scan_python_inventory.py` | Walk repos/disks → CSVs / summaries |
-| `COMPREHENSIVE_SCAN_RESULTS.csv`, `COMPREHENSIVE_CONTENT_SCAN.csv`, `DISCOVERED_CONTENT.csv` | Large **content** scans |
+| `COMPREHENSIVE_CONTENT_SCAN.csv`, `COMPREHENSIVE_SCAN_RESULTS.csv`, `DISCOVERED_CONTENT.csv`, `CONTENT_SCAN_SUMMARY.md` | Large **content** scans |
 | `COMPREHENSIVE_SCAN_SUMMARY.md`, `COMPREHENSIVE_CONTENT_SCAN_RESULTS.md`, `CONTENT_SCAN_SUMMARY.md` | Human summaries of scans |
 | `marketplace_inventory*.csv`, `YOUR_PYTHON_SCRIPTS.csv`, `pyfiles*.csv`, `python-source-files.csv`, `python-portfolio-inventory.csv` | Python / marketplace extracts |
 | `jupyter-notebooks-inventory.csv`, `projects.csv` | Secondary lists |

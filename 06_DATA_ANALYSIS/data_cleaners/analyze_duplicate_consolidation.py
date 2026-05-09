@@ -120,11 +120,17 @@ def suggest_consolidation_strategy(duplicates):
         if comparison["identical"]:
             strategy["recommendation"] = f"Remove {older_file} file - identical content"
         elif comparison["similarity_ratio"] > 0.95:
-            strategy["recommendation"] = f"Merge content from both files, keep {newer_file} as base"
+            strategy["recommendation"] = (
+                f"Merge content from both files, keep {newer_file} as base"
+            )
         elif comparison["similarity_ratio"] > 0.80:
-            strategy["recommendation"] = f"Consider manual merge of {older_file} into {newer_file}"
+            strategy["recommendation"] = (
+                f"Consider manual merge of {older_file} into {newer_file}"
+            )
         else:
-            strategy["recommendation"] = "Keep both files separately - significant differences"
+            strategy["recommendation"] = (
+                "Keep both files separately - significant differences"
+            )
 
         strategies.append(strategy)
 
@@ -140,10 +146,14 @@ def save_consolidation_suggestions(strategies, output_path):
         # Group strategies by recommendation type
         removal_recs = [s for s in strategies if "Remove" in s["recommendation"]]
         merge_recs = [s for s in strategies if "Merge" in s["recommendation"]]
-        keep_separate_recs = [s for s in strategies if "Keep both" in s["recommendation"]]
+        keep_separate_recs = [
+            s for s in strategies if "Keep both" in s["recommendation"]
+        ]
 
         f.write(f"## Files for Removal ({len(removal_recs)})\n")
-        f.write("These files are identical to their counterparts and can be safely removed:\n\n")
+        f.write(
+            "These files are identical to their counterparts and can be safely removed:\n\n"
+        )
         for i, strategy in enumerate(removal_recs, 1):
             f.write(f"{i}. Group {strategy['group_id']}\n")
             f.write(f"   - Original: {strategy['original_path']}\n")
@@ -156,31 +166,42 @@ def save_consolidation_suggestions(strategies, output_path):
             f.write(f"{i}. Group {strategy['group_id']}\n")
             f.write(f"   - File 1: {strategy['original_path']}\n")
             f.write(f"   - File 2: {strategy['duplicate_path']}\n")
-            f.write(f"   - Similarity: {strategy['comparison_result']['similarity_ratio']:.2%}\n")
+            f.write(
+                f"   - Similarity: {strategy['comparison_result']['similarity_ratio']:.2%}\n"
+            )
             f.write(f"   - Recommendation: {strategy['recommendation']}\n\n")
 
         f.write(f"## Files to Keep Separately ({len(keep_separate_recs)})\n")
-        f.write("These files have significant differences and should be kept separately:\n\n")
+        f.write(
+            "These files have significant differences and should be kept separately:\n\n"
+        )
         for i, strategy in enumerate(keep_separate_recs, 1):
             f.write(f"{i}. Group {strategy['group_id']}\n")
             f.write(f"   - File 1: {strategy['original_path']}\n")
             f.write(f"   - File 2: {strategy['duplicate_path']}\n")
-            f.write(f"   - Similarity: {strategy['comparison_result']['similarity_ratio']:.2%}\n")
+            f.write(
+                f"   - Similarity: {strategy['comparison_result']['similarity_ratio']:.2%}\n"
+            )
             f.write(f"   - Recommendation: {strategy['recommendation']}\n\n")
 
 
 def create_consolidation_summary(strategies):
     """Create a summary of the consolidation analysis"""
     total_groups = len(strategies)
-    identical_groups = len([s for s in strategies if s["comparison_result"]["identical"]])
+    identical_groups = len(
+        [s for s in strategies if s["comparison_result"]["identical"]]
+    )
     similar_groups = len(
         [
             s
             for s in strategies
-            if not s["comparison_result"]["identical"] and s["comparison_result"]["similarity_ratio"] > 0.8
+            if not s["comparison_result"]["identical"]
+            and s["comparison_result"]["similarity_ratio"] > 0.8
         ]
     )
-    different_groups = len([s for s in strategies if s["comparison_result"]["similarity_ratio"] <= 0.8])
+    different_groups = len(
+        [s for s in strategies if s["comparison_result"]["similarity_ratio"] <= 0.8]
+    )
 
     summary = {
         "total_duplicate_groups": total_groups,
@@ -197,8 +218,12 @@ def create_consolidation_summary(strategies):
 
 def main():
     csv_input_path = "/Users/steven/Music/nocTurneMeLoDieS/duplicate_files_analysis.csv"
-    suggestions_output_path = "/Users/steven/Music/nocTurneMeLoDieS/consolidation_suggestions.md"
-    summary_output_path = "/Users/steven/Music/nocTurneMeLoDieS/consolidation_summary.json"
+    suggestions_output_path = (
+        "/Users/steven/Music/nocTurneMeLoDieS/consolidation_suggestions.md"
+    )
+    summary_output_path = (
+        "/Users/steven/Music/nocTurneMeLoDieS/consolidation_summary.json"
+    )
 
     print("Starting duplicate file comparison and consolidation analysis...")
     print(f"Input: {csv_input_path}")

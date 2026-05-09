@@ -1,0 +1,4 @@
+path,depth,name,is_file,size_bytes
+/example/site/about.txt,1,about.txt,1,17
+/example/site/posts,1,posts,0,0
+/example/site/posts/launch.md,2,launch.md,1,9

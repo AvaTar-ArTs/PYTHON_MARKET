@@ -1,0 +1,475 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>🔌 MCP Server Reference</title>
+  <style>
+    :root {
+      --bg: #f6f1e8;
+      --paper: #fffdf8;
+      --ink: #1f2933;
+      --muted: #5c6773;
+      --line: #e6dcc9;
+      --accent: #0f766e;
+      --accent-soft: #dff5f2;
+      --code: #f4efe5;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at top right, #f4e7cf 0, transparent 28%),
+        linear-gradient(180deg, #fbf7ef 0%, var(--bg) 100%);
+      font-family: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", serif;
+      line-height: 1.65;
+    }
+    .shell {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 32px 20px 80px;
+    }
+    .masthead {
+      margin-bottom: 24px;
+      padding: 24px 28px;
+      background: rgba(255, 253, 248, 0.88);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      backdrop-filter: blur(8px);
+    }
+    .eyebrow {
+      margin: 0 0 10px;
+      color: var(--accent);
+      font: 600 12px/1.2 ui-monospace, "SFMono-Regular", Menlo, monospace;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    h1 {
+      margin: 0;
+      font-size: clamp(2rem, 4vw, 3.4rem);
+      line-height: 1.05;
+    }
+    .meta {
+      margin-top: 14px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+    .meta a {
+      color: var(--accent);
+    }
+    article {
+      padding: 32px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      box-shadow: 0 10px 30px rgba(94, 82, 64, 0.08);
+      overflow-wrap: anywhere;
+    }
+    article > :first-child {
+      margin-top: 0;
+    }
+    h1, h2, h3, h4 {
+      line-height: 1.15;
+      margin-top: 1.4em;
+      margin-bottom: 0.5em;
+    }
+    p, li {
+      font-size: 1.02rem;
+    }
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+    code {
+      padding: 0.15em 0.4em;
+      background: var(--code);
+      border-radius: 6px;
+      font: 0.92em ui-monospace, "SFMono-Regular", Menlo, monospace;
+    }
+    pre {
+      overflow-x: auto;
+      padding: 16px 18px;
+      background: #1f2933;
+      color: #f8fafc;
+      border-radius: 14px;
+    }
+    pre code {
+      background: transparent;
+      padding: 0;
+      color: inherit;
+    }
+    blockquote {
+      margin: 1.25rem 0;
+      padding: 0.75rem 1rem;
+      border-left: 4px solid var(--accent);
+      background: var(--accent-soft);
+      color: #153b39;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1.25rem 0;
+      font-size: 0.97rem;
+    }
+    th, td {
+      padding: 10px 12px;
+      border: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: #f7f0e2;
+    }
+    img {
+      max-width: 100%;
+      height: auto;
+    }
+    ul, ol {
+      padding-left: 1.4rem;
+    }
+    @media (max-width: 700px) {
+      .shell {
+        padding: 16px 12px 56px;
+      }
+      .masthead, article {
+        padding: 20px;
+        border-radius: 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <section class="masthead">
+      <p class="eyebrow">PYTHON MARKETPLACE MASTER</p>
+      <h1>🔌 MCP Server Reference</h1>
+      <div class="meta">
+        Source: <a href="SERVER_REFERENCE.md">mcp-server-starter-kit/docs/SERVER_REFERENCE.md</a><br>
+        Generated: 2026-04-26 14:18:46 EDT<br>
+        <a href="../../HTML_EXPORT_INDEX.html">HTML export index</a>
+      </div>
+    </section>
+    <article>
+<h1>🔌 MCP Server Reference</h1>
+<p><strong>Complete documentation for all 9 pre-configured MCP servers</strong></p>
+<hr />
+<h2>1. Context7 - Documentation Server</h2>
+<p><strong>Purpose</strong>: Instantly look up API documentation for any library or framework.</p>
+<p><strong>Setup</strong>:</p>
+<pre><code class="language-json">{
+  &quot;context7&quot;: {
+    &quot;command&quot;: &quot;npx&quot;,
+    &quot;args&quot;: [&quot;-y&quot;, &quot;@upstash/context7-mcp&quot;],
+    &quot;env&quot;: {}
+  }
+}
+</code></pre>
+<p><strong>Usage Examples</strong>:</p>
+<ul>
+<li>&quot;Look up the Flask request object documentation&quot;</li>
+<li>&quot;Show me how to use pandas.DataFrame.merge&quot;</li>
+<li>&quot;What are the options for React.useEffect?&quot;</li>
+</ul>
+<p><strong>Best For</strong>: Developers who need quick API reference without leaving their editor.</p>
+<hr />
+<h2>2. GitHub - Repository Integration</h2>
+<p><strong>Purpose</strong>: Full GitHub integration for code access, issue management, and PR workflows.</p>
+<p><strong>Setup</strong>:</p>
+<pre><code class="language-json">{
+  &quot;github&quot;: {
+    &quot;command&quot;: &quot;npx&quot;,
+    &quot;args&quot;: [&quot;-y&quot;, &quot;@modelcontextprotocol/server-github&quot;],
+    &quot;env&quot;: {
+      &quot;GITHUB_PERSONAL_ACCESS_TOKEN&quot;: &quot;${GITHUB_TOKEN}&quot;
+    }
+  }
+}
+</code></pre>
+<p><strong>Required</strong>: GitHub Personal Access Token with <code>repo</code> scope</p>
+<p><strong>Usage Examples</strong>:</p>
+<ul>
+<li>&quot;Read the README from https://github.com/user/repo&quot;</li>
+<li>&quot;Create an issue for this bug&quot;</li>
+<li>&quot;List open PRs in this repository&quot;</li>
+<li>&quot;Search for files containing 'TODO'&quot;</li>
+</ul>
+<p><strong>Best For</strong>: Managing GitHub workflows without leaving your AI assistant.</p>
+<hr />
+<h2>3. Filesystem - Local File Operations</h2>
+<p><strong>Purpose</strong>: Allow AI to read, search, and edit files on your local machine.</p>
+<p><strong>Setup</strong>:</p>
+<pre><code class="language-json">{
+  &quot;filesystem&quot;: {
+    &quot;command&quot;: &quot;npx&quot;,
+    &quot;args&quot;: [&quot;-y&quot;, &quot;@modelcontextprotocol/server-filesystem&quot;, &quot;/path/to/allowed/directory&quot;],
+    &quot;env&quot;: {
+      &quot;ALLOWED_PATHS&quot;: &quot;/Users/steven/Projects,/Users/steven/Documents&quot;
+    }
+  }
+}
+</code></pre>
+<p><strong>Security</strong>: Always restrict <code>ALLOWED_PATHS</code> to specific directories. Never allow root access.</p>
+<p><strong>Usage Examples</strong>:</p>
+<ul>
+<li>&quot;Read the contents of src/main.py&quot;</li>
+<li>&quot;Search for all files containing 'TODO'&quot;</li>
+<li>&quot;Create a new file at docs/notes.md&quot;</li>
+</ul>
+<p><strong>Best For</strong>: Letting AI work with your local codebase and documents.</p>
+<hr />
+<h2>4. Brave Search - Web Search</h2>
+<p><strong>Purpose</strong>: Web search capability for research and fact-checking.</p>
+<p><strong>Setup</strong>:</p>
+<pre><code class="language-json">{
+  &quot;brave-search&quot;: {
+    &quot;command&quot;: &quot;npx&quot;,
+    &quot;args&quot;: [&quot;-y&quot;, &quot;@modelcontextprotocol/server-brave-search&quot;],
+    &quot;env&quot;: {
+      &quot;BRAVE_API_KEY&quot;: &quot;${BRAVE_API_KEY}&quot;
+    }
+  }
+}
+</code></pre>
+<p><strong>Required</strong>: Brave Search API key (free tier: 2,000 queries/month)</p>
+<p><strong>Usage Examples</strong>:</p>
+<ul>
+<li>&quot;Search for the latest Python 3.12 features&quot;</li>
+<li>&quot;Find documentation on the new React hooks&quot;</li>
+<li>&quot;What's the current version of Node.js?&quot;</li>
+</ul>
+<p><strong>Best For</strong>: Research, fact-checking, finding current information.</p>
+<hr />
+<h2>5. Sequential Thinking - Reasoning Engine</h2>
+<p><strong>Purpose</strong>: Step-by-step reasoning for complex problem solving.</p>
+<p><strong>Setup</strong>:</p>
+<pre><code class="language-json">{
+  &quot;sequential-thinking&quot;: {
+    &quot;command&quot;: &quot;npx&quot;,
+    &quot;args&quot;: [&quot;-y&quot;, &quot;@modelcontextprotocol/server-sequential-thinking&quot;]
+  }
+}
+</code></pre>
+<p><strong>No API key required</strong></p>
+<p><strong>Usage Examples</strong>:</p>
+<ul>
+<li>&quot;Help me plan the architecture for this app&quot;</li>
+<li>&quot;Break down this problem into steps&quot;</li>
+<li>&quot;Think through the security implications&quot;</li>
+</ul>
+<p><strong>Best For</strong>: Complex reasoning, planning, and problem decomposition.</p>
+<hr />
+<h2>6. Notion - Workspace Integration</h2>
+<p><strong>Purpose</strong>: Connect AI to your Notion workspace for notes, databases, and pages.</p>
+<p><strong>Setup</strong>:</p>
+<pre><code class="language-json">{
+  &quot;notion&quot;: {
+    &quot;command&quot;: &quot;npx&quot;,
+    &quot;args&quot;: [&quot;-y&quot;, &quot;@notionhq/client&quot;],
+    &quot;env&quot;: {
+      &quot;NOTION_API_KEY&quot;: &quot;${NOTION_API_KEY}&quot;
+    }
+  }
+}
+</code></pre>
+<p><strong>Required</strong>: Notion Integration Token</p>
+<p><strong>Usage Examples</strong>:</p>
+<ul>
+<li>&quot;Add a note to my project database&quot;</li>
+<li>&quot;Read the contents of this page&quot;</li>
+<li>&quot;Search my workspace for 'API'&quot;</li>
+</ul>
+<p><strong>Best For</strong>: Teams using Notion as their knowledge base.</p>
+<hr />
+<h2>7. Memory - Persistent AI Memory</h2>
+<p><strong>Purpose</strong>: Remember context and information across AI sessions.</p>
+<p><strong>Setup</strong>:</p>
+<pre><code class="language-json">{
+  &quot;memory&quot;: {
+    &quot;command&quot;: &quot;npx&quot;,
+    &quot;args&quot;: [&quot;-y&quot;, &quot;@modelcontextprotocol/server-memory&quot;]
+  }
+}
+</code></pre>
+<p><strong>No API key required</strong></p>
+<p><strong>Usage Examples</strong>:</p>
+<ul>
+<li>&quot;Remember that I'm using Python 3.12&quot;</li>
+<li>&quot;What did we decide about the API design?&quot;</li>
+<li>&quot;Save this code pattern for later&quot;</li>
+</ul>
+<p><strong>Best For</strong>: Maintaining context across sessions and conversations.</p>
+<hr />
+<h2>8. OpenAI - API Integration</h2>
+<p><strong>Purpose</strong>: Access OpenAI models for embeddings, moderation, and other tasks.</p>
+<p><strong>Setup</strong>:</p>
+<pre><code class="language-json">{
+  &quot;openai&quot;: {
+    &quot;command&quot;: &quot;npx&quot;,
+    &quot;args&quot;: [&quot;-y&quot;, &quot;@modelcontextprotocol/server-openai&quot;],
+    &quot;env&quot;: {
+      &quot;OPENAI_API_KEY&quot;: &quot;${OPENAI_API_KEY}&quot;
+    }
+  }
+}
+</code></pre>
+<p><strong>Required</strong>: OpenAI API key</p>
+<p><strong>Usage Examples</strong>:</p>
+<ul>
+<li>&quot;Generate embeddings for this text&quot;</li>
+<li>&quot;Moderate this content&quot;</li>
+<li>&quot;Classify this text&quot;</li>
+</ul>
+<p><strong>Best For</strong>: Integrating OpenAI services into your AI workflow.</p>
+<hr />
+<h2>9. Linear - Project Management</h2>
+<p><strong>Purpose</strong>: Connect AI to Linear for issue tracking and project management.</p>
+<p><strong>Setup</strong>:</p>
+<pre><code class="language-json">{
+  &quot;linear&quot;: {
+    &quot;command&quot;: &quot;npx&quot;,
+    &quot;args&quot;: [&quot;-y&quot;, &quot;@linearhq/linear-sdk&quot;],
+    &quot;env&quot;: {
+      &quot;LINEAR_API_KEY&quot;: &quot;${LINEAR_API_KEY}&quot;
+    }
+  }
+}
+</code></pre>
+<p><strong>Required</strong>: Linear API key</p>
+<p><strong>Usage Examples</strong>:</p>
+<ul>
+<li>&quot;Create an issue for this bug&quot;</li>
+<li>&quot;List my assigned issues&quot;</li>
+<li>&quot;Update the status of issue PROJ-123&quot;</li>
+</ul>
+<p><strong>Best For</strong>: Teams using Linear for project management.</p>
+<hr />
+<h2>🔧 Custom Server Configuration</h2>
+<p>To add a custom MCP server:</p>
+<ol>
+<li>Create a server configuration in <code>configs/servers.json</code>:</li>
+</ol>
+<pre><code class="language-json">{
+  &quot;my-custom-server&quot;: {
+    &quot;command&quot;: &quot;npx&quot;,
+    &quot;args&quot;: [&quot;-y&quot;, &quot;my-mcp-server&quot;],
+    &quot;env&quot;: {
+      &quot;MY_API_KEY&quot;: &quot;${MY_API_KEY}&quot;
+    }
+  }
+}
+</code></pre>
+<ol start="2">
+<li>Add the env variable to your <code>.env</code> file:</li>
+</ol>
+<pre><code class="language-bash">MY_API_KEY=your_key_here
+</code></pre>
+<ol start="3">
+<li>Restart your AI tool to load the new server.</li>
+</ol>
+<hr />
+<h2>📋 Server Compatibility Matrix</h2>
+<table>
+<thead>
+<tr>
+<th>Server</th>
+<th>Cursor</th>
+<th>Claude Code</th>
+<th>Qwen</th>
+<th>Gemini CLI</th>
+<th>OpenCode</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Context7</td>
+<td>✅</td>
+<td>✅</td>
+<td>✅</td>
+<td>✅</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>GitHub</td>
+<td>✅</td>
+<td>✅</td>
+<td>✅</td>
+<td>✅</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Filesystem</td>
+<td>✅</td>
+<td>✅</td>
+<td>✅</td>
+<td>✅</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Brave Search</td>
+<td>✅</td>
+<td>✅</td>
+<td>✅</td>
+<td>✅</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Sequential Thinking</td>
+<td>✅</td>
+<td>✅</td>
+<td>✅</td>
+<td>✅</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Notion</td>
+<td>✅</td>
+<td>✅</td>
+<td>✅</td>
+<td>✅</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Memory</td>
+<td>✅</td>
+<td>✅</td>
+<td>✅</td>
+<td>✅</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>OpenAI</td>
+<td>✅</td>
+<td>✅</td>
+<td>✅</td>
+<td>✅</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Linear</td>
+<td>✅</td>
+<td>✅</td>
+<td>✅</td>
+<td>✅</td>
+<td>✅</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>🎯 Recommended Starter Set</h2>
+<p><strong>For most developers, start with these 4:</strong></p>
+<ol>
+<li><strong>GitHub</strong> - Code access and issue management</li>
+<li><strong>Filesystem</strong> - Local file operations</li>
+<li><strong>Context7</strong> - Documentation lookup</li>
+<li><strong>Brave Search</strong> - Web search</li>
+</ol>
+<p>Add others as needed for your workflow.</p>
+
+    </article>
+  </div>
+</body>
+</html>

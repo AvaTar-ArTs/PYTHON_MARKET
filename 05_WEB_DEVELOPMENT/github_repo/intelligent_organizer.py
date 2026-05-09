@@ -13,8 +13,6 @@ Deep research implementation with:
 
 import ast
 import json
-import hashlib
-import re
 from pathlib import Path
 from typing import Dict, List, Set, Tuple, Any, Optional
 from collections import defaultdict, Counter
@@ -102,7 +100,14 @@ class ASTSemanticAnalyzer:
             "web_frameworks": ["flask", "django", "fastapi", "tornado", "bottle"],
             "async": ["asyncio", "async", "await", "aiohttp"],
             "data_science": ["pandas", "numpy", "scipy", "matplotlib", "seaborn"],
-            "ml_ai": ["tensorflow", "pytorch", "sklearn", "keras", "openai", "anthropic"],
+            "ml_ai": [
+                "tensorflow",
+                "pytorch",
+                "sklearn",
+                "keras",
+                "openai",
+                "anthropic",
+            ],
             "databases": ["sqlite", "mysql", "postgresql", "mongodb", "redis"],
             "image_processing": ["pil", "opencv", "cv2", "skimage", "pillow"],
             "audio_video": ["moviepy", "ffmpeg", "pydub", "librosa"],
@@ -115,7 +120,7 @@ class ASTSemanticAnalyzer:
         try:
             with open(file_path, "r", encoding="utf-8", errors="ignore") as f:
                 content = f.read()
-        except Exception as e:
+        except Exception:
             return self._empty_context(file_path)
 
         try:
@@ -246,13 +251,22 @@ class SemanticASTVisitor(ast.NodeVisitor):
             if isinstance(node.func.value, ast.Name):
                 call_name = f"{node.func.value.id}.{node.func.attr}"
                 # Detect API calls
-                if any(api in call_name.lower() for api in ["get", "post", "put", "delete", "request", "api"]):
+                if any(
+                    api in call_name.lower()
+                    for api in ["get", "post", "put", "delete", "request", "api"]
+                ):
                     self.context.api_calls.append(call_name)
                 # Detect file operations
-                if any(op in call_name.lower() for op in ["open", "read", "write", "save", "load"]):
+                if any(
+                    op in call_name.lower()
+                    for op in ["open", "read", "write", "save", "load"]
+                ):
                     self.context.file_operations.append(call_name)
                 # Detect network operations
-                if any(net in call_name.lower() for net in ["http", "url", "socket", "connect"]):
+                if any(
+                    net in call_name.lower()
+                    for net in ["http", "url", "socket", "connect"]
+                ):
                     self.context.network_operations.append(call_name)
         self.generic_visit(node)
 
@@ -275,7 +289,9 @@ class IntelligentCategorizer:
         self.confidence_threshold = 0.7
         self.learning_history = []
 
-    def categorize_with_ml(self, semantic_features: Dict, context: CodeContext) -> Tuple[str, float]:
+    def categorize_with_ml(
+        self, semantic_features: Dict, context: CodeContext
+    ) -> Tuple[str, float]:
         """Categorize code using ML with confidence scoring"""
         if not SKLEARN_AVAILABLE:
             return self._rule_based_categorize(semantic_features, context)
@@ -304,28 +320,95 @@ class IntelligentCategorizer:
         """ML-based categorization with enhanced pattern matching"""
         category_keywords = {
             "media_processing": {
-                "strong": ["ffmpeg", "opencv", "cv2", "pil", "pillow", "moviepy", "pydub", "librosa", "imageio"],
-                "medium": ["image", "video", "audio", "media", "thumbnail", "resize", "crop", "convert"],
+                "strong": [
+                    "ffmpeg",
+                    "opencv",
+                    "cv2",
+                    "pil",
+                    "pillow",
+                    "moviepy",
+                    "pydub",
+                    "librosa",
+                    "imageio",
+                ],
+                "medium": [
+                    "image",
+                    "video",
+                    "audio",
+                    "media",
+                    "thumbnail",
+                    "resize",
+                    "crop",
+                    "convert",
+                ],
                 "weight": 1.0,
             },
             "automation": {
-                "strong": ["selenium", "automate", "bot", "scheduler", "cron", "schedule", "workflow"],
-                "medium": ["youtube", "instagram", "twitter", "social", "post", "upload"],
+                "strong": [
+                    "selenium",
+                    "automate",
+                    "bot",
+                    "scheduler",
+                    "cron",
+                    "schedule",
+                    "workflow",
+                ],
+                "medium": [
+                    "youtube",
+                    "instagram",
+                    "twitter",
+                    "social",
+                    "post",
+                    "upload",
+                ],
                 "weight": 1.0,
             },
             "api_integration": {
-                "strong": ["requests", "httpx", "aiohttp", "urllib", "api", "client", "endpoint", "route"],
+                "strong": [
+                    "requests",
+                    "httpx",
+                    "aiohttp",
+                    "urllib",
+                    "api",
+                    "client",
+                    "endpoint",
+                    "route",
+                ],
                 "medium": ["http", "rest", "graphql", "openai", "anthropic", "gemini"],
                 "weight": 1.0,
             },
             "data_analysis": {
-                "strong": ["pandas", "numpy", "scipy", "dataframe", "series", "matplotlib", "seaborn"],
+                "strong": [
+                    "pandas",
+                    "numpy",
+                    "scipy",
+                    "dataframe",
+                    "series",
+                    "matplotlib",
+                    "seaborn",
+                ],
                 "medium": ["analysis", "csv", "json", "excel", "data", "analytics"],
                 "weight": 1.0,
             },
             "ai_ml": {
-                "strong": ["tensorflow", "pytorch", "sklearn", "keras", "openai", "anthropic", "gpt", "claude"],
-                "medium": ["model", "neural", "training", "inference", "embedding", "llm"],
+                "strong": [
+                    "tensorflow",
+                    "pytorch",
+                    "sklearn",
+                    "keras",
+                    "openai",
+                    "anthropic",
+                    "gpt",
+                    "claude",
+                ],
+                "medium": [
+                    "model",
+                    "neural",
+                    "training",
+                    "inference",
+                    "embedding",
+                    "llm",
+                ],
                 "weight": 1.2,
             },
             "web_scraping": {
@@ -334,7 +417,14 @@ class IntelligentCategorizer:
                 "weight": 1.0,
             },
             "file_management": {
-                "strong": ["organize", "sort", "clean", "organizer", "sorter", "cleaner"],
+                "strong": [
+                    "organize",
+                    "sort",
+                    "clean",
+                    "organizer",
+                    "sorter",
+                    "cleaner",
+                ],
                 "medium": ["file", "directory", "folder", "path", "move", "copy"],
                 "weight": 0.9,
             },
@@ -353,8 +443,16 @@ class IntelligentCategorizer:
             medium_matches = sum(1 for kw in config["medium"] if kw in feature_lower)
 
             # Weighted scoring
-            strong_score = (strong_matches / len(config["strong"])) * 0.7 if config["strong"] else 0
-            medium_score = (medium_matches / len(config["medium"])) * 0.3 if config["medium"] else 0
+            strong_score = (
+                (strong_matches / len(config["strong"])) * 0.7
+                if config["strong"]
+                else 0
+            )
+            medium_score = (
+                (medium_matches / len(config["medium"])) * 0.3
+                if config["medium"]
+                else 0
+            )
 
             total_score = (strong_score + medium_score) * config["weight"]
             scores[category] = total_score
@@ -369,7 +467,9 @@ class IntelligentCategorizer:
 
         return "utilities", 0.3
 
-    def _rule_based_categorize(self, features: Dict, context: CodeContext) -> Tuple[str, float]:
+    def _rule_based_categorize(
+        self, features: Dict, context: CodeContext
+    ) -> Tuple[str, float]:
         """Enhanced rule-based categorization"""
         all_text = " ".join(
             [
@@ -382,7 +482,15 @@ class IntelligentCategorizer:
 
         # Strong pattern matching
         strong_patterns = {
-            "media_processing": ["ffmpeg", "opencv", "cv2", "pil", "pillow", "moviepy", "pydub"],
+            "media_processing": [
+                "ffmpeg",
+                "opencv",
+                "cv2",
+                "pil",
+                "pillow",
+                "moviepy",
+                "pydub",
+            ],
             "automation": ["selenium", "automate", "bot", "scheduler"],
             "api_integration": ["requests", "httpx", "aiohttp", "api", "client"],
             "data_analysis": ["pandas", "numpy", "dataframe", "scipy"],
@@ -430,7 +538,10 @@ class AdvancedContentAwareOrganizer:
         python_files = [
             f
             for f in python_files
-            if not any(part in f.parts for part in [".git", "__pycache__", ".venv", "venv", "node_modules"])
+            if not any(
+                part in f.parts
+                for part in [".git", "__pycache__", ".venv", "venv", "node_modules"]
+            )
         ]
 
         print(f"📊 Found {len(python_files)} Python files")
@@ -527,7 +638,9 @@ class AdvancedContentAwareOrganizer:
         score = 0.5  # Base score
 
         # Docstrings improve quality
-        docstring_ratio = features.get("docstring_count", 0) / max(features.get("function_count", 1), 1)
+        docstring_ratio = features.get("docstring_count", 0) / max(
+            features.get("function_count", 1), 1
+        )
         score += docstring_ratio * 0.3
 
         # Comments improve quality
@@ -575,7 +688,9 @@ class AdvancedContentAwareOrganizer:
 
         return "provides utility functions"
 
-    def _determine_subcategories(self, features: Dict, context: CodeContext) -> List[str]:
+    def _determine_subcategories(
+        self, features: Dict, context: CodeContext
+    ) -> List[str]:
         """Determine subcategories"""
         subcategories = []
 
@@ -622,7 +737,9 @@ class AdvancedContentAwareOrganizer:
             "decorator_count": len(context.decorators),
         }
 
-    def _generate_semantic_tags(self, context: CodeContext, features: Dict) -> List[str]:
+    def _generate_semantic_tags(
+        self, context: CodeContext, features: Dict
+    ) -> List[str]:
         """Generate semantic tags for intelligent search"""
         tags = []
 
@@ -659,21 +776,35 @@ class AdvancedContentAwareOrganizer:
 
         # Sort by confidence
         for category in category_groups:
-            category_groups[category].sort(key=lambda x: x["analysis"]["confidence"], reverse=True)
+            category_groups[category].sort(
+                key=lambda x: x["analysis"]["confidence"], reverse=True
+            )
 
         plan = {
             "total_files": len(self.analyses),
             "categories": dict(category_groups),
             "confidence_stats": {
                 "average": (
-                    sum(self.confidence_scores.values()) / len(self.confidence_scores) if self.confidence_scores else 0
+                    sum(self.confidence_scores.values()) / len(self.confidence_scores)
+                    if self.confidence_scores
+                    else 0
                 ),
-                "high_confidence": sum(1 for c in self.confidence_scores.values() if c > 0.8),
-                "medium_confidence": sum(1 for c in self.confidence_scores.values() if 0.5 < c <= 0.8),
-                "low_confidence": sum(1 for c in self.confidence_scores.values() if c <= 0.5),
+                "high_confidence": sum(
+                    1 for c in self.confidence_scores.values() if c > 0.8
+                ),
+                "medium_confidence": sum(
+                    1 for c in self.confidence_scores.values() if 0.5 < c <= 0.8
+                ),
+                "low_confidence": sum(
+                    1 for c in self.confidence_scores.values() if c <= 0.5
+                ),
             },
-            "complexity_distribution": Counter(a.complexity for a in self.analyses.values()),
-            "technology_usage": Counter(tech for a in self.analyses.values() for tech in a.technologies),
+            "complexity_distribution": Counter(
+                a.complexity for a in self.analyses.values()
+            ),
+            "technology_usage": Counter(
+                tech for a in self.analyses.values() for tech in a.technologies
+            ),
         }
 
         return plan
@@ -715,7 +846,9 @@ def main():
     print(f"Total files analyzed: {plan['total_files']}")
     print(f"Average confidence: {plan['confidence_stats']['average']:.2%}")
     print(f"High confidence (>80%): {plan['confidence_stats']['high_confidence']}")
-    print(f"Medium confidence (50-80%): {plan['confidence_stats']['medium_confidence']}")
+    print(
+        f"Medium confidence (50-80%): {plan['confidence_stats']['medium_confidence']}"
+    )
     print(f"Low confidence (<50%): {plan['confidence_stats']['low_confidence']}")
     print()
     print("📁 Categories:")
@@ -728,7 +861,9 @@ def main():
     print()
 
     # Save results
-    output_path = workspace_root / "09_documentation" / "reports" / "intelligent_analysis.json"
+    output_path = (
+        workspace_root / "09_documentation" / "reports" / "intelligent_analysis.json"
+    )
     organizer.save_analysis(output_path)
 
     return 0

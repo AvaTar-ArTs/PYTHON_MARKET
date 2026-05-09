@@ -39,7 +39,7 @@ def parse_args() -> argparse.Namespace:
     p.add_argument(
         "input_file",
         type=Path,
-        help=".txt (one prompt per line) or .jsonl ({\"prompt\": \"...\"})",
+        help='.txt (one prompt per line) or .jsonl ({"prompt": "..."})',
     )
     p.add_argument(
         "-o",

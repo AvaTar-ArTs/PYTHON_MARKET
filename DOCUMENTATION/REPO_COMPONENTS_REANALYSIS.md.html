@@ -1,0 +1,490 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reanalysis: components you listed (roles, overlap, priorities)</title>
+  <style>
+    :root {
+      --bg: #f6f1e8;
+      --paper: #fffdf8;
+      --ink: #1f2933;
+      --muted: #5c6773;
+      --line: #e6dcc9;
+      --accent: #0f766e;
+      --accent-soft: #dff5f2;
+      --code: #f4efe5;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at top right, #f4e7cf 0, transparent 28%),
+        linear-gradient(180deg, #fbf7ef 0%, var(--bg) 100%);
+      font-family: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", serif;
+      line-height: 1.65;
+    }
+    .shell {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 32px 20px 80px;
+    }
+    .masthead {
+      margin-bottom: 24px;
+      padding: 24px 28px;
+      background: rgba(255, 253, 248, 0.88);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      backdrop-filter: blur(8px);
+    }
+    .eyebrow {
+      margin: 0 0 10px;
+      color: var(--accent);
+      font: 600 12px/1.2 ui-monospace, "SFMono-Regular", Menlo, monospace;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    h1 {
+      margin: 0;
+      font-size: clamp(2rem, 4vw, 3.4rem);
+      line-height: 1.05;
+    }
+    .meta {
+      margin-top: 14px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+    .meta a {
+      color: var(--accent);
+    }
+    article {
+      padding: 32px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      box-shadow: 0 10px 30px rgba(94, 82, 64, 0.08);
+      overflow-wrap: anywhere;
+    }
+    article > :first-child {
+      margin-top: 0;
+    }
+    h1, h2, h3, h4 {
+      line-height: 1.15;
+      margin-top: 1.4em;
+      margin-bottom: 0.5em;
+    }
+    p, li {
+      font-size: 1.02rem;
+    }
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+    code {
+      padding: 0.15em 0.4em;
+      background: var(--code);
+      border-radius: 6px;
+      font: 0.92em ui-monospace, "SFMono-Regular", Menlo, monospace;
+    }
+    pre {
+      overflow-x: auto;
+      padding: 16px 18px;
+      background: #1f2933;
+      color: #f8fafc;
+      border-radius: 14px;
+    }
+    pre code {
+      background: transparent;
+      padding: 0;
+      color: inherit;
+    }
+    blockquote {
+      margin: 1.25rem 0;
+      padding: 0.75rem 1rem;
+      border-left: 4px solid var(--accent);
+      background: var(--accent-soft);
+      color: #153b39;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1.25rem 0;
+      font-size: 0.97rem;
+    }
+    th, td {
+      padding: 10px 12px;
+      border: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: #f7f0e2;
+    }
+    img {
+      max-width: 100%;
+      height: auto;
+    }
+    ul, ol {
+      padding-left: 1.4rem;
+    }
+    @media (max-width: 700px) {
+      .shell {
+        padding: 16px 12px 56px;
+      }
+      .masthead, article {
+        padding: 20px;
+        border-radius: 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <section class="masthead">
+      <p class="eyebrow">PYTHON MARKETPLACE MASTER</p>
+      <h1>Reanalysis: components you listed (roles, overlap, priorities)</h1>
+      <div class="meta">
+        Source: <a href="REPO_COMPONENTS_REANALYSIS.md">DOCUMENTATION/REPO_COMPONENTS_REANALYSIS.md</a><br>
+        Generated: 2026-04-26 14:18:46 EDT<br>
+        <a href="../HTML_EXPORT_INDEX.html">HTML export index</a>
+      </div>
+    </section>
+    <article>
+<h1>Reanalysis: components you listed (roles, overlap, priorities)</h1>
+<p>Single map of <strong>scripts, CSVs, HTML/MD, and folders</strong> in <code>PYTHON_MARKETPLACE_MASTER</code>—what each layer does, how it connects, and what to trust for <strong>selling</strong> vs <strong>research</strong>.</p>
+<hr />
+<h2>1. Merge &amp; empire construction (source of truth for “what got merged”)</h2>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>master_merge.py</code></td>
+<td>Merges multiple empire/inventory sources; drives <code>MERGE_REPORT.md</code> stats.</td>
+</tr>
+<tr>
+<td><code>rebuild_empire.py</code>, <code>rebuild_empire_v3.py</code></td>
+<td>Rebuild/reshape empire directory layouts (v generations).</td>
+</tr>
+<tr>
+<td><code>populate_empire_folders.py</code></td>
+<td>Populates category/empire folder structures from inventory logic.</td>
+</tr>
+<tr>
+<td><code>create_separate_systems.py</code>, <code>create_comprehensive_package.py</code></td>
+<td>Packaging / splitting consolidated trees.</td>
+</tr>
+<tr>
+<td><code>verify_before_delete.py</code></td>
+<td>Safety pass before destructive cleanup.</td>
+</tr>
+<tr>
+<td><code>analyze_empire_versions.py</code></td>
+<td>Compares paths like EMPIRE / V2 / V3 / backup (see <code>EMPIRE_VERSIONS_ANALYSIS.md</code>).</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Reanalysis:</strong> Multiple <strong>rebuild</strong> entrypoints exist; pick <strong>one</strong> documented path for “regenerate tree” or you get drift. <code>MERGE_REPORT.md</code> is <strong>historical</strong> unless you re-run the merge script.</p>
+<hr />
+<h2>2. Scans &amp; inventories (data layer—not sellable by itself)</h2>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>comprehensive_scan.py</code>, <code>comprehensive_content_scan.py</code>, <code>scan_python_inventory.py</code></td>
+<td>Walk disks/repos; emit large CSVs / summaries.</td>
+</tr>
+<tr>
+<td><code>COMPREHENSIVE_SCAN_RESULTS.csv</code>, <code>COMPREHENSIVE_CONTENT_SCAN.csv</code>, <code>DISCOVERED_CONTENT.csv</code></td>
+<td>Full blast <strong>content</strong> scans.</td>
+</tr>
+<tr>
+<td><code>all-files-inventory.csv</code>, <code>all-directories-inventory.csv</code></td>
+<td>File/dir counts and paths.</td>
+</tr>
+<tr>
+<td><code>marketplace_inventory.csv</code>, <code>*_CLEANED.csv</code>, <code>*_REMOVED.csv</code></td>
+<td>Filtered views of “yours” vs noise.</td>
+</tr>
+<tr>
+<td><code>YOUR_PYTHON_SCRIPTS.csv</code>, <code>pyfiles.csv</code>, <code>pyfiles_merged.csv</code>, <code>python-source-files.csv</code>, <code>python-portfolio-inventory.csv</code></td>
+<td>Python-focused extracts.</td>
+</tr>
+<tr>
+<td><code>jupyter-notebooks-inventory.csv</code>, <code>projects.csv</code></td>
+<td>Secondary asset lists.</td>
+</tr>
+<tr>
+<td><code>COPIED_FILES_INDEX.csv</code>, <code>SCRIPT_ANALYSIS_REPORT.csv</code>, <code>MISSED_SCRIPTS.csv</code>, <code>TOP_MARKETABLE_SCRIPTS.csv</code></td>
+<td>Derived reports / queues (<code>add_missed_scripts.py</code> feeds missed paths).</td>
+</tr>
+<tr>
+<td><code>PRODUCT_CATALOG.csv</code></td>
+<td>Portfolio / product lens (may span beyond this folder).</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Reanalysis:</strong> These answer <strong>“what exists?”</strong> and <strong>“what’s marketable?”</strong>—they conflict if generated at different times. For <strong>listing</strong>, prefer <strong>one</strong> cleaned CSV + <code>FINISHED_PRODUCTS/PRODUCTS_INDEX.csv</code> for <strong>what ships</strong>.</p>
+<hr />
+<h2>3. Filters &amp; extraction (narrow the corpus)</h2>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>filter_system_files.py</code></td>
+<td>Drops system/junk paths from lists.</td>
+</tr>
+<tr>
+<td><code>advanced_content_filter.py</code></td>
+<td>Content-level filtering for scans/listings.</td>
+</tr>
+<tr>
+<td><code>extract_top_scripts.py</code></td>
+<td>Scores and exports “top marketable” rows (see <code>TOP_MARKETABLE_SCRIPTS.csv</code>).</td>
+</tr>
+<tr>
+<td><code>add_missed_scripts.py</code></td>
+<td>Incorporates paths from <code>MISSED_SCRIPTS.csv</code> (or similar).</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Reanalysis:</strong> <strong>Downstream</strong> of raw inventories; outputs are only as good as <strong>input CSV</strong> freshness.</p>
+<hr />
+<h2>4. Commercial narrative (planning—not file counts)</h2>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>deep_commercial_analysis.py</code></td>
+<td>Demand/price band heuristics by file type/category.</td>
+</tr>
+<tr>
+<td><code>COMMERCIAL_ANALYSIS.md</code>, <code>MONETIZATION_PLAN.md</code>, <code>MARKETPLACE_SUMMARY.md</code></td>
+<td>Strategy docs.</td>
+</tr>
+<tr>
+<td><code>COMPLETE_ANALYSIS_SUMMARY.md</code>, <code>MARKETPLACE_SCRIPTS_README.md</code></td>
+<td>Rollups.</td>
+</tr>
+<tr>
+<td><code>EMPIRE_OVERVIEW.md</code>, <code>EMPIRE_VERSIONS_ANALYSIS.md</code></td>
+<td>Multi-version empire notes (paths may be <strong>external</strong> snapshots).</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Reanalysis:</strong> <strong>Illustrative</strong> dollar figures are for <strong>planning</strong>; quote <strong>buyer-facing</strong> stats from <strong>verified bundles</strong> only.</p>
+<hr />
+<h2>5. Indexes &amp; guides (navigation)</h2>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>MASTER_INDEX.md</code>, <code>COMPLETE_INDEX.md</code>, <code>COMPLETE_MARKETPLACE_INDEX.md</code></td>
+<td>Human navigation / tree snapshots.</td>
+</tr>
+<tr>
+<td><code>README.md</code>, <code>QUICK_START.md</code></td>
+<td>Entry points.</td>
+</tr>
+<tr>
+<td><code>COMPREHENSIVE_MARKETPLACE_GUIDE_v2.html</code>, <code>COMPREHENSIVE_MARKETPLACE_GUIDE.html</code></td>
+<td>Single-file handbook (prefer <strong>v2</strong>).</td>
+</tr>
+<tr>
+<td><code>MARKETPLACE_DEVELOPER_HANDBOOK.html</code></td>
+<td>Code/examples companion.</td>
+</tr>
+<tr>
+<td><code>SEO_OPTIMIZATION_COMPLETE_GUIDE.md</code>, <code>CONTENT_SCAN_SUMMARY.md</code>, <code>COMPREHENSIVE_*_SUMMARY.md</code>, <code>VERIFICATION_REPORT.md</code></td>
+<td>Topic reports.</td>
+</tr>
+<tr>
+<td><code>MARKETPLACE_IMPROVEMENTS_ROADMAP.md</code>, <code>_v2</code>, <code>_v3</code>, <code>_v4</code></td>
+<td>Phased improvement checklists.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Reanalysis:</strong> Multiple <strong>INDEX</strong> files can disagree on counts—treat as <strong>snapshots</strong> unless regenerated together.</p>
+<hr />
+<h2>6. Listing &amp; marketplace automation (sell paths)</h2>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>AUTOMATED_LISTING_UPLOADER.py</code></td>
+<td>SQLite/listings pipeline; JSON packages; references paths in docs—<strong>confirm</strong> <code>MARKETPLACE_ROOT</code>.</td>
+</tr>
+<tr>
+<td><code>advanced_seo_listings.py</code></td>
+<td>SEO-oriented listing generation.</td>
+</tr>
+<tr>
+<td><code>marketplace_sell_automation.py</code>, <code>run_all_marketplaces.py</code></td>
+<td>Orchestration.</td>
+</tr>
+<tr>
+<td><code>gumroad_uploader.py</code>, <code>fiverr_uploader.py</code>, <code>upwork_uploader.py</code>, <code>codester_uploader.py</code></td>
+<td>Per-channel upload helpers (live under <code>GUMROAD/</code>, etc.).</td>
+</tr>
+<tr>
+<td><code>run_build.sh</code></td>
+<td>Build helper.</td>
+</tr>
+<tr>
+<td><code>AUTOMATION_GUIDE.md</code></td>
+<td>How to run automation (paths may still say <strong>EMPIRE</strong>—normalize).</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Reanalysis:</strong> <strong>Highest leverage</strong> for revenue after you have a <strong>zip</strong>; <strong>env + API keys</strong> required. Reconcile <code>AUTO_LISTINGS/LISTING_DATA</code> vs <code>PACKAGES</code> before trusting counts.</p>
+<hr />
+<h2>7. Portfolio / inventory rebuild (Python-specific rollups)</h2>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>generate_inventory.py</code>, <code>build_portfolio_inventory.py</code></td>
+<td>Generate inventory CSVs/MD.</td>
+</tr>
+<tr>
+<td><code>rebuild_marketplace_inventory.py</code>, <code>rebuild_marketplace_inventory_v2.py</code></td>
+<td>Regenerate marketplace-oriented inventory outputs.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Reanalysis:</strong> <strong>v2</strong> likely supersedes <strong>v1</strong>—check which script <code>README</code> points to before batch runs.</p>
+<hr />
+<h2>8. Sellable / “usable” outputs (what buyers touch)</h2>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>build_finished_products.py</code></td>
+<td>Builds <strong><code>FINISHED_PRODUCTS/</code></strong> (curated zips-to-be).</td>
+</tr>
+<tr>
+<td><code>FINISHED_PRODUCTS/</code></td>
+<td>Per-sku folders: README, requirements, LICENSE, <code>.py</code>.</td>
+</tr>
+<tr>
+<td><code>GAP_PRODUCTS/</code></td>
+<td>Small CLIs for <strong>search-gap</strong> SKUs.</td>
+</tr>
+<tr>
+<td><code>niche-market/</code></td>
+<td>Playbooks + keywords + listing starters per niche.</td>
+</tr>
+<tr>
+<td><code>MARKETPLACE_LISTINGS/</code></td>
+<td>Legacy/simple templates vs <code>SEO_OPTIMIZED_LISTINGS/</code>.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Reanalysis:</strong> This trio (<strong>FINISHED</strong> + <strong>GAP</strong> + <strong>niche-market</strong>) is the <strong>usable</strong> spine for <strong>best-selling potential</strong>; the rest is <strong>catalog or pipeline</strong>.</p>
+<hr />
+<h2>9. Category trees <code>01_*</code> … <code>08_*</code> (the corpus)</h2>
+<p><strong>Role:</strong> The actual <strong>script library</strong> to bundle, filter, and document.</p>
+<p><strong>Reanalysis:</strong> <strong>Usable</strong> only <strong>after</strong> curation (see <code>DOCUMENTATION/USABLE_VERSUS_CATALOG.md</code>). Subfolder READMEs exist under <code>01_AI_LLM_TOOLS/</code>; other categories may still be <strong>inventory-first</strong>.</p>
+<hr />
+<h2>10. Supporting folders</h2>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>DOCUMENTATION/</code></td>
+<td>Strategy CSVs (<code>MASTER_INVENTORY.csv</code>), pricing, copies of reports.</td>
+</tr>
+<tr>
+<td><code>SEO_OPTIMIZED_LISTINGS/</code></td>
+<td>JSON listing payloads per platform/category.</td>
+</tr>
+<tr>
+<td><code>AUTO_LISTINGS/</code></td>
+<td>Generated listing data + packages (volume asymmetry possible).</td>
+</tr>
+<tr>
+<td><code>NEWLY_ADDED_SCRIPTS/</code></td>
+<td>Staging for new files.</td>
+</tr>
+<tr>
+<td><code>backup/</code></td>
+<td>Local backup slice.</td>
+</tr>
+<tr>
+<td><code>review/</code></td>
+<td>Large audit CSVs / <code>review_inventory.py</code>—<strong>internal</strong>.</td>
+</tr>
+<tr>
+<td><code>CODESTER/</code>, <code>GUMROAD/</code>, <code>FIVERR/</code>, <code>UPWORK/</code>, <code>SELLFY/</code></td>
+<td>Channel kits + uploaders.</td>
+</tr>
+<tr>
+<td><code>.qodo</code></td>
+<td>IDE/tool metadata—<strong>not</strong> product content.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>11. Priority order (reanalysis conclusion)</h2>
+<ol>
+<li><strong>Ship:</strong> <code>GAP_PRODUCTS/</code> + <code>niche-market/</code> + selected <code>FINISHED_PRODUCTS/</code> zips.</li>
+<li><strong>Configure:</strong> one uploader + <code>AUTOMATED_LISTING_UPLOADER.py</code> with <strong>correct root</strong> env.</li>
+<li><strong>Refresh:</strong> one <strong>inventory</strong> pipeline (<code>rebuild_marketplace_inventory_v2.py</code> or chosen script) so CSVs match disk.</li>
+<li><strong>Read for strategy only:</strong> <code>COMMERCIAL_ANALYSIS.md</code>, <code>MONETIZATION_PLAN.md</code>, improvements roadmap.</li>
+<li><strong>Do not list as-is:</strong> giant <code>COMPREHENSIVE_*</code> / <code>DISCOVERED_*</code> CSVs as “the product.”</li>
+</ol>
+<hr />
+<p><em>Generated as a structural reanalysis of the paths you listed; re-run merge/inventory scripts to refresh numbers.</em></p>
+
+    </article>
+  </div>
+</body>
+</html>

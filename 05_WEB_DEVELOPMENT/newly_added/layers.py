@@ -599,13 +599,17 @@ class Layer(object):
     @property
     def clipping_layer(self) -> bool:
         """Deprecated. Use clipping property instead."""
-        logger.warning("clipping_layer property is deprecated. Use clipping property instead.")
+        logger.warning(
+            "clipping_layer property is deprecated. Use clipping property instead."
+        )
         return self.clipping
-    
+
     @clipping_layer.setter
     def clipping_layer(self, value: bool) -> None:
         """Deprecated. Use clipping property instead."""
-        logger.warning("clipping_layer property is deprecated. Use clipping property instead.")
+        logger.warning(
+            "clipping_layer property is deprecated. Use clipping property instead."
+        )
         self.clipping = value
 
     def has_effects(self, enabled: bool = True, name: Optional[str] = None) -> bool:
@@ -627,17 +631,17 @@ class Layer(object):
         # No effects tag.
         if not has_effect_tag:
             return False
-        
+
         # Global enable flag check.
         if enabled and not self.effects.enabled:
             return False
-        
+
         # No specific effect type, check for any effect.
         if name is None:
             if enabled:
                 return any(effect.enabled for effect in self.effects)
             return True
-        
+
         # Check for specific effect type and enabled state.
         return any(self.effects.find(name, enabled))
 
@@ -709,9 +713,9 @@ class Layer(object):
         assert group is not self
 
         if isinstance(self, GroupMixin):
-            assert group not in list(self.descendants()), (
-                "Cannot move group {} into its descendant {}".format(self, group)
-            )
+            assert group not in list(
+                self.descendants()
+            ), "Cannot move group {} into its descendant {}".format(self, group)
 
         if self.parent is not None and isinstance(self.parent, GroupMixin):
             if self in self.parent:
@@ -939,10 +943,10 @@ class GroupMixin(Protocol):
         for layer in layers:
             assert isinstance(layer, Layer)
             if isinstance(layer, GroupMixin):
-                assert self not in list(layer.descendants()), (
-                    "This operation would create a reference loop within the group between {} and {}.".format(
-                        self, layer
-                    )
+                assert self not in list(
+                    layer.descendants()
+                ), "This operation would create a reference loop within the group between {} and {}.".format(
+                    self, layer
                 )
 
     def _update_layer_metadata(self) -> None:
@@ -1083,7 +1087,7 @@ class Group(GroupMixin, Layer):
     def blend_mode(self, value: Union[str, bytes, BlendMode]) -> None:
         _value = BlendMode(value.encode("ascii") if isinstance(value, str) else value)
         if self.blend_mode != _value and self._psd is not None:
-            self._psd._mark_updated()            
+            self._psd._mark_updated()
         if _value == BlendMode.PASS_THROUGH:
             self._record.blend_mode = BlendMode.NORMAL
         else:

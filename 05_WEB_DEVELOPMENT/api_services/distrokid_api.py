@@ -102,7 +102,9 @@ class DistroKidAPI:
         submission = DistroKidSubmission(
             submission_id=f"dk-submission-{datetime.now().strftime('%Y%m%d-%H%M%S')}",
             status="submitted",
-            estimated_release_date=(datetime.now() + datetime.timedelta(days=7)).strftime("%Y-%m-%d"),
+            estimated_release_date=(
+                datetime.now() + datetime.timedelta(days=7)
+            ).strftime("%Y-%m-%d"),
             distribution_channels=[
                 "spotify",
                 "apple_music",
@@ -116,7 +118,9 @@ class DistroKidAPI:
             album_info=album,
         )
 
-        logger.info(f"Album '{album.title}' submitted successfully with ID: {submission.submission_id}")
+        logger.info(
+            f"Album '{album.title}' submitted successfully with ID: {submission.submission_id}"
+        )
         return submission
 
     async def get_submission_status(self, submission_id: str) -> Dict[str, Any]:
@@ -131,7 +135,9 @@ class DistroKidAPI:
             "submission_id": submission_id,
             "status": "processing",
             "progress": 75,
-            "estimated_completion": (datetime.now() + datetime.timedelta(days=3)).strftime("%Y-%m-%d"),
+            "estimated_completion": (
+                datetime.now() + datetime.timedelta(days=3)
+            ).strftime("%Y-%m-%d"),
             "distributed_to": ["spotify", "apple_music"],
             "pending_distribution": ["youtube_music", "tidal", "deezer"],
         }
@@ -163,7 +169,9 @@ class DistroKidIntegrationManager:
         self.config = config
         self.api_client = None
         self.avatararts_analyzer = config.get("avatararts_analyzer")
-        self.local_storage_path = Path(config.get("local_storage_path", "/Users/steven/Music/nocTurneMeLoDieS"))
+        self.local_storage_path = Path(
+            config.get("local_storage_path", "/Users/steven/Music/nocTurneMeLoDieS")
+        )
         self.distrokid_exports_dir = self.local_storage_path / "DISTROKID_EXPORTS"
         self.distrokid_exports_dir.mkdir(parents=True, exist_ok=True)
 
@@ -182,7 +190,9 @@ class DistroKidIntegrationManager:
         album_name = Path(album_path).name
         tracks = list(Path(album_path).glob("*.mp3"))  # Assuming MP3 format
 
-        logger.info(f"Preparing album '{album_name}' with {len(tracks)} tracks for DistroKid distribution")
+        logger.info(
+            f"Preparing album '{album_name}' with {len(tracks)} tracks for DistroKid distribution"
+        )
 
         # Analyze album content using AvatarArts analyzer if available
         analysis = {}
@@ -234,7 +244,9 @@ class DistroKidIntegrationManager:
                         "explicit": False,
                     }
                 except Exception as e:
-                    logger.warning(f"Could not analyze track {track_path} with AvatarArts analyzer: {e}")
+                    logger.warning(
+                        f"Could not analyze track {track_path} with AvatarArts analyzer: {e}"
+                    )
 
             track_obj = DistroKidTrack(
                 title=track_path.stem,
@@ -291,7 +303,9 @@ class DistroKidIntegrationManager:
         with open(submissions_log, "w") as f:
             json.dump(submissions, f, indent=2)
 
-        logger.info(f"Album submitted successfully. Submission ID: {submission.submission_id}")
+        logger.info(
+            f"Album submitted successfully. Submission ID: {submission.submission_id}"
+        )
         return submission
 
     async def monitor_submissions(self) -> List[Dict[str, Any]]:
@@ -311,13 +325,17 @@ class DistroKidIntegrationManager:
             submissions = json.load(f)
 
         # Filter for active submissions
-        active_submissions = [s for s in submissions if s["status"] in ["submitted", "processing"]]
+        active_submissions = [
+            s for s in submissions if s["status"] in ["submitted", "processing"]
+        ]
 
         # Update status for each active submission
         updated_statuses = []
         for submission in active_submissions:
             try:
-                status = await self.api_client.get_submission_status(submission["submission_id"])
+                status = await self.api_client.get_submission_status(
+                    submission["submission_id"]
+                )
                 updated_statuses.append(
                     {
                         "submission_id": submission["submission_id"],
@@ -335,7 +353,9 @@ class DistroKidIntegrationManager:
                         sub["estimated_completion"] = status["estimated_completion"]
 
             except Exception as e:
-                logger.error(f"Could not get status for submission {submission['submission_id']}: {e}")
+                logger.error(
+                    f"Could not get status for submission {submission['submission_id']}: {e}"
+                )
 
         # Write updated submissions back to log
         with open(submissions_log, "w") as f:
@@ -352,11 +372,16 @@ class DistroKidIntegrationManager:
             raise RuntimeError("DistroKid API client not initialized")
 
         try:
-            stats = await self.api_client.get_artist_stats(self.config.get("artist_name", "AvatarArts"))
+            stats = await self.api_client.get_artist_stats(
+                self.config.get("artist_name", "AvatarArts")
+            )
             return stats
         except Exception as e:
             logger.error(f"Could not fetch artist stats: {e}")
-            return {"error": str(e), "artist_name": self.config.get("artist_name", "AvatarArts")}
+            return {
+                "error": str(e),
+                "artist_name": self.config.get("artist_name", "AvatarArts"),
+            }
 
     async def detect_new_albums_for_distribution(self) -> List[str]:
         """Detect new albums in the ALBUMS directory for distribution"""

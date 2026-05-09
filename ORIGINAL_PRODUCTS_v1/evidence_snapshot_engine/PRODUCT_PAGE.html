@@ -1,0 +1,438 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Evidence Snapshot Engine · Product Page</title>
+  <style>
+    :root {
+      --bg: #f4ecdf;
+      --panel: rgba(255, 250, 240, 0.92);
+      --ink: #1b2a2f;
+      --muted: #5b6c6c;
+      --line: #dbcdb4;
+      --accent: #0a7b75;
+      --accent-2: #cc7a00;
+      --accent-soft: #e3f3ef;
+      --shadow: rgba(71, 57, 35, 0.12);
+      --code-bg: #152126;
+      --code-ink: #f6f1e8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at top left, rgba(255, 210, 148, 0.36), transparent 28%),
+        radial-gradient(circle at bottom right, rgba(10, 123, 117, 0.18), transparent 30%),
+        linear-gradient(180deg, #fbf6ed 0%, var(--bg) 100%);
+      font-family: "Palatino Linotype", "Book Antiqua", "Iowan Old Style", serif;
+      line-height: 1.6;
+    }
+    .shell {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 28px 18px 72px;
+    }
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: 28px;
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      background:
+        linear-gradient(135deg, rgba(255,255,255,0.82), rgba(248,240,225,0.96)),
+        linear-gradient(180deg, rgba(10,123,117,0.10), transparent);
+      box-shadow: 0 18px 48px var(--shadow);
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: auto -40px -40px auto;
+      width: 220px;
+      height: 220px;
+      background: radial-gradient(circle, rgba(10,123,117,0.16), transparent 64%);
+      pointer-events: none;
+    }
+    .eyebrow {
+      margin: 0 0 10px;
+      color: var(--accent);
+      font: 700 12px/1 ui-monospace, "SFMono-Regular", Menlo, monospace;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+    h1 {
+      margin: 0;
+      font-size: clamp(2.2rem, 5vw, 4rem);
+      line-height: 0.98;
+      max-width: 12ch;
+    }
+    .summary {
+      max-width: 62ch;
+      margin-top: 14px;
+      color: var(--muted);
+      font-size: 1.08rem;
+    }
+    .hero-meta {
+      margin-top: 16px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+    .hero-meta a {
+      color: var(--accent);
+    }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 14px;
+      margin-top: 24px;
+    }
+    .stat-card {
+      padding: 14px 16px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid rgba(219, 205, 180, 0.9);
+    }
+    .stat-label {
+      display: block;
+      margin-bottom: 6px;
+      color: var(--muted);
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.5fr) minmax(320px, 0.9fr);
+      gap: 20px;
+      margin-top: 20px;
+    }
+    .panel {
+      padding: 24px;
+      border-radius: 24px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      box-shadow: 0 12px 28px var(--shadow);
+      overflow-wrap: anywhere;
+    }
+    .stack {
+      display: grid;
+      gap: 20px;
+    }
+    h2 {
+      margin: 0 0 14px;
+      font-size: 1.5rem;
+      line-height: 1.08;
+    }
+    h3 {
+      margin-top: 1.2em;
+      margin-bottom: 0.45em;
+      font-size: 1.08rem;
+    }
+    p, li {
+      font-size: 1rem;
+    }
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+    code {
+      padding: 0.15em 0.38em;
+      border-radius: 6px;
+      background: #efe5d4;
+      font: 0.92em ui-monospace, "SFMono-Regular", Menlo, monospace;
+    }
+    pre {
+      margin: 0;
+      overflow-x: auto;
+      padding: 16px;
+      border-radius: 16px;
+      background: var(--code-bg);
+      color: var(--code-ink);
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,0.06);
+    }
+    pre code {
+      padding: 0;
+      background: transparent;
+      color: inherit;
+    }
+    blockquote {
+      margin: 1rem 0;
+      padding: 0.8rem 1rem;
+      background: var(--accent-soft);
+      border-left: 4px solid var(--accent);
+      color: #1e4542;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1rem 0;
+    }
+    th, td {
+      padding: 10px 12px;
+      border: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: #f3ead9;
+    }
+    .sample-card {
+      margin-top: 14px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      overflow: hidden;
+      background: rgba(255,255,255,0.7);
+    }
+    .sample-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: center;
+      padding: 12px 14px;
+      background: linear-gradient(90deg, rgba(10,123,117,0.12), rgba(204,122,0,0.08));
+      border-bottom: 1px solid var(--line);
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+    .sample-path {
+      font-family: ui-monospace, "SFMono-Regular", Menlo, monospace;
+      font-size: 0.8rem;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.22rem 0.58rem;
+      border-radius: 999px;
+      background: rgba(10,123,117,0.12);
+      color: var(--accent);
+      font: 700 0.74rem/1 ui-monospace, "SFMono-Regular", Menlo, monospace;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+    }
+    .signature-list,
+    .file-list {
+      margin: 0;
+      padding-left: 1.2rem;
+    }
+    .muted {
+      color: var(--muted);
+    }
+    .footer-note {
+      margin-top: 18px;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+    @media (max-width: 980px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 640px) {
+      .shell {
+        padding: 14px 10px 48px;
+      }
+      .hero, .panel {
+        padding: 18px;
+        border-radius: 20px;
+      }
+      .sample-head {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <section class="hero">
+      <p class="eyebrow">ORIGINAL PRODUCTS v1</p>
+      <h1>Evidence Snapshot Engine</h1>
+      <p class="summary">Tagline: Turn messy folders into a verifiable evidence bundle.</p>
+      <div class="hero-meta">
+        Folder: <code>ORIGINAL_PRODUCTS_v1/evidence_snapshot_engine</code><br>
+        Generated: 2026-04-26 14:18:46 EDT<br>
+        <a href="README.md">Open source README</a> ·
+        <a href="../../PRODUCT_PAGES_INDEX.html">Product page index</a>
+      </div>
+      <div class="stats">
+        
+        <div class="stat-card">
+          <span class="stat-label">Docs</span>
+          <strong>3</strong>
+        </div>
+        
+
+        <div class="stat-card">
+          <span class="stat-label">Code Files</span>
+          <strong>2</strong>
+        </div>
+        
+
+        <div class="stat-card">
+          <span class="stat-label">Sample Outputs</span>
+          <strong>0</strong>
+        </div>
+        
+
+        <div class="stat-card">
+          <span class="stat-label">Family</span>
+          <strong>ORIGINAL PRODUCTS v1</strong>
+        </div>
+        
+      </div>
+    </section>
+
+    <section class="layout">
+      <div class="stack">
+        <article class="panel">
+          <h2>Overview</h2>
+          <h1>Evidence Snapshot Engine</h1>
+<p><strong>Tagline:</strong> Turn messy folders into a verifiable evidence bundle.</p>
+<h2>Outcome</h2>
+<p>Generates a timeline, source index, hashes, and a shareable report.</p>
+<h2>Ideal Users</h2>
+<p>Legal teams, auditors, investigators, compliance.</p>
+<h2>What You Get</h2>
+<ul>
+<li>CLI tool (starter scaffold)</li>
+<li>Structured output files</li>
+<li>Report template</li>
+<li>Marketplace-ready docs</li>
+</ul>
+<h2>Quick Start</h2>
+<pre><code class="language-bash">python -m src.main --input ./examples/input --output ./outputs
+</code></pre>
+<h2>Notes</h2>
+<p>This is a starter package. Extend domain rules and output formatting per client.</p>
+
+        </article>
+
+        <article class="panel">
+          <h2>Usage And Examples</h2>
+          <h1>Usage Guide</h1>
+<h2>CLI</h2>
+<pre><code class="language-bash">python -m src.main --input ./examples/input --output ./outputs
+</code></pre>
+<h2>Inputs</h2>
+<ul>
+<li><code>--input</code>: directory or file path</li>
+<li><code>--output</code>: output folder</li>
+</ul>
+<h2>Outputs</h2>
+<ul>
+<li><code>report.json</code></li>
+<li><code>report.csv</code></li>
+<li><code>summary.md</code></li>
+</ul>
+
+          
+            <div class="sample-card">
+              <div class="sample-head">
+                <span>Example 1</span>
+                <span class="pill">bash</span>
+              </div>
+              <pre><code>python -m src.main --input ./examples/input --output ./outputs</code></pre>
+            </div>
+            
+
+            <div class="sample-card">
+              <div class="sample-head">
+                <span>Example 2</span>
+                <span class="pill">bash</span>
+              </div>
+              <pre><code>python -m src.main --input ./examples/input --output ./outputs</code></pre>
+            </div>
+            
+        </article>
+
+        <article class="panel">
+          <h2>Sample Outputs</h2>
+          <p class="muted">No bundled sample outputs were found for this product.</p>
+        </article>
+
+        <article class="panel">
+          <h2>Code Excerpt</h2>
+          <div class="sample-card"><div class="sample-head"><span>src/main.py</span><span class="pill">python</span></div><pre><code>import argparse
+    import json
+    from pathlib import Path
+
+    def run(input_path: Path, output_path: Path) -&gt; None:
+        output_path.mkdir(parents=True, exist_ok=True)
+        report = {
+            &quot;input&quot;: str(input_path),
+            &quot;items&quot;: [],
+            &quot;summary&quot;: {
+                &quot;count&quot;: 0,
+            },
+        }
+        # TODO: implement domain-specific processing
+        (output_path / &quot;report.json&quot;).write_text(json.dumps(report, indent=2))
+        (output_path / &quot;report.csv&quot;).write_text(&quot;count
+0
+&quot;)
+        (output_path / &quot;summary.md&quot;).write_text(&quot;# Summary
+
+Count: 0
+&quot;)
+
+    def main() -&gt; None:
+        parser = argparse.ArgumentParser()
+        parser.add_argument(&quot;--input&quot;, required=True)
+        parser.add_argument(&quot;--output&quot;, required=True)
+        args = parser.parse_args()
+        run(Path(args.input), Path(args.output))
+
+    if __name__ == &quot;__main__&quot;:
+        main()</code></pre></div>
+        </article>
+      </div>
+
+      <div class="stack">
+        <aside class="panel">
+          <h2>Listing Angle</h2>
+          <h1>Marketplace Listing Draft</h1>
+<p><strong>Title:</strong> Evidence Snapshot Engine</p>
+<p><strong>Description:</strong>
+Turn messy folders into a verifiable evidence bundle. Generates a timeline, source index, hashes, and a shareable report.</p>
+<p><strong>Includes:</strong></p>
+<ul>
+<li>Ready-to-run Python tool</li>
+<li>Documentation + setup notes</li>
+<li>Sample outputs</li>
+</ul>
+<p><strong>Typical Delivery:</strong> 2-4 days</p>
+
+        </aside>
+
+        <aside class="panel">
+          <h2>Implementation Signals</h2>
+          <ul class="signature-list"><li><code>def run</code></li><li><code>def main</code></li><li><code>def test_product_has_core_files</code></li></ul>
+        </aside>
+
+        <aside class="panel">
+          <h2>Dependencies</h2>
+          <pre><code># No third-party dependencies detected from a static import scan.
+# Review this file before release if you add external packages.</code></pre>
+        </aside>
+
+        <aside class="panel">
+          <h2>Files Included</h2>
+          <ul class="file-list"><li><code>README.md</code></li>
+<li><code>LISTING.md</code></li>
+<li><code>USAGE.md</code></li>
+<li><code>src/main.py</code></li>
+<li><code>tests/test_smoke.py</code></li></ul>
+        </aside>
+      </div>
+    </section>
+
+    <p class="footer-note">
+      This page is generated from the product's own docs, sample outputs, and source code so the examples stay grounded in the repo rather than generic marketing copy.
+    </p>
+  </div>
+</body>
+</html>

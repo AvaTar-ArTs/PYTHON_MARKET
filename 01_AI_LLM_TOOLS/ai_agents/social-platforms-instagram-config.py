@@ -11,10 +11,16 @@ Edit: It Works Now :)
 from pathlib import Path
 from __future__ import unicode_literals
 from .banner import *
-import os, sys, json, itertools, threading, shutil, configparser, optparse
+import os
+import sys
+import threading
+import shutil
+import configparser
+import optparse
 from time import sleep as sl
 from random import shuffle, randint
 from .colors import get_colors
+
 # DEPRECATED: distutils removed in Python 3.12
 # from distutils import util, spawn
 
@@ -29,7 +35,9 @@ try:
         logger.info("[!] 'ffmpeg' Is Required ! ")
         sys.exit(1)
 except ImportError:
-    logger.info("[!] Modules ['requests','youtube_dl','validators'] Are Not Installed ! ")
+    logger.info(
+        "[!] Modules ['requests','youtube_dl','validators'] Are Not Installed ! "
+    )
     logger.info("[+] Install Them To Get This Tool To Work ")
     sys.exit(1)
 # global
@@ -58,6 +66,7 @@ class config_reader:
                 exit(1)
         else:
             config_reader.read_config(filename)
+
     def read_config(filename):
         try:
             config = configparser.ConfigParser()
@@ -521,6 +530,7 @@ class download:
             video_dir = None
             # video_url = video['url']
         return video_title, video_dir, max_reso, result
+
     # Let's see how lucky you are
     def buggy():
         nums = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]

@@ -17,6 +17,7 @@ from app import api
 # Only initialize traceroot if enabled
 if traceroot.is_enabled():
     from traceroot.integrations.fastapi import connect_fastapi
+
     connect_fastapi(api)
 
 # 2) Now safe to import modules that use traceroot.get_logger() at import-time
@@ -39,14 +40,17 @@ register_routers(api, prefix)
 app_logger.info("All routers loaded successfully")
 
 # Check if debug mode is enabled via environment variable
-if os.environ.get('ENABLE_PYTHON_DEBUG') == 'true':
+if os.environ.get("ENABLE_PYTHON_DEBUG") == "true":
     try:
         import debugpy
-        DEBUG_PORT = int(os.environ.get('DEBUG_PORT', '5678'))
-        app_logger.info(f"Debug mode enabled - Starting debugpy server on port {DEBUG_PORT}")
+
+        DEBUG_PORT = int(os.environ.get("DEBUG_PORT", "5678"))
+        app_logger.info(
+            f"Debug mode enabled - Starting debugpy server on port {DEBUG_PORT}"
+        )
         debugpy.listen(("localhost", DEBUG_PORT))
         app_logger.info(f"Debugger ready for attachment on localhost:{DEBUG_PORT}")
-        #📝 In VS Code: Run 'Debug Python Backend (Attach)' configuration
+        # 📝 In VS Code: Run 'Debug Python Backend (Attach)' configuration
         # Don't wait for client automatically - let it attach when ready
     except ImportError:
         app_logger.warning("debugpy not available, install with: uv add debugpy")
@@ -115,6 +119,7 @@ def signal_handler(signum, frame):
 signal.signal(signal.SIGTERM, signal_handler)
 signal.signal(signal.SIGINT, signal_handler)
 
+
 # Register cleanup on exit with safe synchronous wrapper
 def sync_cleanup():
     """Synchronous cleanup for atexit - handles PID file removal"""
@@ -126,6 +131,7 @@ def sync_cleanup():
             app_logger.info("PID file removed during shutdown")
     except Exception as e:
         app_logger.error(f"Error during atexit cleanup: {e}")
+
 
 atexit.register(sync_cleanup)
 

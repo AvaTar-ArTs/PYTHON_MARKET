@@ -148,7 +148,10 @@ class EvalsCollector:
         filtered = [
             model
             for model in data
-            if (model.get("pipeline_tag") == PIPELINE_FILTER or PIPELINE_FILTER in (model.get("tags") or []))
+            if (
+                model.get("pipeline_tag") == PIPELINE_FILTER
+                or PIPELINE_FILTER in (model.get("tags") or [])
+            )
         ]
         if not filtered:
             self.log("⚠️ No text-generation models in trending feed.")
@@ -182,7 +185,11 @@ class EvalsCollector:
             if not pr_index:
                 continue
             author_info = pr.get("author", {}) or {}
-            contributor = author_info.get("name") or author_info.get("fullname") or "unknown-author"
+            contributor = (
+                author_info.get("name")
+                or author_info.get("fullname")
+                or "unknown-author"
+            )
             discussion_path = f"{repo_id}/discussions/{pr['num']}"
             source_url = f"https://huggingface.co/{discussion_path}"
             scores = self._extract_scores(
@@ -297,7 +304,9 @@ class EvalsCollector:
                     if value is None:
                         continue
                     unit = metric.get("unit") or ""
-                    is_pct = isinstance(raw_value, str) and raw_value.strip().endswith("%")
+                    is_pct = isinstance(raw_value, str) and raw_value.strip().endswith(
+                        "%"
+                    )
                     if not unit and is_pct:
                         unit = "%"
                     metric_name = metric.get("name") or metric.get("type") or ""
@@ -339,7 +348,9 @@ class EvalsCollector:
                 return key
         return None
 
-    def _format_scores(self, model_id: str, scores: Dict[str, Dict[str, Any]]) -> List[Dict[str, Any]]:
+    def _format_scores(
+        self, model_id: str, scores: Dict[str, Dict[str, Any]]
+    ) -> List[Dict[str, Any]]:
         """Format scores as flat records for the dataset."""
         rows = []
         for benchmark_key, payload in scores.items():
@@ -379,7 +390,9 @@ class EvalsCollector:
         try:
             from huggingface_hub import HfApi
         except ImportError:
-            self.log("❌ huggingface_hub not installed. Run: pip install huggingface_hub")
+            self.log(
+                "❌ huggingface_hub not installed. Run: pip install huggingface_hub"
+            )
             return
 
         api = HfApi(token=self.token)
@@ -425,7 +438,9 @@ class EvalsCollector:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Collect evaluation scores from model-index metadata")
+    parser = argparse.ArgumentParser(
+        description="Collect evaluation scores from model-index metadata"
+    )
     parser.add_argument(
         "--push-to-hub",
         action="store_true",
@@ -459,7 +474,9 @@ def main() -> None:
 
     leaderboard = collector.get_leaderboard()
     for entry in leaderboard[:20]:
-        print(f"{entry['model_id']:40} | {entry['benchmark']:12} | {entry['score']:6.2f}")
+        print(
+            f"{entry['model_id']:40} | {entry['benchmark']:12} | {entry['score']:6.2f}"
+        )
 
     if len(leaderboard) > 20:
         print(f"   ... and {len(leaderboard) - 20} more entries")

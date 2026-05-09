@@ -1,4 +1,5 @@
 import logging
+
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
 #!/usr/bin/env python3
@@ -55,7 +56,7 @@ def main():
 
 
 try:
-        main()
+    main()
 except KeyboardInterrupt:
     logger.info("Execution interrupted by user")
     sys.exit(1)

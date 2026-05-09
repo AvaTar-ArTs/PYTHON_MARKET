@@ -98,7 +98,9 @@ def load_dataset_template(template_name: str) -> Dict[str, Any]:
     """Load dataset template configuration from templates directory."""
     template_path = EXAMPLES_DIR.parent / "templates" / f"{template_name}.json"
     if not template_path.exists():
-        available_templates = [f.stem for f in (EXAMPLES_DIR.parent / "templates").glob("*.json")]
+        available_templates = [
+            f.stem for f in (EXAMPLES_DIR.parent / "templates").glob("*.json")
+        ]
         print(f"❌ Template '{template_name}' not found.")
         print(f"Available templates: {', '.join(available_templates)}")
         return {}
@@ -127,7 +129,9 @@ def validate_by_template(rows: List[Dict[str, Any]], template: Dict[str, Any]) -
         # Validate field types
         for field, expected_type in field_types.items():
             if field in row:
-                if not _validate_field_type(row[field], expected_type, f"Row {i}, field '{field}'"):
+                if not _validate_field_type(
+                    row[field], expected_type, f"Row {i}, field '{field}'"
+                ):
                     return False
 
         # Template-specific validation
@@ -229,14 +233,18 @@ def _validate_tabular_format(row: Dict[str, Any], row_index: int) -> bool:
     return True
 
 
-def validate_training_data(rows: List[Dict[str, Any]], template_name: str = "chat") -> bool:
+def validate_training_data(
+    rows: List[Dict[str, Any]], template_name: str = "chat"
+) -> bool:
     """
     Validate training data structure according to template.
     Supports multiple dataset types with appropriate validation.
     """
     template = load_dataset_template(template_name)
     if not template:
-        print(f"❌ Could not load template '{template_name}', falling back to basic validation")
+        print(
+            f"❌ Could not load template '{template_name}', falling back to basic validation"
+        )
         return _basic_validation(rows)
 
     return validate_by_template(rows, template)
@@ -314,7 +322,9 @@ def load_template(template_name: str = "system_prompt_template.txt") -> str:
         return ""
 
 
-def quick_setup(repo_id: str, template_type: str = "chat", token: Optional[str] = None) -> None:
+def quick_setup(
+    repo_id: str, template_type: str = "chat", token: Optional[str] = None
+) -> None:
     """
     Quick setup for different dataset types using templates.
 
@@ -349,7 +359,7 @@ def quick_setup(repo_id: str, template_type: str = "chat", token: Optional[str] 
     print(f"📊 Dataset type: {template_config.get('description', 'No description')}")
 
     # Show next steps
-    print(f"\n📋 Next steps:")
+    print("\n📋 Next steps:")
     print(
         f"1. Add more data: python scripts/dataset_manager.py add_rows --repo_id {repo_id} --template {template_type} --rows_json 'your_data.json'"
     )
@@ -417,7 +427,7 @@ def list_available_templates() -> None:
             print(f"❌ Error loading template {template_file.name}: {e}")
 
     print(
-        f"\n💡 Usage: python scripts/dataset_manager.py quick_setup --repo_id your-username/dataset-name --template TEMPLATE_NAME"
+        "\n💡 Usage: python scripts/dataset_manager.py quick_setup --repo_id your-username/dataset-name --template TEMPLATE_NAME"
     )
     print(f"📚 Example templates directory: {templates_dir}")
 
@@ -428,18 +438,26 @@ if __name__ == "__main__":
 
     # Init command
     init_parser = subparsers.add_parser("init", help="Initialize a new dataset")
-    init_parser.add_argument("--repo_id", required=True, help="Repository ID (user/repo_name)")
-    init_parser.add_argument("--private", action="store_true", help="Make repository private")
+    init_parser.add_argument(
+        "--repo_id", required=True, help="Repository ID (user/repo_name)"
+    )
+    init_parser.add_argument(
+        "--private", action="store_true", help="Make repository private"
+    )
 
     # Config command
     config_parser = subparsers.add_parser("config", help="Setup dataset config")
     config_parser.add_argument("--repo_id", required=True, help="Repository ID")
-    config_parser.add_argument("--system_prompt", help="System prompt to store in config")
+    config_parser.add_argument(
+        "--system_prompt", help="System prompt to store in config"
+    )
 
     # Add rows command
     add_parser = subparsers.add_parser("add_rows", help="Add rows to the dataset")
     add_parser.add_argument("--repo_id", required=True, help="Repository ID")
-    add_parser.add_argument("--split", default="train", help="Dataset split (e.g., train, test)")
+    add_parser.add_argument(
+        "--split", default="train", help="Dataset split (e.g., train, test)"
+    )
     add_parser.add_argument(
         "--template",
         default="chat",
@@ -466,7 +484,9 @@ if __name__ == "__main__":
     )
 
     # Quick setup command
-    setup_parser = subparsers.add_parser("quick_setup", help="Quick setup with template")
+    setup_parser = subparsers.add_parser(
+        "quick_setup", help="Quick setup with template"
+    )
     setup_parser.add_argument("--repo_id", required=True, help="Repository ID")
     setup_parser.add_argument(
         "--template",
@@ -487,7 +507,9 @@ if __name__ == "__main__":
     stats_parser.add_argument("--repo_id", required=True, help="Repository ID")
 
     # List templates command
-    templates_parser = subparsers.add_parser("list_templates", help="List available dataset templates")
+    templates_parser = subparsers.add_parser(
+        "list_templates", help="List available dataset templates"
+    )
 
     args = parser.parse_args()
 

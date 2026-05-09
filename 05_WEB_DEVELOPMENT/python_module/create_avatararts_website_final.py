@@ -475,7 +475,9 @@ def create_music_pages(base_dir, music_files):
     with open(base_dir / "music" / "index.html", "w", encoding="utf-8") as f:
         f.write(music_index)
 
-    print(f"Created music index page with {len(music_files)} music files to be organized")
+    print(
+        f"Created music index page with {len(music_files)} music files to be organized"
+    )
 
 
 def create_lyrics_pages(base_dir, lyrics_files):
@@ -527,7 +529,9 @@ def create_lyrics_pages(base_dir, lyrics_files):
     with open(base_dir / "lyrics" / "index.html", "w", encoding="utf-8") as f:
         f.write(lyrics_index)
 
-    print(f"Created lyrics index page with {len(lyrics_files)} lyrics files to be organized")
+    print(
+        f"Created lyrics index page with {len(lyrics_files)} lyrics files to be organized"
+    )
 
 
 def create_documentation_pages(base_dir):
@@ -694,7 +698,9 @@ def create_artist_pages(base_dir):
 </body>
 </html>"""
 
-    with open(base_dir / "pages" / "artists" / "index.html", "w", encoding="utf-8") as f:
+    with open(
+        base_dir / "pages" / "artists" / "index.html", "w", encoding="utf-8"
+    ) as f:
         f.write(artists_index)
 
     print("Created artist pages")
@@ -852,7 +858,9 @@ Generated on: {datetime.now().strftime("%Y-%m-%d %H:%M:%S")}
     print(f"  - Lyrics files: {len(content['lyrics_files'])}")
     print(f"  - HTML files: {len(content['html_files'])}")
     print(f"  - JSON files: {len(content['json_files'])}")
-    print("\nDirectory structure created with main pages, CSS, JS, sitemap and robots.txt.")
+    print(
+        "\nDirectory structure created with main pages, CSS, JS, sitemap and robots.txt."
+    )
 
 
 if __name__ == "__main__":

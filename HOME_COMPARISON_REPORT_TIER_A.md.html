@@ -1,0 +1,1434 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>🔍 MASTER vs TIER A PATHS (Tier A queue only) - COMPARISON REPORT</title>
+  <style>
+    :root {
+      --bg: #f6f1e8;
+      --paper: #fffdf8;
+      --ink: #1f2933;
+      --muted: #5c6773;
+      --line: #e6dcc9;
+      --accent: #0f766e;
+      --accent-soft: #dff5f2;
+      --code: #f4efe5;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at top right, #f4e7cf 0, transparent 28%),
+        linear-gradient(180deg, #fbf7ef 0%, var(--bg) 100%);
+      font-family: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", serif;
+      line-height: 1.65;
+    }
+    .shell {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 32px 20px 80px;
+    }
+    .masthead {
+      margin-bottom: 24px;
+      padding: 24px 28px;
+      background: rgba(255, 253, 248, 0.88);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      backdrop-filter: blur(8px);
+    }
+    .eyebrow {
+      margin: 0 0 10px;
+      color: var(--accent);
+      font: 600 12px/1.2 ui-monospace, "SFMono-Regular", Menlo, monospace;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    h1 {
+      margin: 0;
+      font-size: clamp(2rem, 4vw, 3.4rem);
+      line-height: 1.05;
+    }
+    .meta {
+      margin-top: 14px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+    .meta a {
+      color: var(--accent);
+    }
+    article {
+      padding: 32px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      box-shadow: 0 10px 30px rgba(94, 82, 64, 0.08);
+      overflow-wrap: anywhere;
+    }
+    article > :first-child {
+      margin-top: 0;
+    }
+    h1, h2, h3, h4 {
+      line-height: 1.15;
+      margin-top: 1.4em;
+      margin-bottom: 0.5em;
+    }
+    p, li {
+      font-size: 1.02rem;
+    }
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+    code {
+      padding: 0.15em 0.4em;
+      background: var(--code);
+      border-radius: 6px;
+      font: 0.92em ui-monospace, "SFMono-Regular", Menlo, monospace;
+    }
+    pre {
+      overflow-x: auto;
+      padding: 16px 18px;
+      background: #1f2933;
+      color: #f8fafc;
+      border-radius: 14px;
+    }
+    pre code {
+      background: transparent;
+      padding: 0;
+      color: inherit;
+    }
+    blockquote {
+      margin: 1.25rem 0;
+      padding: 0.75rem 1rem;
+      border-left: 4px solid var(--accent);
+      background: var(--accent-soft);
+      color: #153b39;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1.25rem 0;
+      font-size: 0.97rem;
+    }
+    th, td {
+      padding: 10px 12px;
+      border: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: #f7f0e2;
+    }
+    img {
+      max-width: 100%;
+      height: auto;
+    }
+    ul, ol {
+      padding-left: 1.4rem;
+    }
+    @media (max-width: 700px) {
+      .shell {
+        padding: 16px 12px 56px;
+      }
+      .masthead, article {
+        padding: 20px;
+        border-radius: 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <section class="masthead">
+      <p class="eyebrow">PYTHON MARKETPLACE MASTER</p>
+      <h1>🔍 MASTER vs TIER A PATHS (Tier A queue only) - COMPARISON REPORT</h1>
+      <div class="meta">
+        Source: <a href="HOME_COMPARISON_REPORT_TIER_A.md">HOME_COMPARISON_REPORT_TIER_A.md</a><br>
+        Generated: 2026-04-26 14:18:46 EDT<br>
+        <a href="HTML_EXPORT_INDEX.html">HTML export index</a>
+      </div>
+    </section>
+    <article>
+<h1>🔍 MASTER vs TIER A PATHS (Tier A queue only) - COMPARISON REPORT</h1>
+<p><strong>Date:</strong> 2026-04-10 21:52:13</p>
+<p><strong>Scope:</strong> Scoped scan: only directories listed in <code>DOCUMENTATION/tier_a_scan_paths.json</code>. See <code>DOCUMENTATION/TIER_A_PACKAGE_QUEUE.md</code>.</p>
+<hr />
+<h2>📊 EXECUTIVE SUMMARY</h2>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Files in MASTER</strong></td>
+<td>81</td>
+</tr>
+<tr>
+<td><strong>Files in Home</strong></td>
+<td>1,209</td>
+</tr>
+<tr>
+<td><strong>NOT in MASTER</strong></td>
+<td>1,209</td>
+</tr>
+<tr>
+<td><strong>Missing Size</strong></td>
+<td>74.7 MB</td>
+</tr>
+<tr>
+<td><strong>Duplicate Content Hashes</strong></td>
+<td>41</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>📂 CONTENT NOT IN MASTER - BY DIRECTORY</h2>
+<h3>scripts (428 files, 16976.3 KB)</h3>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Type</th>
+<th>Size</th>
+<th>Modified</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>fulltree_gemini.txt</code></td>
+<td>Text</td>
+<td>6599.8 KB</td>
+<td>2026-02-11</td>
+</tr>
+<tr>
+<td><code>fulltree_cursor-ecosystem.txt</code></td>
+<td>Text</td>
+<td>5546.4 KB</td>
+<td>2026-02-11</td>
+</tr>
+<tr>
+<td><code>fulltree_claude-ecosystem.txt</code></td>
+<td>Text</td>
+<td>1783.9 KB</td>
+<td>2026-02-11</td>
+</tr>
+<tr>
+<td><code>ChatGPT Exporter-2.29.1.user.js</code></td>
+<td>JavaScript</td>
+<td>822.3 KB</td>
+<td>2025-11-29</td>
+</tr>
+<tr>
+<td><code>Lyra Exporter Fetch-7.5.user.js</code></td>
+<td>JavaScript</td>
+<td>108.2 KB</td>
+<td>2025-11-27</td>
+</tr>
+<tr>
+<td><code>advanced_scripts_meta.csv</code></td>
+<td>CSV Data</td>
+<td>92.0 KB</td>
+<td>2026-02-12</td>
+</tr>
+<tr>
+<td><code>advanced-system-maintenance-v5.sh</code></td>
+<td>Shell Script</td>
+<td>55.3 KB</td>
+<td>2026-02-12</td>
+</tr>
+<tr>
+<td><code>fulltree_harbor.txt</code></td>
+<td>Text</td>
+<td>52.5 KB</td>
+<td>2026-02-11</td>
+</tr>
+<tr>
+<td><code>settings.local.json</code></td>
+<td>JSON Data</td>
+<td>48.1 KB</td>
+<td>2026-02-07</td>
+</tr>
+<tr>
+<td><code>fulltree_Codex.txt</code></td>
+<td>Text</td>
+<td>46.0 KB</td>
+<td>2026-02-11</td>
+</tr>
+<tr>
+<td><code>SCRIPTS_CATEGORIZED.csv</code></td>
+<td>CSV Data</td>
+<td>43.6 KB</td>
+<td>2026-02-05</td>
+</tr>
+<tr>
+<td><code>rename_files.sh</code></td>
+<td>Shell Script</td>
+<td>42.9 KB</td>
+<td>2026-02-12</td>
+</tr>
+<tr>
+<td><code>steven_website_generator.sh</code></td>
+<td>Shell Script</td>
+<td>30.1 KB</td>
+<td>2026-02-12</td>
+</tr>
+<tr>
+<td><code>fulltree__qwen.txt</code></td>
+<td>Text</td>
+<td>24.1 KB</td>
+<td>2026-02-11</td>
+</tr>
+<tr>
+<td><code>setup-ai-apis.sh</code></td>
+<td>Shell Script</td>
+<td>22.6 KB</td>
+<td>2026-02-12</td>
+</tr>
+<tr>
+<td><code>update_enhanced.sh</code></td>
+<td>Shell Script</td>
+<td>22.1 KB</td>
+<td>2026-02-12</td>
+</tr>
+<tr>
+<td><code>CREATE_ROOT_WEBSITE_STRUCTURE.sh</code></td>
+<td>Shell Script</td>
+<td>20.6 KB</td>
+<td>2026-02-12</td>
+</tr>
+<tr>
+<td><code>organize_documents.sh</code></td>
+<td>Shell Script</td>
+<td>19.8 KB</td>
+<td>2026-02-12</td>
+</tr>
+<tr>
+<td><code>setup-mamba.sh</code></td>
+<td>Shell Script</td>
+<td>19.4 KB</td>
+<td>2026-02-12</td>
+</tr>
+<tr>
+<td><code>oh-my-zsh.sh</code></td>
+<td>Shell Script</td>
+<td>18.0 KB</td>
+<td>2026-02-12</td>
+</tr>
+</tbody>
+</table>
+<p>... and 408 more files</p>
+<h3>ice-tracker (359 files, 5777.1 KB)</h3>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Type</th>
+<th>Size</th>
+<th>Modified</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>qwen-code-export-2026-02-12T12-15-34-501Z.html</code></td>
+<td>HTML</td>
+<td>1307.8 KB</td>
+<td>2026-02-12</td>
+</tr>
+<tr>
+<td><code>qwen-code-export-2026-02-12T12-26-14-503Z.md</code></td>
+<td>Markdown</td>
+<td>1097.3 KB</td>
+<td>2026-02-12</td>
+</tr>
+<tr>
+<td><code>gemini-works.txt</code></td>
+<td>Text</td>
+<td>614.3 KB</td>
+<td>2026-02-12</td>
+</tr>
+<tr>
+<td><code>package-lock.json</code></td>
+<td>JSON Data</td>
+<td>490.6 KB</td>
+<td>2026-02-12</td>
+</tr>
+<tr>
+<td><code>618f8807-3b39a7fea7e90a44.js</code></td>
+<td>JavaScript</td>
+<td>168.8 KB</td>
+<td>2026-02-12</td>
+</tr>
+<tr>
+<td><code>77cbbdfc.8a51e5b80e7a8fee.js</code></td>
+<td>JavaScript</td>
+<td>145.0 KB</td>
+<td>2026-02-12</td>
+</tr>
+<tr>
+<td><code>framework-748f0c0865827d8f.js</code></td>
+<td>JavaScript</td>
+<td>136.7 KB</td>
+<td>2026-02-12</td>
+</tr>
+<tr>
+<td><code>index.html</code></td>
+<td>HTML</td>
+<td>126.6 KB</td>
+<td>2026-02-12</td>
+</tr>
+<tr>
+<td><code>364-7361daec5ce0d864.js</code></td>
+<td>JavaScript</td>
+<td>120.9 KB</td>
+<td>2026-02-12</td>
+</tr>
+<tr>
+<td><code>polyfills-42372ed130431b0a.js</code></td>
+<td>JavaScript</td>
+<td>110.0 KB</td>
+<td>2026-02-12</td>
+</tr>
+<tr>
+<td><code>main-9977fe8d0c9364dd.js</code></td>
+<td>JavaScript</td>
+<td>108.3 KB</td>
+<td>2026-02-12</td>
+</tr>
+<tr>
+<td><code>index.txt</code></td>
+<td>Text</td>
+<td>75.9 KB</td>
+<td>2026-02-12</td>
+</tr>
+<tr>
+<td><code>package-lock.json</code></td>
+<td>JSON Data</td>
+<td>31.4 KB</td>
+<td>2026-02-12</td>
+</tr>
+<tr>
+<td><code>package-lock.json</code></td>
+<td>JSON Data</td>
+<td>31.4 KB</td>
+<td>2026-02-12</td>
+</tr>
+<tr>
+<td><code>app.js</code></td>
+<td>JavaScript</td>
+<td>26.4 KB</td>
+<td>2026-02-12</td>
+</tr>
+<tr>
+<td><code>page.tsx</code></td>
+<td>React TS</td>
+<td>21.6 KB</td>
+<td>2026-02-12</td>
+</tr>
+<tr>
+<td><code>app.js</code></td>
+<td>JavaScript</td>
+<td>21.2 KB</td>
+<td>2026-02-12</td>
+</tr>
+<tr>
+<td><code>app.js</code></td>
+<td>JavaScript</td>
+<td>21.2 KB</td>
+<td>2026-02-12</td>
+</tr>
+<tr>
+<td><code>page.tsx</code></td>
+<td>React TS</td>
+<td>21.0 KB</td>
+<td>2026-02-12</td>
+</tr>
+<tr>
+<td><code>package-lock.json</code></td>
+<td>JSON Data</td>
+<td>20.4 KB</td>
+<td>2026-02-12</td>
+</tr>
+</tbody>
+</table>
+<p>... and 339 more files</p>
+<h3>upWork (153 files, 51399.3 KB)</h3>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Type</th>
+<th>Size</th>
+<th>Modified</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>upwork-jobs-etc.txt</code></td>
+<td>Text</td>
+<td>23703.0 KB</td>
+<td>2026-02-10</td>
+</tr>
+<tr>
+<td><code>20k-steven.txt</code></td>
+<td>Text</td>
+<td>7312.6 KB</td>
+<td>2026-01-15</td>
+</tr>
+<tr>
+<td><code>upwork-jobs-etc.cleaned-deduped.txt</code></td>
+<td>Text</td>
+<td>7063.8 KB</td>
+<td>2026-02-10</td>
+</tr>
+<tr>
+<td><code>gumroad-codster-sell.txt</code></td>
+<td>Text</td>
+<td>3106.3 KB</td>
+<td>2026-02-06</td>
+</tr>
+<tr>
+<td><code>Files from Mac.md</code></td>
+<td>Markdown</td>
+<td>2316.7 KB</td>
+<td>2026-01-15</td>
+</tr>
+<tr>
+<td><code>17k-and-going.txt</code></td>
+<td>Text</td>
+<td>1626.9 KB</td>
+<td>2026-01-15</td>
+</tr>
+<tr>
+<td><code>review.txt</code></td>
+<td>Text</td>
+<td>1291.8 KB</td>
+<td>2026-01-22</td>
+</tr>
+<tr>
+<td><code>gumroad-massive.txt</code></td>
+<td>Text</td>
+<td>1018.5 KB</td>
+<td>2026-02-04</td>
+</tr>
+<tr>
+<td><code>sell.txt</code></td>
+<td>Text</td>
+<td>874.3 KB</td>
+<td>2026-02-11</td>
+</tr>
+<tr>
+<td><code>seo-aeo-zips.txt</code></td>
+<td>Text</td>
+<td>583.7 KB</td>
+<td>2026-01-15</td>
+</tr>
+<tr>
+<td>`Steven Chaplinski</td>
+<td>Creative Automation Engineer.md`</td>
+<td>Markdown</td>
+<td>412.8 KB</td>
+</tr>
+<tr>
+<td><code>research_and_seek_out_files_within_the_folders.md</code></td>
+<td>Markdown</td>
+<td>312.4 KB</td>
+<td>2026-02-07</td>
+</tr>
+<tr>
+<td><code>documents-deepive.txt</code></td>
+<td>Text</td>
+<td>234.7 KB</td>
+<td>2026-01-15</td>
+</tr>
+<tr>
+<td><code>settreview.txt</code></td>
+<td>Text</td>
+<td>157.3 KB</td>
+<td>2026-02-08</td>
+</tr>
+<tr>
+<td><code>_rename_suggestions_20251106_132736.csv</code></td>
+<td>CSV Data</td>
+<td>139.6 KB</td>
+<td>2026-02-05</td>
+</tr>
+<tr>
+<td><code>lets fix wants a table ranking usernames that are.md</code></td>
+<td>Markdown</td>
+<td>123.1 KB</td>
+<td>2026-01-15</td>
+</tr>
+<tr>
+<td><code>_smart_rename_suggestions_20251106_133457.csv</code></td>
+<td>CSV Data</td>
+<td>87.7 KB</td>
+<td>2025-11-06</td>
+</tr>
+<tr>
+<td><code>claude-rsources.txt</code></td>
+<td>Text</td>
+<td>75.5 KB</td>
+<td>2026-01-15</td>
+</tr>
+<tr>
+<td><code>Data with Template Size &amp; Retail Price Suggestions.md</code></td>
+<td>Markdown</td>
+<td>72.0 KB</td>
+<td>2026-01-15</td>
+</tr>
+<tr>
+<td><code>html-yell.txt</code></td>
+<td>Text</td>
+<td>72.0 KB</td>
+<td>2026-01-15</td>
+</tr>
+</tbody>
+</table>
+<p>... and 133 more files</p>
+<h3>claudemarketplaces.com (96 files, 1453.2 KB)</h3>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Type</th>
+<th>Size</th>
+<th>Modified</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>plugins.json</code></td>
+<td>JSON Data</td>
+<td>707.7 KB</td>
+<td>2026-02-07</td>
+</tr>
+<tr>
+<td><code>marketplaces.json</code></td>
+<td>JSON Data</td>
+<td>200.5 KB</td>
+<td>2026-02-07</td>
+</tr>
+<tr>
+<td><code>skills.json</code></td>
+<td>JSON Data</td>
+<td>134.3 KB</td>
+<td>2026-02-07</td>
+</tr>
+<tr>
+<td><code>skill-repos.json</code></td>
+<td>JSON Data</td>
+<td>48.0 KB</td>
+<td>2026-02-07</td>
+</tr>
+<tr>
+<td><code>data-flow.md</code></td>
+<td>Markdown</td>
+<td>29.3 KB</td>
+<td>2026-02-07</td>
+</tr>
+<tr>
+<td><code>components.md</code></td>
+<td>Markdown</td>
+<td>19.7 KB</td>
+<td>2026-02-07</td>
+</tr>
+<tr>
+<td><code>api-reference.md</code></td>
+<td>Markdown</td>
+<td>18.8 KB</td>
+<td>2026-02-07</td>
+</tr>
+<tr>
+<td><code>development-guide.md</code></td>
+<td>Markdown</td>
+<td>13.9 KB</td>
+<td>2026-02-07</td>
+</tr>
+<tr>
+<td><code>architecture.md</code></td>
+<td>Markdown</td>
+<td>13.0 KB</td>
+<td>2026-02-07</td>
+</tr>
+<tr>
+<td><code>page.tsx</code></td>
+<td>React TS</td>
+<td>12.7 KB</td>
+<td>2026-02-07</td>
+</tr>
+<tr>
+<td><code>troubleshooting.md</code></td>
+<td>Markdown</td>
+<td>12.5 KB</td>
+<td>2026-02-07</td>
+</tr>
+<tr>
+<td><code>search.ts</code></td>
+<td>TypeScript</td>
+<td>11.3 KB</td>
+<td>2026-02-07</td>
+</tr>
+<tr>
+<td><code>search-skills.ts</code></td>
+<td>TypeScript</td>
+<td>11.0 KB</td>
+<td>2026-02-07</td>
+</tr>
+<tr>
+<td><code>page.tsx</code></td>
+<td>React TS</td>
+<td>10.3 KB</td>
+<td>2026-02-07</td>
+</tr>
+<tr>
+<td><code>CLAUDE.md</code></td>
+<td>Markdown</td>
+<td>7.2 KB</td>
+<td>2026-02-07</td>
+</tr>
+<tr>
+<td><code>route.ts</code></td>
+<td>TypeScript</td>
+<td>7.2 KB</td>
+<td>2026-02-07</td>
+</tr>
+<tr>
+<td><code>page.tsx</code></td>
+<td>React TS</td>
+<td>6.8 KB</td>
+<td>2026-02-07</td>
+</tr>
+<tr>
+<td><code>skills-storage.ts</code></td>
+<td>TypeScript</td>
+<td>6.7 KB</td>
+<td>2026-02-07</td>
+</tr>
+<tr>
+<td><code>llms-full.txt</code></td>
+<td>Text</td>
+<td>6.5 KB</td>
+<td>2026-02-07</td>
+</tr>
+<tr>
+<td><code>storage.ts</code></td>
+<td>TypeScript</td>
+<td>6.4 KB</td>
+<td>2026-02-07</td>
+</tr>
+</tbody>
+</table>
+<p>... and 76 more files</p>
+<h3>agent_forge (56 files, 279.9 KB)</h3>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Type</th>
+<th>Size</th>
+<th>Modified</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>patch_drafts_both.json</code></td>
+<td>JSON Data</td>
+<td>54.0 KB</td>
+<td>2026-02-06</td>
+</tr>
+<tr>
+<td><code>patch_drafts_both.md</code></td>
+<td>Markdown</td>
+<td>43.9 KB</td>
+<td>2026-02-06</td>
+</tr>
+<tr>
+<td><code>lib_xeo.py</code></td>
+<td>Python Script</td>
+<td>36.9 KB</td>
+<td>2026-02-06</td>
+</tr>
+<tr>
+<td><code>xeo_audit_both.json</code></td>
+<td>JSON Data</td>
+<td>13.1 KB</td>
+<td>2026-02-06</td>
+</tr>
+<tr>
+<td><code>xeo_audit.py</code></td>
+<td>Python Script</td>
+<td>11.5 KB</td>
+<td>2026-02-06</td>
+</tr>
+<tr>
+<td><code>index.html</code></td>
+<td>HTML</td>
+<td>9.6 KB</td>
+<td>2026-02-06</td>
+</tr>
+<tr>
+<td><code>index.html</code></td>
+<td>HTML</td>
+<td>8.6 KB</td>
+<td>2026-02-06</td>
+</tr>
+<tr>
+<td><code>index.html</code></td>
+<td>HTML</td>
+<td>8.3 KB</td>
+<td>2026-02-06</td>
+</tr>
+<tr>
+<td><code>index.html</code></td>
+<td>HTML</td>
+<td>7.5 KB</td>
+<td>2026-02-06</td>
+</tr>
+<tr>
+<td><code>index.html</code></td>
+<td>HTML</td>
+<td>7.1 KB</td>
+<td>2026-02-06</td>
+</tr>
+<tr>
+<td><code>index.html</code></td>
+<td>HTML</td>
+<td>7.1 KB</td>
+<td>2026-02-06</td>
+</tr>
+<tr>
+<td><code>index.html</code></td>
+<td>HTML</td>
+<td>7.1 KB</td>
+<td>2026-02-06</td>
+</tr>
+<tr>
+<td><code>index.html</code></td>
+<td>HTML</td>
+<td>7.1 KB</td>
+<td>2026-02-06</td>
+</tr>
+<tr>
+<td><code>xeo_audit_both.md</code></td>
+<td>Markdown</td>
+<td>4.8 KB</td>
+<td>2026-02-06</td>
+</tr>
+<tr>
+<td><code>xeo_strategy_mcp.py</code></td>
+<td>Python Script</td>
+<td>4.0 KB</td>
+<td>2026-02-06</td>
+</tr>
+<tr>
+<td><code>lib_provenance.py</code></td>
+<td>Python Script</td>
+<td>3.9 KB</td>
+<td>2026-02-06</td>
+</tr>
+<tr>
+<td><code>lib_trends.py</code></td>
+<td>Python Script</td>
+<td>3.8 KB</td>
+<td>2026-02-06</td>
+</tr>
+<tr>
+<td><code>lib_gsc.py</code></td>
+<td>Python Script</td>
+<td>3.3 KB</td>
+<td>2026-02-06</td>
+</tr>
+<tr>
+<td><code>keyword_intel_mcp.py</code></td>
+<td>Python Script</td>
+<td>2.9 KB</td>
+<td>2026-02-06</td>
+</tr>
+<tr>
+<td><code>provenance_mcp.py</code></td>
+<td>Python Script</td>
+<td>2.7 KB</td>
+<td>2026-02-06</td>
+</tr>
+</tbody>
+</table>
+<p>... and 36 more files</p>
+<h3>mcPHooker (53 files, 246.6 KB)</h3>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Type</th>
+<th>Size</th>
+<th>Modified</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ecosystem_inventory_paths.md</code></td>
+<td>Markdown</td>
+<td>210.5 KB</td>
+<td>2026-02-08</td>
+</tr>
+<tr>
+<td><code>findings.md</code></td>
+<td>Markdown</td>
+<td>2.5 KB</td>
+<td>2026-02-08</td>
+</tr>
+<tr>
+<td><code>html_inventory_2026-02-08.md</code></td>
+<td>Markdown</td>
+<td>1.5 KB</td>
+<td>2026-02-08</td>
+</tr>
+<tr>
+<td><code>opportunities.md</code></td>
+<td>Markdown</td>
+<td>1.5 KB</td>
+<td>2026-02-08</td>
+</tr>
+<tr>
+<td><code>knowledge-base.md</code></td>
+<td>Markdown</td>
+<td>1.4 KB</td>
+<td>2026-02-08</td>
+</tr>
+<tr>
+<td><code>extensions-audit.md</code></td>
+<td>Markdown</td>
+<td>1.3 KB</td>
+<td>2026-02-08</td>
+</tr>
+<tr>
+<td><code>hook_router_v2.py</code></td>
+<td>Python Script</td>
+<td>1.3 KB</td>
+<td>2026-02-08</td>
+</tr>
+<tr>
+<td><code>hook_router_compat.py</code></td>
+<td>Python Script</td>
+<td>1.3 KB</td>
+<td>2026-02-08</td>
+</tr>
+<tr>
+<td><code>hook_router.py</code></td>
+<td>Python Script</td>
+<td>1.3 KB</td>
+<td>2026-02-08</td>
+</tr>
+<tr>
+<td><code>span_sink.py</code></td>
+<td>Python Script</td>
+<td>1.1 KB</td>
+<td>2026-02-08</td>
+</tr>
+<tr>
+<td><code>wiring.md</code></td>
+<td>Markdown</td>
+<td>1.1 KB</td>
+<td>2026-02-08</td>
+</tr>
+<tr>
+<td><code>hook_wiring_examples.md</code></td>
+<td>Markdown</td>
+<td>1.0 KB</td>
+<td>2026-02-08</td>
+</tr>
+<tr>
+<td><code>tool_use_tracker_safe.py</code></td>
+<td>Python Script</td>
+<td>0.9 KB</td>
+<td>2026-02-08</td>
+</tr>
+<tr>
+<td><code>session-start.sh</code></td>
+<td>Shell Script</td>
+<td>0.9 KB</td>
+<td>2026-02-08</td>
+</tr>
+<tr>
+<td><code>mcphooker_add_only_improvements_2026-02-08.md</code></td>
+<td>Markdown</td>
+<td>0.9 KB</td>
+<td>2026-02-08</td>
+</tr>
+<tr>
+<td><code>test_tool_use_tracker_safe.py</code></td>
+<td>Python Script</td>
+<td>0.8 KB</td>
+<td>2026-02-08</td>
+</tr>
+<tr>
+<td><code>tool_use_tracker_compat.py</code></td>
+<td>Python Script</td>
+<td>0.8 KB</td>
+<td>2026-02-08</td>
+</tr>
+<tr>
+<td><code>tool_use_tracker.py</code></td>
+<td>Python Script</td>
+<td>0.8 KB</td>
+<td>2026-02-08</td>
+</tr>
+<tr>
+<td><code>custom_span_v2.py</code></td>
+<td>Python Script</td>
+<td>0.8 KB</td>
+<td>2026-02-08</td>
+</tr>
+<tr>
+<td><code>hooks.json</code></td>
+<td>JSON Data</td>
+<td>0.7 KB</td>
+<td>2026-02-08</td>
+</tr>
+</tbody>
+</table>
+<p>... and 33 more files</p>
+<h3>simplegallery (48 files, 209.9 KB)</h3>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Type</th>
+<th>Size</th>
+<th>Modified</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>photoswipe.min.js</code></td>
+<td>JavaScript</td>
+<td>65.6 KB</td>
+<td>2024-10-10</td>
+</tr>
+<tr>
+<td><code>photoswipe-ui-default.min.js</code></td>
+<td>JavaScript</td>
+<td>16.5 KB</td>
+<td>2024-10-10</td>
+</tr>
+<tr>
+<td><code>default-skin.css</code></td>
+<td>CSS</td>
+<td>11.4 KB</td>
+<td>2024-10-10</td>
+</tr>
+<tr>
+<td><code>gallery_init.py</code></td>
+<td>Python Script</td>
+<td>9.6 KB</td>
+<td>2024-10-18</td>
+</tr>
+<tr>
+<td><code>media.py</code></td>
+<td>Python Script</td>
+<td>8.2 KB</td>
+<td>2024-10-09</td>
+</tr>
+<tr>
+<td><code>netlify_uploader.py</code></td>
+<td>Python Script</td>
+<td>8.2 KB</td>
+<td>2024-10-09</td>
+</tr>
+<tr>
+<td><code>test_gallery_init.py</code></td>
+<td>Python Script</td>
+<td>7.7 KB</td>
+<td>2024-10-09</td>
+</tr>
+<tr>
+<td><code>index_template.jinja</code></td>
+<td>Jinja Template</td>
+<td>7.3 KB</td>
+<td>2024-10-18</td>
+</tr>
+<tr>
+<td><code>files_gallery_logic.py</code></td>
+<td>Python Script</td>
+<td>5.7 KB</td>
+<td>2024-10-09</td>
+</tr>
+<tr>
+<td><code>gallery_build.py</code></td>
+<td>Python Script</td>
+<td>5.5 KB</td>
+<td>2024-10-09</td>
+</tr>
+<tr>
+<td><code>test_gallery_upload.py</code></td>
+<td>Python Script</td>
+<td>5.5 KB</td>
+<td>2024-10-09</td>
+</tr>
+<tr>
+<td><code>main.js</code></td>
+<td>JavaScript</td>
+<td>4.9 KB</td>
+<td>2024-10-18</td>
+</tr>
+<tr>
+<td><code>test_file_gallery_logic.py</code></td>
+<td>Python Script</td>
+<td>4.7 KB</td>
+<td>2024-10-09</td>
+</tr>
+<tr>
+<td><code>photoswipe.css</code></td>
+<td>CSS</td>
+<td>4.4 KB</td>
+<td>2024-10-10</td>
+</tr>
+<tr>
+<td><code>test_gallery_build.py</code></td>
+<td>Python Script</td>
+<td>4.0 KB</td>
+<td>2024-10-09</td>
+</tr>
+<tr>
+<td><code>test_netlify_uploader.py</code></td>
+<td>Python Script</td>
+<td>4.0 KB</td>
+<td>2024-10-09</td>
+</tr>
+<tr>
+<td><code>onedrive_gallery_logic.py</code></td>
+<td>Python Script</td>
+<td>3.7 KB</td>
+<td>2024-10-09</td>
+</tr>
+<tr>
+<td><code>google_gallery_logic.py</code></td>
+<td>Python Script</td>
+<td>3.7 KB</td>
+<td>2024-10-09</td>
+</tr>
+<tr>
+<td><code>gallery_upload.py</code></td>
+<td>Python Script</td>
+<td>3.0 KB</td>
+<td>2024-10-09</td>
+</tr>
+<tr>
+<td><code>main.css</code></td>
+<td>CSS</td>
+<td>2.6 KB</td>
+<td>2024-10-18</td>
+</tr>
+</tbody>
+</table>
+<p>... and 28 more files</p>
+<h3>ai_merge_auto (9 files, 55.0 KB)</h3>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Type</th>
+<th>Size</th>
+<th>Modified</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>multi_modal_ai_merge_system.py</code></td>
+<td>Python Script</td>
+<td>34.5 KB</td>
+<td>2026-02-12</td>
+</tr>
+<tr>
+<td><code>auto_setup.py</code></td>
+<td>Python Script</td>
+<td>12.5 KB</td>
+<td>2026-02-12</td>
+</tr>
+<tr>
+<td><code>launch_ai_merge.py</code></td>
+<td>Python Script</td>
+<td>2.6 KB</td>
+<td>2026-02-11</td>
+</tr>
+<tr>
+<td><code>basic_usage_example.py</code></td>
+<td>Python Script</td>
+<td>2.4 KB</td>
+<td>2026-02-11</td>
+</tr>
+<tr>
+<td><code>config.json</code></td>
+<td>JSON Data</td>
+<td>1.9 KB</td>
+<td>2026-02-11</td>
+</tr>
+<tr>
+<td><code>gemini-7d3f2fbc.json</code></td>
+<td>JSON Data</td>
+<td>0.3 KB</td>
+<td>2026-02-11</td>
+</tr>
+<tr>
+<td><code>claude-6babdda3.json</code></td>
+<td>JSON Data</td>
+<td>0.3 KB</td>
+<td>2026-02-11</td>
+</tr>
+<tr>
+<td><code>cursor-4aaab3bc.json</code></td>
+<td>JSON Data</td>
+<td>0.3 KB</td>
+<td>2026-02-11</td>
+</tr>
+<tr>
+<td><code>qwen-1c262718.json</code></td>
+<td>JSON Data</td>
+<td>0.3 KB</td>
+<td>2026-02-11</td>
+</tr>
+</tbody>
+</table>
+<h3>pythons (7 files, 46.6 KB)</h3>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Type</th>
+<th>Size</th>
+<th>Modified</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>file_intelligence.py</code></td>
+<td>Python Script</td>
+<td>16.1 KB</td>
+<td>2026-01-12</td>
+</tr>
+<tr>
+<td><code>smart_organizer.py</code></td>
+<td>Python Script</td>
+<td>11.4 KB</td>
+<td>2026-01-12</td>
+</tr>
+<tr>
+<td><code>batch_add_metadata.py</code></td>
+<td>Python Script</td>
+<td>7.2 KB</td>
+<td>2026-01-12</td>
+</tr>
+<tr>
+<td><code>README.md</code></td>
+<td>Markdown</td>
+<td>4.1 KB</td>
+<td>2025-05-05</td>
+</tr>
+<tr>
+<td><code>cli.js</code></td>
+<td>JavaScript</td>
+<td>3.8 KB</td>
+<td>2025-05-05</td>
+</tr>
+<tr>
+<td><code>config.yml</code></td>
+<td>YAML</td>
+<td>3.0 KB</td>
+<td>2025-05-05</td>
+</tr>
+<tr>
+<td><code>package.json</code></td>
+<td>JSON Data</td>
+<td>1.0 KB</td>
+<td>2025-05-05</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>📄 MISSING FILES BY TYPE</h2>
+<table>
+<thead>
+<tr>
+<th>File Type</th>
+<th>Count</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Shell Script</td>
+<td>363</td>
+</tr>
+<tr>
+<td>Markdown</td>
+<td>231</td>
+</tr>
+<tr>
+<td>React TS</td>
+<td>162</td>
+</tr>
+<tr>
+<td>TypeScript</td>
+<td>127</td>
+</tr>
+<tr>
+<td>JSON Data</td>
+<td>84</td>
+</tr>
+<tr>
+<td>Python Script</td>
+<td>83</td>
+</tr>
+<tr>
+<td>JavaScript</td>
+<td>48</td>
+</tr>
+<tr>
+<td>Text</td>
+<td>46</td>
+</tr>
+<tr>
+<td>HTML</td>
+<td>23</td>
+</tr>
+<tr>
+<td>CSS</td>
+<td>21</td>
+</tr>
+<tr>
+<td>YAML</td>
+<td>8</td>
+</tr>
+<tr>
+<td>Jinja Template</td>
+<td>7</td>
+</tr>
+<tr>
+<td>CSV Data</td>
+<td>6</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>🔄 DUPLICATE CONTENT</h2>
+<p>Found 41 content hashes with duplicates:</p>
+<table>
+<thead>
+<tr>
+<th>Content Hash</th>
+<th>Locations</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>bb9aa08b902c...</code></td>
+<td><code>COMPREHENSIVE_CONTENT_SCAN.csv</code>, <code>DISCOVERED_CONTENT.csv</code></td>
+</tr>
+<tr>
+<td><code>0f9593a5de28...</code></td>
+<td><code>merge_diff.sh</code>, <code>merge_diff_1.sh</code></td>
+</tr>
+<tr>
+<td><code>67ea624e2910...</code></td>
+<td><code>vid-resize-1080-1029upshort.sh</code>, <code>upshort.sh</code></td>
+</tr>
+<tr>
+<td><code>d41d8cd98f00...</code></td>
+<td><code>__init__.py</code>, <code>__init__.py</code>, <code>__init__.py</code> (+9 more)</td>
+</tr>
+<tr>
+<td><code>2fc9e028b4cd...</code></td>
+<td><code>index.html</code>, <code>index.html</code>, <code>index.html</code> (+1 more)</td>
+</tr>
+<tr>
+<td><code>1533887b11c0...</code></td>
+<td><code>ero-offices.json</code>, <code>ero-offices.json</code>, <code>ero-offices.json</code> (+6 more)</td>
+</tr>
+<tr>
+<td><code>4686d93d3fa2...</code></td>
+<td><code>hotlines.json</code>, <code>hotlines.json</code>, <code>hotlines.json</code> (+1 more)</td>
+</tr>
+<tr>
+<td><code>2005fdfc2aa6...</code></td>
+<td><code>state-coords.json</code>, <code>state-coords.json</code>, <code>state-coords.json</code> (+6 more)</td>
+</tr>
+<tr>
+<td><code>b5ed9dd8b4c5...</code></td>
+<td><code>next-env.d.ts</code>, <code>next-env.d.ts</code>, <code>next-env.d.ts</code> (+1 more)</td>
+</tr>
+<tr>
+<td><code>1b472675188d...</code></td>
+<td><code>tsconfig.json</code>, <code>tsconfig.json</code></td>
+</tr>
+<tr>
+<td><code>cb19f1197125...</code></td>
+<td><code>robots.ts</code>, <code>robots.ts</code>, <code>robots.ts</code></td>
+</tr>
+<tr>
+<td><code>3b89c25ba68b...</code></td>
+<td><code>sitemap.ts</code>, <code>sitemap.ts</code>, <code>sitemap.ts</code> (+1 more)</td>
+</tr>
+<tr>
+<td><code>ef6e2709bca1...</code></td>
+<td><code>GoogleAnalytics.tsx</code>, <code>GoogleAnalytics.tsx</code></td>
+</tr>
+<tr>
+<td><code>59e9952599ac...</code></td>
+<td><code>404.html</code>, <code>index.html</code></td>
+</tr>
+<tr>
+<td><code>0046c26f2b07...</code></td>
+<td><code>style.css</code>, <code>style.css</code></td>
+</tr>
+<tr>
+<td><code>c5b1862bad97...</code></td>
+<td><code>main.tsx</code>, <code>main.tsx</code></td>
+</tr>
+<tr>
+<td><code>bd1df5228fe4...</code></td>
+<td><code>index.css</code>, <code>index.css</code></td>
+</tr>
+<tr>
+<td><code>bf169cbe6730...</code></td>
+<td><code>types.ts</code>, <code>types.ts</code></td>
+</tr>
+<tr>
+<td><code>a3952508471b...</code></td>
+<td><code>store.ts</code>, <code>store.ts</code></td>
+</tr>
+<tr>
+<td><code>5a59962c6f0b...</code></td>
+<td><code>uiSlice.ts</code>, <code>uiSlice.ts</code></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>🎯 RECOMMENDATIONS</h2>
+<h3>High-Priority Directories to Review:</h3>
+<ul>
+<li><strong>pythons</strong>: 7 files (46.6 KB) - Review and add to MASTER</li>
+<li><strong>scripts</strong>: 428 files (16976.3 KB) - Review and add to MASTER</li>
+<li><strong>ice-tracker</strong>: 359 files (5777.1 KB) - Review and add to MASTER</li>
+<li><strong>upWork</strong>: 153 files (51399.3 KB) - Review and add to MASTER</li>
+</ul>
+<h3>Actions:</h3>
+<ol>
+<li>Review directories above for marketplace-ready content</li>
+<li>Copy valuable files to appropriate MASTER categories</li>
+<li>Remove duplicates to save space</li>
+<li>Re-run comparison to verify completeness</li>
+</ol>
+<hr />
+<p><strong>Report generated:</strong> 2026-04-10 21:52:13
+<strong>Report saved:</strong> /Users/steven/PYTHON_MARKETPLACE_MASTER/HOME_COMPARISON_REPORT_TIER_A.md</p>
+
+    </article>
+  </div>
+</body>
+</html>

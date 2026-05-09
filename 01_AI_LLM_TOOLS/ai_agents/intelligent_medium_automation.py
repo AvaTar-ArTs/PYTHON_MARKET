@@ -4,19 +4,13 @@
 Enhanced with Content-Aware Analysis for Superior Code Understanding
 """
 
-import os
-import sys
 import json
 import csv
 import re
 import ast
-import hashlib
-import math
-import random
 from pathlib import Path
 from datetime import datetime
-from collections import Counter, defaultdict
-from typing import Dict, List, Any, Optional, Tuple
+from typing import Any
 import webbrowser
 
 
@@ -179,7 +173,11 @@ class IntelligentMediumAutomation:
                         {
                             "name": node.name,
                             "methods": len(
-                                [n for n in node.body if isinstance(n, ast.FunctionDef)],
+                                [
+                                    n
+                                    for n in node.body
+                                    if isinstance(n, ast.FunctionDef)
+                                ],
                             ),
                             "has_docstring": ast.get_docstring(node) is not None,
                             "inheritance": [
@@ -225,7 +223,8 @@ class IntelligentMediumAutomation:
 
         for child in ast.walk(node):
             if isinstance(
-                child, (ast.If, ast.While, ast.For, ast.AsyncFor, ast.ExceptHandler),
+                child,
+                (ast.If, ast.While, ast.For, ast.AsyncFor, ast.ExceptHandler),
             ) or isinstance(child, (ast.And, ast.Or)):
                 complexity += 1
 
@@ -628,7 +627,8 @@ class IntelligentMediumAutomation:
         }
 
     def _generate_performance_recommendations(
-        self, indicators: dict[str, int],
+        self,
+        indicators: dict[str, int],
     ) -> list[str]:
         """Generate performance recommendations"""
         recommendations = []
@@ -668,17 +668,23 @@ class IntelligentMediumAutomation:
             ),
             "web_technologies": len(
                 re.findall(
-                    r"flask|django|fastapi|streamlit|dash|web", content, re.IGNORECASE,
+                    r"flask|django|fastapi|streamlit|dash|web",
+                    content,
+                    re.IGNORECASE,
                 ),
             ),
             "cloud_integration": len(
                 re.findall(
-                    r"aws|azure|gcp|docker|kubernetes|cloud", content, re.IGNORECASE,
+                    r"aws|azure|gcp|docker|kubernetes|cloud",
+                    content,
+                    re.IGNORECASE,
                 ),
             ),
             "testing_advanced": len(
                 re.findall(
-                    r"pytest|mock|fixture|parametrize|test", content, re.IGNORECASE,
+                    r"pytest|mock|fixture|parametrize|test",
+                    content,
+                    re.IGNORECASE,
                 ),
             ),
             "modern_patterns": len(
@@ -778,7 +784,8 @@ class IntelligentMediumAutomation:
         }
 
     def _generate_scalability_recommendations(
-        self, indicators: dict[str, int],
+        self,
+        indicators: dict[str, int],
     ) -> list[str]:
         """Generate scalability recommendations"""
         recommendations = []
@@ -844,7 +851,8 @@ class IntelligentMediumAutomation:
         }
 
     def _generate_maintainability_recommendations(
-        self, factors: dict[str, int],
+        self,
+        factors: dict[str, int],
     ) -> list[str]:
         """Generate maintainability recommendations"""
         recommendations = []
@@ -900,7 +908,10 @@ class IntelligentMediumAutomation:
                 "comment_lines": comment_lines,
                 "documentation_ratio": doc_ratio,
                 "recommendations": self._generate_documentation_recommendations(
-                    functions, classes, documented_functions, documented_classes,
+                    functions,
+                    classes,
+                    documented_functions,
+                    documented_classes,
                 ),
             },
         }
@@ -1063,7 +1074,8 @@ class IntelligentMediumAutomation:
         }
 
     def _generate_intelligent_insights(
-        self, analysis_results: dict[str, Any],
+        self,
+        analysis_results: dict[str, Any],
     ) -> dict[str, Any]:
         """Generate intelligent insights from analysis"""
         insights = {
@@ -1080,7 +1092,8 @@ class IntelligentMediumAutomation:
         return insights
 
     def _assess_codebase_health(
-        self, analysis_results: dict[str, Any],
+        self,
+        analysis_results: dict[str, Any],
     ) -> dict[str, Any]:
         """Assess overall codebase health"""
         quality_metrics = analysis_results.get("quality_metrics", {})
@@ -1112,12 +1125,15 @@ class IntelligentMediumAutomation:
             "health_score": health_score,
             "health_level": health_level,
             "recommendations": self._generate_health_recommendations(
-                health_score, quality_metrics,
+                health_score,
+                quality_metrics,
             ),
         }
 
     def _generate_health_recommendations(
-        self, health_score: float, quality_metrics: dict[str, Any],
+        self,
+        health_score: float,
+        quality_metrics: dict[str, Any],
     ) -> list[str]:
         """Generate health recommendations"""
         recommendations = []
@@ -1141,7 +1157,8 @@ class IntelligentMediumAutomation:
         return recommendations
 
     def _analyze_technology_trends(
-        self, analysis_results: dict[str, Any],
+        self,
+        analysis_results: dict[str, Any],
     ) -> dict[str, Any]:
         """Analyze technology trends in the codebase"""
         technologies = analysis_results.get("technologies", {}).get("technologies", {})
@@ -1175,13 +1192,15 @@ class IntelligentMediumAutomation:
             / max(
                 1,
                 analysis_results.get("quality_metrics", {}).get(
-                    "total_files_analyzed", 1,
+                    "total_files_analyzed",
+                    1,
                 ),
             ),
         }
 
     def _analyze_quality_trends(
-        self, analysis_results: dict[str, Any],
+        self,
+        analysis_results: dict[str, Any],
     ) -> dict[str, Any]:
         """Analyze quality trends across the codebase"""
         files_analyzed = analysis_results.get("files_analyzed", [])
@@ -1210,7 +1229,8 @@ class IntelligentMediumAutomation:
         }
 
     def _assess_innovation_potential(
-        self, analysis_results: dict[str, Any],
+        self,
+        analysis_results: dict[str, Any],
     ) -> dict[str, Any]:
         """Assess innovation potential of the codebase"""
         files_analyzed = analysis_results.get("files_analyzed", [])
@@ -1245,12 +1265,15 @@ class IntelligentMediumAutomation:
                 else "medium" if avg_innovation > 30 else "low"
             ),
             "recommendations": self._generate_innovation_recommendations(
-                avg_innovation, high_innovation_files,
+                avg_innovation,
+                high_innovation_files,
             ),
         }
 
     def _generate_innovation_recommendations(
-        self, avg_innovation: float, high_innovation_files: list[dict],
+        self,
+        avg_innovation: float,
+        high_innovation_files: list[dict],
     ) -> list[str]:
         """Generate innovation recommendations"""
         recommendations = []
@@ -1279,7 +1302,8 @@ class IntelligentMediumAutomation:
 
             if "security_analysis" in file_info:
                 security_score = file_info["security_analysis"].get(
-                    "security_score", 100,
+                    "security_score",
+                    100,
                 )
                 if security_score < 80:
                     security_risks.append(file_info["file_name"])
@@ -1304,7 +1328,8 @@ class IntelligentMediumAutomation:
         }
 
     def _identify_improvement_opportunities(
-        self, analysis_results: dict[str, Any],
+        self,
+        analysis_results: dict[str, Any],
     ) -> list[str]:
         """Identify improvement opportunities"""
         opportunities = []
@@ -1345,7 +1370,8 @@ class IntelligentMediumAutomation:
 
         if "innovation_potential" in insights:
             innovation_recs = insights["innovation_potential"].get(
-                "recommendations", [],
+                "recommendations",
+                [],
             )
             recommendations.extend(innovation_recs)
 
@@ -1375,7 +1401,12 @@ class IntelligentMediumAutomation:
 
         # Generate HTML article
         html_content = self._generate_intelligent_html(
-            title, subtitle, introduction, sections, conclusion, analysis_results,
+            title,
+            subtitle,
+            introduction,
+            sections,
+            conclusion,
+            analysis_results,
         )
 
         return html_content
@@ -1406,7 +1437,8 @@ class IntelligentMediumAutomation:
 
         tech_count = technologies.get("total_unique_technologies", 0)
         innovation_potential = insights.get("innovation_potential", {}).get(
-            "innovation_potential", "medium",
+            "innovation_potential",
+            "medium",
         )
 
         subtitle = f"Discover how content-aware analysis reveals hidden insights across {tech_count} technologies, "
@@ -1415,7 +1447,8 @@ class IntelligentMediumAutomation:
         return subtitle
 
     def _generate_intelligent_introduction(
-        self, analysis_results: dict[str, Any],
+        self,
+        analysis_results: dict[str, Any],
     ) -> str:
         """Generate intelligent introduction"""
         quality_metrics = analysis_results.get("quality_metrics", {})
@@ -1467,7 +1500,8 @@ class IntelligentMediumAutomation:
         return "\n".join(sections)
 
     def _generate_intelligence_revolution_section(
-        self, analysis_results: dict[str, Any],
+        self,
+        analysis_results: dict[str, Any],
     ) -> str:
         """Generate intelligence revolution section"""
         return """
@@ -1490,7 +1524,8 @@ class IntelligentMediumAutomation:
         """
 
     def _generate_quality_metrics_section(
-        self, analysis_results: dict[str, Any],
+        self,
+        analysis_results: dict[str, Any],
     ) -> str:
         """Generate quality metrics section"""
         quality_metrics = analysis_results.get("quality_metrics", {})
@@ -1627,7 +1662,8 @@ class IntelligentMediumAutomation:
         """
 
     def _generate_recommendations_section(
-        self, analysis_results: dict[str, Any],
+        self,
+        analysis_results: dict[str, Any],
     ) -> str:
         """Generate recommendations section"""
         recommendations = analysis_results.get("recommendations", [])

@@ -72,7 +72,9 @@ def normalize_song_name(name):
     name = Path(name).stem
 
     # Remove emoji prefixes
-    name = re.sub(r"^[\U0001F300-\U0001F9FF\U00002600-\U000027BF🎵🔔⭐️✨💯🙂🇧🇷]+\s*", "", name)
+    name = re.sub(
+        r"^[\U0001F300-\U0001F9FF\U00002600-\U000027BF🎵🔔⭐️✨💯🙂🇧🇷]+\s*", "", name
+    )
 
     # Normalize apostrophes and special characters
     name = name.replace("’", "'").replace("‘", "'").replace("`", "'")
@@ -105,7 +107,10 @@ def get_thematic_category(song_name):
         return "In_This_Alley_Where_I_Hide"
 
     # Willow-themed songs
-    elif any(pattern in song_lower for pattern in ["willow", "whisp", "willow whispers", "whispers"]):
+    elif any(
+        pattern in song_lower
+        for pattern in ["willow", "whisp", "willow whispers", "whispers"]
+    ):
         return "Willow_Whispers"
 
     # Summer-themed songs
@@ -117,19 +122,30 @@ def get_thematic_category(song_name):
         return "Junkyard_Symphony"
 
     # Hero-themed songs
-    elif any(pattern in song_lower for pattern in ["hero", "heroes", "rise", "villain", "villains"]):
+    elif any(
+        pattern in song_lower
+        for pattern in ["hero", "heroes", "rise", "villain", "villains"]
+    ):
         return "Heroes_Rise_Villains_Overthrow"
 
     # TrashCat/Raccoon-themed songs
-    elif any(pattern in song_lower for pattern in ["trash", "raccoon", "raccoon", "trashcat", "trashy"]):
+    elif any(
+        pattern in song_lower
+        for pattern in ["trash", "raccoon", "raccoon", "trashcat", "trashy"]
+    ):
         return "TrashCat_Collections"
 
     # Echo-themed songs
-    elif any(pattern in song_lower for pattern in ["echo", "echoes", "moonlight", "moon"]):
+    elif any(
+        pattern in song_lower for pattern in ["echo", "echoes", "moonlight", "moon"]
+    ):
         return "Echoes_of_Moonlight"
 
     # Heart-themed songs
-    elif any(pattern in song_lower for pattern in ["heart", "heartbreak", "heartbeat", "dark"]):
+    elif any(
+        pattern in song_lower
+        for pattern in ["heart", "heartbreak", "heartbeat", "dark"]
+    ):
         return "Heartbeats_in_the_Dark"
 
     # Love-themed songs
@@ -212,7 +228,9 @@ def organize_music_content_in_batches():
 
     # Analysis files
     analysis_files = (
-        list(base_path.rglob("*analysis*")) + list(base_path.rglob("*transcript*")) + list(base_path.rglob("*lyrics*"))
+        list(base_path.rglob("*analysis*"))
+        + list(base_path.rglob("*transcript*"))
+        + list(base_path.rglob("*lyrics*"))
     )
 
     print(f"Found {len(audio_files)} audio files")
@@ -226,7 +244,9 @@ def organize_music_content_in_batches():
     failed_audio = 0
 
     for audio_file in audio_files:
-        if "MUSIC_ORGANIZED" in str(audio_file):  # Skip if already in organized structure
+        if "MUSIC_ORGANIZED" in str(
+            audio_file
+        ):  # Skip if already in organized structure
             continue
 
         song_name = normalize_song_name(audio_file.name)
@@ -259,7 +279,9 @@ def organize_music_content_in_batches():
     failed_images = 0
 
     for image_file in image_files:
-        if "MUSIC_ORGANIZED" in str(image_file):  # Skip if already in organized structure
+        if "MUSIC_ORGANIZED" in str(
+            image_file
+        ):  # Skip if already in organized structure
             continue
 
         # Try to associate with nearby audio files or use name patterns
@@ -307,7 +329,9 @@ def organize_music_content_in_batches():
     failed_texts = 0
 
     for text_file in text_files:
-        if "MUSIC_ORGANIZED" in str(text_file):  # Skip if already in organized structure
+        if "MUSIC_ORGANIZED" in str(
+            text_file
+        ):  # Skip if already in organized structure
             continue
 
         filename = text_file.name.lower()
@@ -323,9 +347,15 @@ def organize_music_content_in_batches():
             try:
                 with open(text_file, encoding="utf-8", errors="ignore") as f:
                     content = f.read(500)  # Read first 500 chars
-                    if any(keyword in content.lower() for keyword in ["lyrics", "verse", "chorus", "song"]):
+                    if any(
+                        keyword in content.lower()
+                        for keyword in ["lyrics", "verse", "chorus", "song"]
+                    ):
                         category = "LYRICS"
-                    elif any(keyword in content.lower() for keyword in ["analysis", "report", "analyze"]):
+                    elif any(
+                        keyword in content.lower()
+                        for keyword in ["analysis", "report", "analyze"]
+                    ):
                         category = "ANALYSIS"
             except:
                 pass  # If we can't read the file, leave as UNCLASSIFIED
@@ -431,7 +461,9 @@ def organize_music_content_in_batches():
         f.write(f"- **Image files moved**: {moved_images}\n")
         f.write(f"- **Text files moved**: {moved_texts}\n")
         f.write(f"- **Analysis/Transcript files moved**: {moved_analysis}\n")
-        f.write(f"- **Failed operations**: {failed_audio + failed_images + failed_texts + failed_analysis}\n\n")
+        f.write(
+            f"- **Failed operations**: {failed_audio + failed_images + failed_texts + failed_analysis}\n\n"
+        )
 
         f.write("## New Music Structure\n\n")
         f.write("```\n")
@@ -456,7 +488,9 @@ def organize_music_content_in_batches():
 
         f.write("## Organization Principles Applied\n\n")
         f.write("1. **Thematic Grouping**: Music collections grouped by theme/topic\n")
-        f.write("2. **Content-Type Separation**: Audio, images, text, and analysis files separated\n")
+        f.write(
+            "2. **Content-Type Separation**: Audio, images, text, and analysis files separated\n"
+        )
         f.write("3. **Metadata-Driven**: Organization based on CSV metadata analysis\n")
         f.write("4. **Focused Scope**: Only music-related content was organized\n\n")
 
@@ -474,8 +508,12 @@ def organize_music_content_in_batches():
     print(f"Image files moved: {moved_images}")
     print(f"Text files moved: {moved_texts}")
     print(f"Analysis files moved: {moved_analysis}")
-    print(f"Total files moved: {moved_audio + moved_images + moved_texts + moved_analysis}")
-    print(f"Failed operations: {failed_audio + failed_images + failed_texts + failed_analysis}")
+    print(
+        f"Total files moved: {moved_audio + moved_images + moved_texts + moved_analysis}"
+    )
+    print(
+        f"Failed operations: {failed_audio + failed_images + failed_texts + failed_analysis}"
+    )
     print(f"Organization summary saved to: {summary_path}")
 
     return {
@@ -484,7 +522,10 @@ def organize_music_content_in_batches():
         "texts_moved": moved_texts,
         "analysis_moved": moved_analysis,
         "total_moved": moved_audio + moved_images + moved_texts + moved_analysis,
-        "failed_operations": failed_audio + failed_images + failed_texts + failed_analysis,
+        "failed_operations": failed_audio
+        + failed_images
+        + failed_texts
+        + failed_analysis,
         "summary_path": str(summary_path),
     }
 

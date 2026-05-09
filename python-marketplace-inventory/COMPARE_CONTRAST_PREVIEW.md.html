@@ -1,0 +1,728 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>📊 COMPARE &amp; CONTRAST PREVIEW</title>
+  <style>
+    :root {
+      --bg: #f6f1e8;
+      --paper: #fffdf8;
+      --ink: #1f2933;
+      --muted: #5c6773;
+      --line: #e6dcc9;
+      --accent: #0f766e;
+      --accent-soft: #dff5f2;
+      --code: #f4efe5;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at top right, #f4e7cf 0, transparent 28%),
+        linear-gradient(180deg, #fbf7ef 0%, var(--bg) 100%);
+      font-family: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", serif;
+      line-height: 1.65;
+    }
+    .shell {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 32px 20px 80px;
+    }
+    .masthead {
+      margin-bottom: 24px;
+      padding: 24px 28px;
+      background: rgba(255, 253, 248, 0.88);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      backdrop-filter: blur(8px);
+    }
+    .eyebrow {
+      margin: 0 0 10px;
+      color: var(--accent);
+      font: 600 12px/1.2 ui-monospace, "SFMono-Regular", Menlo, monospace;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    h1 {
+      margin: 0;
+      font-size: clamp(2rem, 4vw, 3.4rem);
+      line-height: 1.05;
+    }
+    .meta {
+      margin-top: 14px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+    .meta a {
+      color: var(--accent);
+    }
+    article {
+      padding: 32px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      box-shadow: 0 10px 30px rgba(94, 82, 64, 0.08);
+      overflow-wrap: anywhere;
+    }
+    article > :first-child {
+      margin-top: 0;
+    }
+    h1, h2, h3, h4 {
+      line-height: 1.15;
+      margin-top: 1.4em;
+      margin-bottom: 0.5em;
+    }
+    p, li {
+      font-size: 1.02rem;
+    }
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+    code {
+      padding: 0.15em 0.4em;
+      background: var(--code);
+      border-radius: 6px;
+      font: 0.92em ui-monospace, "SFMono-Regular", Menlo, monospace;
+    }
+    pre {
+      overflow-x: auto;
+      padding: 16px 18px;
+      background: #1f2933;
+      color: #f8fafc;
+      border-radius: 14px;
+    }
+    pre code {
+      background: transparent;
+      padding: 0;
+      color: inherit;
+    }
+    blockquote {
+      margin: 1.25rem 0;
+      padding: 0.75rem 1rem;
+      border-left: 4px solid var(--accent);
+      background: var(--accent-soft);
+      color: #153b39;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1.25rem 0;
+      font-size: 0.97rem;
+    }
+    th, td {
+      padding: 10px 12px;
+      border: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: #f7f0e2;
+    }
+    img {
+      max-width: 100%;
+      height: auto;
+    }
+    ul, ol {
+      padding-left: 1.4rem;
+    }
+    @media (max-width: 700px) {
+      .shell {
+        padding: 16px 12px 56px;
+      }
+      .masthead, article {
+        padding: 20px;
+        border-radius: 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <section class="masthead">
+      <p class="eyebrow">PYTHON MARKETPLACE MASTER</p>
+      <h1>📊 COMPARE &amp; CONTRAST PREVIEW</h1>
+      <div class="meta">
+        Source: <a href="COMPARE_CONTRAST_PREVIEW.md">python-marketplace-inventory/COMPARE_CONTRAST_PREVIEW.md</a><br>
+        Generated: 2026-04-26 14:18:46 EDT<br>
+        <a href="../HTML_EXPORT_INDEX.html">HTML export index</a>
+      </div>
+    </section>
+    <article>
+<h1>📊 COMPARE &amp; CONTRAST PREVIEW</h1>
+<p><strong>Generated:</strong> 2026-04-11 05:12:38</p>
+<p><strong>Purpose:</strong> Before/after comparison of cleanup process</p>
+<hr />
+<h2>📊 EXECUTIVE SUMMARY</h2>
+<h3>The Problem (BEFORE)</h3>
+<ul>
+<li><strong>19,118 files</strong> across multiple directories</li>
+<li><strong>1618.0 MB</strong> total size</li>
+<li><strong>15,859 duplicate copies</strong> wasting space</li>
+<li><strong>Messy organization</strong> with duplicates everywhere</li>
+<li><strong>No clear source of truth</strong> - same files in 2-5 locations</li>
+</ul>
+<h3>The Solution (AFTER)</h3>
+<ul>
+<li><strong>3,259 unique files</strong> (deduplicated)</li>
+<li><strong>371.6 MB</strong> actual content</li>
+<li><strong>0 duplicates</strong> - one clean copy of each file</li>
+<li><strong>Organized by category</strong> - Source Code, Data/Config, Documentation</li>
+<li><strong>Clear priority</strong> - p-market copies preferred</li>
+</ul>
+<h3>The Results</h3>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>Before</th>
+<th>After</th>
+<th>Improvement</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Total Files</strong></td>
+<td>19,118</td>
+<td>3,259</td>
+<td>-15,859 (83.0%)</td>
+</tr>
+<tr>
+<td><strong>Total Size</strong></td>
+<td>1618.0 MB</td>
+<td>371.6 MB</td>
+<td>-1246.4 MB</td>
+</tr>
+<tr>
+<td><strong>Duplicates</strong></td>
+<td>15,859</td>
+<td>0</td>
+<td>-100%</td>
+</tr>
+<tr>
+<td><strong>Directories</strong></td>
+<td>5</td>
+<td>2</td>
+<td>-3</td>
+</tr>
+<tr>
+<td><strong>File Types</strong></td>
+<td>13</td>
+<td>13</td>
+<td>Organized</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>📁 DIRECTORY COMPARISON</h2>
+<h3>BEFORE: Files Scattered Everywhere</h3>
+<table>
+<thead>
+<tr>
+<th>Directory</th>
+<th>Files</th>
+<th>% of Total</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PYTHON_MARKETPLACE_MASTER</td>
+<td>12,695</td>
+<td>66.4%</td>
+</tr>
+<tr>
+<td>p-market</td>
+<td>6,362</td>
+<td>33.3%</td>
+</tr>
+<tr>
+<td>python-marketplace-inventory</td>
+<td>45</td>
+<td>0.2%</td>
+</tr>
+<tr>
+<td>agent_forge</td>
+<td>15</td>
+<td>0.1%</td>
+</tr>
+<tr>
+<td>agent-transcripts</td>
+<td>1</td>
+<td>0.0%</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Problem:</strong> Files duplicated across 5 directories</p>
+<h3>AFTER: Clean Organized Structure</h3>
+<table>
+<thead>
+<tr>
+<th>Directory</th>
+<th>Files</th>
+<th>% of Total</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>p-market</td>
+<td>3,250</td>
+<td>99.7%</td>
+</tr>
+<tr>
+<td>python-marketplace-inventory</td>
+<td>9</td>
+<td>0.3%</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Solution:</strong> Only 2 directories with unique files</p>
+<hr />
+<h2>📄 FILE TYPE COMPARISON</h2>
+<h3>BEFORE: Mixed and Duplicated</h3>
+<table>
+<thead>
+<tr>
+<th>File Type</th>
+<th>Files</th>
+<th>Size</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>.csv</td>
+<td>203</td>
+<td>853.8 MB</td>
+</tr>
+<tr>
+<td>.py</td>
+<td>8,939</td>
+<td>742.4 MB</td>
+</tr>
+<tr>
+<td>.json</td>
+<td>5,332</td>
+<td>13.1 MB</td>
+</tr>
+<tr>
+<td>.md</td>
+<td>3,560</td>
+<td>4.2 MB</td>
+</tr>
+<tr>
+<td>.db</td>
+<td>2</td>
+<td>1.7 MB</td>
+</tr>
+<tr>
+<td>no_extension</td>
+<td>169</td>
+<td>1.1 MB</td>
+</tr>
+<tr>
+<td>.zip</td>
+<td>16</td>
+<td>0.8 MB</td>
+</tr>
+<tr>
+<td>.html</td>
+<td>95</td>
+<td>0.4 MB</td>
+</tr>
+<tr>
+<td>.txt</td>
+<td>735</td>
+<td>0.4 MB</td>
+</tr>
+<tr>
+<td>.pyc</td>
+<td>20</td>
+<td>0.0 MB</td>
+</tr>
+<tr>
+<td>.sh</td>
+<td>24</td>
+<td>0.0 MB</td>
+</tr>
+<tr>
+<td>.yml</td>
+<td>12</td>
+<td>0.0 MB</td>
+</tr>
+<tr>
+<td>.example</td>
+<td>11</td>
+<td>0.0 MB</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Problem:</strong> Same files counted multiple times</p>
+<h3>AFTER: Clean Unique Inventory</h3>
+<table>
+<thead>
+<tr>
+<th>File Type</th>
+<th>Files</th>
+<th>Size</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>.csv</td>
+<td>49</td>
+<td>280.6 MB</td>
+</tr>
+<tr>
+<td>.py</td>
+<td>1,357</td>
+<td>85.7 MB</td>
+</tr>
+<tr>
+<td>.json</td>
+<td>1,330</td>
+<td>3.3 MB</td>
+</tr>
+<tr>
+<td>.db</td>
+<td>1</td>
+<td>0.9 MB</td>
+</tr>
+<tr>
+<td>.md</td>
+<td>471</td>
+<td>0.5 MB</td>
+</tr>
+<tr>
+<td>.zip</td>
+<td>8</td>
+<td>0.4 MB</td>
+</tr>
+<tr>
+<td>.html</td>
+<td>28</td>
+<td>0.1 MB</td>
+</tr>
+<tr>
+<td>no_extension</td>
+<td>3</td>
+<td>0.0 MB</td>
+</tr>
+<tr>
+<td>.txt</td>
+<td>7</td>
+<td>0.0 MB</td>
+</tr>
+<tr>
+<td>.pyc</td>
+<td>1</td>
+<td>0.0 MB</td>
+</tr>
+<tr>
+<td>.sh</td>
+<td>2</td>
+<td>0.0 MB</td>
+</tr>
+<tr>
+<td>.yml</td>
+<td>1</td>
+<td>0.0 MB</td>
+</tr>
+<tr>
+<td>.example</td>
+<td>1</td>
+<td>0.0 MB</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Solution:</strong> Each file counted once</p>
+<hr />
+<h2>🗑️ WHAT WAS REMOVED</h2>
+<h3>Duplicates Removed: 15,859 files</h3>
+<h3>Space Saved: 1246.4 MB</h3>
+<h4>Top 20 Largest Duplicates Removed</h4>
+<table>
+<thead>
+<tr>
+<th>Filename</th>
+<th>Copies Removed</th>
+<th>Space Saved</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>.claude/worktrees/objective-williams/review/functi...</code></td>
+<td>4</td>
+<td>47218.4 KB</td>
+</tr>
+<tr>
+<td><code>.claude/worktrees/friendly-blackwell/review/functi...</code></td>
+<td>4</td>
+<td>47218.4 KB</td>
+</tr>
+<tr>
+<td><code>review/functions.csv...</code></td>
+<td>4</td>
+<td>47218.4 KB</td>
+</tr>
+<tr>
+<td><code>COMPREHENSIVE_CONTENT_SCAN.csv...</code></td>
+<td>3</td>
+<td>20794.3 KB</td>
+</tr>
+<tr>
+<td><code>COMPREHENSIVE_CONTENT_SCAN.csv...</code></td>
+<td>3</td>
+<td>20794.3 KB</td>
+</tr>
+<tr>
+<td><code>DISCOVERED_CONTENT.csv...</code></td>
+<td>3</td>
+<td>20794.3 KB</td>
+</tr>
+<tr>
+<td><code>DISCOVERED_CONTENT.csv...</code></td>
+<td>3</td>
+<td>20794.3 KB</td>
+</tr>
+<tr>
+<td><code>.claude/worktrees/objective-williams/review/extra_...</code></td>
+<td>4</td>
+<td>15356.4 KB</td>
+</tr>
+<tr>
+<td><code>.claude/worktrees/friendly-blackwell/review/extra_...</code></td>
+<td>4</td>
+<td>15356.4 KB</td>
+</tr>
+<tr>
+<td><code>review/extra_paths_python.csv...</code></td>
+<td>4</td>
+<td>15356.4 KB</td>
+</tr>
+<tr>
+<td><code>.claude/worktrees/objective-williams/review/missed...</code></td>
+<td>4</td>
+<td>13426.1 KB</td>
+</tr>
+<tr>
+<td><code>.claude/worktrees/friendly-blackwell/review/missed...</code></td>
+<td>4</td>
+<td>13426.1 KB</td>
+</tr>
+<tr>
+<td><code>review/missed_python_paths.csv...</code></td>
+<td>4</td>
+<td>13426.1 KB</td>
+</tr>
+<tr>
+<td><code>python-source-files.csv...</code></td>
+<td>2</td>
+<td>11172.0 KB</td>
+</tr>
+<tr>
+<td><code>all-directories-inventory.csv...</code></td>
+<td>2</td>
+<td>9007.2 KB</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>✅ WHAT WAS KEPT</h2>
+<h3>Unique Files Kept: 3,259</h3>
+<h3>Actual Content: 371.6 MB</h3>
+<h4>Top 20 Largest Files Kept</h4>
+<table>
+<thead>
+<tr>
+<th>Filename</th>
+<th>Directory</th>
+<th>Size</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>all-files-inventory.csv</code></td>
+<td>p-market</td>
+<td>89386.9 KB</td>
+</tr>
+<tr>
+<td><code>functions.csv</code></td>
+<td>p-market</td>
+<td>47218.4 KB</td>
+</tr>
+<tr>
+<td><code>COMPREHENSIVE_CONTENT_SCAN.csv</code></td>
+<td>p-market</td>
+<td>20794.3 KB</td>
+</tr>
+<tr>
+<td><code>DISCOVERED_CONTENT.csv</code></td>
+<td>p-market</td>
+<td>20794.3 KB</td>
+</tr>
+<tr>
+<td><code>extra_paths_python.csv</code></td>
+<td>p-market</td>
+<td>15356.4 KB</td>
+</tr>
+<tr>
+<td><code>missed_python_paths.csv</code></td>
+<td>p-market</td>
+<td>13426.1 KB</td>
+</tr>
+<tr>
+<td><code>python-source-files.csv</code></td>
+<td>p-market</td>
+<td>11172.0 KB</td>
+</tr>
+<tr>
+<td><code>all-directories-inventory.csv</code></td>
+<td>p-market</td>
+<td>9007.2 KB</td>
+</tr>
+<tr>
+<td><code>marketplace_inventory_CLEANED.csv</code></td>
+<td>p-market</td>
+<td>7029.7 KB</td>
+</tr>
+<tr>
+<td><code>marketplace_inventory.csv</code></td>
+<td>p-market</td>
+<td>6854.1 KB</td>
+</tr>
+<tr>
+<td><code>SCRIPT_ANALYSIS_REPORT.csv</code></td>
+<td>p-market</td>
+<td>5577.0 KB</td>
+</tr>
+<tr>
+<td><code>pyfiles_merged.csv</code></td>
+<td>p-market</td>
+<td>4801.5 KB</td>
+</tr>
+<tr>
+<td><code>marketplace_inventory_OLD_20260410_190806.csv</code></td>
+<td>python-marketplace-inventory</td>
+<td>4612.7 KB</td>
+</tr>
+<tr>
+<td><code>marketplace_inventory_CLEANED_OLD_20260410_190806.</code></td>
+<td>python-marketplace-inventory</td>
+<td>4370.7 KB</td>
+</tr>
+<tr>
+<td><code>pyfiles.csv</code></td>
+<td>p-market</td>
+<td>4301.4 KB</td>
+</tr>
+<tr>
+<td><code>COMPREHENSIVE_SCAN_RESULTS.csv</code></td>
+<td>p-market</td>
+<td>3279.9 KB</td>
+</tr>
+<tr>
+<td><code>MASTER_INVENTORY.csv</code></td>
+<td>p-market</td>
+<td>3051.1 KB</td>
+</tr>
+<tr>
+<td><code>SCRIPT_ANALYSIS_REPORT_OLD_20260410_190806.csv</code></td>
+<td>python-marketplace-inventory</td>
+<td>2944.8 KB</td>
+</tr>
+<tr>
+<td><code>YOUR_PYTHON_SCRIPTS.csv</code></td>
+<td>p-market</td>
+<td>2940.8 KB</td>
+</tr>
+<tr>
+<td><code>YOUR_PYTHON_SCRIPTS_OLD_20260410_190806.csv</code></td>
+<td>python-marketplace-inventory</td>
+<td>2733.1 KB</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>📊 VISUAL COMPARISON</h2>
+<h3>File Count Reduction</h3>
+<pre><code>BEFORE: ██████████████████████████████████████████████████ 19,118 files
+AFTER:  ████████░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░ 3,259 files
+         Reduction: 83.0%
+</code></pre>
+<h3>Space Usage</h3>
+<pre><code>BEFORE: ██████████████████████████████████████████████████ 1618.0 MB
+AFTER:  ███████████░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░ 371.6 MB
+         Saved: 1246.4 MB
+</code></pre>
+<hr />
+<h2>🎯 KEY IMPROVEMENTS</h2>
+<h3>1. Deduplication</h3>
+<ul>
+<li><strong>Before:</strong> 15,859 duplicate copies</li>
+<li><strong>After:</strong> 0 duplicates</li>
+<li><strong>Savings:</strong> 1246.4 MB</li>
+</ul>
+<h3>2. Organization</h3>
+<ul>
+<li><strong>Before:</strong> 5 directories with overlapping content</li>
+<li><strong>After:</strong> 2 directories with unique content</li>
+<li><strong>Improvement:</strong> Clear source of truth</li>
+</ul>
+<h3>3. File Categorization</h3>
+<ul>
+<li><strong>Before:</strong> No categorization</li>
+<li><strong>After:</strong> 8 categories
+<ul>
+<li>Source Code: 1,615 files</li>
+<li>Data/Config: 1,378 files</li>
+<li>Documentation: 216 files</li>
+<li>Web: 28 files</li>
+<li>Other: 13 files</li>
+</ul>
+</li>
+</ul>
+<h3>4. Priority System</h3>
+<ul>
+<li><strong>Before:</strong> No priority system</li>
+<li><strong>After:</strong> Files scored by directory priority
+<ul>
+<li>p-market: 100 (highest)</li>
+<li>python-marketplace-inventory: 90</li>
+<li>agent_forge: 80</li>
+<li>agent-transcripts: 70</li>
+<li>PYTHON_MARKETPLACE_MASTER: 50</li>
+</ul>
+</li>
+</ul>
+<hr />
+<h2>📋 ACTION ITEMS</h2>
+<h3>Immediate (Safe)</h3>
+<ul>
+<li>[ ] Delete 15,859 duplicate files</li>
+<li>[ ] Free up 1246.4 MB</li>
+<li>[ ] Use MASTER_CLEAN_INVENTORY.csv as source of truth</li>
+</ul>
+<h3>Short-term</h3>
+<ul>
+<li>[ ] Review 13 files marked for review</li>
+<li>[ ] Archive old PYTHON_MARKETPLACE_MASTER</li>
+<li>[ ] Verify p-market has all needed content</li>
+</ul>
+<h3>Long-term</h3>
+<ul>
+<li>[ ] Set up automated deduplication</li>
+<li>[ ] Regular cleanup schedule</li>
+<li>[ ] Monitor for new duplicates</li>
+</ul>
+<hr />
+<p><strong>Report generated:</strong> 2026-04-11 05:12:38
+<strong>Report saved:</strong> /Users/steven/python-marketplace-inventory/COMPARE_CONTRAST_PREVIEW.md</p>
+
+    </article>
+  </div>
+</body>
+</html>

@@ -43,7 +43,9 @@ def _get_file_lock(filepath: str) -> FileLock:
 #### Helper functions to extract/parse/complete test category from different formats ####
 
 
-def extract_test_category(input_string: Union[str, Path], raise_error: bool = True) -> str:
+def extract_test_category(
+    input_string: Union[str, Path], raise_error: bool = True
+) -> str:
     """
     Extract the test category from a given file name. If category cannot be extracted, and the flag is not set, then raise an error.
     """
@@ -62,7 +64,9 @@ def extract_test_category(input_string: Union[str, Path], raise_error: bool = Tr
         return None
 
 
-def extract_test_category_from_id(test_entry_id: str, remove_prereq: bool = False) -> str:
+def extract_test_category_from_id(
+    test_entry_id: str, remove_prereq: bool = False
+) -> str:
     """
     Extract the test category from the test entry ID.
 
@@ -115,7 +119,9 @@ def find_file_by_category(
     If `is_result_file` is True, it looks for a file with the suffix "_result.json".
     If `is_score_file` is True, it looks for a file with the suffix "_score.json".
     """
-    assert not (is_result_file and is_score_file), "Cannot be both result and score file."
+    assert not (
+        is_result_file and is_score_file
+    ), "Cannot be both result and score file."
 
     if is_result_file:
         suffix = "_result.json"
@@ -141,7 +147,9 @@ def get_file_name_by_category(
     If `is_result_file` is True, it returns the file name with the suffix "_result.json".
     If `is_score_file` is True, it returns the file name with the suffix "_score.json".
     """
-    assert not (is_result_file and is_score_file), "Cannot be both result and score file."
+    assert not (
+        is_result_file and is_score_file
+    ), "Cannot be both result and score file."
 
     if is_result_file:
         file_name = f"{VERSION_PREFIX}_{test_category}_result.json"
@@ -457,10 +465,14 @@ def load_ground_truth_entry(test_category: str) -> list[dict]:
         return load_file(POSSIBLE_ANSWER_PATH / f"{VERSION_PREFIX}_web_search.json")
 
     else:
-        return load_file(POSSIBLE_ANSWER_PATH / f"{VERSION_PREFIX}_{test_category}.json")
+        return load_file(
+            POSSIBLE_ANSWER_PATH / f"{VERSION_PREFIX}_{test_category}.json"
+        )
 
 
-def write_list_of_dicts_to_file(filename, data, subdir=None, use_lock: bool = True) -> None:
+def write_list_of_dicts_to_file(
+    filename, data, subdir=None, use_lock: bool = True
+) -> None:
     """
     Write a list of dictionaries to a file.
     If `subdir` is provided, the file will be written to the subdirectory.
@@ -701,7 +713,9 @@ def add_language_specific_hint_to_function_doc(test_cases: list[dict]) -> list[d
     return test_cases
 
 
-def process_web_search_test_case(test_cases: list[dict], test_category: str) -> list[dict]:
+def process_web_search_test_case(
+    test_cases: list[dict], test_category: str
+) -> list[dict]:
     """
     Web search test cases need to have their entry id updated. As both the base and no_snippet test categories are using the same question (from the same file), we need to differentiate them here.
     """
@@ -781,7 +795,8 @@ def populate_test_cases_with_predefined_functions(test_cases: list[dict]) -> lis
         for func_collection in involved_classes:
             # func_doc is a list of dict
             func_doc = load_file(
-                MULTI_TURN_FUNC_DOC_PATH / MULTI_TURN_FUNC_DOC_FILE_MAPPING[func_collection]
+                MULTI_TURN_FUNC_DOC_PATH
+                / MULTI_TURN_FUNC_DOC_FILE_MAPPING[func_collection]
             )
             entry["function"].extend(func_doc)
 
@@ -954,11 +969,11 @@ def get_all_format_sensitivity_configs() -> list[str]:
 
     # Add one config with markdown format
     all_configs.append(
-        f"ret_fmt=python&tool_call_tag=False&func_doc_fmt=json&prompt_fmt=markdown&style=classic"
+        "ret_fmt=python&tool_call_tag=False&func_doc_fmt=json&prompt_fmt=markdown&style=classic"
     )
     # Add one config with experimental prompt style
     all_configs.append(
-        f"ret_fmt=python&tool_call_tag=False&func_doc_fmt=json&prompt_fmt=plaintext&style=experimental"
+        "ret_fmt=python&tool_call_tag=False&func_doc_fmt=json&prompt_fmt=plaintext&style=experimental"
     )
 
     return all_configs

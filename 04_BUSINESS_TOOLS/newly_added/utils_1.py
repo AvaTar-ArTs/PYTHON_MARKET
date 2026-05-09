@@ -58,7 +58,9 @@ def _cast_to_openai_type(properties, mapping):
                     properties[key]["properties"], mapping
                 )
             elif "items" in properties[key]:
-                properties[key]["items"]["type"] = mapping[properties[key]["items"]["type"]]
+                properties[key]["items"]["type"] = mapping[
+                    properties[key]["items"]["type"]
+                ]
                 if (
                     properties[key]["items"]["type"] == "array"
                     and "items" in properties[key]["items"]
@@ -132,7 +134,9 @@ def convert_to_tool(functions, mapping, model_style):
                     del params["required"]
                 # No `maximum` field.
                 if "maximum" in params:
-                    params["description"] += f" Maximum value: {str(params['maximum'])}."
+                    params[
+                        "description"
+                    ] += f" Maximum value: {str(params['maximum'])}."
                     del params["maximum"]
                 # No `minItems` field.
                 if "minItems" in params:
@@ -439,7 +443,9 @@ def extract_system_prompt(prompts: list[dict]) -> str:
     return None
 
 
-def extract_last_user_message(prompts: list[dict], user_role_name: str = "user") -> dict:
+def extract_last_user_message(
+    prompts: list[dict], user_role_name: str = "user"
+) -> dict:
     for i in range(len(prompts) - 1, -1, -1):
         if prompts[i]["role"] == user_role_name:
             last_user_message = prompts[i]
@@ -460,7 +466,11 @@ def format_execution_results_prompting(
         execution_results, model_response_data["model_responses_decoded"]
     ):
         tool_results.append(
-            {"role": "tool", "name": decoded_model_response, "content": execution_result}
+            {
+                "role": "tool",
+                "name": decoded_model_response,
+                "content": execution_result,
+            }
         )
 
     return repr(tool_results)
@@ -510,7 +520,9 @@ def parse_nested_value(value):
         if all(isinstance(v, dict) for v in value.values()):
             func_name = list(value.keys())[0]
             args = value[func_name]
-            args_str = ", ".join(f"{k}={parse_nested_value(v)}" for k, v in args.items())
+            args_str = ", ".join(
+                f"{k}={parse_nested_value(v)}" for k, v in args.items()
+            )
             return f"{func_name}({args_str})"
         else:
             # If it's a simple dictionary, treat it as key-value pairs
@@ -535,7 +547,9 @@ def decoded_output_to_execution_list(decoded_output: list[dict]) -> list[str]:
     execution_list = []
     for function_call in decoded_output:
         for key, value in function_call.items():
-            args_str = ", ".join(f"{k}={parse_nested_value(v)}" for k, v in value.items())
+            args_str = ", ".join(
+                f"{k}={parse_nested_value(v)}" for k, v in value.items()
+            )
             execution_list.append(f"{key}({args_str})")
     return execution_list
 
@@ -653,7 +667,9 @@ def add_memory_instruction_system_prompt(
 #### Utils for Format Sensitivity ####
 
 
-def formulate_system_prompt(format_sensitivity_config: str, functions: list[dict]) -> str:
+def formulate_system_prompt(
+    format_sensitivity_config: str, functions: list[dict]
+) -> str:
     """
     Formulate the default system prompt based on the provided parameters.
     """
@@ -785,13 +801,13 @@ def _generate_function_doc_xml(functions: list[dict]) -> str:
 
         xml = f'<function name="{name}">\n'
         xml += f"  <desc>{desc}</desc>\n"
-        xml += f"  <params>\n"
+        xml += "  <params>\n"
 
         for param_name, meta in top_props.items():
             xml += _param_xml(param_name, meta, top_required, indent_lvl=2)
 
-        xml += f"  </params>\n"
-        xml += f"</function>\n"
+        xml += "  </params>\n"
+        xml += "</function>\n"
         xml_blocks.append(xml)
 
     return "\n".join(xml_blocks)

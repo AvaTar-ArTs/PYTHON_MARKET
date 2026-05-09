@@ -10,7 +10,6 @@ from typing import Sequence, Union
 
 from alembic import op
 import sqlalchemy as sa
-import sqlmodel.sql.sqltypes
 
 
 # revision identifiers, used by Alembic.
@@ -27,7 +26,7 @@ def upgrade() -> None:
 
     try:
         op.drop_constraint("mcp_user_mcp_id_fkey", "mcp_user", type_="foreignkey")
-    except Exception as e:
+    except Exception:
         # If the expected constraint name doesn't work, try to find it dynamically
         try:
             connection = op.get_bind()
@@ -37,16 +36,20 @@ def upgrade() -> None:
             # Find the constraint that references mcp_id -> mcp.id
             target_constraint = None
             for fk in fk_constraints:
-                if (fk.get("constrained_columns") == ["mcp_id"] and
-                    fk.get("referred_table") == "mcp" and
-                    fk.get("referred_columns") == ["id"]):
+                if (
+                    fk.get("constrained_columns") == ["mcp_id"]
+                    and fk.get("referred_table") == "mcp"
+                    and fk.get("referred_columns") == ["id"]
+                ):
                     target_constraint = fk.get("name")
                     break
 
             if target_constraint:
                 op.drop_constraint(target_constraint, "mcp_user", type_="foreignkey")
             else:
-                print("Warning: No foreign key constraint found for mcp_user.mcp_id -> mcp.id")
+                print(
+                    "Warning: No foreign key constraint found for mcp_user.mcp_id -> mcp.id"
+                )
         except Exception as e2:
             print(f"Warning: Could not drop foreign key constraint: {e2}")
 
@@ -64,21 +67,21 @@ def downgrade() -> None:
         # Check if the constraint already exists
         constraint_exists = False
         for fk in fk_constraints:
-            if (fk.get("constrained_columns") == ["mcp_id"] and
-                fk.get("referred_table") == "mcp" and
-                fk.get("referred_columns") == ["id"]):
+            if (
+                fk.get("constrained_columns") == ["mcp_id"]
+                and fk.get("referred_table") == "mcp"
+                and fk.get("referred_columns") == ["id"]
+            ):
                 constraint_exists = True
                 break
 
         if not constraint_exists:
             op.create_foreign_key(
-                "mcp_user_mcp_id_fkey",
-                "mcp_user",
-                "mcp",
-                ["mcp_id"],
-                ["id"]
+                "mcp_user_mcp_id_fkey", "mcp_user", "mcp", ["mcp_id"], ["id"]
             )
         else:
-            print("Info: Foreign key constraint for mcp_user.mcp_id -> mcp.id already exists")
+            print(
+                "Info: Foreign key constraint for mcp_user.mcp_id -> mcp.id already exists"
+            )
     except Exception as e:
         print(f"Warning: Could not check or create foreign key constraint: {e}")

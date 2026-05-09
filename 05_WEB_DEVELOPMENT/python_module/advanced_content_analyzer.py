@@ -11,7 +11,9 @@ from datetime import datetime
 from pathlib import Path
 
 # Set up logging
-logging.basicConfig(level=logging.INFO, format="%(asctime)s - %(levelname)s - %(message)s")
+logging.basicConfig(
+    level=logging.INFO, format="%(asctime)s - %(levelname)s - %(message)s"
+)
 logger = logging.getLogger(__name__)
 
 
@@ -721,11 +723,19 @@ def analyze_sentiment(text):
 def analyze_song_structure(text):
     """Analyze potential song structure elements"""
     structure_indicators = {
-        "verse": re.findall(r"\[?verse\b.*?\]?|intro\b|introductory\b", text, re.IGNORECASE),
-        "chorus": re.findall(r"\[?chorus\b.*?\]?|\[?refrain\b.*?\]?|hook\b", text, re.IGNORECASE),
+        "verse": re.findall(
+            r"\[?verse\b.*?\]?|intro\b|introductory\b", text, re.IGNORECASE
+        ),
+        "chorus": re.findall(
+            r"\[?chorus\b.*?\]?|\[?refrain\b.*?\]?|hook\b", text, re.IGNORECASE
+        ),
         "bridge": re.findall(r"\[?bridge\b.*?\]?|middle\b.*?8\b", text, re.IGNORECASE),
-        "outro": re.findall(r"\[?outro\b.*?\]?|\[?ending\b.*?\]?|finale\b", text, re.IGNORECASE),
-        "instrumental": re.findall(r"\[?instrumental\b.*?\]?|solo\b|interlude\b", text, re.IGNORECASE),
+        "outro": re.findall(
+            r"\[?outro\b.*?\]?|\[?ending\b.*?\]?|finale\b", text, re.IGNORECASE
+        ),
+        "instrumental": re.findall(
+            r"\[?instrumental\b.*?\]?|solo\b|interlude\b", text, re.IGNORECASE
+        ),
     }
 
     return {key: len(value) for key, value in structure_indicators.items() if value}
@@ -885,11 +895,15 @@ def create_summary_report(results, output_path):
 
             if result["emotions"]:
                 top_emotion = max(result["emotions"].items(), key=lambda x: x[1])
-                f.write(f"  Dominant Emotion: {top_emotion[0].title()} ({top_emotion[1]} occurrences)\n")
+                f.write(
+                    f"  Dominant Emotion: {top_emotion[0].title()} ({top_emotion[1]} occurrences)\n"
+                )
 
             if result["themes"]:
                 top_theme = max(result["themes"].items(), key=lambda x: x[1])
-                f.write(f"  Dominant Theme: {top_theme[0].title()} ({top_theme[1]} occurrences)\n")
+                f.write(
+                    f"  Dominant Theme: {top_theme[0].title()} ({top_theme[1]} occurrences)\n"
+                )
 
             f.write(
                 f"  Confidence Scores - Emotion: {result['emotion_confidence']:.2f}, Theme: {result['theme_confidence']:.2f}\n"
@@ -912,7 +926,9 @@ def main():
         print("\nAnalysis completed successfully!")
         print(f"Found content in {len(results)} files")
         print(f"Detailed results saved to: {output_file}")
-        print(f"Summary report saved to: {output_file.replace('.json', '_summary.txt')}")
+        print(
+            f"Summary report saved to: {output_file.replace('.json', '_summary.txt')}"
+        )
     except Exception as e:
         logger.error(f"Error during analysis: {str(e)}")
         raise

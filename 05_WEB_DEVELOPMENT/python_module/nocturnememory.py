@@ -369,7 +369,9 @@ class NocturneMemory:
             print(f"Error indexing {file_path}: {e}")
             return False
 
-    def analyze_content(self, content: str, category_config: dict) -> tuple[float, dict]:
+    def analyze_content(
+        self, content: str, category_config: dict
+    ) -> tuple[float, dict]:
         """Analyze content against category patterns and keywords"""
         confidence = 0
         metadata = {}
@@ -426,7 +428,9 @@ class NocturneMemory:
                 break
 
         # Extract subject
-        subject_match = re.search(r"^(?:a |an )?([^-,\.\n]+?)(?:\s*[-,]|$)", content.strip(), re.IGNORECASE)
+        subject_match = re.search(
+            r"^(?:a |an )?([^-,\.\n]+?)(?:\s*[-,]|$)", content.strip(), re.IGNORECASE
+        )
         if subject_match:
             metadata["subject"] = subject_match.group(1).strip()
 
@@ -516,7 +520,9 @@ class NocturneMemory:
             metadata["tempo"] = int(tempo_match.group(1))
 
         # Extract key
-        key_match = re.search(r"key.*([A-G][#b]?)\s*(major|minor)", content, re.IGNORECASE)
+        key_match = re.search(
+            r"key.*([A-G][#b]?)\s*(major|minor)", content, re.IGNORECASE
+        )
         if key_match:
             metadata["key"] = f"{key_match.group(1)} {key_match.group(2)}"
 
@@ -693,7 +699,9 @@ class NocturneMemory:
         conn.commit()
         conn.close()
 
-    def build_search_index(self, content_id: str, category: str, content_preview: str, metadata: dict):
+    def build_search_index(
+        self, content_id: str, category: str, content_preview: str, metadata: dict
+    ):
         """Build search index for fast lookups"""
         conn = sqlite3.connect(self.db_path)
         cursor = conn.cursor()
@@ -739,7 +747,9 @@ class NocturneMemory:
                 hash_md5.update(chunk)
         return hash_md5.hexdigest()
 
-    def search(self, query: str, category: str | None = None, limit: int = 20) -> list[dict]:
+    def search(
+        self, query: str, category: str | None = None, limit: int = 20
+    ) -> list[dict]:
         """Search the content index"""
         conn = sqlite3.connect(self.db_path)
         cursor = conn.cursor()
@@ -813,12 +823,18 @@ class NocturneMemory:
 
 
 def main():
-    parser = argparse.ArgumentParser(description="NocturneMemory - Creative Content Cache")
-    parser.add_argument("command", choices=["scan", "search", "stats"], help="Command to run")
+    parser = argparse.ArgumentParser(
+        description="NocturneMemory - Creative Content Cache"
+    )
+    parser.add_argument(
+        "command", choices=["scan", "search", "stats"], help="Command to run"
+    )
     parser.add_argument("--path", help="Path to scan (for scan command)")
     parser.add_argument("--query", help="Search query (for search command)")
     parser.add_argument("--category", help="Filter by category (for search command)")
-    parser.add_argument("--recursive", action="store_true", default=True, help="Scan recursively")
+    parser.add_argument(
+        "--recursive", action="store_true", default=True, help="Scan recursively"
+    )
 
     args = parser.parse_args()
 
@@ -843,7 +859,9 @@ def main():
 
         for result in results:
             print(f"📄 {result['file_name']}")
-            print(f"   Category: {result['category']} (confidence: {result['confidence']:.2f})")
+            print(
+                f"   Category: {result['category']} (confidence: {result['confidence']:.2f})"
+            )
             print(f"   Path: {result['file_path']}")
             print(f"   Preview: {result['preview']}...")
             print()

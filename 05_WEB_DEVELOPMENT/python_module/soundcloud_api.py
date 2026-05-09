@@ -158,7 +158,9 @@ class SoundCloudAPI:
                 logger.error(f"SoundCloud user info request failed: {response.status}")
                 return None
 
-    async def upload_track(self, track_path: str, metadata: Dict[str, Any]) -> Optional[SoundCloudTrack]:
+    async def upload_track(
+        self, track_path: str, metadata: Dict[str, Any]
+    ) -> Optional[SoundCloudTrack]:
         """Upload a track to SoundCloud"""
         logger.info(f"Uploading track: {track_path}")
 
@@ -170,12 +172,18 @@ class SoundCloudAPI:
         form_data = aiohttp.FormData()
 
         # Add the audio file
-        form_data.add_field("track[asset_data]", open(track_path, "rb"), filename=os.path.basename(track_path))
+        form_data.add_field(
+            "track[asset_data]",
+            open(track_path, "rb"),
+            filename=os.path.basename(track_path),
+        )
 
         # Add metadata
         for key, value in metadata.items():
             if isinstance(value, list):
-                value = " ".join(value)  # Convert list to space-separated string for tags
+                value = " ".join(
+                    value
+                )  # Convert list to space-separated string for tags
             form_data.add_field(f"track[{key}]", str(value))
 
         headers = {**self.headers}
@@ -186,7 +194,9 @@ class SoundCloudAPI:
         if "Content-Type" in headers:
             del headers["Content-Type"]
 
-        async with self.session.post(f"{self.base_url}/tracks", data=form_data, headers=headers) as response:
+        async with self.session.post(
+            f"{self.base_url}/tracks", data=form_data, headers=headers
+        ) as response:
             if response.status in [200, 201]:
                 data = await response.json()
                 return SoundCloudTrack(
@@ -215,7 +225,9 @@ class SoundCloudAPI:
                 logger.error(f"Error details: {error_text}")
                 return None
 
-    async def update_track(self, track_id: str, metadata: Dict[str, Any]) -> Optional[SoundCloudTrack]:
+    async def update_track(
+        self, track_id: str, metadata: Dict[str, Any]
+    ) -> Optional[SoundCloudTrack]:
         """Update track metadata"""
         logger.info(f"Updating track: {track_id}")
 
@@ -223,7 +235,9 @@ class SoundCloudAPI:
         form_data = aiohttp.FormData()
         for key, value in metadata.items():
             if isinstance(value, list):
-                value = " ".join(value)  # Convert list to space-separated string for tags
+                value = " ".join(
+                    value
+                )  # Convert list to space-separated string for tags
             form_data.add_field(f"track[{key}]", str(value))
 
         headers = {**self.headers}
@@ -234,7 +248,9 @@ class SoundCloudAPI:
         if "Content-Type" in headers:
             del headers["Content-Type"]
 
-        async with self.session.put(f"{self.base_url}/tracks/{track_id}", data=form_data, headers=headers) as response:
+        async with self.session.put(
+            f"{self.base_url}/tracks/{track_id}", data=form_data, headers=headers
+        ) as response:
             if response.status == 200:
                 data = await response.json()
                 return SoundCloudTrack(
@@ -261,7 +277,9 @@ class SoundCloudAPI:
                 logger.error(f"SoundCloud track update failed: {response.status}")
                 return None
 
-    async def get_user_tracks(self, user_id: str = "me", limit: int = 50) -> List[SoundCloudTrack]:
+    async def get_user_tracks(
+        self, user_id: str = "me", limit: int = 50
+    ) -> List[SoundCloudTrack]:
         """Get user's tracks"""
         logger.info(f"Fetching tracks for user: {user_id}, limit: {limit}")
 
@@ -271,7 +289,11 @@ class SoundCloudAPI:
         else:
             endpoint = f"{self.base_url}/users/{user_id}/tracks"
 
-        params = {"limit": limit, "oauth_token": self.access_token} if self.access_token else {"limit": limit}
+        params = (
+            {"limit": limit, "oauth_token": self.access_token}
+            if self.access_token
+            else {"limit": limit}
+        )
 
         async with self.session.get(endpoint, params=params) as response:
             if response.status == 200:
@@ -315,7 +337,9 @@ class SoundCloudAPI:
         if self.access_token:
             params["oauth_token"] = self.access_token
 
-        async with self.session.get(f"{self.base_url}/tracks", params=params) as response:
+        async with self.session.get(
+            f"{self.base_url}/tracks", params=params
+        ) as response:
             if response.status == 200:
                 tracks_data = await response.json()
                 tracks = []
@@ -356,7 +380,9 @@ class SoundCloudIntegrationManager:
         self.config = config
         self.api_client = None
         self.avatararts_analyzer = config.get("avatararts_analyzer")
-        self.local_storage_path = Path(config.get("local_storage_path", "/Users/steven/Music/nocTurneMeLoDieS"))
+        self.local_storage_path = Path(
+            config.get("local_storage_path", "/Users/steven/Music/nocTurneMeLoDieS")
+        )
         self.soundcloud_exports_dir = self.local_storage_path / "SOUNDCLOUD_EXPORTS"
         self.soundcloud_exports_dir.mkdir(parents=True, exist_ok=True)
 
@@ -365,12 +391,16 @@ class SoundCloudIntegrationManager:
         logger.info("Initializing SoundCloud integration")
 
         # Create API client
-        access_token = self.config.get("soundcloud_access_token") or os.getenv("SOUNDCLOUD_ACCESS_TOKEN")
+        access_token = self.config.get("soundcloud_access_token") or os.getenv(
+            "SOUNDCLOUD_ACCESS_TOKEN"
+        )
         self.api_client = SoundCloudAPI(access_token)
 
         logger.info("SoundCloud integration initialized")
 
-    async def upload_content(self, track_path: str, analysis: Dict[str, Any] = None) -> Optional[SoundCloudTrack]:
+    async def upload_content(
+        self, track_path: str, analysis: Dict[str, Any] = None
+    ) -> Optional[SoundCloudTrack]:
         """Upload track to SoundCloud with AI-enhanced metadata"""
         logger.info(f"Uploading content to SoundCloud: {track_path}")
 
@@ -394,7 +424,9 @@ class SoundCloudIntegrationManager:
         # Map analysis to SoundCloud metadata format
         metadata = {
             "title": analysis.get("title", Path(track_path).stem),
-            "description": analysis.get("description", "Uploaded from AvatarArts creative automation platform"),
+            "description": analysis.get(
+                "description", "Uploaded from AvatarArts creative automation platform"
+            ),
             "genre": analysis.get("genre", "Electronic"),
             "tag_list": analysis.get("tag_list", ["music", "avatararts", "automation"]),
             "bpm": analysis.get("bpm", 120),
@@ -439,7 +471,9 @@ class SoundCloudIntegrationManager:
             logger.error(f"Failed to upload track: {track_path}")
             return None
 
-    async def engage_with_community(self, track_id: str, analysis: Dict[str, Any] = None) -> Dict[str, Any]:
+    async def engage_with_community(
+        self, track_id: str, analysis: Dict[str, Any] = None
+    ) -> Dict[str, Any]:
         """Engage with the community based on content analysis"""
         logger.info(f"Engaging with community for track: {track_id}")
 
@@ -453,11 +487,17 @@ class SoundCloudIntegrationManager:
 
         # Generate hashtags from thematic elements
         if analysis and "thematic_elements" in analysis:
-            hashtags = [f"#{tag.replace(' ', '')}" for tag in analysis["thematic_elements"] if len(tag) > 2]
+            hashtags = [
+                f"#{tag.replace(' ', '')}"
+                for tag in analysis["thematic_elements"]
+                if len(tag) > 2
+            ]
             results["hashtags"] = hashtags[:5]  # Limit to 5 hashtags
 
         # Add default AvatarArts hashtags
-        results["hashtags"].extend(["#AvatarArts", "#CreativeAutomation", "#AIgeneratedMusic"])
+        results["hashtags"].extend(
+            ["#AvatarArts", "#CreativeAutomation", "#AIgeneratedMusic"]
+        )
 
         # Simulate engagement actions (in a real implementation, this might involve posting comments, sharing, etc.)
         engagement_actions = [
@@ -486,21 +526,33 @@ class SoundCloudIntegrationManager:
 
         # Find all audio files in the album directory
         album_dir = Path(album_path)
-        audio_files = list(album_dir.glob("*.mp3")) + list(album_dir.glob("*.wav")) + list(album_dir.glob("*.flac"))
+        audio_files = (
+            list(album_dir.glob("*.mp3"))
+            + list(album_dir.glob("*.wav"))
+            + list(album_dir.glob("*.flac"))
+        )
 
         results["tracks_found"] = len(audio_files)
 
         for i, audio_file in enumerate(audio_files):
             try:
-                logger.info(f"Uploading track {i + 1}/{len(audio_files)}: {audio_file.name}")
+                logger.info(
+                    f"Uploading track {i + 1}/{len(audio_files)}: {audio_file.name}"
+                )
 
                 # Perform basic analysis (in a real implementation, this would use the AvatarArts analyzer)
                 analysis = {
                     "title": audio_file.stem,
                     "description": f"Track from the '{album_dir.name}' album, part of AvatarArts creative automation",
                     "genre": "Electronic",
-                    "tag_list": ["avatararts", "album", album_dir.name.replace(" ", "-").lower()],
-                    "thematic_elements": [album_dir.name.lower()],  # Use album name as thematic element
+                    "tag_list": [
+                        "avatararts",
+                        "album",
+                        album_dir.name.replace(" ", "-").lower(),
+                    ],
+                    "thematic_elements": [
+                        album_dir.name.lower()
+                    ],  # Use album name as thematic element
                     "bpm": 120,
                     "commentable": True,
                     "downloadable": False,
@@ -529,7 +581,9 @@ class SoundCloudIntegrationManager:
 
         results["end_time"] = datetime.now().isoformat()
 
-        logger.info(f"Album upload completed: {results['tracks_uploaded']} uploaded, {len(results['errors'])} errors")
+        logger.info(
+            f"Album upload completed: {results['tracks_uploaded']} uploaded, {len(results['errors'])} errors"
+        )
         return results
 
     async def detect_new_content_for_upload(self) -> List[str]:
@@ -555,7 +609,11 @@ class SoundCloudIntegrationManager:
         # Find new content (not yet uploaded)
         new_content = []
         for album_dir in album_dirs:
-            audio_files = list(album_dir.glob("*.mp3")) + list(album_dir.glob("*.wav")) + list(album_dir.glob("*.flac"))
+            audio_files = (
+                list(album_dir.glob("*.mp3"))
+                + list(album_dir.glob("*.wav"))
+                + list(album_dir.glob("*.flac"))
+            )
             for audio_file in audio_files:
                 if str(audio_file) not in uploaded_files:
                     new_content.append(str(audio_file))
@@ -600,7 +658,9 @@ class SoundCloudIntegrationManager:
                 results["engagement_performed"] += album_results["engagement_performed"]
                 results["errors"].extend(album_results["errors"])
 
-                logger.info(f"Processed album: {album_path} ({album_results['tracks_uploaded']} tracks)")
+                logger.info(
+                    f"Processed album: {album_path} ({album_results['tracks_uploaded']} tracks)"
+                )
 
             except Exception as e:
                 error_msg = f"Error processing album {album_path}: {str(e)}"
@@ -609,7 +669,9 @@ class SoundCloudIntegrationManager:
 
         results["end_time"] = datetime.now().isoformat()
 
-        logger.info(f"Auto-upload completed: {results['content_uploaded']} uploaded, {len(results['errors'])} errors")
+        logger.info(
+            f"Auto-upload completed: {results['content_uploaded']} uploaded, {len(results['errors'])} errors"
+        )
         return results
 
     async def get_user_stats(self) -> Dict[str, Any]:
@@ -653,8 +715,13 @@ class SoundCloudIntegrationManager:
                 "performance_metrics": {
                     "total_plays": sum(t.playback_count for t in tracks),
                     "total_favorites": sum(t.favoritings_count for t in tracks),
-                    "average_plays_per_track": sum(t.playback_count for t in tracks) / max(len(tracks), 1),
-                    "most_popular_track": max(tracks, key=lambda x: x.playback_count).title if tracks else None,
+                    "average_plays_per_track": sum(t.playback_count for t in tracks)
+                    / max(len(tracks), 1),
+                    "most_popular_track": (
+                        max(tracks, key=lambda x: x.playback_count).title
+                        if tracks
+                        else None
+                    ),
                 },
                 "timestamp": datetime.now().isoformat(),
             }
@@ -694,7 +761,9 @@ class SoundCloudIntegrationManager:
             tracks_dir = self.soundcloud_exports_dir / "TRACKS"
             recent_uploads = []
             if tracks_dir.exists():
-                track_files = sorted(list(tracks_dir.glob("*.json")), key=os.path.getmtime, reverse=True)[:5]
+                track_files = sorted(
+                    list(tracks_dir.glob("*.json")), key=os.path.getmtime, reverse=True
+                )[:5]
                 for track_file in track_files:
                     with open(track_file, "r") as f:
                         track_info = json.load(f)
@@ -727,7 +796,9 @@ async def main():
     # Configuration
     config = {
         "local_storage_path": "/Users/steven/Music/nocTurneMeLoDieS",
-        "soundcloud_access_token": os.getenv("SOUNDCLOUD_ACCESS_TOKEN"),  # In a real implementation
+        "soundcloud_access_token": os.getenv(
+            "SOUNDCLOUD_ACCESS_TOKEN"
+        ),  # In a real implementation
         "avatararts_analyzer": None,  # Placeholder for AvatarArts analyzer
     }
 

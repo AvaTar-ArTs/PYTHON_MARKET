@@ -1,0 +1,635 @@
+path,relationship_type,status_bucket,root_context,matched_terms,notes
+/Users/steven/my-supremepowers,scan_root,active_base,my-supremepowers,,root
+/Users/steven/my-supremepowers/.github/workflows/integrity-and-tests.yml,text_reference,active_base,my-supremepowers,matched_by_rg,base
+/Users/steven/my-supremepowers/ARCH_COMPARISON.md,text_reference,active_base,my-supremepowers,matched_by_rg,base
+/Users/steven/my-supremepowers/GEMINI.md,text_reference,active_base,my-supremepowers,matched_by_rg,base
+/Users/steven/my-supremepowers/README.md,text_reference,active_base,my-supremepowers,matched_by_rg,base
+/Users/steven/my-supremepowers/config.json,text_reference,active_base,my-supremepowers,matched_by_rg,base
+/Users/steven/my-supremepowers/create.txt,text_reference,active_base,my-supremepowers,matched_by_rg,base
+/Users/steven/my-supremepowers/docs.txt,text_reference,active_base,my-supremepowers,matched_by_rg,base
+/Users/steven/my-supremepowers/docs/AGENT-HOOKS-RALPH-RESEARCH-AND-ASSESSMENT.md,text_reference,active_base,my-supremepowers,matched_by_rg,base
+/Users/steven/my-supremepowers/docs/AGENTS-EXTENSIONS-POLICIES-REVIEW.md,text_reference,active_base,my-supremepowers,matched_by_rg,base
+/Users/steven/my-supremepowers/docs/AGENTS.md,text_reference,active_base,my-supremepowers,matched_by_rg,base
+/Users/steven/my-supremepowers/docs/ANALYSIS_CORE_FRAMEWORK_CONFIG.md,text_reference,active_base,my-supremepowers,matched_by_rg,base
+/Users/steven/my-supremepowers/docs/ANALYSIS_GEMINI_AUTOTAG_ARCHITECT.md,text_reference,active_base,my-supremepowers,matched_by_rg,base
+/Users/steven/my-supremepowers/docs/ANALYSIS_POLICY_AUTO_SAVED.md,text_reference,active_base,my-supremepowers,matched_by_rg,base
+/Users/steven/my-supremepowers/docs/ANALYSIS_QWEN_AVATARARTS_ORGANIZER.md,text_reference,active_base,my-supremepowers,matched_by_rg,base
+/Users/steven/my-supremepowers/docs/ANALYSIS_QWEN_SP_SCRIPT.md,text_reference,active_base,my-supremepowers,matched_by_rg,base
+/Users/steven/my-supremepowers/docs/ARCH_COMPARISON.md,text_reference,active_base,my-supremepowers,matched_by_rg,base
+/Users/steven/my-supremepowers/docs/CORE_FRAMEWORK.md,text_reference,active_base,my-supremepowers,matched_by_rg,base
+/Users/steven/my-supremepowers/docs/ENABLED-EXTENSIONS.md,text_reference,active_base,my-supremepowers,matched_by_rg,base
+/Users/steven/my-supremepowers/docs/EVOLUTION_AND_ITEM_HISTORY.md,text_reference,active_base,my-supremepowers,matched_by_rg,base
+/Users/steven/my-supremepowers/docs/EXTENSIONS-INVENTORY.md,text_reference,active_base,my-supremepowers,matched_by_rg,base
+/Users/steven/my-supremepowers/docs/HOOKS.md,text_reference,active_base,my-supremepowers,matched_by_rg,base
+/Users/steven/my-supremepowers/docs/INSTALL.opencode.my-supremepowers.md,text_reference,active_base,my-supremepowers,matched_by_rg,base
+/Users/steven/my-supremepowers/docs/POLICIES.md,text_reference,active_base,my-supremepowers,matched_by_rg,base
+/Users/steven/my-supremepowers/docs/README.codex.md,text_reference,active_base,my-supremepowers,matched_by_rg,base
+/Users/steven/my-supremepowers/docs/README.opencode.md,text_reference,active_base,my-supremepowers,matched_by_rg,base
+/Users/steven/my-supremepowers/docs/RULES.md,text_reference,active_base,my-supremepowers,matched_by_rg,base
+/Users/steven/my-supremepowers/docs/SCRIPTS.md,text_reference,active_base,my-supremepowers,matched_by_rg,base
+/Users/steven/my-supremepowers/docs/SKILLS.md,text_reference,active_base,my-supremepowers,matched_by_rg,base
+/Users/steven/my-supremepowers/docs/SOURCE_OF_TRUTH_AND_LAYERS.md,text_reference,active_base,my-supremepowers,matched_by_rg,base
+/Users/steven/my-supremepowers/docs/WORKFLOW_CONTROL_PLANE_ANALYSIS.md,text_reference,active_base,my-supremepowers,matched_by_rg,base
+/Users/steven/my-supremepowers/docs/WORKFLOW_USING_SUPERPOWERS.md,text_reference,active_base,my-supremepowers,matched_by_rg,base
+/Users/steven/my-supremepowers/docs/contributor-guidelines.md,text_reference,active_base,my-supremepowers,matched_by_rg,base
+/Users/steven/my-supremepowers/docs/engineering/EDIT_BOUNDARY_QUICKCHECK.md,text_reference,active_base,my-supremepowers,matched_by_rg,base
+/Users/steven/my-supremepowers/docs/engineering/engineering-patterns.md,text_reference,active_base,my-supremepowers,matched_by_rg,base
+/Users/steven/my-supremepowers/docs/evolution/CHANGELOG.md,text_reference,active_base,my-supremepowers,matched_by_rg,base
+/Users/steven/my-supremepowers/docs/evolution/EVOLUTION_AND_ITEM_HISTORY.md,text_reference,active_base,my-supremepowers,matched_by_rg,base
+/Users/steven/my-supremepowers/docs/evolution/TECHNICAL_SPECIFICATIONS.md,text_reference,active_base,my-supremepowers,matched_by_rg,base
+/Users/steven/my-supremepowers/docs/flows/FLOWS_DEDUPE_GUARDRAILS.md,text_reference,active_base,my-supremepowers,matched_by_rg,base
+/Users/steven/my-supremepowers/docs/flows/FLOWS_INDEX.md,text_reference,active_base,my-supremepowers,matched_by_rg,base
+/Users/steven/my-supremepowers/docs/flows/FLOWS_RUNTIME_MAP.md,text_reference,active_base,my-supremepowers,matched_by_rg,base
+/Users/steven/my-supremepowers/docs/flows/FLOWS_SYSTEMATIC_DEBUGGING.md,text_reference,active_base,my-supremepowers,matched_by_rg,base
+/Users/steven/my-supremepowers/docs/flows/LINK_PATHS_USAGE_WORKFLOWS_AND_MULTI_ABILITY.md,text_reference,active_base,my-supremepowers,matched_by_rg,base
+/Users/steven/my-supremepowers/docs/inventory/INSTALLATION_HOST_CROSSWALK.md,text_reference,active_base,my-supremepowers,matched_by_rg,base
+/Users/steven/my-supremepowers/docs/inventory/QWEN_CAPABILITY_REGISTRY.md,text_reference,active_base,my-supremepowers,matched_by_rg,base
+/Users/steven/my-supremepowers/docs/learned-context.md,text_reference,active_base,my-supremepowers,matched_by_rg,base
+/Users/steven/my-supremepowers/extensions/extension-enablement.json,text_reference,active_base,my-supremepowers,matched_by_rg,base
+/Users/steven/my-supremepowers/extensions/supremepower/.serena/project.yml,text_reference,active_base,my-supremepowers,matched_by_rg,base
+/Users/steven/my-supremepowers/extensions/supremepower/README.md,text_reference,active_base,my-supremepowers,matched_by_rg,base
+/Users/steven/my-supremepowers/extensions/supremepower/core/skills/ecosystem-clarity/SKILL.md,text_reference,active_base,my-supremepowers,matched_by_rg,base
+/Users/steven/my-supremepowers/extensions/supremepower/core/skills/using-superpowers/SKILL.md,text_reference,active_base,my-supremepowers,matched_by_rg,base
+/Users/steven/my-supremepowers/extensions/supremepower/core/skills/workflow-bootstrap/SKILL.md,text_reference,active_base,my-supremepowers,matched_by_rg,base
+/Users/steven/my-supremepowers/extensions/supremepower/core/skills/writing-skills/versions/SKILL.v1.strict-original.md,text_reference,active_base,my-supremepowers,matched_by_rg,base
+/Users/steven/my-supremepowers/extensions/supremepower/docs/ARCHITECTURE.md,text_reference,active_base,my-supremepowers,matched_by_rg,base
+/Users/steven/my-supremepowers/extensions/supremepower/docs/IMPROVEMENTS.md,text_reference,active_base,my-supremepowers,matched_by_rg,base
+/Users/steven/my-supremepowers/extensions/supremepower/docs/configuration.md,text_reference,active_base,my-supremepowers,matched_by_rg,base
+/Users/steven/my-supremepowers/extensions/supremepower/docs/extending.md,text_reference,active_base,my-supremepowers,matched_by_rg,base
+/Users/steven/my-supremepowers/extensions/supremepower/docs/installation.md,text_reference,active_base,my-supremepowers,matched_by_rg,base
+/Users/steven/my-supremepowers/extensions/supremepower/docs/phase1-summary.md,text_reference,active_base,my-supremepowers,matched_by_rg,base
+/Users/steven/my-supremepowers/extensions/supremepower/docs/phase2-summary.md,text_reference,active_base,my-supremepowers,matched_by_rg,base
+/Users/steven/my-supremepowers/extensions/supremepower/docs/plans/2025-12-29-phase2-gemini-integration-design.md,text_reference,active_base,my-supremepowers,matched_by_rg,base
+/Users/steven/my-supremepowers/extensions/supremepower/docs/plans/2025-12-29-phase2-implementation.md,text_reference,active_base,my-supremepowers,matched_by_rg,base
+/Users/steven/my-supremepowers/extensions/supremepower/docs/platforms/gemini-cli.md,text_reference,active_base,my-supremepowers,matched_by_rg,base
+/Users/steven/my-supremepowers/extensions/supremepower/docs/troubleshooting.md,text_reference,active_base,my-supremepowers,matched_by_rg,base
+/Users/steven/my-supremepowers/extensions/supremepower/docs/usage.md,text_reference,active_base,my-supremepowers,matched_by_rg,base
+/Users/steven/my-supremepowers/extensions/supremepower/examples/README.md,text_reference,active_base,my-supremepowers,matched_by_rg,base
+/Users/steven/my-supremepowers/extensions/supremepower/gemini-extension.json,text_reference,active_base,my-supremepowers,matched_by_rg,base
+/Users/steven/my-supremepowers/extensions/supremepower/mcp-server/src/server.ts,text_reference,active_base,my-supremepowers,matched_by_rg,base
+/Users/steven/my-supremepowers/extensions/supremepower/package-lock.json,text_reference,active_base,my-supremepowers,matched_by_rg,base
+/Users/steven/my-supremepowers/extensions/supremepower/package.json,text_reference,active_base,my-supremepowers,matched_by_rg,base
+/Users/steven/my-supremepowers/extensions/supremepower/scripts/install.sh,text_reference,active_base,my-supremepowers,matched_by_rg,base
+/Users/steven/my-supremepowers/extensions/supremepower/skills/ecosystem-clarity/SKILL.md,text_reference,active_base,my-supremepowers,matched_by_rg,base
+/Users/steven/my-supremepowers/extensions/supremepower/skills/using-superpowers/SKILL.md,text_reference,active_base,my-supremepowers,matched_by_rg,base
+/Users/steven/my-supremepowers/extensions/supremepower/skills/workflow-bootstrap/SKILL.md,text_reference,active_base,my-supremepowers,matched_by_rg,base
+/Users/steven/my-supremepowers/extensions/supremepower/skills/writing-skills/versions/SKILL.v1.strict-original.md,text_reference,active_base,my-supremepowers,matched_by_rg,base
+/Users/steven/my-supremepowers/extensions/supremepower/tests/e2e/README.md,text_reference,active_base,my-supremepowers,matched_by_rg,base
+/Users/steven/my-supremepowers/extensions/supremepower/tests/e2e/gemini-cli.test.js,text_reference,active_base,my-supremepowers,matched_by_rg,base
+/Users/steven/my-supremepowers/extensions/supremepower/tests/integration/extension.test.js,text_reference,active_base,my-supremepowers,matched_by_rg,base
+/Users/steven/my-supremepowers/extensions/supremepower/tests/integration/tools/activate-agents.test.js,text_reference,active_base,my-supremepowers,matched_by_rg,base
+/Users/steven/my-supremepowers/extensions/supremepower/tests/unit/extension/manifest.test.js,text_reference,active_base,my-supremepowers,matched_by_rg,base
+/Users/steven/my-supremepowers/extensions/supremepower/tests/unit/mcp-server/server.test.js,text_reference,active_base,my-supremepowers,matched_by_rg,base
+/Users/steven/my-supremepowers/gemini_CODE_INTERPRETATION.md,text_reference,active_base,my-supremepowers,matched_by_rg,base
+/Users/steven/my-supremepowers/gemini_GEMINI_CLI_OVERVIEW.md,text_reference,active_base,my-supremepowers,matched_by_rg,base
+/Users/steven/my-supremepowers/gemini_LOGS.md,text_reference,active_base,my-supremepowers,matched_by_rg,base
+/Users/steven/my-supremepowers/gemini_PERFORMANCE_METRICS.md,text_reference,active_base,my-supremepowers,matched_by_rg,base
+/Users/steven/my-supremepowers/gemini_SYSTEM_OVERVIEW.md,text_reference,active_base,my-supremepowers,matched_by_rg,base
+/Users/steven/my-supremepowers/gemini_TOOL_USAGE_GUIDELINES.md,text_reference,active_base,my-supremepowers,matched_by_rg,base
+/Users/steven/my-supremepowers/gemini_cli_supremepower_readme.md,text_reference,active_base,my-supremepowers,matched_by_rg,base
+/Users/steven/my-supremepowers/go-forward.txt,text_reference,active_base,my-supremepowers,matched_by_rg,base
+/Users/steven/my-supremepowers/my-powers2.txt,text_reference,active_base,my-supremepowers,matched_by_rg,base
+/Users/steven/my-supremepowers/plans/2026-04-16-hook-bootstrap-scenarios.md,text_reference,active_base,my-supremepowers,matched_by_rg,base
+/Users/steven/my-supremepowers/plugins/superpowers.js,text_reference,active_base,my-supremepowers,matched_by_rg,base
+/Users/steven/my-supremepowers/qwen_AI_ASSISTANT_MODEL.md,text_reference,active_base,my-supremepowers,matched_by_rg,base
+/Users/steven/my-supremepowers/qwen_AUTONOMOUS_AI_WORKFLOWS.md,text_reference,active_base,my-supremepowers,matched_by_rg,base
+/Users/steven/my-supremepowers/qwen_CORE_AI_ABILITIES.md,text_reference,active_base,my-supremepowers,matched_by_rg,base
+/Users/steven/my-supremepowers/qwen_CURSORS.md,text_reference,active_base,my-supremepowers,matched_by_rg,base
+/Users/steven/my-supremepowers/qwen_DESIGN_PATTERNS_FOR_AI.md,text_reference,active_base,my-supremepowers,matched_by_rg,base
+/Users/steven/my-supremepowers/qwen_EVALUATION_FRAMEWORK.md,text_reference,active_base,my-supremepowers,matched_by_rg,base
+/Users/steven/my-supremepowers/qwen_IMPORT_MANIFEST.md,text_reference,active_base,my-supremepowers,matched_by_rg,base
+/Users/steven/my-supremepowers/qwen_INTERACTION_MODES.md,text_reference,active_base,my-supremepowers,matched_by_rg,base
+/Users/steven/my-supremepowers/qwen_KNOWLEDGE_REPRESENTATION.md,text_reference,active_base,my-supremepowers,matched_by_rg,base
+/Users/steven/my-supremepowers/qwen_Master_Recall_Index.md,text_reference,active_base,my-supremepowers,matched_by_rg,base
+/Users/steven/my-supremepowers/qwen_PROMPT_ENGINEERING_GUIDELINES.md,text_reference,active_base,my-supremepowers,matched_by_rg,base
+/Users/steven/my-supremepowers/qwen_QWEN_INVOKE_INDEX_BY_TYPE.md,text_reference,active_base,my-supremepowers,matched_by_rg,base
+/Users/steven/my-supremepowers/qwen_REASONING_AND_PLANNING.md,text_reference,active_base,my-supremepowers,matched_by_rg,base
+/Users/steven/my-supremepowers/qwen_SCALABILITY.md,text_reference,active_base,my-supremepowers,matched_by_rg,base
+/Users/steven/my-supremepowers/qwen_SELF_CORRECTION_MECHANISMS.md,text_reference,active_base,my-supremepowers,matched_by_rg,base
+/Users/steven/my-supremepowers/qwen_SYSTEM_ARCHITECTURE.md,text_reference,active_base,my-supremepowers,matched_by_rg,base
+/Users/steven/my-supremepowers/qwen_TRUST_AND_SAFETY.md,text_reference,active_base,my-supremepowers,matched_by_rg,base
+/Users/steven/my-supremepowers/qwen_USER_EXPERIENCE_DESIGN.md,text_reference,active_base,my-supremepowers,matched_by_rg,base
+/Users/steven/my-supremepowers/qwen_supremepower_readme.md,text_reference,active_base,my-supremepowers,matched_by_rg,base
+/Users/steven/my-supremepowers/reports/agents_commands_sync_root_to_supremepower_20260422_231952.md,text_reference,active_base,my-supremepowers,matched_by_rg,base
+/Users/steven/my-supremepowers/reports/audit_summary_20260422_190423.md,text_reference,active_base,my-supremepowers,matched_by_rg,base
+/Users/steven/my-supremepowers/reports/cleanup_preview_archive_only_20260422_190423.md,text_reference,active_base,my-supremepowers,matched_by_rg,base
+/Users/steven/my-supremepowers/reports/consistency_all_clear_agents_commands_skills_20260422_232346.md,text_reference,active_base,my-supremepowers,matched_by_rg,base
+/Users/steven/my-supremepowers/reports/consistency_all_clear_agents_commands_skills_20260422_232413.md,text_reference,active_base,my-supremepowers,matched_by_rg,base
+/Users/steven/my-supremepowers/reports/dedupe_preview_function_safe_20260422.json,text_reference,active_base,my-supremepowers,matched_by_rg,base
+/Users/steven/my-supremepowers/reports/dedupe_preview_function_safe_20260422.md,text_reference,active_base,my-supremepowers,matched_by_rg,base
+/Users/steven/my-supremepowers/reports/dedupe_preview_function_safe_remove_list_20260422.sh,text_reference,active_base,my-supremepowers,matched_by_rg,base
+/Users/steven/my-supremepowers/reports/dedupe_preview_safe_20260422.json,text_reference,active_base,my-supremepowers,matched_by_rg,base
+/Users/steven/my-supremepowers/reports/dedupe_preview_safe_20260422.md,text_reference,active_base,my-supremepowers,matched_by_rg,base
+/Users/steven/my-supremepowers/reports/dedupe_preview_safe_remove_list_20260422.sh,text_reference,active_base,my-supremepowers,matched_by_rg,base
+/Users/steven/my-supremepowers/reports/deepread_qwen_dirs_20260422.json,text_reference,active_base,my-supremepowers,matched_by_rg,base
+/Users/steven/my-supremepowers/reports/deepread_qwen_dirs_20260422.md,text_reference,active_base,my-supremepowers,matched_by_rg,base
+/Users/steven/my-supremepowers/reports/first_batch_vs_core_compare_with_empty_dirs_20260422.json,text_reference,active_base,my-supremepowers,matched_by_rg,base
+/Users/steven/my-supremepowers/reports/first_batch_vs_core_compare_with_empty_dirs_20260422.md,text_reference,active_base,my-supremepowers,matched_by_rg,base
+/Users/steven/my-supremepowers/reports/json_toml_validation_20260422_190322.csv,text_reference,active_base,my-supremepowers,matched_by_rg,base
+/Users/steven/my-supremepowers/reports/json_toml_validation_20260422_190423.csv,text_reference,active_base,my-supremepowers,matched_by_rg,base
+/Users/steven/my-supremepowers/reports/qwen_ecosystem_comprehensive_20260422.html,text_reference,active_base,my-supremepowers,matched_by_rg,base
+/Users/steven/my-supremepowers/reports/qwen_ecosystem_comprehensive_20260422.md,text_reference,active_base,my-supremepowers,matched_by_rg,base
+/Users/steven/my-supremepowers/reports/qwen_plans_dominant_aspects_20260422.csv,text_reference,active_base,my-supremepowers,matched_by_rg,base
+/Users/steven/my-supremepowers/reports/qwen_plans_frontend_dashboard.html,text_reference,active_base,my-supremepowers,matched_by_rg,base
+/Users/steven/my-supremepowers/reports/qwen_plans_inventory_20260422.csv,text_reference,active_base,my-supremepowers,matched_by_rg,base
+/Users/steven/my-supremepowers/reports/qwen_projects_chat_plan_index_20260422.md,text_reference,active_base,my-supremepowers,matched_by_rg,base
+/Users/steven/my-supremepowers/reports/qwen_projects_comprehension_20260422.md,text_reference,active_base,my-supremepowers,matched_by_rg,base
+/Users/steven/my-supremepowers/reports/qwen_projects_content_pulls_20260422.md,text_reference,active_base,my-supremepowers,matched_by_rg,base
+/Users/steven/my-supremepowers/reports/qwen_projects_inventory_20260422.json,text_reference,active_base,my-supremepowers,matched_by_rg,base
+/Users/steven/my-supremepowers/reports/qwen_selected_7_audit_20260422.json,text_reference,active_base,my-supremepowers,matched_by_rg,base
+/Users/steven/my-supremepowers/reports/qwen_selected_7_audit_20260422.md,text_reference,active_base,my-supremepowers,matched_by_rg,base
+/Users/steven/my-supremepowers/reports/qwen_selected_cleanup_and_code_review_import_20260422.json,text_reference,active_base,my-supremepowers,matched_by_rg,base
+/Users/steven/my-supremepowers/reports/qwen_selected_cleanup_and_code_review_import_20260422.md,text_reference,active_base,my-supremepowers,matched_by_rg,base
+/Users/steven/my-supremepowers/reports/qwen_selected_vs_core_full_compare_20260422.csv,text_reference,active_base,my-supremepowers,matched_by_rg,base
+/Users/steven/my-supremepowers/reports/qwen_selected_vs_core_full_compare_20260422.json,text_reference,active_base,my-supremepowers,matched_by_rg,base
+/Users/steven/my-supremepowers/reports/qwen_selected_vs_core_full_compare_20260422.md,text_reference,active_base,my-supremepowers,matched_by_rg,base
+/Users/steven/my-supremepowers/reports/qwen_superpowers_selected_vs_skills_20260422.json,text_reference,active_base,my-supremepowers,matched_by_rg,base
+/Users/steven/my-supremepowers/reports/qwen_superpowers_selected_vs_skills_20260422.md,text_reference,active_base,my-supremepowers,matched_by_rg,base
+/Users/steven/my-supremepowers/reports/qwen_vs_base_folder_compare_20260422.csv,text_reference,active_base,my-supremepowers,matched_by_rg,base
+/Users/steven/my-supremepowers/reports/qwen_vs_base_folder_compare_20260422.json,text_reference,active_base,my-supremepowers,matched_by_rg,base
+/Users/steven/my-supremepowers/reports/qwen_vs_base_folder_compare_20260422.md,text_reference,active_base,my-supremepowers,matched_by_rg,base
+/Users/steven/my-supremepowers/reports/qwen_vs_base_full_compare_20260422.json,text_reference,active_base,my-supremepowers,matched_by_rg,base
+/Users/steven/my-supremepowers/reports/qwen_vs_base_full_compare_20260422.md,text_reference,active_base,my-supremepowers,matched_by_rg,base
+/Users/steven/my-supremepowers/reports/reference_integrity_20260422_190423.csv,text_reference,active_base,my-supremepowers,matched_by_rg,base
+/Users/steven/my-supremepowers/reports/selected_dirs_audit_20260422.json,text_reference,active_base,my-supremepowers,matched_by_rg,base
+/Users/steven/my-supremepowers/reports/selected_dirs_audit_20260422.md,text_reference,active_base,my-supremepowers,matched_by_rg,base
+/Users/steven/my-supremepowers/reports/skill_frontmatter_audit_20260422_190322.csv,text_reference,active_base,my-supremepowers,matched_by_rg,base
+/Users/steven/my-supremepowers/reports/skill_frontmatter_audit_20260422_190423.csv,text_reference,active_base,my-supremepowers,matched_by_rg,base
+/Users/steven/my-supremepowers/reports/skills_sync_root_to_supremepower_20260422_231654.md,text_reference,active_base,my-supremepowers,matched_by_rg,base
+/Users/steven/my-supremepowers/reports/targeted_path_audit_20260422.json,text_reference,active_base,my-supremepowers,matched_by_rg,base
+/Users/steven/my-supremepowers/reports/targeted_path_audit_20260422.md,text_reference,active_base,my-supremepowers,matched_by_rg,base
+/Users/steven/my-supremepowers/rules/cross-agent-integration.mdc,text_reference,active_base,my-supremepowers,matched_by_rg,base
+/Users/steven/my-supremepowers/rules/exceptional-output-system.mdc,text_reference,active_base,my-supremepowers,matched_by_rg,base
+/Users/steven/my-supremepowers/scripts/check-mirror-integrity.py,text_reference,active_base,my-supremepowers,matched_by_rg,base
+/Users/steven/my-supremepowers/scripts/qwen-sp,text_reference,active_base,my-supremepowers,matched_by_rg,base
+/Users/steven/my-supremepowers/skills/disabled/writing-skills/SKILL.md,text_reference,active_base,my-supremepowers,matched_by_rg,base
+/Users/steven/my-supremepowers/skills/ecosystem-clarity/SKILL.md,text_reference,active_base,my-supremepowers,matched_by_rg,base
+/Users/steven/my-supremepowers/skills/using-superpowers/SKILL.md,text_reference,active_base,my-supremepowers,matched_by_rg,base
+/Users/steven/my-supremepowers/skills/workflow-bootstrap/SKILL.md,text_reference,active_base,my-supremepowers,matched_by_rg,base
+/Users/steven/my-supremepowers/skills/writing-skills/versions/SKILL.v1.strict-original.md,text_reference,active_base,my-supremepowers,matched_by_rg,base
+/Users/steven/.codexs,scan_root,cross_tool_dependency,.codexs,,root
+/Users/steven/.codexs/skills/workspace-ecosystem-audit/inventory_targets_20260208.json,text_reference,cross_tool_dependency,.codexs,matched_by_rg,codexs
+/Users/steven/ALFRED-workflows,scan_root,reference,ALFRED-workflows,,root
+/Users/steven/Applications,scan_root,reference,Applications,,root
+/Users/steven/AutoTagger,scan_root,reference,AutoTagger,,root
+/Users/steven/Desktop,scan_root,reference,Desktop,,root
+/Users/steven/Development,scan_root,reference,Development,,root
+/Users/steven/Documents,scan_root,reference,Documents,,root
+/Users/steven/Downloads,scan_root,reference,Downloads,,root
+/Users/steven/Downloads/Compressed/steven-pro-assessment_split/steven-pro-assessment_part_034.md,text_reference,reference,Downloads,matched_by_rg,
+/Users/steven/Downloads/Compressed/steven-pro-assessment_split/steven-pro-assessment_part_056.md,text_reference,reference,Downloads,matched_by_rg,
+/Users/steven/Downloads/Compressed/steven-pro-assessment_split_fixed/steven-pro-assessment_part_034.md,text_reference,reference,Downloads,matched_by_rg,
+/Users/steven/Downloads/Compressed/steven-pro-assessment_split_fixed/steven-pro-assessment_part_056.md,text_reference,reference,Downloads,matched_by_rg,
+/Users/steven/Fixes,scan_root,reference,Fixes,,root
+/Users/steven/Library,scan_root,reference,Library,,root
+/Users/steven/Library/Application Support/Alfred/Databases/clipboard.alfdb.data/9cd7e19952409e8390ef66fa10cbc06f33096528.plist,text_reference,reference,Library,matched_by_rg,
+/Users/steven/Library/Application Support/Alfred/Databases/clipboard.alfdb.data/ae484eb12a886d0a1a8b516df576a97d87f48c6d.plist,text_reference,reference,Library,matched_by_rg,
+/Users/steven/Library/Application Support/Alfred/Databases/clipboard.alfdb.data/c86c9c90cf96793a9f55cb4d2f1123b389d38cbf.plist,text_reference,reference,Library,matched_by_rg,
+/Users/steven/Library/Application Support/Alfred/Databases/clipboard.alfdb.data/e229ea1bb3bcc815d68291ab2d3643c7bd4a66a2.plist,text_reference,reference,Library,matched_by_rg,
+/Users/steven/Library/Application Support/Alfred/Databases/clipboard.alfdb.data/ea6dd37d74bf5f07ea29998102d924e7b87b1a31.plist,text_reference,reference,Library,matched_by_rg,
+/Users/steven/Library/Application Support/Alfred/Workflow Data/com.alfredapp.vitor.openai/chat.json,text_reference,reference,Library,matched_by_rg,
+/Users/steven/Library/Application Support/Claude/local-agent-mode-sessions/c41cdf80-0f9a-4eba-a91a-8334e7a96888/1404f9be-ecf8-4780-9054-baa12f50a964/local_4a715676-66a5-465d-9a6c-a54515caa001/uploads/iterm.txt,text_reference,reference,Library,matched_by_rg,
+/Users/steven/Library/Application Support/Code/User/workspaceStorage/7e847b3fa8640a6c640d52ae2ce9c640/GitHub.copilot-chat/transcripts/3bf4033d-9ca2-406e-a695-13b62f5c6f65.jsonl,text_reference,reference,Library,matched_by_rg,
+/Users/steven/Library/Application Support/Code/User/workspaceStorage/7e847b3fa8640a6c640d52ae2ce9c640/chatSessions/3bf4033d-9ca2-406e-a695-13b62f5c6f65.jsonl,text_reference,reference,Library,matched_by_rg,
+/Users/steven/Library/Application Support/Cursor/User/History/-459f23be/14kG.md,text_reference,reference,Library,matched_by_rg,
+/Users/steven/Library/Application Support/Cursor/User/History/-459f23be/2kal.md,text_reference,reference,Library,matched_by_rg,
+/Users/steven/Library/Application Support/Cursor/User/History/-459f23be/5mpU.md,text_reference,reference,Library,matched_by_rg,
+/Users/steven/Library/Application Support/Cursor/User/History/-459f23be/EEh8.md,text_reference,reference,Library,matched_by_rg,
+/Users/steven/Library/Application Support/Cursor/User/History/-459f23be/NEJi.md,text_reference,reference,Library,matched_by_rg,
+/Users/steven/Library/Application Support/Cursor/User/History/-459f23be/Qv4c.md,text_reference,reference,Library,matched_by_rg,
+/Users/steven/Library/Application Support/Cursor/User/History/-459f23be/T1JP.md,text_reference,reference,Library,matched_by_rg,
+/Users/steven/Library/Application Support/Cursor/User/History/-459f23be/UB3o.md,text_reference,reference,Library,matched_by_rg,
+/Users/steven/Library/Application Support/Cursor/User/History/-459f23be/cLxh.md,text_reference,reference,Library,matched_by_rg,
+/Users/steven/Library/Application Support/Cursor/User/History/-459f23be/kq38.md,text_reference,reference,Library,matched_by_rg,
+/Users/steven/Library/Application Support/Cursor/User/History/-459f23be/lRF4.md,text_reference,reference,Library,matched_by_rg,
+/Users/steven/Library/Application Support/Cursor/User/History/-459f23be/o8Zm.md,text_reference,reference,Library,matched_by_rg,
+/Users/steven/Library/Application Support/Cursor/User/History/-459f23be/rvls.md,text_reference,reference,Library,matched_by_rg,
+/Users/steven/Library/Application Support/Cursor/User/History/-459f23be/uWLr.md,text_reference,reference,Library,matched_by_rg,
+/Users/steven/Library/Application Support/Cursor/User/History/-699081ba/ypOz.json,text_reference,reference,Library,matched_by_rg,
+/Users/steven/Library/Application Support/Cursor/User/History/-6de4728f/irP6.md,text_reference,reference,Library,matched_by_rg,
+/Users/steven/Library/Application Support/Cursor/User/History/3911c31d/entries.json,text_reference,reference,Library,matched_by_rg,
+/Users/steven/Library/Application Support/Cursor/User/History/4ae266e8/0mHQ.md,text_reference,reference,Library,matched_by_rg,
+/Users/steven/Library/Application Support/Cursor/User/History/4ae266e8/4Oyq.md,text_reference,reference,Library,matched_by_rg,
+/Users/steven/Library/Application Support/Cursor/User/History/4ae266e8/67BS.md,text_reference,reference,Library,matched_by_rg,
+/Users/steven/Library/Application Support/Cursor/User/History/4ae266e8/GHFQ.md,text_reference,reference,Library,matched_by_rg,
+/Users/steven/Library/Application Support/Cursor/User/History/4ae266e8/LwYE.md,text_reference,reference,Library,matched_by_rg,
+/Users/steven/Library/Application Support/Cursor/User/History/4ae266e8/Ocdr.md,text_reference,reference,Library,matched_by_rg,
+/Users/steven/Library/Application Support/Cursor/User/History/4ae266e8/zxle.md,text_reference,reference,Library,matched_by_rg,
+/Users/steven/Library/Application Support/Cursor/User/History/6d275054/JsRa.json,text_reference,reference,Library,matched_by_rg,
+/Users/steven/Library/Application Support/Cursor/User/History/6d275054/krRd.json,text_reference,reference,Library,matched_by_rg,
+/Users/steven/Library/Application Support/Cursor/User/globalStorage/anysphere.cursor-commits/checkpoints/03b4c42f-572c-40f8-86d6-f79510e80c19/diffs/16f49d7c-af95-4987-9ccc-abfdec4d8991,text_reference,reference,Library,matched_by_rg,
+/Users/steven/Library/Application Support/Cursor/User/globalStorage/anysphere.cursor-commits/checkpoints/03b4c42f-572c-40f8-86d6-f79510e80c19/diffs/19812088-07ec-42cd-8294-85c13fcea2eb,text_reference,reference,Library,matched_by_rg,
+/Users/steven/Library/Application Support/Cursor/User/globalStorage/anysphere.cursor-commits/checkpoints/03b4c42f-572c-40f8-86d6-f79510e80c19/diffs/a9619054-74dc-40ec-b19e-565841df3631,text_reference,reference,Library,matched_by_rg,
+/Users/steven/Library/Application Support/Cursor/User/globalStorage/anysphere.cursor-commits/checkpoints/03b4c42f-572c-40f8-86d6-f79510e80c19/files/16f49d7c-af95-4987-9ccc-abfdec4d8991,text_reference,reference,Library,matched_by_rg,
+/Users/steven/Library/Application Support/Cursor/User/globalStorage/anysphere.cursor-commits/checkpoints/03b4c42f-572c-40f8-86d6-f79510e80c19/files/19812088-07ec-42cd-8294-85c13fcea2eb,text_reference,reference,Library,matched_by_rg,
+/Users/steven/Library/Application Support/Cursor/User/globalStorage/anysphere.cursor-commits/checkpoints/03b4c42f-572c-40f8-86d6-f79510e80c19/metadata.json,text_reference,reference,Library,matched_by_rg,
+/Users/steven/Library/Application Support/Cursor/User/globalStorage/anysphere.cursor-commits/checkpoints/046f8f6c-d0a2-4de8-b219-e2bc7c759561/files/0390351b-e0ff-4891-aa35-12f6e0f494ce,text_reference,reference,Library,matched_by_rg,
+/Users/steven/Library/Application Support/Cursor/User/globalStorage/anysphere.cursor-commits/checkpoints/046f8f6c-d0a2-4de8-b219-e2bc7c759561/files/8fabe81f-2195-4498-b7be-7a8d7a9ff635,text_reference,reference,Library,matched_by_rg,
+/Users/steven/Library/Application Support/Cursor/User/globalStorage/anysphere.cursor-commits/checkpoints/046f8f6c-d0a2-4de8-b219-e2bc7c759561/files/d6fc46e1-ae5a-4840-a3f6-eee4c8cda15e,text_reference,reference,Library,matched_by_rg,
+/Users/steven/Library/Application Support/Cursor/User/globalStorage/anysphere.cursor-commits/checkpoints/1f628e8e-90bf-457c-86de-f488398d7708/diffs/960d21a9-37fd-4715-9c03-e9505298de94,text_reference,reference,Library,matched_by_rg,
+/Users/steven/Library/Application Support/Cursor/User/globalStorage/anysphere.cursor-commits/checkpoints/1f628e8e-90bf-457c-86de-f488398d7708/diffs/a6a97701-c186-48e6-abe9-bcae2d0c1663,text_reference,reference,Library,matched_by_rg,
+/Users/steven/Library/Application Support/Cursor/User/globalStorage/anysphere.cursor-commits/checkpoints/1f628e8e-90bf-457c-86de-f488398d7708/diffs/befb0f1a-099f-40f7-b45e-cca1f5ab8de4,text_reference,reference,Library,matched_by_rg,
+/Users/steven/Library/Application Support/Cursor/User/globalStorage/anysphere.cursor-commits/checkpoints/1f628e8e-90bf-457c-86de-f488398d7708/diffs/f5895ee3-84d8-45d4-8d22-524b32b1ff74,text_reference,reference,Library,matched_by_rg,
+/Users/steven/Library/Application Support/Cursor/User/globalStorage/anysphere.cursor-commits/checkpoints/1f628e8e-90bf-457c-86de-f488398d7708/files/f5895ee3-84d8-45d4-8d22-524b32b1ff74,text_reference,reference,Library,matched_by_rg,
+/Users/steven/Library/Application Support/Cursor/User/globalStorage/anysphere.cursor-commits/checkpoints/1f628e8e-90bf-457c-86de-f488398d7708/metadata.json,text_reference,reference,Library,matched_by_rg,
+/Users/steven/Library/Application Support/Cursor/User/globalStorage/anysphere.cursor-commits/checkpoints/21fd8086-2116-4851-a576-55213b56c196/diffs/399c1ea1-184f-49c0-a04f-d5eb5f032223,text_reference,reference,Library,matched_by_rg,
+/Users/steven/Library/Application Support/Cursor/User/globalStorage/anysphere.cursor-commits/checkpoints/21fd8086-2116-4851-a576-55213b56c196/diffs/3b212081-96e1-44e3-96ba-b17966cf02a5,text_reference,reference,Library,matched_by_rg,
+/Users/steven/Library/Application Support/Cursor/User/globalStorage/anysphere.cursor-commits/checkpoints/21fd8086-2116-4851-a576-55213b56c196/diffs/45fa03c9-11f3-46f4-aa61-628cb18d65e5,text_reference,reference,Library,matched_by_rg,
+/Users/steven/Library/Application Support/Cursor/User/globalStorage/anysphere.cursor-commits/checkpoints/21fd8086-2116-4851-a576-55213b56c196/diffs/97677ace-3faf-466a-82f6-40a46217a345,text_reference,reference,Library,matched_by_rg,
+/Users/steven/Library/Application Support/Cursor/User/globalStorage/anysphere.cursor-commits/checkpoints/21fd8086-2116-4851-a576-55213b56c196/diffs/c73f2a51-bcb2-4442-9ec3-f59ae063c5a0,text_reference,reference,Library,matched_by_rg,
+/Users/steven/Library/Application Support/Cursor/User/globalStorage/anysphere.cursor-commits/checkpoints/21fd8086-2116-4851-a576-55213b56c196/files/c73f2a51-bcb2-4442-9ec3-f59ae063c5a0,text_reference,reference,Library,matched_by_rg,
+/Users/steven/Library/Application Support/Cursor/User/globalStorage/anysphere.cursor-commits/checkpoints/21fd8086-2116-4851-a576-55213b56c196/metadata.json,text_reference,reference,Library,matched_by_rg,
+/Users/steven/Library/Application Support/Cursor/User/globalStorage/anysphere.cursor-commits/checkpoints/2319a92d-7419-492f-9bd2-f6d3ea9a4d62/files/2bd70376-73eb-42c3-8c9a-c0c52c6f4f88,text_reference,reference,Library,matched_by_rg,
+/Users/steven/Library/Application Support/Cursor/User/globalStorage/anysphere.cursor-commits/checkpoints/2795801d-b92b-435a-a75b-284c73d6cf6e/diffs/dd8cb94c-ed18-45ac-b910-9f0f426e0408,text_reference,reference,Library,matched_by_rg,
+/Users/steven/Library/Application Support/Cursor/User/globalStorage/anysphere.cursor-commits/checkpoints/2795801d-b92b-435a-a75b-284c73d6cf6e/metadata.json,text_reference,reference,Library,matched_by_rg,
+/Users/steven/Library/Application Support/Cursor/User/globalStorage/anysphere.cursor-commits/checkpoints/34795bb2-7e88-4558-828b-b72ac3be22ab/diffs/0df13dd3-f596-4527-ba10-e4da5a3cb5b9,text_reference,reference,Library,matched_by_rg,
+/Users/steven/Library/Application Support/Cursor/User/globalStorage/anysphere.cursor-commits/checkpoints/34795bb2-7e88-4558-828b-b72ac3be22ab/diffs/18160357-bd0c-4415-a83a-9ab5bb34a8e9,text_reference,reference,Library,matched_by_rg,
+/Users/steven/Library/Application Support/Cursor/User/globalStorage/anysphere.cursor-commits/checkpoints/34795bb2-7e88-4558-828b-b72ac3be22ab/diffs/489c8821-ebdf-435e-945d-1701015e605e,text_reference,reference,Library,matched_by_rg,
+/Users/steven/Library/Application Support/Cursor/User/globalStorage/anysphere.cursor-commits/checkpoints/34795bb2-7e88-4558-828b-b72ac3be22ab/diffs/6d71f28d-458e-4248-95a5-d29e845e21f9,text_reference,reference,Library,matched_by_rg,
+/Users/steven/Library/Application Support/Cursor/User/globalStorage/anysphere.cursor-commits/checkpoints/34795bb2-7e88-4558-828b-b72ac3be22ab/diffs/7c9c737b-f041-41dd-8068-f0280d33e6dd,text_reference,reference,Library,matched_by_rg,
+/Users/steven/Library/Application Support/Cursor/User/globalStorage/anysphere.cursor-commits/checkpoints/34795bb2-7e88-4558-828b-b72ac3be22ab/diffs/8095195b-e124-4fad-a046-2f71f8e37a6f,text_reference,reference,Library,matched_by_rg,
+/Users/steven/Library/Application Support/Cursor/User/globalStorage/anysphere.cursor-commits/checkpoints/34795bb2-7e88-4558-828b-b72ac3be22ab/diffs/ac173342-efa2-4a0f-95d9-05df8a03a89f,text_reference,reference,Library,matched_by_rg,
+/Users/steven/Library/Application Support/Cursor/User/globalStorage/anysphere.cursor-commits/checkpoints/34795bb2-7e88-4558-828b-b72ac3be22ab/diffs/c81fcbc0-7357-459d-84c5-36e361c3d721,text_reference,reference,Library,matched_by_rg,
+/Users/steven/Library/Application Support/Cursor/User/globalStorage/anysphere.cursor-commits/checkpoints/34795bb2-7e88-4558-828b-b72ac3be22ab/diffs/d6bd935e-5622-471f-a62f-86050be68e06,text_reference,reference,Library,matched_by_rg,
+/Users/steven/Library/Application Support/Cursor/User/globalStorage/anysphere.cursor-commits/checkpoints/34795bb2-7e88-4558-828b-b72ac3be22ab/diffs/d809abd2-3324-422d-80fa-28fcb3cbd6d9,text_reference,reference,Library,matched_by_rg,
+/Users/steven/Library/Application Support/Cursor/User/globalStorage/anysphere.cursor-commits/checkpoints/34795bb2-7e88-4558-828b-b72ac3be22ab/diffs/ddf52886-4241-4258-bef6-54258355d079,text_reference,reference,Library,matched_by_rg,
+/Users/steven/Library/Application Support/Cursor/User/globalStorage/anysphere.cursor-commits/checkpoints/34795bb2-7e88-4558-828b-b72ac3be22ab/diffs/e9ecdc98-18a5-4b12-92f0-7543c1b4c2c8,text_reference,reference,Library,matched_by_rg,
+/Users/steven/Library/Application Support/Cursor/User/globalStorage/anysphere.cursor-commits/checkpoints/34795bb2-7e88-4558-828b-b72ac3be22ab/diffs/f3a5e2a6-f479-440d-a989-fae267713e37,text_reference,reference,Library,matched_by_rg,
+/Users/steven/Library/Application Support/Cursor/User/globalStorage/anysphere.cursor-commits/checkpoints/34795bb2-7e88-4558-828b-b72ac3be22ab/metadata.json,text_reference,reference,Library,matched_by_rg,
+/Users/steven/Library/Application Support/Cursor/User/globalStorage/anysphere.cursor-commits/checkpoints/714f59e9-3eb0-479d-be8a-e53c32eea9b4/diffs/0879662d-f37c-4ae6-9a18-0ba7b7cd249b,text_reference,reference,Library,matched_by_rg,
+/Users/steven/Library/Application Support/Cursor/User/globalStorage/anysphere.cursor-commits/checkpoints/714f59e9-3eb0-479d-be8a-e53c32eea9b4/metadata.json,text_reference,reference,Library,matched_by_rg,
+/Users/steven/Library/Application Support/Cursor/User/globalStorage/anysphere.cursor-commits/checkpoints/7301e524-c4a5-44f9-921a-98c4a7d10fa8/diffs/4bdcc681-e47c-44a3-ab32-b184c5965f1b,text_reference,reference,Library,matched_by_rg,
+/Users/steven/Library/Application Support/Cursor/User/globalStorage/anysphere.cursor-commits/checkpoints/7301e524-c4a5-44f9-921a-98c4a7d10fa8/diffs/6eec715f-93c4-46d6-9e67-c38888731974,text_reference,reference,Library,matched_by_rg,
+/Users/steven/Library/Application Support/Cursor/User/globalStorage/anysphere.cursor-commits/checkpoints/7301e524-c4a5-44f9-921a-98c4a7d10fa8/files/6eec715f-93c4-46d6-9e67-c38888731974,text_reference,reference,Library,matched_by_rg,
+/Users/steven/Library/Application Support/Cursor/User/globalStorage/anysphere.cursor-commits/checkpoints/7301e524-c4a5-44f9-921a-98c4a7d10fa8/metadata.json,text_reference,reference,Library,matched_by_rg,
+/Users/steven/Library/Application Support/Cursor/User/globalStorage/anysphere.cursor-commits/checkpoints/78e2f645-6c42-4d4e-b9fa-6ad4b1b37379/files/2c01b7a6-351e-4827-a59c-a9245fc716fc,text_reference,reference,Library,matched_by_rg,
+/Users/steven/Library/Application Support/Cursor/User/globalStorage/anysphere.cursor-commits/checkpoints/78e2f645-6c42-4d4e-b9fa-6ad4b1b37379/files/67776dd7-fe5b-4e8b-8ecb-de1b2ecf8761,text_reference,reference,Library,matched_by_rg,
+/Users/steven/Library/Application Support/Cursor/User/globalStorage/anysphere.cursor-commits/checkpoints/78e2f645-6c42-4d4e-b9fa-6ad4b1b37379/files/9ef84bc3-07d8-49ba-850f-0adad38e4a68,text_reference,reference,Library,matched_by_rg,
+/Users/steven/Library/Application Support/Cursor/User/globalStorage/anysphere.cursor-commits/checkpoints/84e90005-f78f-4449-85d6-8063cc4c710a/files/193c8a88-2b52-49a7-968d-5551c30b8791,text_reference,reference,Library,matched_by_rg,
+/Users/steven/Library/Application Support/Cursor/User/globalStorage/anysphere.cursor-commits/checkpoints/84e90005-f78f-4449-85d6-8063cc4c710a/files/2c5edd34-f53d-4a56-86df-03a9710df314,text_reference,reference,Library,matched_by_rg,
+/Users/steven/Library/Application Support/Cursor/User/globalStorage/anysphere.cursor-commits/checkpoints/84e90005-f78f-4449-85d6-8063cc4c710a/files/87fd0c1f-7b36-4282-8c52-6968f42f331f,text_reference,reference,Library,matched_by_rg,
+/Users/steven/Library/Application Support/Cursor/User/globalStorage/anysphere.cursor-commits/checkpoints/84e90005-f78f-4449-85d6-8063cc4c710a/files/88fc8ca9-83e7-427e-8b2e-f472121e1f08,text_reference,reference,Library,matched_by_rg,
+/Users/steven/Library/Application Support/Cursor/User/globalStorage/anysphere.cursor-commits/checkpoints/84e90005-f78f-4449-85d6-8063cc4c710a/files/8e1799a5-1b22-4c7f-a095-7c180afd3105,text_reference,reference,Library,matched_by_rg,
+/Users/steven/Library/Application Support/Cursor/User/globalStorage/anysphere.cursor-commits/checkpoints/84e90005-f78f-4449-85d6-8063cc4c710a/files/8f1da7ab-eeaf-4c32-9b04-362f52a734ab,text_reference,reference,Library,matched_by_rg,
+/Users/steven/Library/Application Support/Cursor/User/globalStorage/anysphere.cursor-commits/checkpoints/85be4614-41f6-4202-94a8-1c17e2236bc6/diffs/9b09377c-d0bc-4724-87c0-818a36bd30db,text_reference,reference,Library,matched_by_rg,
+/Users/steven/Library/Application Support/Cursor/User/globalStorage/anysphere.cursor-commits/checkpoints/85be4614-41f6-4202-94a8-1c17e2236bc6/metadata.json,text_reference,reference,Library,matched_by_rg,
+/Users/steven/Library/Application Support/Cursor/User/globalStorage/anysphere.cursor-commits/checkpoints/8869d1f3-2622-462d-9a6d-a1f9069a849b/files/d1f49c1c-0322-4d32-a150-4e3ff847891d,text_reference,reference,Library,matched_by_rg,
+/Users/steven/Library/Application Support/Cursor/User/globalStorage/anysphere.cursor-commits/checkpoints/902f38e1-f88b-48dc-a4f5-efd669e99c81/diffs/6fe9191e-dbc2-4184-8205-30408af2debb,text_reference,reference,Library,matched_by_rg,
+/Users/steven/Library/Application Support/Cursor/User/globalStorage/anysphere.cursor-commits/checkpoints/902f38e1-f88b-48dc-a4f5-efd669e99c81/diffs/cbc46058-1357-4491-84e1-7cd81f65f501,text_reference,reference,Library,matched_by_rg,
+/Users/steven/Library/Application Support/Cursor/User/globalStorage/anysphere.cursor-commits/checkpoints/902f38e1-f88b-48dc-a4f5-efd669e99c81/metadata.json,text_reference,reference,Library,matched_by_rg,
+/Users/steven/Library/Application Support/Cursor/User/globalStorage/anysphere.cursor-commits/checkpoints/9ba33898-e565-48d5-b59b-4b3bf441405d/diffs/08879845-125c-4635-9f15-9e6edff05178,text_reference,reference,Library,matched_by_rg,
+/Users/steven/Library/Application Support/Cursor/User/globalStorage/anysphere.cursor-commits/checkpoints/9ba33898-e565-48d5-b59b-4b3bf441405d/files/08879845-125c-4635-9f15-9e6edff05178,text_reference,reference,Library,matched_by_rg,
+/Users/steven/Library/Application Support/Cursor/User/globalStorage/anysphere.cursor-commits/checkpoints/9ba33898-e565-48d5-b59b-4b3bf441405d/files/0d2a8592-8efe-412e-93af-9c35dd628a8e,text_reference,reference,Library,matched_by_rg,
+/Users/steven/Library/Application Support/Cursor/User/globalStorage/anysphere.cursor-commits/checkpoints/9ba33898-e565-48d5-b59b-4b3bf441405d/files/5719d569-4d69-4385-b377-cd705092c172,text_reference,reference,Library,matched_by_rg,
+/Users/steven/Library/Application Support/Cursor/User/globalStorage/anysphere.cursor-commits/checkpoints/9ba33898-e565-48d5-b59b-4b3bf441405d/files/87584c9d-dd27-4784-b0fe-06187be02c94,text_reference,reference,Library,matched_by_rg,
+/Users/steven/Library/Application Support/Cursor/User/globalStorage/anysphere.cursor-commits/checkpoints/ac7430cd-3a19-45db-970c-c04f56701741/diffs/1fc3fbcf-3b49-46ba-9872-22a3e257b5eb,text_reference,reference,Library,matched_by_rg,
+/Users/steven/Library/Application Support/Cursor/User/globalStorage/anysphere.cursor-commits/checkpoints/ac7430cd-3a19-45db-970c-c04f56701741/diffs/2f56a1c0-e98b-4912-811b-3e1354be994a,text_reference,reference,Library,matched_by_rg,
+/Users/steven/Library/Application Support/Cursor/User/globalStorage/anysphere.cursor-commits/checkpoints/ac7430cd-3a19-45db-970c-c04f56701741/diffs/d7885ef1-6932-4cda-afdd-3b2c8c0405b9,text_reference,reference,Library,matched_by_rg,
+/Users/steven/Library/Application Support/Cursor/User/globalStorage/anysphere.cursor-commits/checkpoints/ac7430cd-3a19-45db-970c-c04f56701741/files/1fc3fbcf-3b49-46ba-9872-22a3e257b5eb,text_reference,reference,Library,matched_by_rg,
+/Users/steven/Library/Application Support/Cursor/User/globalStorage/anysphere.cursor-commits/checkpoints/ac7430cd-3a19-45db-970c-c04f56701741/files/2f56a1c0-e98b-4912-811b-3e1354be994a,text_reference,reference,Library,matched_by_rg,
+/Users/steven/Library/Application Support/Cursor/User/globalStorage/anysphere.cursor-commits/checkpoints/ac7430cd-3a19-45db-970c-c04f56701741/files/d7885ef1-6932-4cda-afdd-3b2c8c0405b9,text_reference,reference,Library,matched_by_rg,
+/Users/steven/Library/Application Support/Cursor/User/globalStorage/anysphere.cursor-commits/checkpoints/ac7430cd-3a19-45db-970c-c04f56701741/metadata.json,text_reference,reference,Library,matched_by_rg,
+/Users/steven/Library/Application Support/Cursor/User/globalStorage/anysphere.cursor-commits/checkpoints/b635256b-0076-451d-9087-be66e4cb8059/files/0c61a086-9261-48d5-b43f-1c20549d3a92,text_reference,reference,Library,matched_by_rg,
+/Users/steven/Library/Application Support/Cursor/User/globalStorage/anysphere.cursor-commits/checkpoints/b635256b-0076-451d-9087-be66e4cb8059/files/fa492c9f-25e6-419f-8df3-b335e2b77401,text_reference,reference,Library,matched_by_rg,
+/Users/steven/Library/Application Support/Cursor/User/globalStorage/anysphere.cursor-commits/checkpoints/baf72860-4b99-4d60-b01d-bc3622f4ce0f/files/2762db90-9e37-4b0d-a2ea-2e56b6aa001d,text_reference,reference,Library,matched_by_rg,
+/Users/steven/Library/Application Support/Cursor/User/globalStorage/anysphere.cursor-commits/checkpoints/baf72860-4b99-4d60-b01d-bc3622f4ce0f/files/3761e93e-fcbb-49f6-8860-ff7495302bf5,text_reference,reference,Library,matched_by_rg,
+/Users/steven/Library/Application Support/Cursor/User/globalStorage/anysphere.cursor-commits/checkpoints/baf72860-4b99-4d60-b01d-bc3622f4ce0f/files/dc38419e-77bd-4203-add4-c781b69c7324,text_reference,reference,Library,matched_by_rg,
+/Users/steven/Library/Application Support/Cursor/User/globalStorage/anysphere.cursor-commits/checkpoints/bb92e1b8-130c-477b-9cc1-111b825f9d16/diffs/4c2fdbfe-acb9-4f68-9aa6-3e834109d768,text_reference,reference,Library,matched_by_rg,
+/Users/steven/Library/Application Support/Cursor/User/globalStorage/anysphere.cursor-commits/checkpoints/bb92e1b8-130c-477b-9cc1-111b825f9d16/diffs/4c933d2a-9d36-47ee-b280-ea1978452d6a,text_reference,reference,Library,matched_by_rg,
+/Users/steven/Library/Application Support/Cursor/User/globalStorage/anysphere.cursor-commits/checkpoints/bb92e1b8-130c-477b-9cc1-111b825f9d16/diffs/4f437f8b-f493-40b3-a47f-cb3d7db9bfd5,text_reference,reference,Library,matched_by_rg,
+/Users/steven/Library/Application Support/Cursor/User/globalStorage/anysphere.cursor-commits/checkpoints/bb92e1b8-130c-477b-9cc1-111b825f9d16/diffs/5b330ff4-f61e-4346-9681-3bcd5d441424,text_reference,reference,Library,matched_by_rg,
+/Users/steven/Library/Application Support/Cursor/User/globalStorage/anysphere.cursor-commits/checkpoints/bb92e1b8-130c-477b-9cc1-111b825f9d16/diffs/6f3b92ef-67f9-4abe-89c8-1d76bf0583b7,text_reference,reference,Library,matched_by_rg,
+/Users/steven/Library/Application Support/Cursor/User/globalStorage/anysphere.cursor-commits/checkpoints/bb92e1b8-130c-477b-9cc1-111b825f9d16/diffs/99756d2d-2f66-4127-8f48-9dc003e5375b,text_reference,reference,Library,matched_by_rg,
+/Users/steven/Library/Application Support/Cursor/User/globalStorage/anysphere.cursor-commits/checkpoints/bb92e1b8-130c-477b-9cc1-111b825f9d16/diffs/9ccbe9c3-8028-4ab0-9aa1-77d37295c05d,text_reference,reference,Library,matched_by_rg,
+/Users/steven/Library/Application Support/Cursor/User/globalStorage/anysphere.cursor-commits/checkpoints/bb92e1b8-130c-477b-9cc1-111b825f9d16/files/4c2fdbfe-acb9-4f68-9aa6-3e834109d768,text_reference,reference,Library,matched_by_rg,
+/Users/steven/Library/Application Support/Cursor/User/globalStorage/anysphere.cursor-commits/checkpoints/bb92e1b8-130c-477b-9cc1-111b825f9d16/files/5b330ff4-f61e-4346-9681-3bcd5d441424,text_reference,reference,Library,matched_by_rg,
+/Users/steven/Library/Application Support/Cursor/User/globalStorage/anysphere.cursor-commits/checkpoints/bb92e1b8-130c-477b-9cc1-111b825f9d16/files/6f3b92ef-67f9-4abe-89c8-1d76bf0583b7,text_reference,reference,Library,matched_by_rg,
+/Users/steven/Library/Application Support/Cursor/User/globalStorage/anysphere.cursor-commits/checkpoints/bb92e1b8-130c-477b-9cc1-111b825f9d16/metadata.json,text_reference,reference,Library,matched_by_rg,
+/Users/steven/Library/Application Support/Cursor/User/globalStorage/anysphere.cursor-commits/checkpoints/be14c695-547f-4ad0-908d-54f8dc1a6725/diffs/34402dbd-f0e9-4803-b171-7d9d7a1b2d93,text_reference,reference,Library,matched_by_rg,
+/Users/steven/Library/Application Support/Cursor/User/globalStorage/anysphere.cursor-commits/checkpoints/be14c695-547f-4ad0-908d-54f8dc1a6725/diffs/d31cd96a-fd0e-48b7-ba5f-38c7da38b9f5,text_reference,reference,Library,matched_by_rg,
+/Users/steven/Library/Application Support/Cursor/User/globalStorage/anysphere.cursor-commits/checkpoints/be14c695-547f-4ad0-908d-54f8dc1a6725/metadata.json,text_reference,reference,Library,matched_by_rg,
+/Users/steven/Library/Application Support/Cursor/User/globalStorage/anysphere.cursor-commits/checkpoints/c5841843-f29b-4c8d-b80b-7281acc53412/diffs/69e9f956-5530-428e-a5dc-7ef69cf2a3e2,text_reference,reference,Library,matched_by_rg,
+/Users/steven/Library/Application Support/Cursor/User/globalStorage/anysphere.cursor-commits/checkpoints/c5841843-f29b-4c8d-b80b-7281acc53412/diffs/bc26c63b-2a45-4736-9b16-c9ffec43a30d,text_reference,reference,Library,matched_by_rg,
+/Users/steven/Library/Application Support/Cursor/User/globalStorage/anysphere.cursor-commits/checkpoints/c5841843-f29b-4c8d-b80b-7281acc53412/files/1f10fdfe-0d72-497a-b8bd-4066d30f180a,text_reference,reference,Library,matched_by_rg,
+/Users/steven/Library/Application Support/Cursor/User/globalStorage/anysphere.cursor-commits/checkpoints/c5841843-f29b-4c8d-b80b-7281acc53412/files/af8ed7dc-85d3-4fe8-bfe7-70e526e03e0b,text_reference,reference,Library,matched_by_rg,
+/Users/steven/Library/Application Support/Cursor/User/globalStorage/anysphere.cursor-commits/checkpoints/c5841843-f29b-4c8d-b80b-7281acc53412/files/c507459e-da26-43e2-9be7-c8237f6a6587,text_reference,reference,Library,matched_by_rg,
+/Users/steven/Library/Application Support/Cursor/User/globalStorage/anysphere.cursor-commits/checkpoints/d6c29d9f-6532-4929-b51e-d085b91c8688/files/35974359-f28c-4746-8f43-413cc24a4ebc,text_reference,reference,Library,matched_by_rg,
+/Users/steven/Library/Application Support/Cursor/User/globalStorage/anysphere.cursor-commits/checkpoints/d6c29d9f-6532-4929-b51e-d085b91c8688/files/8cd5eb45-1b5c-4438-aaf3-3fca3d02cd92,text_reference,reference,Library,matched_by_rg,
+/Users/steven/Library/Application Support/Cursor/User/globalStorage/anysphere.cursor-commits/checkpoints/d6c29d9f-6532-4929-b51e-d085b91c8688/files/d6b638ec-602f-42d2-bed0-b8b1c8cf6cc5,text_reference,reference,Library,matched_by_rg,
+/Users/steven/Library/Application Support/Cursor/User/globalStorage/anysphere.cursor-commits/checkpoints/d6f61bc8-a2ae-403c-a2d5-4dda8387d1df/diffs/d06aacef-e1cc-4916-aa8c-47a60611c7ca,text_reference,reference,Library,matched_by_rg,
+/Users/steven/Library/Application Support/Cursor/User/globalStorage/storage.json,text_reference,reference,Library,matched_by_rg,
+/Users/steven/Library/Application Support/Cursor/User/workspaceStorage/3f5a5ade9308ae2cf5e8c9e5d6ef1cf1/workspace.json,text_reference,reference,Library,matched_by_rg,
+/Users/steven/Library/Application Support/Cursor/User/workspaceStorage/6dc11fd1f44fd61e089a1ff58b08854c/anysphere.cursor-retrieval/embeddable_files.txt,text_reference,reference,Library,matched_by_rg,
+/Users/steven/Library/Application Support/Cursor/User/workspaceStorage/6dc11fd1f44fd61e089a1ff58b08854c/anysphere.cursor-retrieval/high_level_folder_description.txt,text_reference,reference,Library,matched_by_rg,
+/Users/steven/Library/Application Support/Cursor/User/workspaceStorage/8ad824b5a42c61a21daa46d65dad73c8/anysphere.cursor-retrieval/embeddable_files.txt,text_reference,reference,Library,matched_by_rg,
+/Users/steven/Library/Application Support/Cursor/User/workspaceStorage/8ad824b5a42c61a21daa46d65dad73c8/anysphere.cursor-retrieval/high_level_folder_description.txt,text_reference,reference,Library,matched_by_rg,
+/Users/steven/Library/Application Support/Cursor/User/workspaceStorage/91e35e35d5a968603d64822fecab9530/workspace.json,text_reference,reference,Library,matched_by_rg,
+/Users/steven/Library/Application Support/Cursor/User/workspaceStorage/a706a104db897f5eada958760bb288b4/AndrePimenta.claude-code-chat/conversations/2026-02-05_10-26_fix-10-geminimd-files-6-mcp-servers-command-scanal.json,text_reference,reference,Library,matched_by_rg,
+/Users/steven/Library/Application Support/Cursor/User/workspaceStorage/e180efe5adcf5df6cec35f20e0fa8143/anysphere.cursor-retrieval/embeddable_files.txt,text_reference,reference,Library,matched_by_rg,
+/Users/steven/Library/Application Support/Cursor/User/workspaceStorage/e180efe5adcf5df6cec35f20e0fa8143/anysphere.cursor-retrieval/high_level_folder_description.txt,text_reference,reference,Library,matched_by_rg,
+/Users/steven/Library/Application Support/Cursor/User/workspaceStorage/e18c431b8a3fe98e09be176da4be9c8c/workspace.json,text_reference,reference,Library,matched_by_rg,
+/Users/steven/Library/Application Support/Cursor/logs/20260419T153032/window2/exthost/anysphere.cursor-retrieval/Cursor Grep Service.log,text_reference,reference,Library,matched_by_rg,
+/Users/steven/Library/Application Support/Cursor/logs/20260419T153032/window2/exthost/anysphere.cursor-retrieval/Cursor Indexing & Retrieval.log,text_reference,reference,Library,matched_by_rg,
+/Users/steven/Library/Application Support/Cursor/logs/20260420T175044/main.log,text_reference,reference,Library,matched_by_rg,
+/Users/steven/Library/Application Support/Cursor/logs/20260420T175044/window6/exthost/anysphere.cursor-agent-exec/Cursor Agent Exec.log,text_reference,reference,Library,matched_by_rg,
+/Users/steven/Library/Application Support/Cursor/logs/20260420T175044/window6/exthost/anysphere.cursor-retrieval/Cursor Indexing & Retrieval.log,text_reference,reference,Library,matched_by_rg,
+/Users/steven/Library/Application Support/Cursor/logs/20260420T175044/window6/exthost/exthost.log,text_reference,reference,Library,matched_by_rg,
+/Users/steven/Library/Application Support/Cursor/logs/20260420T175044/window6/exthost/output_logging_20260420T200518/5-Prettier.log,text_reference,reference,Library,matched_by_rg,
+/Users/steven/Library/Application Support/Cursor/logs/20260420T175044/window6/exthost/waderyan.gitblame/Git Blame.log,text_reference,reference,Library,matched_by_rg,
+/Users/steven/Library/Application Support/Cursor/logs/20260420T175044/window6/fileWatcher.log,text_reference,reference,Library,matched_by_rg,
+/Users/steven/Library/Application Support/Cursor/logs/20260420T175044/window6/output_20260420T200516/cursor.hooks.workspaceId-e18c431b8a3fe98e09be176da4be9c8c.log,text_reference,reference,Library,matched_by_rg,
+/Users/steven/Library/Application Support/Cursor/logs/20260420T175044/window6/renderer.log,text_reference,reference,Library,matched_by_rg,
+/Users/steven/Library/Application Support/Cursor/logs/20260420T175044/window7/exthost/anysphere.cursor-agent-exec/Cursor Agent Exec.log,text_reference,reference,Library,matched_by_rg,
+/Users/steven/Library/Application Support/Cursor/logs/20260420T175044/window7/exthost/anysphere.cursor-retrieval/Cursor Indexing & Retrieval.log,text_reference,reference,Library,matched_by_rg,
+/Users/steven/Library/Application Support/Cursor/logs/20260420T175044/window7/exthost/exthost.log,text_reference,reference,Library,matched_by_rg,
+/Users/steven/Library/Application Support/Cursor/logs/20260420T175044/window7/exthost/output_logging_20260420T201204/5-Prettier.log,text_reference,reference,Library,matched_by_rg,
+/Users/steven/Library/Application Support/Cursor/logs/20260420T175044/window7/exthost/vscode.git/Git.log,text_reference,reference,Library,matched_by_rg,
+/Users/steven/Library/Application Support/Cursor/logs/20260420T175044/window7/exthost/waderyan.gitblame/Git Blame.log,text_reference,reference,Library,matched_by_rg,
+/Users/steven/Library/Application Support/Cursor/logs/20260420T175044/window7/fileWatcher.log,text_reference,reference,Library,matched_by_rg,
+/Users/steven/Library/Application Support/Cursor/logs/20260420T175044/window7/renderer.log,text_reference,reference,Library,matched_by_rg,
+/Users/steven/Library/Application Support/Cursor/process-monitor/1776729600000.log,text_reference,reference,Library,matched_by_rg,
+/Users/steven/Library/Application Support/Cursor/process-monitor/1776744000000.log,text_reference,reference,Library,matched_by_rg,
+/Users/steven/Library/Application Support/Cursor/process-monitor/1776758400000.log,text_reference,reference,Library,matched_by_rg,
+/Users/steven/Library/Application Support/Cursor/process-monitor/1776772800000.log,text_reference,reference,Library,matched_by_rg,
+/Users/steven/Library/Application Support/Sublime Text/Local/Session.sublime_session,text_reference,reference,Library,matched_by_rg,
+/Users/steven/Library/Application Support/com.openai.chat/app_pairing_extensions/Cursor-0c0243fd-8a3e-4572-8395-8112bbb29f99,text_reference,reference,Library,matched_by_rg,
+/Users/steven/Library/Application Support/com.openai.chat/app_pairing_extensions/Cursor-27e25991-22a1-4d05-95f5-856579a9684c,text_reference,reference,Library,matched_by_rg,
+/Users/steven/Library/Containers/com.apple.MobileSMS/Data/tmp/TemporaryItems/com.apple.MobileSMS/LinkedFiles/1FB1F7A7-EC5F-49A8-AD99-893CDD6743B4/QWEN_LEARNING_AND_CURSOR_DIFFERENCES.md,text_reference,reference,Library,matched_by_rg,
+/Users/steven/Library/Containers/com.apple.MobileSMS/Data/tmp/TemporaryItems/com.apple.MobileSMS/LinkedFiles/20F599C8-4A72-4DD7-BCA0-A460B6E5BB90/CURSOR_SYSTEM_SUMMARY_AND_EVOLUTION.md,text_reference,reference,Library,matched_by_rg,
+/Users/steven/Library/Containers/com.apple.MobileSMS/Data/tmp/TemporaryItems/com.apple.MobileSMS/LinkedFiles/29C534F9-5D1E-4AAD-B6D2-A00045889AD6/LINK_PATHS_USAGE_WORKFLOWS_AND_MULTI_ABILITY.md,text_reference,reference,Library,matched_by_rg,
+/Users/steven/Library/Containers/com.apple.MobileSMS/Data/tmp/TemporaryItems/com.apple.MobileSMS/LinkedFiles/2D555E70-2987-4454-9849-B575B71CE1FB/CURSOR_CHEATSHEET.md,text_reference,reference,Library,matched_by_rg,
+/Users/steven/Library/Containers/com.apple.MobileSMS/Data/tmp/TemporaryItems/com.apple.MobileSMS/LinkedFiles/3264AEDB-6EA5-4528-BCF2-240E4B10C367/LANGUAGE_AND_REFERENCE_STANDARD.md,text_reference,reference,Library,matched_by_rg,
+/Users/steven/Library/Containers/com.apple.MobileSMS/Data/tmp/TemporaryItems/com.apple.MobileSMS/LinkedFiles/32DB5359-92AC-4246-B9AA-80B541867125/AGENT_CAPABILITIES_CLARIFICATION.md,text_reference,reference,Library,matched_by_rg,
+/Users/steven/Library/Containers/com.apple.MobileSMS/Data/tmp/TemporaryItems/com.apple.MobileSMS/LinkedFiles/5995F1BE-B57E-4648-A384-F11790C4B6A3/2026-02-13-evolution-changelog-style-design.md,text_reference,reference,Library,matched_by_rg,
+/Users/steven/Library/Containers/com.apple.MobileSMS/Data/tmp/TemporaryItems/com.apple.MobileSMS/LinkedFiles/91E65525-C592-4248-A4C3-3EDECF8D180F/MASTER_RECALL_INDEX.md,text_reference,reference,Library,matched_by_rg,
+/Users/steven/Library/Containers/com.apple.MobileSMS/Data/tmp/TemporaryItems/com.apple.MobileSMS/LinkedFiles/94E06A88-96E0-4BF1-9F97-412962C89EC8/OUTPUT_STYLE_LEARNING_AND_EXPLANATORY.md,text_reference,reference,Library,matched_by_rg,
+/Users/steven/Library/Containers/com.apple.MobileSMS/Data/tmp/TemporaryItems/com.apple.MobileSMS/LinkedFiles/B56FFB07-427F-45DB-A958-FA464651C43C/CURSOR_HOME_VS_CURSOR_ECOSYSTEM_COMPARISON.md,text_reference,reference,Library,matched_by_rg,
+/Users/steven/Library/Containers/com.apple.MobileSMS/Data/tmp/TemporaryItems/com.apple.MobileSMS/LinkedFiles/DB7E0177-B044-47DF-A02E-7E817D4EC3B2/INVOKE_INDEX_BY_TYPE.md,text_reference,reference,Library,matched_by_rg,
+/Users/steven/Library/Containers/com.apple.MobileSMS/Data/tmp/TemporaryItems/com.apple.MobileSMS/Media/06E9B383-FE5E-4183-A18A-491591E869B1/SYSTEM_DEFINITION.md,text_reference,reference,Library,matched_by_rg,
+/Users/steven/Library/Containers/com.apple.MobileSMS/Data/tmp/TemporaryItems/com.apple.MobileSMS/Media/14B005EF-0A96-4CDC-9BE3-5D022A39B0B2/2026-02-13-evolution-changelog-style-design.md,text_reference,reference,Library,matched_by_rg,
+/Users/steven/Library/Containers/com.apple.MobileSMS/Data/tmp/TemporaryItems/com.apple.MobileSMS/Media/1F503BBB-0EA3-4FBA-80B9-41952CA72D89/INVOKE_INDEX_BY_TYPE.md,text_reference,reference,Library,matched_by_rg,
+/Users/steven/Library/Containers/com.apple.MobileSMS/Data/tmp/TemporaryItems/com.apple.MobileSMS/Media/2AE69554-FE5E-42AE-B98D-66163D5F4A03/MASTER_RECALL_INDEX.md,text_reference,reference,Library,matched_by_rg,
+/Users/steven/Library/Containers/com.apple.MobileSMS/Data/tmp/TemporaryItems/com.apple.MobileSMS/Media/30509EED-6D8D-484C-AB52-2B5A57017C6C/CURSOR_HOME_VS_CURSOR_ECOSYSTEM_COMPARISON.md,text_reference,reference,Library,matched_by_rg,
+/Users/steven/Library/Containers/com.apple.MobileSMS/Data/tmp/TemporaryItems/com.apple.MobileSMS/Media/336D66B5-4D09-4AD0-8D2C-100633686B48/2026-02-13-learning-output-style-session-start-invocation.md,text_reference,reference,Library,matched_by_rg,
+/Users/steven/Library/Containers/com.apple.MobileSMS/Data/tmp/TemporaryItems/com.apple.MobileSMS/Media/362F9A8F-33F9-4468-9C68-3E14833C9E08/LANGUAGE_AND_REFERENCE_STANDARD.md,text_reference,reference,Library,matched_by_rg,
+/Users/steven/Library/Containers/com.apple.MobileSMS/Data/tmp/TemporaryItems/com.apple.MobileSMS/Media/5BC18FA1-6892-4845-B5A8-32158C80727F/2026-02-13-settings-and-tools-review-design.md,text_reference,reference,Library,matched_by_rg,
+/Users/steven/Library/Containers/com.apple.MobileSMS/Data/tmp/TemporaryItems/com.apple.MobileSMS/Media/718F3E82-FECC-4A90-AE68-15E0611D259D/LINK_PATHS_USAGE_WORKFLOWS_AND_MULTI_ABILITY.md,text_reference,reference,Library,matched_by_rg,
+/Users/steven/Library/Containers/com.apple.MobileSMS/Data/tmp/TemporaryItems/com.apple.MobileSMS/Media/7787809B-C04F-4DFF-B814-F724D7B167F8/CURSOR_SYSTEM_SUMMARY_AND_EVOLUTION.md,text_reference,reference,Library,matched_by_rg,
+/Users/steven/Library/Containers/com.apple.MobileSMS/Data/tmp/TemporaryItems/com.apple.MobileSMS/Media/7DD4B7D2-36C7-437E-8B56-12AC6DA2E82D/WORKING_PRINCIPLES.md,text_reference,reference,Library,matched_by_rg,
+/Users/steven/Library/Containers/com.apple.MobileSMS/Data/tmp/TemporaryItems/com.apple.MobileSMS/Media/8FE7788C-CAF5-47B4-82C5-0EA7A77C4C69/CURSOR_CHEATSHEET.md,text_reference,reference,Library,matched_by_rg,
+/Users/steven/Library/Containers/com.apple.MobileSMS/Data/tmp/TemporaryItems/com.apple.MobileSMS/Media/9BB61625-800A-41DE-B9CB-1F38FCE8A3C6/AGENT_CAPABILITIES_CLARIFICATION.md,text_reference,reference,Library,matched_by_rg,
+/Users/steven/Library/Containers/com.apple.MobileSMS/Data/tmp/TemporaryItems/com.apple.MobileSMS/Media/AFB34A29-7943-4322-9E09-97A32B2EF94B/self-improvement-assessment-2026-02-13.md,text_reference,reference,Library,matched_by_rg,
+/Users/steven/Library/Containers/com.apple.MobileSMS/Data/tmp/TemporaryItems/com.apple.MobileSMS/Media/C44C0B46-E7C6-49BF-862B-DB0A7E3902E9/self-evolution-plan.md,text_reference,reference,Library,matched_by_rg,
+/Users/steven/Library/Containers/com.apple.MobileSMS/Data/tmp/TemporaryItems/com.apple.MobileSMS/Media/CDDD6E61-E088-44D6-9D00-8975EE1ACB42/QWEN_LEARNING_AND_CURSOR_DIFFERENCES.md,text_reference,reference,Library,matched_by_rg,
+/Users/steven/Library/Containers/com.apple.MobileSMS/Data/tmp/TemporaryItems/com.apple.MobileSMS/Media/D4B91E05-8A54-4B20-8A98-247411374B6C/self-improvement-assessment-2026-02-13.md,text_reference,reference,Library,matched_by_rg,
+/Users/steven/Library/Containers/com.apple.MobileSMS/Data/tmp/TemporaryItems/com.apple.MobileSMS/Media/D82B95A2-454B-4AD2-9C53-6F7EBB760E2F/OUTPUT_STYLE_LEARNING_AND_EXPLANATORY.md,text_reference,reference,Library,matched_by_rg,
+/Users/steven/Library/Messages/Attachments/0f/15/28A84889-64C6-4041-BCA9-ECCC0EA9414F/AGENT_CAPABILITIES_CLARIFICATION.md,text_reference,reference,Library,matched_by_rg,
+/Users/steven/Library/Messages/Attachments/0f/15/AAFD5A83-D422-412C-8153-BBD1DD910C1D/LANGUAGE_AND_REFERENCE_STANDARD.md,text_reference,reference,Library,matched_by_rg,
+/Users/steven/Library/Messages/Attachments/21/01/9CA9C50A-E9AA-4757-886D-3E6238086E74/MASTER_RECALL_INDEX.md,text_reference,reference,Library,matched_by_rg,
+/Users/steven/Library/Messages/Attachments/2e/14/3D8EF44B-7E5F-48E2-AAE9-642474AAAC1F/2026-02-13-settings-and-tools-review-design.md,text_reference,reference,Library,matched_by_rg,
+/Users/steven/Library/Messages/Attachments/2e/14/82EF7E7F-49F9-47A0-9C61-9D0F7EAF669B/2026-02-13-learning-output-style-session-start-invocation.md,text_reference,reference,Library,matched_by_rg,
+/Users/steven/Library/Messages/Attachments/33/03/58BA2B5E-2992-4EC1-9438-6318D0F5AD66/CURSOR_HOME_VS_CURSOR_ECOSYSTEM_COMPARISON.md,text_reference,reference,Library,matched_by_rg,
+/Users/steven/Library/Messages/Attachments/3f/15/83DE9B4D-9069-41F5-84FE-98D855AFF4ED/2026-02-13-evolution-changelog-style-design.md,text_reference,reference,Library,matched_by_rg,
+/Users/steven/Library/Messages/Attachments/50/00/D38AAF1C-2D63-48EC-AF23-A149F964FC9D/OUTPUT_STYLE_LEARNING_AND_EXPLANATORY.md,text_reference,reference,Library,matched_by_rg,
+/Users/steven/Library/Messages/Attachments/54/04/79AEFA82-9731-4EB9-9B26-F871444553FE/INVOKE_INDEX_BY_TYPE.md,text_reference,reference,Library,matched_by_rg,
+/Users/steven/Library/Messages/Attachments/58/08/1193F047-3ED9-4463-BC3A-2892219552CB/LINK_PATHS_USAGE_WORKFLOWS_AND_MULTI_ABILITY.md,text_reference,reference,Library,matched_by_rg,
+/Users/steven/Library/Messages/Attachments/62/02/B69ECFA6-AAE6-40AD-92C9-987B5A3364A6/self-evolution-plan.md,text_reference,reference,Library,matched_by_rg,
+/Users/steven/Library/Messages/Attachments/74/04/6767B988-E5C9-43FA-90DE-DD12C72BA31C/CURSOR_SYSTEM_SUMMARY_AND_EVOLUTION.md,text_reference,reference,Library,matched_by_rg,
+/Users/steven/Library/Messages/Attachments/78/08/63949066-C170-4FB5-AEE5-B4F544A7241A/SYSTEM_DEFINITION.md,text_reference,reference,Library,matched_by_rg,
+/Users/steven/Library/Messages/Attachments/79/09/4152AFDB-8CF0-4290-80AE-0C1611D89234/WORKING_PRINCIPLES.md,text_reference,reference,Library,matched_by_rg,
+/Users/steven/Library/Messages/Attachments/8b/11/DAB26815-11B5-41D8-8578-5803C29672AB/CURSOR_CHEATSHEET.md,text_reference,reference,Library,matched_by_rg,
+/Users/steven/Library/Messages/Attachments/d0/00/A7716649-9560-4000-82D3-FEA9754BE028/QWEN_LEARNING_AND_CURSOR_DIFFERENCES.md,text_reference,reference,Library,matched_by_rg,
+/Users/steven/Library/Messages/Attachments/ff/15/981FB037-B5AB-40C7-96B8-3B2A49E93D17/self-improvement-assessment-2026-02-13.md,text_reference,reference,Library,matched_by_rg,
+/Users/steven/Library/Mobile Documents/com~apple~TextEdit/Documents/Untitled.rtf,text_reference,reference,Library,matched_by_rg,
+/Users/steven/MCPServer_Config,scan_root,reference,MCPServer_Config,,root
+/Users/steven/Miniforge_Mamba_Analysis,scan_root,reference,Miniforge_Mamba_Analysis,,root
+/Users/steven/Movies,scan_root,reference,Movies,,root
+/Users/steven/Music,scan_root,reference,Music,,root
+/Users/steven/Music/nocturneMelodies/CURSOR_DEEPDIVE_REPORT.md,text_reference,reference,Music,matched_by_rg,
+/Users/steven/Music/nocturneMelodies/Codebase Analysis & Directory Investigation Report-subagent.md,text_reference,reference,Music,matched_by_rg,
+/Users/steven/Music/nocturneMelodies/lots.md,text_reference,reference,Music,matched_by_rg,
+/Users/steven/Music/nocturneMelodies/qwen-code-export-2026-04-12T07-31-51-469Z.md,text_reference,reference,Music,matched_by_rg,
+/Users/steven/Music/nocturneMelodies/qwen-code-export-2026-04-12T07-31-57-787Z.html,text_reference,reference,Music,matched_by_rg,
+/Users/steven/NotebookLM,scan_root,reference,NotebookLM,,root
+/Users/steven/NotebookLM/Python Repository AEO and SEO Optimization Strateg/Sources/Text(1).html,text_reference,reference,NotebookLM,matched_by_rg,
+/Users/steven/NotebookLM/The AI Automation Alchemist Strategic Framework an/Sources/1.pdf.html,text_reference,reference,NotebookLM,matched_by_rg,
+/Users/steven/PYTHON_MARKETPLACE_MASTER,scan_root,reference,PYTHON_MARKETPLACE_MASTER,,root
+/Users/steven/PYTHON_MARKETPLACE_MASTER/.claude/worktrees/friendly-blackwell.stale/comprehensive_scan.py,text_reference,reference,PYTHON_MARKETPLACE_MASTER,matched_by_rg,pmm
+/Users/steven/PYTHON_MARKETPLACE_MASTER/.claude/worktrees/friendly-blackwell.stale/review/missed_python_paths_filtered.csv,text_reference,reference,PYTHON_MARKETPLACE_MASTER,matched_by_rg,pmm
+/Users/steven/PYTHON_MARKETPLACE_MASTER/.claude/worktrees/objective-williams.stale/comprehensive_scan.py,text_reference,reference,PYTHON_MARKETPLACE_MASTER,matched_by_rg,pmm
+/Users/steven/PYTHON_MARKETPLACE_MASTER/.claude/worktrees/objective-williams.stale/review/missed_python_paths_filtered.csv,text_reference,reference,PYTHON_MARKETPLACE_MASTER,matched_by_rg,pmm
+/Users/steven/PYTHON_MARKETPLACE_MASTER/.claude/worktrees/objective-williams/comprehensive_scan.py,text_reference,reference,PYTHON_MARKETPLACE_MASTER,matched_by_rg,pmm
+/Users/steven/PYTHON_MARKETPLACE_MASTER/.claude/worktrees/objective-williams/review/missed_python_paths_filtered.csv,text_reference,reference,PYTHON_MARKETPLACE_MASTER,matched_by_rg,pmm
+/Users/steven/PYTHON_MARKETPLACE_MASTER/DOCUMENTATION/my_supremepowers_home_relationships_2026-05-09.csv,text_reference,reference,PYTHON_MARKETPLACE_MASTER,matched_by_rg,pmm
+/Users/steven/PYTHON_MARKETPLACE_MASTER/comprehensive_scan.py,text_reference,reference,PYTHON_MARKETPLACE_MASTER,matched_by_rg,pmm
+/Users/steven/PYTHON_MARKETPLACE_MASTER/mcp-server-starter-kit/configs/allowlist.json,text_reference,reference,PYTHON_MARKETPLACE_MASTER,matched_by_rg,pmm
+/Users/steven/PYTHON_MARKETPLACE_MASTER/python-marketplace-inventory/comprehensive_scan.py,text_reference,reference,PYTHON_MARKETPLACE_MASTER,matched_by_rg,pmm
+/Users/steven/PYTHON_MARKETPLACE_MASTER/review/missed_python_paths_filtered.csv,text_reference,reference,PYTHON_MARKETPLACE_MASTER,matched_by_rg,pmm
+/Users/steven/Pictures,scan_root,reference,Pictures,,root
+/Users/steven/Public,scan_root,reference,Public,,root
+/Users/steven/Raycast,scan_root,reference,Raycast,,root
+/Users/steven/RightFont,scan_root,reference,RightFont,,root
+/Users/steven/Sora_Watermark_Remover,scan_root,reference,Sora_Watermark_Remover,,root
+/Users/steven/Zotero,scan_root,reference,Zotero,,root
+/Users/steven/chromium,scan_root,reference,chromium,,root
+/Users/steven/claudemarketplaces.com,scan_root,reference,claudemarketplaces.com,,root
+/Users/steven/clean,scan_root,reference,clean,,root
+/Users/steven/clean/outputs/ecosystem-cleanup-2026-04-12.csv,text_reference,reference,clean,matched_by_rg,
+/Users/steven/csv,scan_root,reference,csv,,root
+/Users/steven/csv/AGENTS_SKILLS_TOOLS_FINDINGS.csv,text_reference,reference,csv,matched_by_rg,
+/Users/steven/cursor-plugins,scan_root,reference,cursor-plugins,,root
+/Users/steven/diGiTaLdiVe,scan_root,reference,diGiTaLdiVe,,root
+/Users/steven/diGiTaLdiVe/GEMINI.md,text_reference,reference,diGiTaLdiVe,matched_by_rg,digitaldive
+/Users/steven/diGiTaLdiVe/ITERM2_INFRASTRUCTURE_GUIDE.md,text_reference,reference,diGiTaLdiVe,matched_by_rg,digitaldive
+/Users/steven/diGiTaLdiVe/MasterxEo/AVATARARTS/01_PARSED_TRANSCRIPT.md,text_reference,reference,diGiTaLdiVe,matched_by_rg,digitaldive
+/Users/steven/diGiTaLdiVe/MasterxEo/REVENUE/listings/Other_Platforms/05_Web_HTML_UI/Web/Pages/ECOSYSTEM_ANALYSIS.md,text_reference,reference,diGiTaLdiVe,matched_by_rg,digitaldive
+/Users/steven/diGiTaLdiVe/MasterxEo/SELLABLE_PRODUCTS/04-file-management/src/cursor_project_file_structure.md,text_reference,reference,diGiTaLdiVe,matched_by_rg,digitaldive
+/Users/steven/diGiTaLdiVe/MasterxEo/SELLABLE_PRODUCTS/06-mcp-platform/src/ecosystem_inventory_paths.md,text_reference,reference,diGiTaLdiVe,matched_by_rg,digitaldive
+/Users/steven/diGiTaLdiVe/MasterxEo/SELLABLE_PRODUCTS/06-mcp-platform/src/extensions-audit.md,text_reference,reference,diGiTaLdiVe,matched_by_rg,digitaldive
+/Users/steven/diGiTaLdiVe/MasterxEo/SELLABLE_PRODUCTS/06-mcp-platform/src/findings.md,text_reference,reference,diGiTaLdiVe,matched_by_rg,digitaldive
+/Users/steven/diGiTaLdiVe/MasterxEo/SELLABLE_PRODUCTS/06-mcp-platform/src/mcp_allowlist_alignment_plan_2026-02-08.md,text_reference,reference,diGiTaLdiVe,matched_by_rg,digitaldive
+/Users/steven/diGiTaLdiVe/MasterxEo/SELLABLE_PRODUCTS/06-mcp-platform/src/wiring.md,text_reference,reference,diGiTaLdiVe,matched_by_rg,digitaldive
+/Users/steven/diGiTaLdiVe/MasterxEo/codebase_analysis/05_FINDINGS_SUMMARY.md,text_reference,reference,diGiTaLdiVe,matched_by_rg,digitaldive
+/Users/steven/diGiTaLdiVe/agent-transcripts/sessions/2026-02/1035df3a-f4b9-4efd-9622-2583451ab949.txt,text_reference,reference,diGiTaLdiVe,matched_by_rg,digitaldive
+/Users/steven/diGiTaLdiVe/agent-transcripts/sessions/2026-02/15ff2014-8e38-4125-bdde-ff6b3b623ca3.txt,text_reference,reference,diGiTaLdiVe,matched_by_rg,digitaldive
+/Users/steven/diGiTaLdiVe/agent-transcripts/sessions/2026-02/3efc9d5a-f016-4978-b460-1b3a83a19c19.txt,text_reference,reference,diGiTaLdiVe,matched_by_rg,digitaldive
+/Users/steven/diGiTaLdiVe/agent-transcripts/sessions/2026-02/4d11146c-6387-4593-9072-b4ff34338eb6.txt,text_reference,reference,diGiTaLdiVe,matched_by_rg,digitaldive
+/Users/steven/diGiTaLdiVe/agent-transcripts/sessions/2026-02/75c793e4-827f-4e59-bfae-88b0b8a791dc.txt,text_reference,reference,diGiTaLdiVe,matched_by_rg,digitaldive
+/Users/steven/diGiTaLdiVe/agent-transcripts/sessions/2026-02/87e3d371-300c-4a17-96cd-adb76a8ef9e6.txt,text_reference,reference,diGiTaLdiVe,matched_by_rg,digitaldive
+/Users/steven/diGiTaLdiVe/agent-transcripts/sessions/2026-02/9ea9fd81-162a-4160-915b-0dbcf2bf358f.txt,text_reference,reference,diGiTaLdiVe,matched_by_rg,digitaldive
+/Users/steven/diGiTaLdiVe/agent-transcripts/sessions/2026-02/e9b2dd52-653f-4e63-8e8e-11b6b46e7e5d.txt,text_reference,reference,diGiTaLdiVe,matched_by_rg,digitaldive
+/Users/steven/diGiTaLdiVe/agent-transcripts/sessions/2026-02/f9df410b-8274-4a1d-8934-6219377e3948.txt,text_reference,reference,diGiTaLdiVe,matched_by_rg,digitaldive
+/Users/steven/diGiTaLdiVe/docs/plans/2026-04-15-subagent-ecosystem-analyzer-plan.md,text_reference,reference,diGiTaLdiVe,matched_by_rg,digitaldive
+/Users/steven/diGiTaLdiVe/gemini-conversation-1776340203149.json,text_reference,reference,diGiTaLdiVe,matched_by_rg,digitaldive
+/Users/steven/diGiTaLdiVe/mcPHooker/docs/ecosystem_inventory_paths.md,text_reference,reference,diGiTaLdiVe,matched_by_rg,digitaldive
+/Users/steven/diGiTaLdiVe/mcPHooker/docs/extensions-audit.md,text_reference,reference,diGiTaLdiVe,matched_by_rg,digitaldive
+/Users/steven/diGiTaLdiVe/mcPHooker/docs/findings.md,text_reference,reference,diGiTaLdiVe,matched_by_rg,digitaldive
+/Users/steven/diGiTaLdiVe/mcPHooker/docs/mcp_allowlist_alignment_plan_2026-02-08.md,text_reference,reference,diGiTaLdiVe,matched_by_rg,digitaldive
+/Users/steven/diGiTaLdiVe/mcPHooker/docs/wiring.md,text_reference,reference,diGiTaLdiVe,matched_by_rg,digitaldive
+/Users/steven/diGiTaLdiVe/p-market/01-devflow-pro/skills/ecosystem-clarity/SKILL.md,text_reference,reference,diGiTaLdiVe,matched_by_rg,digitaldive
+/Users/steven/diGiTaLdiVe/p-market/01-devflow-pro/skills/workflow-bootstrap/SKILL.md,text_reference,reference,diGiTaLdiVe,matched_by_rg,digitaldive
+/Users/steven/diGiTaLdiVe/p-market/01-devflow-pro/skills/writing-skills/SKILL.md,text_reference,reference,diGiTaLdiVe,matched_by_rg,digitaldive
+/Users/steven/diGiTaLdiVe/p-market/BUILD_COMPLETE.md,text_reference,reference,diGiTaLdiVe,matched_by_rg,digitaldive
+/Users/steven/diGiTaLdiVe/p-market/COMPLETE_SYSTEM.md,text_reference,reference,diGiTaLdiVe,matched_by_rg,digitaldive
+/Users/steven/diGiTaLdiVe/p-market/DOCUMENTATION/reviews/missed_python_paths_filtered.csv,text_reference,reference,diGiTaLdiVe,matched_by_rg,digitaldive
+/Users/steven/diGiTaLdiVe/p-market/Directory_and_file_agents.md,text_reference,reference,diGiTaLdiVe,matched_by_rg,digitaldive
+/Users/steven/diGiTaLdiVe/p-market/EXTERNAL_IMPORTS/python-marketplace-inventory/comprehensive_scan.py,text_reference,reference,diGiTaLdiVe,matched_by_rg,digitaldive
+/Users/steven/diGiTaLdiVe/p-market/EXTERNAL_IMPORTS/python-marketplace-master/MCP-SERVER-STARTER-KIT/configs/allowlist.json,text_reference,reference,diGiTaLdiVe,matched_by_rg,digitaldive
+/Users/steven/diGiTaLdiVe/p-market/README.md,text_reference,reference,diGiTaLdiVe,matched_by_rg,digitaldive
+/Users/steven/diGiTaLdiVe/p-market/TOOLS_UTILITIES/analyzers/comprehensive_scan.py,text_reference,reference,diGiTaLdiVe,matched_by_rg,digitaldive
+"/Users/steven/diGiTaLdiVe/p-market/iTerm2 Session Apr 12, 2026 at 6:39:06 PM.rtf",text_reference,reference,diGiTaLdiVe,matched_by_rg,digitaldive
+/Users/steven/diGiTaLdiVe/p-market/upWork/settreview.txt,text_reference,reference,diGiTaLdiVe,matched_by_rg,digitaldive
+/Users/steven/diGiTaLdiVe/p-market/xeo/xEo2.txt,text_reference,reference,diGiTaLdiVe,matched_by_rg,digitaldive
+/Users/steven/diGiTaLdiVe/p-market/xeo/xEo_FULL_REPORT.html,text_reference,reference,diGiTaLdiVe,matched_by_rg,digitaldive
+/Users/steven/diGiTaLdiVe/qwen-code-export-2026-04-15T05-27-22-579Z.md,text_reference,reference,diGiTaLdiVe,matched_by_rg,digitaldive
+/Users/steven/diGiTaLdiVe/qwen-code-export-2026-04-15T05-27-27-807Z.html,text_reference,reference,diGiTaLdiVe,matched_by_rg,digitaldive
+/Users/steven/diGiTaLdiVe/tools/subagent-ecosystem-analyzer/README.md,text_reference,reference,diGiTaLdiVe,matched_by_rg,digitaldive
+/Users/steven/diGiTaLdiVe/tools/subagent-ecosystem-analyzer/src/subagent_ecosystem_analyzer/roots.py,text_reference,reference,diGiTaLdiVe,matched_by_rg,digitaldive
+/Users/steven/docs,scan_root,reference,docs,,root
+/Users/steven/docs/CHANGELOG.md,text_reference,reference,docs,matched_by_rg,
+/Users/steven/docs/EVOLUTION_AND_ITEM_HISTORY.md,text_reference,reference,docs,matched_by_rg,
+/Users/steven/docs/learned-context.md,text_reference,reference,docs,matched_by_rg,
+/Users/steven/docs/plans/2026-04-16-workspace-stability-plan.md,text_reference,reference,docs,matched_by_rg,
+/Users/steven/dr-adu,scan_root,reference,dr-adu,,root
+/Users/steven/dr-adu/needs-sorted/COMPLETE_SESSION_AND_ECOSYSTEM_REPORT_2026-04-14.md,text_reference,reference,dr-adu,matched_by_rg,
+/Users/steven/dr-adu/needs-sorted/gemini-lvl.txt,text_reference,reference,dr-adu,matched_by_rg,
+/Users/steven/github,scan_root,reference,github,,root
+/Users/steven/google-cloud-sdk,scan_root,reference,google-cloud-sdk,,root
+/Users/steven/grok,scan_root,reference,grok,,root
+/Users/steven/grok/gemini_Building a Software Ecosystem_2026-04-11 (1).md,text_reference,reference,grok,matched_by_rg,
+/Users/steven/grok/gemini_Building a Software Ecosystem_2026-04-11.md,text_reference,reference,grok,matched_by_rg,
+/Users/steven/grok/gemini_building-a-software-ecosystem_2026-04-11T17-45-21-0400.md,text_reference,reference,grok,matched_by_rg,
+/Users/steven/grok/gemini_building-a-software-ecosystem_2026-04-11T17-45-55-0400.md,text_reference,reference,grok,matched_by_rg,
+/Users/steven/iCloud,scan_root,reference,iCloud,,root
+/Users/steven/json,scan_root,reference,json,,root
+/Users/steven/json/gemini-conversation-1770970080142.json,text_reference,reference,json,matched_by_rg,
+/Users/steven/kimi,scan_root,reference,kimi,,root
+/Users/steven/maigret-reports,scan_root,reference,maigret-reports,,root
+/Users/steven/md,scan_root,reference,md,,root
+/Users/steven/md/AGENTS_SKILLS_TOOLS_FINDINGS.md,text_reference,reference,md,matched_by_rg,
+/Users/steven/md/AGENTS_SKILLS_TOOLS_PLUGINS_INVENTORY.md,text_reference,reference,md,matched_by_rg,
+/Users/steven/md/ChatGPT.md,text_reference,reference,md,matched_by_rg,
+/Users/steven/md/ECOSYSTEM_OPTIMIZATION_REVIEW.md,text_reference,reference,md,matched_by_rg,
+/Users/steven/md/GEMINI.md,text_reference,reference,md,matched_by_rg,
+/Users/steven/md/GEMINI_SESSION_REVIEW_20260209.md,text_reference,reference,md,matched_by_rg,
+/Users/steven/md/Gemini CLI Interaction Summary Project & Environment   Review.md,text_reference,reference,md,matched_by_rg,
+/Users/steven/md/cursor_project_file_structure.md,text_reference,reference,md,matched_by_rg,
+/Users/steven/my-simple,scan_root,reference,my-simple,,root
+/Users/steven/n8n_workflows,scan_root,reference,n8n_workflows,,root
+/Users/steven/node_modules,scan_root,reference,node_modules,,root
+/Users/steven/prompt-engineering-exploration,scan_root,reference,prompt-engineering-exploration,,root
+/Users/steven/pythons,scan_root,reference,pythons,,root
+/Users/steven/stash-backups,scan_root,reference,stash-backups,,root
+/Users/steven/trader-ai,scan_root,reference,trader-ai,,root
+/Users/steven/txt,scan_root,reference,txt,,root
+/Users/steven/txt/Untitled.txt,text_reference,reference,txt,matched_by_rg,
+/Users/steven/txt/explain-use.txt,text_reference,reference,txt,matched_by_rg,
+/Users/steven/txt/iterm.txt,text_reference,reference,txt,matched_by_rg,
+/Users/steven/txt/settreview.txt,text_reference,reference,txt,matched_by_rg,
+/Users/steven/txt/suno_extractor_all_paths.txt,text_reference,reference,txt,matched_by_rg,
+/Users/steven/txt/universe-creation-oragnizgion.txt,text_reference,reference,txt,matched_by_rg,
+/Users/steven/userscripts,scan_root,reference,userscripts,,root
+/Users/steven/uv-demo,scan_root,reference,uv-demo,,root
+/Users/steven/workspace,scan_root,reference,workspace,,root
+/Users/steven/zombot-simple-gallery,scan_root,reference,zombot-simple-gallery,,root
+/Users/steven/zsh-autocomplete,scan_root,reference,zsh-autocomplete,,root
+/Users/steven/zsh-completions,scan_root,reference,zsh-completions,,root
+/Users/steven/iterm2,scan_root,reference_or_upstream,iterm2,,root
+/Users/steven/iterm2/CLAUDE.md,text_reference,reference_or_upstream,iterm2,matched_by_rg,iterm2
+/Users/steven/iterm2/docs/agent_ops/handoffs/handoff_2026-04-11_13-51-23.md,text_reference,reference_or_upstream,iterm2,matched_by_rg,iterm2
+/Users/steven/iterm2/docs/agent_ops/steven_inventory.txt,text_reference,reference_or_upstream,iterm2,matched_by_rg,iterm2
+/Users/steven/iterm2/docs/agent_ops/steven_top_level.txt,text_reference,reference_or_upstream,iterm2,matched_by_rg,iterm2
+/Users/steven/iterm2/docs/comprehension-summary_2026-02-10.md,text_reference,reference_or_upstream,iterm2,matched_by_rg,iterm2
+/Users/steven/iterm2/docs/discovery_2026-02-10.md,text_reference,reference_or_upstream,iterm2,matched_by_rg,iterm2
+/Users/steven/iterm2/docs/exploration_superpowers_ecosystems_2026-02-10.md,text_reference,reference_or_upstream,iterm2,matched_by_rg,iterm2
+/Users/steven/iterm2/docs/plans/content-awareness-implementation.md,text_reference,reference_or_upstream,iterm2,matched_by_rg,iterm2
+/Users/steven/iterm2/docs/resources-available-index.md,text_reference,reference_or_upstream,iterm2,matched_by_rg,iterm2
+/Users/steven/iterm2/iterm2-set.txt,text_reference,reference_or_upstream,iterm2,matched_by_rg,iterm2
+/Users/steven/scripts,scan_root,reference_or_upstream,scripts,,root
+/Users/steven/scripts/full-home-backup.sh,text_reference,reference_or_upstream,scripts,matched_by_rg,scripts
+/Users/steven/supremepowers,scan_root,reference_or_upstream,supremepowers,,root
+/Users/steven/supremepowers/.serena/project.yml,text_reference,reference_or_upstream,supremepowers,matched_by_rg,supremepowers
+/Users/steven/supremepowers/2026-02-13-superpowers-supremepower-research-and-improvements.md,text_reference,reference_or_upstream,supremepowers,matched_by_rg,supremepowers
+/Users/steven/supremepowers/2026-02-13-supremepower-incorporation-design.md,text_reference,reference_or_upstream,supremepowers,matched_by_rg,supremepowers
+/Users/steven/supremepowers/2026-02-13-supremepower-incorporation-narrative.md,text_reference,reference_or_upstream,supremepowers,matched_by_rg,supremepowers
+/Users/steven/supremepowers/CHANGELOG.md,text_reference,reference_or_upstream,supremepowers,matched_by_rg,supremepowers
+/Users/steven/supremepowers/README.md,text_reference,reference_or_upstream,supremepowers,matched_by_rg,supremepowers
+/Users/steven/supremepowers/core/skills/ecosystem-clarity/SKILL.md,text_reference,reference_or_upstream,supremepowers,matched_by_rg,supremepowers
+/Users/steven/supremepowers/core/skills/workflow-bootstrap/SKILL.md,text_reference,reference_or_upstream,supremepowers,matched_by_rg,supremepowers
+/Users/steven/supremepowers/docs-site/docs/ecosystem-map.md,text_reference,reference_or_upstream,supremepowers,matched_by_rg,supremepowers
+/Users/steven/supremepowers/docs-site/docs/getting-started.md,text_reference,reference_or_upstream,supremepowers,matched_by_rg,supremepowers
+/Users/steven/supremepowers/docs-site/docs/intro.mdx,text_reference,reference_or_upstream,supremepowers,matched_by_rg,supremepowers
+/Users/steven/supremepowers/docs/ARCHITECTURE.md,text_reference,reference_or_upstream,supremepowers,matched_by_rg,supremepowers
+/Users/steven/supremepowers/docs/ECOSYSTEM_MAP.md,text_reference,reference_or_upstream,supremepowers,matched_by_rg,supremepowers
+/Users/steven/supremepowers/docs/IMPROVEMENTS.md,text_reference,reference_or_upstream,supremepowers,matched_by_rg,supremepowers
+/Users/steven/supremepowers/docs/README.md,text_reference,reference_or_upstream,supremepowers,matched_by_rg,supremepowers
+/Users/steven/supremepowers/docs/changelogs/2026-04-20-ecosystem-and-flow-reliability.md,text_reference,reference_or_upstream,supremepowers,matched_by_rg,supremepowers
+/Users/steven/supremepowers/docs/configuration.md,text_reference,reference_or_upstream,supremepowers,matched_by_rg,supremepowers
+/Users/steven/supremepowers/docs/consolidated/CONTENT-FOOTPRINT.md,text_reference,reference_or_upstream,supremepowers,matched_by_rg,supremepowers
+/Users/steven/supremepowers/docs/extending.md,text_reference,reference_or_upstream,supremepowers,matched_by_rg,supremepowers
+/Users/steven/supremepowers/docs/imported-qwen/IMPORT_MANIFEST.md,text_reference,reference_or_upstream,supremepowers,matched_by_rg,supremepowers
+/Users/steven/supremepowers/docs/imported-qwen/IMPORT_PROVENANCE.md,text_reference,reference_or_upstream,supremepowers,matched_by_rg,supremepowers
+/Users/steven/supremepowers/docs/imported-qwen/INTEGRATION_SUMMARY.md,text_reference,reference_or_upstream,supremepowers,matched_by_rg,supremepowers
+/Users/steven/supremepowers/docs/imported-qwen/Logic_Flows.md,text_reference,reference_or_upstream,supremepowers,matched_by_rg,supremepowers
+/Users/steven/supremepowers/docs/imported-qwen/Master_Recall_Index.md,text_reference,reference_or_upstream,supremepowers,matched_by_rg,supremepowers
+/Users/steven/supremepowers/docs/imported-qwen/QWEN_INVOKE_INDEX_BY_TYPE.md,text_reference,reference_or_upstream,supremepowers,matched_by_rg,supremepowers
+/Users/steven/supremepowers/docs/imported-qwen/QWEN_SYSTEM_DEFINITION.md,text_reference,reference_or_upstream,supremepowers,matched_by_rg,supremepowers
+/Users/steven/supremepowers/docs/imported-qwen/README.md,text_reference,reference_or_upstream,supremepowers,matched_by_rg,supremepowers
+/Users/steven/supremepowers/docs/imported-qwen/Working_Principles.md,text_reference,reference_or_upstream,supremepowers,matched_by_rg,supremepowers
+/Users/steven/supremepowers/docs/imported-qwen/docs/CHANGELOG.md,text_reference,reference_or_upstream,supremepowers,matched_by_rg,supremepowers
+/Users/steven/supremepowers/docs/imported-qwen/docs/EDIT_BOUNDARY_QUICKCHECK.md,text_reference,reference_or_upstream,supremepowers,matched_by_rg,supremepowers
+/Users/steven/supremepowers/docs/imported-qwen/docs/EVOLUTION_AND_ITEM_HISTORY.md,text_reference,reference_or_upstream,supremepowers,matched_by_rg,supremepowers
+/Users/steven/supremepowers/docs/imported-qwen/docs/HOOKS_MODEL_AND_IMPLEMENTATION.md,text_reference,reference_or_upstream,supremepowers,matched_by_rg,supremepowers
+/Users/steven/supremepowers/docs/imported-qwen/docs/INSTALLATION_HOST_CROSSWALK.md,text_reference,reference_or_upstream,supremepowers,matched_by_rg,supremepowers
+/Users/steven/supremepowers/docs/imported-qwen/docs/LANGUAGE_AND_REFERENCE_STANDARD.md,text_reference,reference_or_upstream,supremepowers,matched_by_rg,supremepowers
+/Users/steven/supremepowers/docs/imported-qwen/docs/LINK_PATHS_USAGE_WORKFLOWS_AND_MULTI_ABILITY.md,text_reference,reference_or_upstream,supremepowers,matched_by_rg,supremepowers
+/Users/steven/supremepowers/docs/imported-qwen/docs/QWEN_CAPABILITY_REGISTRY.md,text_reference,reference_or_upstream,supremepowers,matched_by_rg,supremepowers
+/Users/steven/supremepowers/docs/imported-qwen/docs/SOURCE_OF_TRUTH_AND_LAYERS.md,text_reference,reference_or_upstream,supremepowers,matched_by_rg,supremepowers
+/Users/steven/supremepowers/docs/imported-qwen/docs/contributor-guidelines.md,text_reference,reference_or_upstream,supremepowers,matched_by_rg,supremepowers
+/Users/steven/supremepowers/docs/imported-qwen/docs/engineering-patterns.md,text_reference,reference_or_upstream,supremepowers,matched_by_rg,supremepowers
+/Users/steven/supremepowers/docs/imported-qwen/docs/learned-context.md,text_reference,reference_or_upstream,supremepowers,matched_by_rg,supremepowers
+/Users/steven/supremepowers/docs/imported-qwen/docs/model-providers-free-and-byok.md,text_reference,reference_or_upstream,supremepowers,matched_by_rg,supremepowers
+/Users/steven/supremepowers/docs/imported-qwen/docs/plans/2026-04-12-agent-management.md,text_reference,reference_or_upstream,supremepowers,matched_by_rg,supremepowers
+/Users/steven/supremepowers/docs/imported-qwen/docs/plans/2026-04-16-hook-bootstrap-scenarios.md,text_reference,reference_or_upstream,supremepowers,matched_by_rg,supremepowers
+/Users/steven/supremepowers/docs/installation.md,text_reference,reference_or_upstream,supremepowers,matched_by_rg,supremepowers
+/Users/steven/supremepowers/docs/integrations/qwen-supremepower/ADAPTIVE_STYLE_IMPLEMENTATION.md,text_reference,reference_or_upstream,supremepowers,matched_by_rg,supremepowers
+/Users/steven/supremepowers/docs/integrations/qwen-supremepower/README.md,text_reference,reference_or_upstream,supremepowers,matched_by_rg,supremepowers
+/Users/steven/supremepowers/docs/integrations/qwen-supremepower/qwen-skill-triggers.md,text_reference,reference_or_upstream,supremepowers,matched_by_rg,supremepowers
+/Users/steven/supremepowers/docs/integrations/qwen-supremepower/qwen-tool-mapping.md,text_reference,reference_or_upstream,supremepowers,matched_by_rg,supremepowers
+/Users/steven/supremepowers/docs/integrations/qwen-supremepower/session-start-context.md,text_reference,reference_or_upstream,supremepowers,matched_by_rg,supremepowers
+/Users/steven/supremepowers/docs/integrations/qwen-supremepower/superpowers-registry.md,text_reference,reference_or_upstream,supremepowers,matched_by_rg,supremepowers
+/Users/steven/supremepowers/docs/phase1-summary.md,text_reference,reference_or_upstream,supremepowers,matched_by_rg,supremepowers
+/Users/steven/supremepowers/docs/phase2-summary.md,text_reference,reference_or_upstream,supremepowers,matched_by_rg,supremepowers
+/Users/steven/supremepowers/docs/plans/phase2-gemini-integration-design.md,text_reference,reference_or_upstream,supremepowers,matched_by_rg,supremepowers
+/Users/steven/supremepowers/docs/plans/phase2-implementation.md,text_reference,reference_or_upstream,supremepowers,matched_by_rg,supremepowers
+/Users/steven/supremepowers/docs/plans/snapshots-from-installs/README.md,text_reference,reference_or_upstream,supremepowers,matched_by_rg,supremepowers
+/Users/steven/supremepowers/docs/plans/snapshots-from-installs/gemini-extension/2025-12-29-phase2-gemini-integration-design.md,text_reference,reference_or_upstream,supremepowers,matched_by_rg,supremepowers
+/Users/steven/supremepowers/docs/plans/snapshots-from-installs/gemini-extension/2025-12-29-phase2-implementation.md,text_reference,reference_or_upstream,supremepowers,matched_by_rg,supremepowers
+/Users/steven/supremepowers/docs/plans/snapshots-from-installs/qwen-integration/2025-12-29-phase2-gemini-integration-design.md,text_reference,reference_or_upstream,supremepowers,matched_by_rg,supremepowers
+/Users/steven/supremepowers/docs/plans/snapshots-from-installs/qwen-integration/2025-12-29-phase2-implementation.md,text_reference,reference_or_upstream,supremepowers,matched_by_rg,supremepowers
+/Users/steven/supremepowers/docs/platforms/gemini-cli.md,text_reference,reference_or_upstream,supremepowers,matched_by_rg,supremepowers
+/Users/steven/supremepowers/docs/snapshots/home-supremepower-skills-disabled/README.md,text_reference,reference_or_upstream,supremepowers,matched_by_rg,supremepowers
+/Users/steven/supremepowers/docs/snapshots/home-supremepower-skills-disabled/disabled/ecosystem-clarity/SKILL.md,text_reference,reference_or_upstream,supremepowers,matched_by_rg,supremepowers
+/Users/steven/supremepowers/docs/snapshots/home-supremepower-skills-disabled/disabled/workflow-bootstrap/SKILL.md,text_reference,reference_or_upstream,supremepowers,matched_by_rg,supremepowers
+/Users/steven/supremepowers/docs/snapshots/home-supremepower-skills-disabled/disabled/writing-skills/SKILL.md,text_reference,reference_or_upstream,supremepowers,matched_by_rg,supremepowers
+/Users/steven/supremepowers/docs/troubleshooting.md,text_reference,reference_or_upstream,supremepowers,matched_by_rg,supremepowers
+/Users/steven/supremepowers/docs/usage.md,text_reference,reference_or_upstream,supremepowers,matched_by_rg,supremepowers
+/Users/steven/supremepowers/examples/README.md,text_reference,reference_or_upstream,supremepowers,matched_by_rg,supremepowers
+/Users/steven/supremepowers/gemini-extension.json,text_reference,reference_or_upstream,supremepowers,matched_by_rg,supremepowers
+/Users/steven/supremepowers/mcp-server/src/server.ts,text_reference,reference_or_upstream,supremepowers,matched_by_rg,supremepowers
+/Users/steven/supremepowers/package-lock.json,text_reference,reference_or_upstream,supremepowers,matched_by_rg,supremepowers
+/Users/steven/supremepowers/package.json,text_reference,reference_or_upstream,supremepowers,matched_by_rg,supremepowers
+/Users/steven/supremepowers/scripts/install.sh,text_reference,reference_or_upstream,supremepowers,matched_by_rg,supremepowers
+/Users/steven/supremepowers/skills/ecosystem-clarity/SKILL.md,text_reference,reference_or_upstream,supremepowers,matched_by_rg,supremepowers
+/Users/steven/supremepowers/skills/workflow-bootstrap/SKILL.md,text_reference,reference_or_upstream,supremepowers,matched_by_rg,supremepowers
+/Users/steven/supremepowers/superpowers/core/skills/ecosystem-clarity/SKILL.md,text_reference,reference_or_upstream,supremepowers,matched_by_rg,supremepowers
+/Users/steven/supremepowers/superpowers/core/skills/workflow-bootstrap/SKILL.md,text_reference,reference_or_upstream,supremepowers,matched_by_rg,supremepowers
+/Users/steven/supremepowers/superpowers/docs/consolidated/CONTENT-FOOTPRINT.md,text_reference,reference_or_upstream,supremepowers,matched_by_rg,supremepowers
+/Users/steven/supremepowers/superpowers/skills/ecosystem-clarity/SKILL.md,text_reference,reference_or_upstream,supremepowers,matched_by_rg,supremepowers
+/Users/steven/supremepowers/superpowers/skills/workflow-bootstrap/SKILL.md,text_reference,reference_or_upstream,supremepowers,matched_by_rg,supremepowers
+/Users/steven/supremepowers/tests/e2e/README.md,text_reference,reference_or_upstream,supremepowers,matched_by_rg,supremepowers
+/Users/steven/supremepowers/tests/e2e/gemini-cli.test.js,text_reference,reference_or_upstream,supremepowers,matched_by_rg,supremepowers
+/Users/steven/supremepowers/tests/integration/extension.test.js,text_reference,reference_or_upstream,supremepowers,matched_by_rg,supremepowers
+/Users/steven/supremepowers/tests/integration/tools/activate-agents.test.js,text_reference,reference_or_upstream,supremepowers,matched_by_rg,supremepowers
+/Users/steven/supremepowers/tests/unit/extension/manifest.test.js,text_reference,reference_or_upstream,supremepowers,matched_by_rg,supremepowers
+/Users/steven/supremepowers/tests/unit/mcp-server/server.test.js,text_reference,reference_or_upstream,supremepowers,matched_by_rg,supremepowers

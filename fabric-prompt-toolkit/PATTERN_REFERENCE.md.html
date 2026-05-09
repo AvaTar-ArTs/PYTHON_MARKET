@@ -1,0 +1,1681 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>📚 Complete Pattern Reference</title>
+  <style>
+    :root {
+      --bg: #f6f1e8;
+      --paper: #fffdf8;
+      --ink: #1f2933;
+      --muted: #5c6773;
+      --line: #e6dcc9;
+      --accent: #0f766e;
+      --accent-soft: #dff5f2;
+      --code: #f4efe5;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at top right, #f4e7cf 0, transparent 28%),
+        linear-gradient(180deg, #fbf7ef 0%, var(--bg) 100%);
+      font-family: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", serif;
+      line-height: 1.65;
+    }
+    .shell {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 32px 20px 80px;
+    }
+    .masthead {
+      margin-bottom: 24px;
+      padding: 24px 28px;
+      background: rgba(255, 253, 248, 0.88);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      backdrop-filter: blur(8px);
+    }
+    .eyebrow {
+      margin: 0 0 10px;
+      color: var(--accent);
+      font: 600 12px/1.2 ui-monospace, "SFMono-Regular", Menlo, monospace;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    h1 {
+      margin: 0;
+      font-size: clamp(2rem, 4vw, 3.4rem);
+      line-height: 1.05;
+    }
+    .meta {
+      margin-top: 14px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+    .meta a {
+      color: var(--accent);
+    }
+    article {
+      padding: 32px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      box-shadow: 0 10px 30px rgba(94, 82, 64, 0.08);
+      overflow-wrap: anywhere;
+    }
+    article > :first-child {
+      margin-top: 0;
+    }
+    h1, h2, h3, h4 {
+      line-height: 1.15;
+      margin-top: 1.4em;
+      margin-bottom: 0.5em;
+    }
+    p, li {
+      font-size: 1.02rem;
+    }
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+    code {
+      padding: 0.15em 0.4em;
+      background: var(--code);
+      border-radius: 6px;
+      font: 0.92em ui-monospace, "SFMono-Regular", Menlo, monospace;
+    }
+    pre {
+      overflow-x: auto;
+      padding: 16px 18px;
+      background: #1f2933;
+      color: #f8fafc;
+      border-radius: 14px;
+    }
+    pre code {
+      background: transparent;
+      padding: 0;
+      color: inherit;
+    }
+    blockquote {
+      margin: 1.25rem 0;
+      padding: 0.75rem 1rem;
+      border-left: 4px solid var(--accent);
+      background: var(--accent-soft);
+      color: #153b39;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1.25rem 0;
+      font-size: 0.97rem;
+    }
+    th, td {
+      padding: 10px 12px;
+      border: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: #f7f0e2;
+    }
+    img {
+      max-width: 100%;
+      height: auto;
+    }
+    ul, ol {
+      padding-left: 1.4rem;
+    }
+    @media (max-width: 700px) {
+      .shell {
+        padding: 16px 12px 56px;
+      }
+      .masthead, article {
+        padding: 20px;
+        border-radius: 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <section class="masthead">
+      <p class="eyebrow">PYTHON MARKETPLACE MASTER</p>
+      <h1>📚 Complete Pattern Reference</h1>
+      <div class="meta">
+        Source: <a href="PATTERN_REFERENCE.md">fabric-prompt-toolkit/PATTERN_REFERENCE.md</a><br>
+        Generated: 2026-04-26 14:18:46 EDT<br>
+        <a href="../HTML_EXPORT_INDEX.html">HTML export index</a>
+      </div>
+    </section>
+    <article>
+<h1>📚 Complete Pattern Reference</h1>
+<p><strong>228 AI Prompt Patterns Across 15 Categories</strong></p>
+<hr />
+<h2>📊 Category Summary</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Category</th>
+<th>Patterns</th>
+<th>Best For</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Coding &amp; Development</td>
+<td>24</td>
+<td>Developers, engineers</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Cybersecurity</td>
+<td>22</td>
+<td>Security professionals</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Analysis &amp; Evaluation</td>
+<td>27</td>
+<td>Analysts, reviewers</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Content Creation</td>
+<td>20</td>
+<td>Writers, creators</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Extraction &amp; Mining</td>
+<td>35</td>
+<td>Researchers, learners</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Summarization</td>
+<td>14</td>
+<td>Anyone short on time</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Business &amp; Strategy</td>
+<td>10</td>
+<td>Entrepreneurs, executives</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Visualization</td>
+<td>9</td>
+<td>Presenters, analysts</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Education</td>
+<td>11</td>
+<td>Teachers, students</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Writing Improvement</td>
+<td>8</td>
+<td>Editors, writers</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Philosophy &amp; Psychology</td>
+<td>12</td>
+<td>Thinkers, coaches</td>
+</tr>
+<tr>
+<td>12</td>
+<td>Self-Improvement</td>
+<td>16</td>
+<td>Personal growth</td>
+</tr>
+<tr>
+<td>13</td>
+<td>Rating &amp; Evaluation</td>
+<td>7</td>
+<td>Content reviewers</td>
+</tr>
+<tr>
+<td>14</td>
+<td>Translation</td>
+<td>3</td>
+<td>Multilingual users</td>
+</tr>
+<tr>
+<td>15</td>
+<td>Utility &amp; Meta</td>
+<td>13</td>
+<td>Power users</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>1. 🔨 Coding &amp; Development (24 patterns)</h2>
+<table>
+<thead>
+<tr>
+<th>Pattern</th>
+<th>Description</th>
+<th>Use When</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>agility_story</code></td>
+<td>Generate user stories and acceptance criteria in JSON</td>
+<td>Sprint planning</td>
+</tr>
+<tr>
+<td><code>ai</code></td>
+<td>Deep interpretation of technical questions</td>
+<td>Understanding complex topics</td>
+</tr>
+<tr>
+<td><code>coding_master</code></td>
+<td>Explain coding concepts to beginners</td>
+<td>Teaching, documentation</td>
+</tr>
+<tr>
+<td><code>create_coding_feature</code></td>
+<td>Generate secure, composable code features</td>
+<td>Building new features</td>
+</tr>
+<tr>
+<td><code>create_coding_project</code></td>
+<td>Generate wireframes and starter code from ideas</td>
+<td>Project kickoff</td>
+</tr>
+<tr>
+<td><code>create_command</code></td>
+<td>Generate CLI commands from descriptions</td>
+<td>Automation</td>
+</tr>
+<tr>
+<td><code>create_design_document</code></td>
+<td>C4 model design document creation</td>
+<td>Architecture planning</td>
+</tr>
+<tr>
+<td><code>create_git_diff_commit</code></td>
+<td>Generate Git commands and commit messages</td>
+<td>Version control</td>
+</tr>
+<tr>
+<td><code>create_loe_document</code></td>
+<td>Level of Effort estimation documents</td>
+<td>Project estimation</td>
+</tr>
+<tr>
+<td><code>create_prd</code></td>
+<td>Product Requirements Document generator</td>
+<td>Product planning</td>
+</tr>
+<tr>
+<td><code>create_user_story</code></td>
+<td>Write technical user stories</td>
+<td>Agile development</td>
+</tr>
+<tr>
+<td><code>explain_code</code></td>
+<td>Explain code, security output, configs</td>
+<td>Code review, learning</td>
+</tr>
+<tr>
+<td><code>explain_docs</code></td>
+<td>Restructure tool documentation</td>
+<td>Documentation</td>
+</tr>
+<tr>
+<td><code>generate_code_rules</code></td>
+<td>Generate coding standards/rules</td>
+<td>Team standards</td>
+</tr>
+<tr>
+<td><code>refine_design_document</code></td>
+<td>Improve existing design documents</td>
+<td>Design iteration</td>
+</tr>
+<tr>
+<td><code>review_code</code></td>
+<td>Principal engineer-level code review</td>
+<td>Code review</td>
+</tr>
+<tr>
+<td><code>review_design</code></td>
+<td>Review system design documents</td>
+<td>Architecture review</td>
+</tr>
+<tr>
+<td><code>write_pull-request</code></td>
+<td>Generate pull request descriptions</td>
+<td>Code collaboration</td>
+</tr>
+<tr>
+<td><code>write_semgrep_rule</code></td>
+<td>Write Semgrep static analysis rules</td>
+<td>Security scanning</td>
+</tr>
+<tr>
+<td><code>write_nuclei_template_rule</code></td>
+<td>Write Nuclei vulnerability templates</td>
+<td>Security testing</td>
+</tr>
+<tr>
+<td><code>ask_secure_by_design_questions</code></td>
+<td>Generate security-focused design questions</td>
+<td>Secure development</td>
+</tr>
+<tr>
+<td><code>ask_uncle_duke</code></td>
+<td>Multi-agent research and code review coordination</td>
+<td>Complex reviews</td>
+</tr>
+<tr>
+<td><code>analyze_terraform_plan</code></td>
+<td>Analyze Terraform infrastructure plans</td>
+<td>Infrastructure review</td>
+</tr>
+<tr>
+<td><code>extract_mcp_servers</code></td>
+<td>Extract MCP server configurations</td>
+<td>AI tool setup</td>
+</tr>
+<tr>
+<td><code>apply_ul_tags</code></td>
+<td>Apply unordered list tags</td>
+<td>Formatting</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>2. 🔒 Cybersecurity &amp; Threat Intelligence (22 patterns)</h2>
+<table>
+<thead>
+<tr>
+<th>Pattern</th>
+<th>Description</th>
+<th>Use When</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>analyze_threat_report</code></td>
+<td>Extract insights, trends, stats from threat reports</td>
+<td>Threat intelligence</td>
+</tr>
+<tr>
+<td><code>analyze_threat_report_trends</code></td>
+<td>Extract up to 50 trends from threat reports</td>
+<td>Trend analysis</td>
+</tr>
+<tr>
+<td><code>analyze_threat_report_cmds</code></td>
+<td>Extract actionable security commands from reports</td>
+<td>Incident response</td>
+</tr>
+<tr>
+<td><code>analyze_malware</code></td>
+<td>Malware analysis and indicator extraction</td>
+<td>Malware analysis</td>
+</tr>
+<tr>
+<td><code>analyze_incident</code></td>
+<td>Cybersecurity breach incident analysis</td>
+<td>Incident response</td>
+</tr>
+<tr>
+<td><code>analyze_email_headers</code></td>
+<td>SPF/DKIM/DMARC/ARC email header analysis</td>
+<td>Email forensics</td>
+</tr>
+<tr>
+<td><code>create_sigma_rules</code></td>
+<td>Convert TTPs to Sigma detection rules</td>
+<td>Detection engineering</td>
+</tr>
+<tr>
+<td><code>create_stride_threat_model</code></td>
+<td>STRIDE-based threat modeling</td>
+<td>Threat modeling</td>
+</tr>
+<tr>
+<td><code>create_threat_scenarios</code></td>
+<td>Narrative-based threat modeling</td>
+<td>Risk assessment</td>
+</tr>
+<tr>
+<td><code>create_cyber_summary</code></td>
+<td>Summarize cybersecurity threats/vulnerabilities</td>
+<td>Briefings</td>
+</tr>
+<tr>
+<td><code>create_security_update</code></td>
+<td>Security newsletter update creation</td>
+<td>Communications</td>
+</tr>
+<tr>
+<td><code>create_network_threat_landscape</code></td>
+<td>Network scan threat report generation</td>
+<td>Network security</td>
+</tr>
+<tr>
+<td><code>create_report_finding</code></td>
+<td>Structured security finding report</td>
+<td>Penetration testing</td>
+</tr>
+<tr>
+<td><code>improve_report_finding</code></td>
+<td>Improve existing security findings</td>
+<td>Report writing</td>
+</tr>
+<tr>
+<td><code>extract_poc</code></td>
+<td>Extract proof-of-concept URLs and commands</td>
+<td>Vulnerability research</td>
+</tr>
+<tr>
+<td><code>extract_ctf_writeup</code></td>
+<td>Extract CTF engagement writeups</td>
+<td>CTF analysis</td>
+</tr>
+<tr>
+<td><code>write_hackerone_report</code></td>
+<td>Bug bounty report generation</td>
+<td>Bug bounties</td>
+</tr>
+<tr>
+<td><code>analyze_logs</code></td>
+<td>Server log analysis</td>
+<td>Log review</td>
+</tr>
+<tr>
+<td><code>summarize_git_changes</code></td>
+<td>Summarize git changes</td>
+<td>Code review</td>
+</tr>
+<tr>
+<td><code>summarize_git_diff</code></td>
+<td>Summarize git diff output</td>
+<td>Code review</td>
+</tr>
+<tr>
+<td><code>summarize_pull-requests</code></td>
+<td>Summarize pull requests</td>
+<td>Code review</td>
+</tr>
+<tr>
+<td><code>create_ttrc_graph</code></td>
+<td>Time-to-remediate vulnerability CSV generation</td>
+<td>Metrics</td>
+</tr>
+<tr>
+<td><code>create_ttrc_narrative</code></td>
+<td>TTRC progress narrative</td>
+<td>Reporting</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>3. 📊 Analysis &amp; Evaluation (27 patterns)</h2>
+<table>
+<thead>
+<tr>
+<th>Pattern</th>
+<th>Description</th>
+<th>Use When</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>analyze_prose</code></td>
+<td>Rate writing on novelty, clarity, prose (A-F scale)</td>
+<td>Writing review</td>
+</tr>
+<tr>
+<td><code>analyze_prose_json</code></td>
+<td>Same as above but JSON output</td>
+<td>Programmatic analysis</td>
+</tr>
+<tr>
+<td><code>analyze_prose_pinker</code></td>
+<td>Evaluate prose per Steven Pinker's style guide</td>
+<td>Writing improvement</td>
+</tr>
+<tr>
+<td><code>analyze_claims</code></td>
+<td>Rate truth claims with evidence and fallacies</td>
+<td>Fact-checking</td>
+</tr>
+<tr>
+<td><code>analyze_debate</code></td>
+<td>Rate debates on insight, emotionality, arguments</td>
+<td>Debate analysis</td>
+</tr>
+<tr>
+<td><code>analyze_paper</code></td>
+<td>Research paper analysis with rigor/quality assessment</td>
+<td>Academic review</td>
+</tr>
+<tr>
+<td><code>analyze_paper_simple</code></td>
+<td>Simplified academic paper analysis</td>
+<td>Quick paper review</td>
+</tr>
+<tr>
+<td><code>analyze_patent</code></td>
+<td>Patent analysis for novelty/inventive step</td>
+<td>Patent research</td>
+</tr>
+<tr>
+<td><code>analyze_personality</code></td>
+<td>Deep psychological profile of a person</td>
+<td>Psychology</td>
+</tr>
+<tr>
+<td><code>analyze_presentation</code></td>
+<td>Presentation review and critique</td>
+<td>Presentation feedback</td>
+</tr>
+<tr>
+<td><code>analyze_product_feedback</code></td>
+<td>Analyze and prioritize user feedback</td>
+<td>Product management</td>
+</tr>
+<tr>
+<td><code>analyze_proposition</code></td>
+<td>Ballot proposition analysis</td>
+<td>Political analysis</td>
+</tr>
+<tr>
+<td><code>analyze_bill</code></td>
+<td>Legislation analysis (overt + covert goals)</td>
+<td>Policy analysis</td>
+</tr>
+<tr>
+<td><code>analyze_bill_short</code></td>
+<td>Concise legislation analysis</td>
+<td>Quick policy review</td>
+</tr>
+<tr>
+<td><code>analyze_candidates</code></td>
+<td>Political candidate comparison</td>
+<td>Election analysis</td>
+</tr>
+<tr>
+<td><code>analyze_comments</code></td>
+<td>Internet comment sentiment analysis</td>
+<td>Community management</td>
+</tr>
+<tr>
+<td><code>analyze_risk</code></td>
+<td>Third-party vendor risk assessment</td>
+<td>Vendor management</td>
+</tr>
+<tr>
+<td><code>analyze_sales_call</code></td>
+<td>Sales call performance rating (1-10 scale)</td>
+<td>Sales training</td>
+</tr>
+<tr>
+<td><code>analyze_spiritual_text</code></td>
+<td>Compare spiritual texts to King James Bible</td>
+<td>Religious study</td>
+</tr>
+<tr>
+<td><code>analyze_tech_impact</code></td>
+<td>Technology societal impact analysis</td>
+<td>Tech ethics</td>
+</tr>
+<tr>
+<td><code>analyze_military_strategy</code></td>
+<td>Historical battle strategic analysis</td>
+<td>Military study</td>
+</tr>
+<tr>
+<td><code>analyze_mistakes</code></td>
+<td>Analyze past thinking mistakes, map to beliefs</td>
+<td>Self-improvement</td>
+</tr>
+<tr>
+<td><code>analyze_interviewer_techniques</code></td>
+<td>Analyze interviewer unique qualities</td>
+<td>Media analysis</td>
+</tr>
+<tr>
+<td><code>analyze_cfp_submission</code></td>
+<td>Conference talk submission evaluation</td>
+<td>Conference planning</td>
+</tr>
+<tr>
+<td><code>analyze_answers</code></td>
+<td>Evaluate quiz answers against learning objectives</td>
+<td>Education</td>
+</tr>
+<tr>
+<td><code>find_logical_fallacies</code></td>
+<td>Identify and classify argument fallacies</td>
+<td>Critical thinking</td>
+</tr>
+<tr>
+<td><code>find_hidden_message</code></td>
+<td>Extract hidden political messages</td>
+<td>Media analysis</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>4. ✍️ Content Creation &amp; Writing (20 patterns)</h2>
+<table>
+<thead>
+<tr>
+<th>Pattern</th>
+<th>Description</th>
+<th>Use When</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>write_essay</code></td>
+<td>Essay writing</td>
+<td>Academic writing</td>
+</tr>
+<tr>
+<td><code>write_essay_pg</code></td>
+<td>Essay writing (variant)</td>
+<td>Academic writing</td>
+</tr>
+<tr>
+<td><code>write_micro_essay</code></td>
+<td>Micro-essay writing</td>
+<td>Short-form content</td>
+</tr>
+<tr>
+<td><code>write_latex</code></td>
+<td>LaTeX document generation</td>
+<td>Academic publishing</td>
+</tr>
+<tr>
+<td><code>tweet</code></td>
+<td>Tweet creation guide with emojis</td>
+<td>Social media</td>
+</tr>
+<tr>
+<td><code>create_newsletter_entry</code></td>
+<td>Newsletter-style article summary</td>
+<td>Email marketing</td>
+</tr>
+<tr>
+<td><code>create_show_intro</code></td>
+<td>Podcast show intro creation</td>
+<td>Podcasting</td>
+</tr>
+<tr>
+<td><code>create_keynote</code></td>
+<td>TED-style keynote presentation</td>
+<td>Public speaking</td>
+</tr>
+<tr>
+<td><code>create_academic_paper</code></td>
+<td>Academic paper in LaTeX</td>
+<td>Research</td>
+</tr>
+<tr>
+<td><code>enrich_blog_post</code></td>
+<td>Enhance Markdown blog posts</td>
+<td>Blogging</td>
+</tr>
+<tr>
+<td><code>create_story_about_person</code></td>
+<td>Psychological short story creation</td>
+<td>Creative writing</td>
+</tr>
+<tr>
+<td><code>create_story_about_people_interaction</code></td>
+<td>Two-persona character-driven story</td>
+<td>Creative writing</td>
+</tr>
+<tr>
+<td><code>create_story_explanation</code></td>
+<td>Complex concept in story format</td>
+<td>Teaching</td>
+</tr>
+<tr>
+<td><code>create_recursive_outline</code></td>
+<td>Hierarchical task/project outlining</td>
+<td>Planning</td>
+</tr>
+<tr>
+<td><code>create_aphorisms</code></td>
+<td>Witty aphorism generation</td>
+<td>Content creation</td>
+</tr>
+<tr>
+<td><code>create_art_prompt</code></td>
+<td>AI art prompt generation with style references</td>
+<td>AI art</td>
+</tr>
+<tr>
+<td><code>create_better_frame</code></td>
+<td>Identify productive frames of interpretation</td>
+<td>Reframing</td>
+</tr>
+<tr>
+<td><code>create_idea_compass</code></td>
+<td>Structure and explore ideas systematically</td>
+<td>Brainstorming</td>
+</tr>
+<tr>
+<td><code>create_prediction_block</code></td>
+<td>Format predictions for blog posts</td>
+<td>Forecasting</td>
+</tr>
+<tr>
+<td><code>create_upgrade_pack</code></td>
+<td>Extract world model and task algorithm updates</td>
+<td>Learning</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>5. 🔍 Extraction &amp; Knowledge Mining (35 patterns)</h2>
+<table>
+<thead>
+<tr>
+<th>Pattern</th>
+<th>Description</th>
+<th>Use When</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>extract_wisdom</code></td>
+<td>Extract wisdom (ideas, insights, quotes, habits, facts)</td>
+<td>Content analysis</td>
+</tr>
+<tr>
+<td><code>extract_wisdom_agents</code></td>
+<td>Multi-agent wisdom extraction</td>
+<td>Deep analysis</td>
+</tr>
+<tr>
+<td><code>extract_wisdom_dm</code></td>
+<td>Daniel Miessler variant</td>
+<td>Content analysis</td>
+</tr>
+<tr>
+<td><code>extract_wisdom_nometa</code></td>
+<td>Wisdom extraction without meta sections</td>
+<td>Clean extraction</td>
+</tr>
+<tr>
+<td><code>extract_article_wisdom</code></td>
+<td>Article-specific wisdom extraction</td>
+<td>Article analysis</td>
+</tr>
+<tr>
+<td><code>extract_book_ideas</code></td>
+<td>Extract 50-100 ideas from a book</td>
+<td>Book notes</td>
+</tr>
+<tr>
+<td><code>extract_book_recommendations</code></td>
+<td>Extract 50-100 actionable book recommendations</td>
+<td>Book notes</td>
+</tr>
+<tr>
+<td><code>extract_business_ideas</code></td>
+<td>Extract and elaborate business ideas</td>
+<td>Brainstorming</td>
+</tr>
+<tr>
+<td><code>extract_ideas</code></td>
+<td>Extract key ideas as 15-word bullets</td>
+<td>Quick notes</td>
+</tr>
+<tr>
+<td><code>extract_insights</code></td>
+<td>Extract powerful insights as 16-word bullets</td>
+<td>Deep analysis</td>
+</tr>
+<tr>
+<td><code>extract_insights_dm</code></td>
+<td>Insights extraction (DM variant)</td>
+<td>Deep analysis</td>
+</tr>
+<tr>
+<td><code>extract_patterns</code></td>
+<td>Extract recurring/insightful patterns</td>
+<td>Pattern recognition</td>
+</tr>
+<tr>
+<td><code>extract_questions</code></td>
+<td>Extract all questions from interviews</td>
+<td>Interview analysis</td>
+</tr>
+<tr>
+<td><code>extract_recommendations</code></td>
+<td>Extract concise practical recommendations</td>
+<td>Action items</td>
+</tr>
+<tr>
+<td><code>extract_references</code></td>
+<td>Extract references to art/books/sources</td>
+<td>Research</td>
+</tr>
+<tr>
+<td><code>extract_skills</code></td>
+<td>Extract and classify skills from job descriptions</td>
+<td>HR analysis</td>
+</tr>
+<tr>
+<td><code>extract_instructions</code></td>
+<td>Extract step-by-step instructions from transcripts</td>
+<td>How-to extraction</td>
+</tr>
+<tr>
+<td><code>extract_recipe</code></td>
+<td>Recipe extraction with ingredients and steps</td>
+<td>Cooking</td>
+</tr>
+<tr>
+<td><code>extract_song_meaning</code></td>
+<td>Song meaning analysis with evidence</td>
+<td>Music analysis</td>
+</tr>
+<tr>
+<td><code>extract_controversial_ideas</code></td>
+<td>Extract controversial statements</td>
+<td>Debate prep</td>
+</tr>
+<tr>
+<td><code>extract_core_message</code></td>
+<td>Extract core message in one sentence</td>
+<td>Summary</td>
+</tr>
+<tr>
+<td><code>extract_extraordinary_claims</code></td>
+<td>Extract scientifically disputed claims</td>
+<td>Fact-checking</td>
+</tr>
+<tr>
+<td><code>extract_domains</code></td>
+<td>Extract domains and URLs</td>
+<td>Link extraction</td>
+</tr>
+<tr>
+<td><code>extract_main_idea</code></td>
+<td>Extract main idea in 15-word sentence</td>
+<td>Quick summary</td>
+</tr>
+<tr>
+<td><code>extract_main_activities</code></td>
+<td>Extract key events from transcripts</td>
+<td>Event extraction</td>
+</tr>
+<tr>
+<td><code>extract_most_redeeming_thing</code></td>
+<td>Extract most redeeming aspect in 15 words</td>
+<td>Positive analysis</td>
+</tr>
+<tr>
+<td><code>extract_predictions</code></td>
+<td>Extract structured predictions with dates/confidence</td>
+<td>Forecasting</td>
+</tr>
+<tr>
+<td><code>extract_primary_problem</code></td>
+<td>Extract primary problem from text</td>
+<td>Problem identification</td>
+</tr>
+<tr>
+<td><code>extract_primary_solution</code></td>
+<td>Extract primary solution from text</td>
+<td>Solution extraction</td>
+</tr>
+<tr>
+<td><code>extract_product_features</code></td>
+<td>Extract product feature lists</td>
+<td>Product analysis</td>
+</tr>
+<tr>
+<td><code>extract_jokes</code></td>
+<td>Extract jokes with punchlines</td>
+<td>Humor extraction</td>
+</tr>
+<tr>
+<td><code>extract_sponsors</code></td>
+<td>Extract sponsor lists from transcripts</td>
+<td>Sponsor analysis</td>
+</tr>
+<tr>
+<td><code>extract_alpha</code></td>
+<td>Extract alpha/trading insights</td>
+<td>Finance</td>
+</tr>
+<tr>
+<td><code>extract_videoid</code></td>
+<td>Extract YouTube video IDs</td>
+<td>Video extraction</td>
+</tr>
+<tr>
+<td><code>extract_latest_video</code></td>
+<td>Extract latest video from YouTube RSS</td>
+<td>Content tracking</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>6. 📝 Summarization (14 patterns)</h2>
+<table>
+<thead>
+<tr>
+<th>Pattern</th>
+<th>Description</th>
+<th>Use When</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>summarize</code></td>
+<td>General content summarization (20-word + 10 points + 5 takeaways)</td>
+<td>Quick summaries</td>
+</tr>
+<tr>
+<td><code>summarize_micro</code></td>
+<td>Micro-summary version</td>
+<td>Ultra-quick summaries</td>
+</tr>
+<tr>
+<td><code>create_summary</code></td>
+<td>Same as summarize (alias)</td>
+<td>Quick summaries</td>
+</tr>
+<tr>
+<td><code>create_micro_summary</code></td>
+<td>Concise 20-word summary</td>
+<td>Ultra-quick summaries</td>
+</tr>
+<tr>
+<td><code>summarize_paper</code></td>
+<td>Academic paper summarization</td>
+<td>Research</td>
+</tr>
+<tr>
+<td><code>summarize_meeting</code></td>
+<td>Meeting summary</td>
+<td>Meeting notes</td>
+</tr>
+<tr>
+<td><code>summarize_board_meeting</code></td>
+<td>Board meeting summary</td>
+<td>Executive notes</td>
+</tr>
+<tr>
+<td><code>summarize_debate</code></td>
+<td>Debate summary</td>
+<td>Debate analysis</td>
+</tr>
+<tr>
+<td><code>summarize_lecture</code></td>
+<td>Lecture summary</td>
+<td>Education</td>
+</tr>
+<tr>
+<td><code>summarize_legislation</code></td>
+<td>Legislation summary</td>
+<td>Policy analysis</td>
+</tr>
+<tr>
+<td><code>summarize_newsletter</code></td>
+<td>Newsletter summarization</td>
+<td>Email marketing</td>
+</tr>
+<tr>
+<td><code>summarize_prompt</code></td>
+<td>Summarize other prompts</td>
+<td>Prompt optimization</td>
+</tr>
+<tr>
+<td><code>summarize_rpg_session</code></td>
+<td>RPG session summary</td>
+<td>Gaming</td>
+</tr>
+<tr>
+<td><code>create_5_sentence_summary</code></td>
+<td>5-level depth summary (5 words to 1 word)</td>
+<td>Extreme condensation</td>
+</tr>
+<tr>
+<td><code>youtube_summary</code></td>
+<td>YouTube video summarization</td>
+<td>Video analysis</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>7. 💼 Business, Marketing &amp; Strategy (10 patterns)</h2>
+<table>
+<thead>
+<tr>
+<th>Pattern</th>
+<th>Description</th>
+<th>Use When</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>create_hormozi_offer</code></td>
+<td>Alex Hormozi $100M Offers business offer creation</td>
+<td>Offer creation</td>
+</tr>
+<tr>
+<td><code>prepare_7s_strategy</code></td>
+<td>McKinsey 7S strategic briefing document</td>
+<td>Strategic planning</td>
+</tr>
+<tr>
+<td><code>analyze_sales_call</code></td>
+<td>Sales call rating and feedback</td>
+<td>Sales training</td>
+</tr>
+<tr>
+<td><code>create_ai_jobs_analysis</code></td>
+<td>AI automation impact analysis on job categories</td>
+<td>Future planning</td>
+</tr>
+<tr>
+<td><code>extract_business_ideas</code></td>
+<td>Business idea extraction and elaboration</td>
+<td>Brainstorming</td>
+</tr>
+<tr>
+<td><code>recommend_talkpanel_topics</code></td>
+<td>Recommend speaking topics</td>
+<td>Conference prep</td>
+</tr>
+<tr>
+<td><code>create_graph_from_input</code></td>
+<td>Security program KPI CSV generation</td>
+<td>Metrics</td>
+</tr>
+<tr>
+<td><code>create_tags</code></td>
+<td>Mind mapping tag extraction</td>
+<td>Organization</td>
+</tr>
+<tr>
+<td><code>recommend_pipeline_upgrades</code></td>
+<td>Pipeline upgrade recommendations</td>
+<td>Process improvement</td>
+</tr>
+<tr>
+<td><code>provide_guidance</code></td>
+<td>General guidance/advice provision</td>
+<td>Decision making</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>8. 📈 Visualization &amp; Diagrams (9 patterns)</h2>
+<table>
+<thead>
+<tr>
+<th>Pattern</th>
+<th>Description</th>
+<th>Use When</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>create_mermaid_visualization</code></td>
+<td>Mermaid diagram creation</td>
+<td>Documentation</td>
+</tr>
+<tr>
+<td><code>create_mermaid_visualization_for_github</code></td>
+<td>Mermaid diagrams optimized for GitHub</td>
+<td>GitHub docs</td>
+</tr>
+<tr>
+<td><code>create_markmap_visualization</code></td>
+<td>MarkMap mind map visualization</td>
+<td>Mind mapping</td>
+</tr>
+<tr>
+<td><code>create_excalidraw_visualization</code></td>
+<td>Excalidraw diagram creation</td>
+<td>Visual docs</td>
+</tr>
+<tr>
+<td><code>create_visualization</code></td>
+<td>ASCII art visualization</td>
+<td>Terminal docs</td>
+</tr>
+<tr>
+<td><code>create_investigation_visualization</code></td>
+<td>Graphviz investigation diagrams</td>
+<td>Investigations</td>
+</tr>
+<tr>
+<td><code>create_graph_from_input</code></td>
+<td>CSV progress-over-time data generation</td>
+<td>Data viz</td>
+</tr>
+<tr>
+<td><code>export_data_as_csv</code></td>
+<td>Extract data structures as CSV</td>
+<td>Data export</td>
+</tr>
+<tr>
+<td><code>get_youtube_rss</code></td>
+<td>Get YouTube channel RSS URL</td>
+<td>Content tracking</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>9. 🎓 Education &amp; Learning (11 patterns)</h2>
+<table>
+<thead>
+<tr>
+<th>Pattern</th>
+<th>Description</th>
+<th>Use When</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>create_reading_plan</code></td>
+<td>Three-phase reading plan creation</td>
+<td>Learning planning</td>
+</tr>
+<tr>
+<td><code>create_quiz</code></td>
+<td>Generate review questions from learning objectives</td>
+<td>Study prep</td>
+</tr>
+<tr>
+<td><code>create_flash_cards</code></td>
+<td>Create flashcards (Q&amp;A format)</td>
+<td>Study tools</td>
+</tr>
+<tr>
+<td><code>to_flashcards</code></td>
+<td>Convert content to flashcards</td>
+<td>Study tools</td>
+</tr>
+<tr>
+<td><code>create_diy</code></td>
+<td>Do-It-Yourself tutorial creation</td>
+<td>How-to guides</td>
+</tr>
+<tr>
+<td><code>explain_math</code></td>
+<td>Math concept explanation</td>
+<td>Math tutoring</td>
+</tr>
+<tr>
+<td><code>explain_project</code></td>
+<td>Project documentation summarization</td>
+<td>Onboarding</td>
+</tr>
+<tr>
+<td><code>explain_terms</code></td>
+<td>Generate glossary with definitions and analogies</td>
+<td>Documentation</td>
+</tr>
+<tr>
+<td><code>capture_thinkers_work</code></td>
+<td>Analyze philosophers/philosophies</td>
+<td>Philosophy study</td>
+</tr>
+<tr>
+<td><code>answer_interview_question</code></td>
+<td>Technical interview response generation</td>
+<td>Interview prep</td>
+</tr>
+<tr>
+<td><code>identify_job_stories</code></td>
+<td>Job requirements identification</td>
+<td>Career planning</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>10. 🖊️ Writing Improvement &amp; Editing (8 patterns)</h2>
+<table>
+<thead>
+<tr>
+<th>Pattern</th>
+<th>Description</th>
+<th>Use When</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>improve_writing</code></td>
+<td>General writing improvement</td>
+<td>Editing</td>
+</tr>
+<tr>
+<td><code>improve_academic_writing</code></td>
+<td>Academic writing refinement</td>
+<td>Academic editing</td>
+</tr>
+<tr>
+<td><code>improve_prompt</code></td>
+<td>LLM prompt improvement using expert strategies</td>
+<td>Prompt engineering</td>
+</tr>
+<tr>
+<td><code>humanize</code></td>
+<td>Make AI text sound more human-written</td>
+<td>Content polishing</td>
+</tr>
+<tr>
+<td><code>clean_text</code></td>
+<td>Fix broken/malformatted text</td>
+<td>Text cleanup</td>
+</tr>
+<tr>
+<td><code>convert_to_markdown</code></td>
+<td>Convert content to clean Markdown</td>
+<td>Formatting</td>
+</tr>
+<tr>
+<td><code>sanitize_broken_html_to_markdown</code></td>
+<td>Clean broken HTML to Markdown</td>
+<td>Web cleanup</td>
+</tr>
+<tr>
+<td><code>create_formal_email</code></td>
+<td>Professional email creation</td>
+<td>Business communication</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>11. 🧠 Philosophy, Systems Thinking &amp; Psychology (12 patterns)</h2>
+<table>
+<thead>
+<tr>
+<th>Pattern</th>
+<th>Description</th>
+<th>Use When</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>identify_dsrp_distinctions</code></td>
+<td>DSRP distinctions analysis (Derek Cabrera)</td>
+<td>Systems thinking</td>
+</tr>
+<tr>
+<td><code>identify_dsrp_systems</code></td>
+<td>DSRP systems analysis</td>
+<td>Systems thinking</td>
+</tr>
+<tr>
+<td><code>identify_dsrp_relationships</code></td>
+<td>DSRP relationships analysis</td>
+<td>Systems thinking</td>
+</tr>
+<tr>
+<td><code>identify_dsrp_perspectives</code></td>
+<td>DSRP perspectives analysis</td>
+<td>Systems thinking</td>
+</tr>
+<tr>
+<td><code>dialog_with_socrates</code></td>
+<td>Socratic method dialogue</td>
+<td>Deep thinking</td>
+</tr>
+<tr>
+<td><code>heal_person</code></td>
+<td>Spiritual/mental healing plan from psychological profile</td>
+<td>Coaching</td>
+</tr>
+<tr>
+<td><code>find_female_life_partner</code></td>
+<td>Life partner criteria analysis</td>
+<td>Personal</td>
+</tr>
+<tr>
+<td><code>create_npc</code></td>
+<td>D&amp;D 5E NPC generation</td>
+<td>Gaming</td>
+</tr>
+<tr>
+<td><code>capture_thinkers_work</code></td>
+<td>Philosopher/philosophy analysis</td>
+<td>Philosophy study</td>
+</tr>
+<tr>
+<td><code>provide_guidance</code></td>
+<td>General life/career guidance</td>
+<td>Decision making</td>
+</tr>
+<tr>
+<td><code>ai</code></td>
+<td>Deep interpretation of questions</td>
+<td>Understanding</td>
+</tr>
+<tr>
+<td><code>compare_and_contrast</code></td>
+<td>Markdown table comparison</td>
+<td>Analysis</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>12. 🎯 Self-Improvement &amp; Coaching (16 patterns)</h2>
+<table>
+<thead>
+<tr>
+<th>Pattern</th>
+<th>Description</th>
+<th>Use When</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>t_analyze_challenge_handling</code></td>
+<td>Analyze how challenges are handled</td>
+<td>Self-reflection</td>
+</tr>
+<tr>
+<td><code>t_check_dunning_kruger</code></td>
+<td>Check for Dunning-Kruger effect</td>
+<td>Self-awareness</td>
+</tr>
+<tr>
+<td><code>t_check_metrics</code></td>
+<td>Check personal metrics</td>
+<td>Self-tracking</td>
+</tr>
+<tr>
+<td><code>t_create_h3_career</code></td>
+<td>Create H3 career plan</td>
+<td>Career planning</td>
+</tr>
+<tr>
+<td><code>t_create_opening_sentences</code></td>
+<td>Create opening sentences</td>
+<td>Writing</td>
+</tr>
+<tr>
+<td><code>t_describe_life_outlook</code></td>
+<td>Describe life outlook</td>
+<td>Self-reflection</td>
+</tr>
+<tr>
+<td><code>t_extract_intro_sentences</code></td>
+<td>Extract intro sentences</td>
+<td>Writing</td>
+</tr>
+<tr>
+<td><code>t_extract_panel_topics</code></td>
+<td>Extract panel discussion topics</td>
+<td>Event prep</td>
+</tr>
+<tr>
+<td><code>t_find_blindspots</code></td>
+<td>Find personal blind spots</td>
+<td>Self-awareness</td>
+</tr>
+<tr>
+<td><code>t_find_negative_thinking</code></td>
+<td>Find negative thinking patterns</td>
+<td>Mental health</td>
+</tr>
+<tr>
+<td><code>t_find_neglected_goals</code></td>
+<td>Find neglected goals</td>
+<td>Goal tracking</td>
+</tr>
+<tr>
+<td><code>t_give_encouragement</code></td>
+<td>Give encouragement</td>
+<td>Motivation</td>
+</tr>
+<tr>
+<td><code>t_red_team_thinking</code></td>
+<td>Red-team own thinking/models/frames</td>
+<td>Critical thinking</td>
+</tr>
+<tr>
+<td><code>t_threat_model_plans</code></td>
+<td>Threat model personal plans</td>
+<td>Risk management</td>
+</tr>
+<tr>
+<td><code>t_visualize_mission_goals_projects</code></td>
+<td>Visualize mission/goals/projects</td>
+<td>Planning</td>
+</tr>
+<tr>
+<td><code>t_year_in_review</code></td>
+<td>Annual year-in-review analysis</td>
+<td>Reflection</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>13. ⭐ Content Rating &amp; Evaluation (7 patterns)</h2>
+<table>
+<thead>
+<tr>
+<th>Pattern</th>
+<th>Description</th>
+<th>Use When</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>rate_content</code></td>
+<td>Content rating and evaluation</td>
+<td>Content review</td>
+</tr>
+<tr>
+<td><code>rate_value</code></td>
+<td>Rate content value (by Daniel Miessler &amp; Jason Haddix)</td>
+<td>Content evaluation</td>
+</tr>
+<tr>
+<td><code>rate_ai_response</code></td>
+<td>Rate AI response quality</td>
+<td>AI evaluation</td>
+</tr>
+<tr>
+<td><code>rate_ai_result</code></td>
+<td>Rate AI result quality</td>
+<td>AI evaluation</td>
+</tr>
+<tr>
+<td><code>label_and_rate</code></td>
+<td>Label and rate content</td>
+<td>Content review</td>
+</tr>
+<tr>
+<td><code>judge_output</code></td>
+<td>Judge/evaluate output quality</td>
+<td>Quality control</td>
+</tr>
+<tr>
+<td><code>get_wow_per_minute</code></td>
+<td>Measure content wow-factor per minute</td>
+<td>Content analysis</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>14. 🌐 Translation &amp; Language (3 patterns)</h2>
+<table>
+<thead>
+<tr>
+<th>Pattern</th>
+<th>Description</th>
+<th>Use When</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>translate</code></td>
+<td>Translate text between languages</td>
+<td>Translation</td>
+</tr>
+<tr>
+<td><code>create_mnemonic_phrases</code></td>
+<td>Create memorable mnemonic sentences</td>
+<td>Memory aids</td>
+</tr>
+<tr>
+<td><code>recommend_artists</code></td>
+<td>Artist recommendations (music)</td>
+<td>Music discovery</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>15. 🔧 Utility &amp; Meta (13 patterns)</h2>
+<table>
+<thead>
+<tr>
+<th>Pattern</th>
+<th>Description</th>
+<th>Use When</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>create_command</code></td>
+<td>Generate CLI tool commands from descriptions</td>
+<td>Automation</td>
+</tr>
+<tr>
+<td><code>create_pattern</code></td>
+<td>Extract/format LLM prompts into structured patterns</td>
+<td>Prompt engineering</td>
+</tr>
+<tr>
+<td><code>suggest_pattern</code></td>
+<td>Suggest appropriate Fabric patterns for a task</td>
+<td>Pattern discovery</td>
+</tr>
+<tr>
+<td><code>raw_query</code></td>
+<td>Pass-through raw query to LLM</td>
+<td>Direct queries</td>
+</tr>
+<tr>
+<td><code>loaded</code></td>
+<td>Pre-loaded context pattern</td>
+<td>Context setup</td>
+</tr>
+<tr>
+<td><code>md_callout</code></td>
+<td>Markdown callout formatting</td>
+<td>Documentation</td>
+</tr>
+<tr>
+<td><code>official_pattern_template</code></td>
+<td>Official Fabric pattern template</td>
+<td>Pattern creation</td>
+</tr>
+<tr>
+<td><code>check_agreement</code></td>
+<td>Contract/agreement analysis for issues and gotchas</td>
+<td>Legal review</td>
+</tr>
+<tr>
+<td><code>create_video_chapters</code></td>
+<td>Extract timestamps and topics from transcripts</td>
+<td>Video editing</td>
+</tr>
+<tr>
+<td><code>create_logo</code></td>
+<td>Minimalist logo AI prompt generation</td>
+<td>Design</td>
+</tr>
+<tr>
+<td><code>get_youtube_rss</code></td>
+<td>Get YouTube RSS feed URL</td>
+<td>Content tracking</td>
+</tr>
+<tr>
+<td><code>create_tags</code></td>
+<td>Generate mind map tags</td>
+<td>Organization</td>
+</tr>
+<tr>
+<td><code>create_newsletter_entry</code></td>
+<td>Newsletter entry creation</td>
+<td>Email marketing</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>🔍 Quick Pattern Finder</h2>
+<p><strong>Find the right pattern for your task:</strong></p>
+<h3>&quot;I need to analyze...&quot;</h3>
+<ul>
+<li>Content → <code>analyze_prose</code>, <code>rate_value</code></li>
+<li>Code → <code>review_code</code>, <code>explain_code</code></li>
+<li>A paper → <code>analyze_paper</code>, <code>summarize_paper</code></li>
+<li>A threat report → <code>analyze_threat_report</code></li>
+<li>A sales call → <code>analyze_sales_call</code></li>
+<li>Arguments → <code>find_logical_fallacies</code>, <code>analyze_claims</code></li>
+</ul>
+<h3>&quot;I need to extract...&quot;</h3>
+<ul>
+<li>Wisdom/insights → <code>extract_wisdom</code></li>
+<li>Business ideas → <code>extract_business_ideas</code></li>
+<li>Book ideas → <code>extract_book_ideas</code></li>
+<li>Patterns → <code>extract_patterns</code></li>
+<li>Questions → <code>extract_questions</code></li>
+<li>Recommendations → <code>extract_recommendations</code></li>
+<li>Quotes → <code>extract_wisdom</code> (includes quotes)</li>
+</ul>
+<h3>&quot;I need to create...&quot;</h3>
+<ul>
+<li>A PRD → <code>create_prd</code></li>
+<li>A design doc → <code>create_design_document</code></li>
+<li>A business offer → <code>create_hormozi_offer</code></li>
+<li>A presentation → <code>create_keynote</code></li>
+<li>A tweet → <code>tweet</code></li>
+<li>An essay → <code>write_essay</code></li>
+<li>Flashcards → <code>create_flash_cards</code></li>
+</ul>
+<h3>&quot;I need to improve...&quot;</h3>
+<ul>
+<li>My writing → <code>improve_writing</code>, <code>humanize</code></li>
+<li>A prompt → <code>improve_prompt</code></li>
+<li>Code → <code>review_code</code></li>
+<li>A report finding → <code>improve_report_finding</code></li>
+</ul>
+<h3>&quot;I need to summarize...&quot;</h3>
+<ul>
+<li>Anything → <code>summarize</code></li>
+<li>A paper → <code>summarize_paper</code></li>
+<li>A meeting → <code>summarize_meeting</code></li>
+<li>Git changes → <code>summarize_git_changes</code></li>
+<li>A YouTube video → <code>youtube_summary</code></li>
+</ul>
+<hr />
+<p><strong>Need help choosing? Use <code>suggest_pattern</code> — describe your task and it will recommend the right pattern!</strong></p>
+
+    </article>
+  </div>
+</body>
+</html>

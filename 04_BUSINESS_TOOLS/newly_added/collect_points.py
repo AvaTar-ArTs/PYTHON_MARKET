@@ -46,7 +46,12 @@ class UserStats:
 
     @property
     def total_points(self) -> int:
-        return self.discussions_opened + self.comments_made + self.prs_opened + self.repos_owned
+        return (
+            self.discussions_opened
+            + self.comments_made
+            + self.prs_opened
+            + self.repos_owned
+        )
 
     def to_dict(self) -> dict[str, Any]:
         return {
@@ -95,7 +100,9 @@ class PointsCollector:
                 response = self.session.get(url, timeout=30)
                 response.raise_for_status()
                 members = response.json()
-                usernames = [m.get("user") or m.get("username") or m.get("name") for m in members]
+                usernames = [
+                    m.get("user") or m.get("username") or m.get("name") for m in members
+                ]
                 usernames = [u for u in usernames if u]
                 self.log(f"👥 Found {len(usernames)} organization members (via API)")
                 return usernames
@@ -123,7 +130,9 @@ class PointsCollector:
             *[(r, "space") for r in spaces],
         ]
 
-        self.log(f"📦 Found {len(models)} models, {len(datasets)} datasets, {len(spaces)} spaces")
+        self.log(
+            f"📦 Found {len(models)} models, {len(datasets)} datasets, {len(spaces)} spaces"
+        )
 
         for repo_info, repo_type in all_repos:
             repo_id = repo_info.get("id") or repo_info.get("modelId")
@@ -155,7 +164,9 @@ class PointsCollector:
         if repo_types is None:
             repo_types = ["models", "datasets", "spaces"]
 
-        self.log(f"🌐 Scanning trending repos for PRs by {len(org_members)} org members...")
+        self.log(
+            f"🌐 Scanning trending repos for PRs by {len(org_members)} org members..."
+        )
         self.log(f"📂 Repo types: {', '.join(repo_types)}")
 
         for repo_type in repo_types:
@@ -187,7 +198,9 @@ class PointsCollector:
             self.log(f"⚠️ Failed to fetch trending {repo_type}: {e}")
             return []
 
-    def _scan_repo_for_members(self, repo_id: str, repo_type: str, org_members: set[str]) -> None:
+    def _scan_repo_for_members(
+        self, repo_id: str, repo_type: str, org_members: set[str]
+    ) -> None:
         """Scan a repo's discussions for activity by org members using author filter."""
         # Parse namespace and repo from repo_id
         parts = repo_id.split("/")
@@ -249,13 +262,21 @@ class PointsCollector:
                 self._add_point(author, "prs_opened", repo_id, "external_pr", disc_num)
                 self.log(f"🔀 Found PR by {author} on {repo_id}")
             else:
-                self._add_point(author, "discussions_opened", repo_id, "external_discussion", disc_num)
+                self._add_point(
+                    author,
+                    "discussions_opened",
+                    repo_id,
+                    "external_discussion",
+                    disc_num,
+                )
                 self.log(f"💬 Found discussion by {author} on {repo_id}")
 
             # Count comments on the discussion
             num_comments = discussion.get("numComments", 0)
             if num_comments > 0:
-                self._fetch_discussion_comments(repo_type, namespace, repo, disc_num, author)
+                self._fetch_discussion_comments(
+                    repo_type, namespace, repo, disc_num, author
+                )
 
     def _fetch_discussion_comments(
         self,
@@ -282,7 +303,9 @@ class PointsCollector:
                 author_info = event.get("author", {}) or {}
                 author = author_info.get("name") or author_info.get("fullname")
                 if author == target_author:
-                    self._add_point(author, "comments_made", repo_id, "external_comment", disc_num)
+                    self._add_point(
+                        author, "comments_made", repo_id, "external_comment", disc_num
+                    )
 
     def _list_repos(self, repo_type: str) -> list[dict[str, Any]]:
         """List all repos of a given type in the organization."""
@@ -306,7 +329,9 @@ class PointsCollector:
         url = f"{API_BASE}/{api_type}/{repo_id}/discussions"
 
         try:
-            response = self.session.get(url, params={"limit": DISCUSSION_LIMIT}, timeout=30)
+            response = self.session.get(
+                url, params={"limit": DISCUSSION_LIMIT}, timeout=30
+            )
             response.raise_for_status()
             data = response.json()
         except requests.RequestException as e:
@@ -322,7 +347,9 @@ class PointsCollector:
         for discussion in discussions:
             self._process_discussion(repo_id, api_type, discussion)
 
-    def _process_discussion(self, repo_id: str, api_type: str, discussion: dict[str, Any]) -> None:
+    def _process_discussion(
+        self, repo_id: str, api_type: str, discussion: dict[str, Any]
+    ) -> None:
         """Process a single discussion and its comments."""
         author_info = discussion.get("author", {}) or {}
         author = author_info.get("name") or author_info.get("fullname")
@@ -358,7 +385,9 @@ class PointsCollector:
                 author_info = event.get("author", {}) or {}
                 author = author_info.get("name") or author_info.get("fullname")
                 if author and author != ORG_NAME:
-                    self._add_point(author, "comments_made", repo_id, "comment", disc_num)
+                    self._add_point(
+                        author, "comments_made", repo_id, "comment", disc_num
+                    )
 
     def _add_point(
         self,
@@ -374,7 +403,9 @@ class PointsCollector:
 
         # Initialize stats for users not in the org (external contributors)
         if username not in self.user_stats:
-            self.user_stats[username] = UserStats(username=username, is_org_member=False)
+            self.user_stats[username] = UserStats(
+                username=username, is_org_member=False
+            )
 
         stats = self.user_stats[username]
         current = getattr(stats, point_type, 0)
@@ -413,7 +444,9 @@ class PointsCollector:
         try:
             from huggingface_hub import HfApi
         except ImportError:
-            self.log("❌ huggingface_hub not installed. Run: pip install huggingface_hub")
+            self.log(
+                "❌ huggingface_hub not installed. Run: pip install huggingface_hub"
+            )
             return
 
         api = HfApi()
@@ -459,7 +492,9 @@ class PointsCollector:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Collect engagement points from hf-skills organization")
+    parser = argparse.ArgumentParser(
+        description="Collect engagement points from hf-skills organization"
+    )
     parser.add_argument(
         "--push-to-hub",
         action="store_true",

@@ -47,8 +47,12 @@ def main() -> int:
 
     lines: list[str] = []
     lines.append("# CSV schema diff\n")
-    lines.append(f"- **A:** `{args.csv_a}` → rows **{len(a)}**, cols **{len(cols_a)}**\n")
-    lines.append(f"- **B:** `{args.csv_b}` → rows **{len(b)}**, cols **{len(cols_b)}**\n")
+    lines.append(
+        f"- **A:** `{args.csv_a}` → rows **{len(a)}**, cols **{len(cols_a)}**\n"
+    )
+    lines.append(
+        f"- **B:** `{args.csv_b}` → rows **{len(b)}**, cols **{len(cols_b)}**\n"
+    )
     lines.append("\n## Column set\n")
     lines.append(f"- Only in A: {only_a or '—'}\n")
     lines.append(f"- Only in B: {only_b or '—'}\n")
@@ -65,9 +69,7 @@ def main() -> int:
         if args.key not in common:
             print(f"Key {args.key!r} not in both files' columns.", file=sys.stderr)
             return 2
-        inner = pd.merge(
-            a[[args.key]], b[[args.key]], on=args.key, how="inner"
-        )
+        inner = pd.merge(a[[args.key]], b[[args.key]], on=args.key, how="inner")
         lines.append("\n## Key overlap\n")
         lines.append(f"- Key `{args.key}`: inner rows **{len(inner)}**\n")
 

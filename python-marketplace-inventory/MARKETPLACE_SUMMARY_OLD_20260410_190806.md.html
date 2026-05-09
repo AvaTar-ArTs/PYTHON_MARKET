@@ -1,0 +1,980 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Python &amp; CSV Marketplace Inventory Summary</title>
+  <style>
+    :root {
+      --bg: #f6f1e8;
+      --paper: #fffdf8;
+      --ink: #1f2933;
+      --muted: #5c6773;
+      --line: #e6dcc9;
+      --accent: #0f766e;
+      --accent-soft: #dff5f2;
+      --code: #f4efe5;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at top right, #f4e7cf 0, transparent 28%),
+        linear-gradient(180deg, #fbf7ef 0%, var(--bg) 100%);
+      font-family: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", serif;
+      line-height: 1.65;
+    }
+    .shell {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 32px 20px 80px;
+    }
+    .masthead {
+      margin-bottom: 24px;
+      padding: 24px 28px;
+      background: rgba(255, 253, 248, 0.88);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      backdrop-filter: blur(8px);
+    }
+    .eyebrow {
+      margin: 0 0 10px;
+      color: var(--accent);
+      font: 600 12px/1.2 ui-monospace, "SFMono-Regular", Menlo, monospace;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    h1 {
+      margin: 0;
+      font-size: clamp(2rem, 4vw, 3.4rem);
+      line-height: 1.05;
+    }
+    .meta {
+      margin-top: 14px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+    .meta a {
+      color: var(--accent);
+    }
+    article {
+      padding: 32px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      box-shadow: 0 10px 30px rgba(94, 82, 64, 0.08);
+      overflow-wrap: anywhere;
+    }
+    article > :first-child {
+      margin-top: 0;
+    }
+    h1, h2, h3, h4 {
+      line-height: 1.15;
+      margin-top: 1.4em;
+      margin-bottom: 0.5em;
+    }
+    p, li {
+      font-size: 1.02rem;
+    }
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+    code {
+      padding: 0.15em 0.4em;
+      background: var(--code);
+      border-radius: 6px;
+      font: 0.92em ui-monospace, "SFMono-Regular", Menlo, monospace;
+    }
+    pre {
+      overflow-x: auto;
+      padding: 16px 18px;
+      background: #1f2933;
+      color: #f8fafc;
+      border-radius: 14px;
+    }
+    pre code {
+      background: transparent;
+      padding: 0;
+      color: inherit;
+    }
+    blockquote {
+      margin: 1.25rem 0;
+      padding: 0.75rem 1rem;
+      border-left: 4px solid var(--accent);
+      background: var(--accent-soft);
+      color: #153b39;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1.25rem 0;
+      font-size: 0.97rem;
+    }
+    th, td {
+      padding: 10px 12px;
+      border: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: #f7f0e2;
+    }
+    img {
+      max-width: 100%;
+      height: auto;
+    }
+    ul, ol {
+      padding-left: 1.4rem;
+    }
+    @media (max-width: 700px) {
+      .shell {
+        padding: 16px 12px 56px;
+      }
+      .masthead, article {
+        padding: 20px;
+        border-radius: 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <section class="masthead">
+      <p class="eyebrow">PYTHON MARKETPLACE MASTER</p>
+      <h1>Python &amp; CSV Marketplace Inventory Summary</h1>
+      <div class="meta">
+        Source: <a href="MARKETPLACE_SUMMARY_OLD_20260410_190806.md">python-marketplace-inventory/MARKETPLACE_SUMMARY_OLD_20260410_190806.md</a><br>
+        Generated: 2026-04-26 14:18:46 EDT<br>
+        <a href="../HTML_EXPORT_INDEX.html">HTML export index</a>
+      </div>
+    </section>
+    <article>
+<h1>Python &amp; CSV Marketplace Inventory Summary</h1>
+<p><strong>Generated:</strong> 2026-04-10 18:43:12</p>
+<h2>Overview</h2>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>Count</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Total Files</strong></td>
+<td>24,583</td>
+</tr>
+<tr>
+<td><strong>Python Files (.py)</strong></td>
+<td>23,527</td>
+</tr>
+<tr>
+<td><strong>CSV Files (.csv)</strong></td>
+<td>1,056</td>
+</tr>
+<tr>
+<td><strong>Marketplace Ready</strong></td>
+<td>19,042</td>
+</tr>
+<tr>
+<td><strong>Directories Scanned</strong></td>
+<td>39</td>
+</tr>
+</tbody>
+</table>
+<h2>Category Breakdown</h2>
+<table>
+<thead>
+<tr>
+<th>Category</th>
+<th>File Count</th>
+<th>Marketplace Ready</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ai_llm</td>
+<td>21,010</td>
+<td>17,950</td>
+</tr>
+<tr>
+<td>development</td>
+<td>2,358</td>
+<td>785</td>
+</tr>
+<tr>
+<td>misc</td>
+<td>826</td>
+<td>0</td>
+</tr>
+<tr>
+<td>automation</td>
+<td>149</td>
+<td>116</td>
+</tr>
+<tr>
+<td>business</td>
+<td>120</td>
+<td>105</td>
+</tr>
+<tr>
+<td>media_processing</td>
+<td>95</td>
+<td>70</td>
+</tr>
+<tr>
+<td>data_analysis</td>
+<td>21</td>
+<td>16</td>
+</tr>
+<tr>
+<td>ecommerce</td>
+<td>4</td>
+<td>0</td>
+</tr>
+</tbody>
+</table>
+<h2>Subcategory Breakdown</h2>
+<table>
+<thead>
+<tr>
+<th>Subcategory</th>
+<th>File Count</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ai_platform</td>
+<td>12,601</td>
+</tr>
+<tr>
+<td>ai_collection</td>
+<td>7,374</td>
+</tr>
+<tr>
+<td>github_repo</td>
+<td>1,265</td>
+</tr>
+<tr>
+<td>terminal_tools</td>
+<td>683</td>
+</tr>
+<tr>
+<td>llm_framework</td>
+<td>446</td>
+</tr>
+<tr>
+<td>archived_project</td>
+<td>443</td>
+</tr>
+<tr>
+<td>document_files</td>
+<td>383</td>
+</tr>
+<tr>
+<td>multi_purpose_ai</td>
+<td>321</td>
+</tr>
+<tr>
+<td>testing</td>
+<td>239</td>
+</tr>
+<tr>
+<td>ai_project</td>
+<td>209</td>
+</tr>
+<tr>
+<td>dev_tools</td>
+<td>147</td>
+</tr>
+<tr>
+<td>utility_scripts</td>
+<td>146</td>
+</tr>
+<tr>
+<td>market_analysis</td>
+<td>120</td>
+</tr>
+<tr>
+<td>auto_tagging</td>
+<td>84</td>
+</tr>
+<tr>
+<td>mcp_protocol</td>
+<td>23</td>
+</tr>
+<tr>
+<td>llm_training_framework</td>
+<td>21</td>
+</tr>
+<tr>
+<td>research</td>
+<td>21</td>
+</tr>
+<tr>
+<td>grok_integration</td>
+<td>18</td>
+</tr>
+<tr>
+<td>agent_framework</td>
+<td>11</td>
+</tr>
+<tr>
+<td>image_gallery</td>
+<td>10</td>
+</tr>
+<tr>
+<td>crew_ai</td>
+<td>5</td>
+</tr>
+<tr>
+<td>ai_merge</td>
+<td>4</td>
+</tr>
+<tr>
+<td>product_management</td>
+<td>4</td>
+</tr>
+<tr>
+<td>simple_scripts</td>
+<td>2</td>
+</tr>
+<tr>
+<td>file_management</td>
+<td>1</td>
+</tr>
+<tr>
+<td>video_editing</td>
+<td>1</td>
+</tr>
+<tr>
+<td>uv_tool</td>
+<td>1</td>
+</tr>
+</tbody>
+</table>
+<h2>Top 50 Most Valuable Projects</h2>
+<table>
+<thead>
+<tr>
+<th>Rank</th>
+<th>Project</th>
+<th>Files</th>
+<th>Categories</th>
+<th>Est. Value Range</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>MasterxEo</td>
+<td>10985</td>
+<td>ai_llm</td>
+<td>$300-$1500</td>
+</tr>
+<tr>
+<td>2</td>
+<td>directory-unifier-agent</td>
+<td>3453</td>
+<td>ai_llm, development</td>
+<td>$3000-$10000</td>
+</tr>
+<tr>
+<td>3</td>
+<td>vibrant-chaplygin</td>
+<td>253</td>
+<td>ai_llm</td>
+<td>$2000-$8000</td>
+</tr>
+<tr>
+<td>4</td>
+<td>automation</td>
+<td>242</td>
+<td>ai_llm</td>
+<td>$300-$1500</td>
+</tr>
+<tr>
+<td>5</td>
+<td>pythons</td>
+<td>164</td>
+<td>ai_llm</td>
+<td>$300-$1500</td>
+</tr>
+<tr>
+<td>6</td>
+<td>simplegallery</td>
+<td>134</td>
+<td>ai_llm</td>
+<td>$300-$1500</td>
+</tr>
+<tr>
+<td>7</td>
+<td>frameworks</td>
+<td>131</td>
+<td>ai_llm, development</td>
+<td>$5000-$15000</td>
+</tr>
+<tr>
+<td>8</td>
+<td>gorilla</td>
+<td>130</td>
+<td>automation, development</td>
+<td>$200-$1000</td>
+</tr>
+<tr>
+<td>9</td>
+<td>MarketMaster</td>
+<td>105</td>
+<td>business</td>
+<td>$1000-$5000</td>
+</tr>
+<tr>
+<td>10</td>
+<td>dev</td>
+<td>95</td>
+<td>ai_llm</td>
+<td>$300-$1500</td>
+</tr>
+<tr>
+<td>11</td>
+<td>video</td>
+<td>90</td>
+<td>ai_llm</td>
+<td>$300-$1500</td>
+</tr>
+<tr>
+<td>12</td>
+<td>audio</td>
+<td>89</td>
+<td>ai_llm</td>
+<td>$300-$1500</td>
+</tr>
+<tr>
+<td>13</td>
+<td>deepgram-python-sdk</td>
+<td>81</td>
+<td>development</td>
+<td>$100-$500</td>
+</tr>
+<tr>
+<td>14</td>
+<td>system-archive</td>
+<td>70</td>
+<td>ai_llm</td>
+<td>$300-$1500</td>
+</tr>
+<tr>
+<td>15</td>
+<td>AutoTagger</td>
+<td>68</td>
+<td>automation, media_processing</td>
+<td>$500-$2000</td>
+</tr>
+<tr>
+<td>16</td>
+<td>aider</td>
+<td>64</td>
+<td>automation, development</td>
+<td>$200-$1000</td>
+</tr>
+<tr>
+<td>17</td>
+<td>Development</td>
+<td>62</td>
+<td>development</td>
+<td>$100-$500</td>
+</tr>
+<tr>
+<td>18</td>
+<td>scripts</td>
+<td>55</td>
+<td>ai_llm, automation</td>
+<td>$300-$1500</td>
+</tr>
+<tr>
+<td>19</td>
+<td>image</td>
+<td>54</td>
+<td>ai_llm</td>
+<td>$300-$1500</td>
+</tr>
+<tr>
+<td>20</td>
+<td>social_media</td>
+<td>50</td>
+<td>ai_llm</td>
+<td>$300-$1500</td>
+</tr>
+<tr>
+<td>21</td>
+<td>utils</td>
+<td>49</td>
+<td>ai_llm, development</td>
+<td>$300-$1500</td>
+</tr>
+<tr>
+<td>22</td>
+<td>mkdocs-material</td>
+<td>48</td>
+<td>development</td>
+<td>$100-$500</td>
+</tr>
+<tr>
+<td>23</td>
+<td>legacy</td>
+<td>46</td>
+<td>ai_llm</td>
+<td>$300-$1500</td>
+</tr>
+<tr>
+<td>24</td>
+<td>targets_batch_20260208</td>
+<td>45</td>
+<td>automation, development</td>
+<td>$200-$1000</td>
+</tr>
+<tr>
+<td>25</td>
+<td>supabase-py</td>
+<td>44</td>
+<td>automation, development</td>
+<td>$200-$1000</td>
+</tr>
+<tr>
+<td>26</td>
+<td>data_file_organization</td>
+<td>37</td>
+<td>ai_llm</td>
+<td>$300-$1500</td>
+</tr>
+<tr>
+<td>27</td>
+<td>tools</td>
+<td>29</td>
+<td>ai_llm, development</td>
+<td>$300-$1500</td>
+</tr>
+<tr>
+<td>28</td>
+<td>upscale</td>
+<td>29</td>
+<td>ai_llm</td>
+<td>$300-$1500</td>
+</tr>
+<tr>
+<td>29</td>
+<td>organize</td>
+<td>26</td>
+<td>ai_llm</td>
+<td>$300-$1500</td>
+</tr>
+<tr>
+<td>30</td>
+<td>intelligence</td>
+<td>26</td>
+<td>development</td>
+<td>$100-$500</td>
+</tr>
+<tr>
+<td>31</td>
+<td>core</td>
+<td>23</td>
+<td>development</td>
+<td>$100-$500</td>
+</tr>
+<tr>
+<td>32</td>
+<td>BUSINESS_heavenlyHands_intelligent-organization-system</td>
+<td>21</td>
+<td>ai_llm</td>
+<td>$300-$1500</td>
+</tr>
+<tr>
+<td>33</td>
+<td>cli</td>
+<td>21</td>
+<td>development</td>
+<td>$100-$500</td>
+</tr>
+<tr>
+<td>34</td>
+<td>DATA_UTILITIES_code_analysis</td>
+<td>20</td>
+<td>ai_llm</td>
+<td>$300-$1500</td>
+</tr>
+<tr>
+<td>35</td>
+<td>maigret</td>
+<td>20</td>
+<td>development</td>
+<td>$100-$500</td>
+</tr>
+<tr>
+<td>36</td>
+<td>mcp</td>
+<td>20</td>
+<td>development</td>
+<td>$100-$500</td>
+</tr>
+<tr>
+<td>37</td>
+<td>boring</td>
+<td>19</td>
+<td>development</td>
+<td>$100-$500</td>
+</tr>
+<tr>
+<td>38</td>
+<td>services</td>
+<td>17</td>
+<td>development</td>
+<td>$100-$500</td>
+</tr>
+<tr>
+<td>39</td>
+<td>Epstein</td>
+<td>16</td>
+<td>data_analysis</td>
+<td>$100-$500</td>
+</tr>
+<tr>
+<td>40</td>
+<td>active_heavenlyHands</td>
+<td>15</td>
+<td>ai_llm</td>
+<td>$300-$1500</td>
+</tr>
+<tr>
+<td>41</td>
+<td>active_automation</td>
+<td>15</td>
+<td>ai_llm</td>
+<td>$300-$1500</td>
+</tr>
+<tr>
+<td>42</td>
+<td>psd</td>
+<td>14</td>
+<td>ai_llm</td>
+<td>$300-$1500</td>
+</tr>
+<tr>
+<td>43</td>
+<td>n8n</td>
+<td>14</td>
+<td>development</td>
+<td>$100-$500</td>
+</tr>
+<tr>
+<td>44</td>
+<td>CLIENT_PROJECTS_Dr_Adu_GainesvillePFS_SEO_Project_Project_Files</td>
+<td>12</td>
+<td>ai_llm</td>
+<td>$300-$1500</td>
+</tr>
+<tr>
+<td>45</td>
+<td>grok</td>
+<td>12</td>
+<td>ai_llm</td>
+<td>$300-$1500</td>
+</tr>
+<tr>
+<td>46</td>
+<td>CsV</td>
+<td>12</td>
+<td>ai_llm, automation</td>
+<td>$300-$1500</td>
+</tr>
+<tr>
+<td>47</td>
+<td>whisper.cpp</td>
+<td>12</td>
+<td>automation, development</td>
+<td>$200-$1000</td>
+</tr>
+<tr>
+<td>48</td>
+<td>02_media_processing</td>
+<td>12</td>
+<td>development</td>
+<td>$100-$500</td>
+</tr>
+<tr>
+<td>49</td>
+<td>rag</td>
+<td>11</td>
+<td>development</td>
+<td>$100-$500</td>
+</tr>
+<tr>
+<td>50</td>
+<td>agent_forge</td>
+<td>10</td>
+<td>ai_llm</td>
+<td>$3000-$10000</td>
+</tr>
+</tbody>
+</table>
+<h2>Directory Source Breakdown</h2>
+<table>
+<thead>
+<tr>
+<th>Directory</th>
+<th>File Count</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>MasterxEo</td>
+<td>12,624</td>
+</tr>
+<tr>
+<td>pythons</td>
+<td>7,718</td>
+</tr>
+<tr>
+<td>github</td>
+<td>1,319</td>
+</tr>
+<tr>
+<td>iterm2</td>
+<td>739</td>
+</tr>
+<tr>
+<td>Downloads</td>
+<td>443</td>
+</tr>
+<tr>
+<td>Documents</td>
+<td>409</td>
+</tr>
+<tr>
+<td>pythons/frameworks</td>
+<td>337</td>
+</tr>
+<tr>
+<td>pythons/vibrant-chaplygin</td>
+<td>321</td>
+</tr>
+<tr>
+<td>pythons/simplegallery</td>
+<td>149</td>
+</tr>
+<tr>
+<td>Development</td>
+<td>147</td>
+</tr>
+<tr>
+<td>MarketMaster</td>
+<td>120</td>
+</tr>
+<tr>
+<td>AutoTagger</td>
+<td>88</td>
+</tr>
+<tr>
+<td>mcPHooker</td>
+<td>24</td>
+</tr>
+<tr>
+<td>pythons/BUSINESS_heavenlyHands_intelligent-organization-system</td>
+<td>21</td>
+</tr>
+<tr>
+<td>Epstein</td>
+<td>21</td>
+</tr>
+<tr>
+<td>grok</td>
+<td>13</td>
+</tr>
+<tr>
+<td>pythons/CLIENT_PROJECTS_Dr_Adu_GainesvillePFS_SEO_Project_Project_Files</td>
+<td>12</td>
+</tr>
+<tr>
+<td>agent_forge</td>
+<td>11</td>
+</tr>
+<tr>
+<td>pythons/BUSINESS</td>
+<td>10</td>
+</tr>
+<tr>
+<td>scripts</td>
+<td>9</td>
+</tr>
+<tr>
+<td>zombot-simple-gallery</td>
+<td>6</td>
+</tr>
+<tr>
+<td>my_crew</td>
+<td>5</td>
+</tr>
+<tr>
+<td>ai_merge_auto</td>
+<td>4</td>
+</tr>
+<tr>
+<td>pythons/botty</td>
+<td>4</td>
+</tr>
+<tr>
+<td>pythons/revenue-dashboard</td>
+<td>3</td>
+</tr>
+<tr>
+<td>pythons/avatararts</td>
+<td>3</td>
+</tr>
+<tr>
+<td>mcphooker-lite</td>
+<td>2</td>
+</tr>
+<tr>
+<td>pythons/YT-Comment-Bot-master</td>
+<td>2</td>
+</tr>
+<tr>
+<td>my-simple</td>
+<td>2</td>
+</tr>
+<tr>
+<td>autotagger-lite</td>
+<td>1</td>
+</tr>
+<tr>
+<td>pythons/move_dr_adu.py</td>
+<td>1</td>
+</tr>
+<tr>
+<td>pythons/ai_receptionist.py</td>
+<td>1</td>
+</tr>
+<tr>
+<td>pythons/PY_02_media_processing_image_tools_get-pip.py</td>
+<td>1</td>
+</tr>
+<tr>
+<td>pythons/ai_recipe_generator.py</td>
+<td>1</td>
+</tr>
+<tr>
+<td>pythons/production_config.py</td>
+<td>1</td>
+</tr>
+<tr>
+<td>pythons/analyze_dr_adu.py</td>
+<td>1</td>
+</tr>
+<tr>
+<td>pythons/ai_receptionist_demo.py</td>
+<td>1</td>
+</tr>
+<tr>
+<td>pythons/enhanced_recipe_generator.py</td>
+<td>1</td>
+</tr>
+<tr>
+<td>pythons/ai_receptionist_web.py</td>
+<td>1</td>
+</tr>
+<tr>
+<td>pythons/DR_ADU_PYTHON_content_aware_analyzer_1.py</td>
+<td>1</td>
+</tr>
+<tr>
+<td>pythons/content_automation_system.py</td>
+<td>1</td>
+</tr>
+<tr>
+<td>pythons/revenue_dashboard.py</td>
+<td>1</td>
+</tr>
+<tr>
+<td>pythons/avatararts-deployment</td>
+<td>1</td>
+</tr>
+<tr>
+<td>file-tracker</td>
+<td>1</td>
+</tr>
+<tr>
+<td>sora-remover</td>
+<td>1</td>
+</tr>
+<tr>
+<td>uv-demo</td>
+<td>1</td>
+</tr>
+</tbody>
+</table>
+<h2>Recommended Organization Structure</h2>
+<pre><code>python-marketplace/
+├── ai-llm-tools/
+│   ├── llm-training-frameworks/     # Axolotl, fine-tuning tools
+│   ├── multi-purpose-ai/            # Vibrant-chaplygin toolkit
+│   ├── agent-frameworks/            # CrewAI, agent_forge
+│   ├── transcription-speech/        # Whisper, Deepgram, AssemblyAI
+│   ├── text-to-speech/              # ElevenLabs, TTS tools
+│   └── ai-integrations/             # OpenAI, Claude, Groq, etc.
+├── media-processing/
+│   ├── image-generation/            # Leonardo, DALL-E, Midjourney
+│   ├── image-processing/            # Resize, upscale, tagging
+│   ├── video-processing/            # YouTube, video editing
+│   ├── audio-processing/            # Audio analysis, MP3 tools
+│   └── music-generation/            # Suno, song analysis
+├── automation-workflows/
+│   ├── batch-processing/            # Batch tools, pipelines
+│   ├── workflow-orchestration/      # Multi-step workflows
+│   └── scheduling/                  # Cron, scheduled tasks
+├── ecommerce-business/
+│   ├── etsy-tools/                  # Etsy listing generators
+│   ├── print-on-demand/             # Printify integration
+│   ├── market-analysis/             # MarketMaster, trading
+│   └── product-management/          # Product CSV tools
+├── social-media/
+│   ├── instagram/                   # Instagram automation
+│   ├── content-creation/            # YouTube, shorts, podcasts
+│   └── reddit/                      # Reddit analysis/automation
+├── web-scraping/
+│   ├── scrapers/                    # Web scraping tools
+│   └── browser-automation/          # Selenium, Playwright
+├── development-tools/
+│   ├── mcp-protocol/                # mcPHooker implementations
+│   ├── git-tools/                   # Git integrations
+│   └── testing/                     # Test frameworks
+├── file-management/
+│   ├── file-renaming/               # Smart renamers
+│   ├── file-organization/           # Organizers, dedup
+│   └── gallery-viewers/             # Image galleries
+├── data-analysis/
+│   ├── data-processing/             # Pandas, NumPy tools
+│   ├── visualization/               # Charts, dashboards
+│   └── csv-data/                    # CSV data files
+└── api-integrations/
+    ├── cloud-services/              # AWS, GCP, Azure
+    └── rest-apis/                   # API wrappers
+</code></pre>
+<h2>Next Steps</h2>
+<ol>
+<li><strong>Prioritize High-Value Projects</strong>: Focus on AI/LLM frameworks, multi-purpose AI toolkits, and automation platforms first</li>
+<li><strong>Clean and Document</strong>: Add README files, requirements.txt, and usage examples to top projects</li>
+<li><strong>Package for Sale</strong>: Create clean ZIP archives with documentation for marketplace listings</li>
+<li><strong>Test and Validate</strong>: Ensure all marketplace-ready scripts run correctly</li>
+<li><strong>Price Strategically</strong>: Use estimated value ranges as starting points, adjust based on market demand</li>
+<li><strong>List on Marketplaces</strong>: Consider Gumroad, CodeCanyon, GitHub Sponsors, or direct sales</li>
+</ol>
+
+    </article>
+  </div>
+</body>
+</html>

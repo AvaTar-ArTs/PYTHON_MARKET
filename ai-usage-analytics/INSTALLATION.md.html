@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Installation Guide</title>
+  <style>
+    :root {
+      --bg: #f6f1e8;
+      --paper: #fffdf8;
+      --ink: #1f2933;
+      --muted: #5c6773;
+      --line: #e6dcc9;
+      --accent: #0f766e;
+      --accent-soft: #dff5f2;
+      --code: #f4efe5;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at top right, #f4e7cf 0, transparent 28%),
+        linear-gradient(180deg, #fbf7ef 0%, var(--bg) 100%);
+      font-family: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", serif;
+      line-height: 1.65;
+    }
+    .shell {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 32px 20px 80px;
+    }
+    .masthead {
+      margin-bottom: 24px;
+      padding: 24px 28px;
+      background: rgba(255, 253, 248, 0.88);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      backdrop-filter: blur(8px);
+    }
+    .eyebrow {
+      margin: 0 0 10px;
+      color: var(--accent);
+      font: 600 12px/1.2 ui-monospace, "SFMono-Regular", Menlo, monospace;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    h1 {
+      margin: 0;
+      font-size: clamp(2rem, 4vw, 3.4rem);
+      line-height: 1.05;
+    }
+    .meta {
+      margin-top: 14px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+    .meta a {
+      color: var(--accent);
+    }
+    article {
+      padding: 32px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      box-shadow: 0 10px 30px rgba(94, 82, 64, 0.08);
+      overflow-wrap: anywhere;
+    }
+    article > :first-child {
+      margin-top: 0;
+    }
+    h1, h2, h3, h4 {
+      line-height: 1.15;
+      margin-top: 1.4em;
+      margin-bottom: 0.5em;
+    }
+    p, li {
+      font-size: 1.02rem;
+    }
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+    code {
+      padding: 0.15em 0.4em;
+      background: var(--code);
+      border-radius: 6px;
+      font: 0.92em ui-monospace, "SFMono-Regular", Menlo, monospace;
+    }
+    pre {
+      overflow-x: auto;
+      padding: 16px 18px;
+      background: #1f2933;
+      color: #f8fafc;
+      border-radius: 14px;
+    }
+    pre code {
+      background: transparent;
+      padding: 0;
+      color: inherit;
+    }
+    blockquote {
+      margin: 1.25rem 0;
+      padding: 0.75rem 1rem;
+      border-left: 4px solid var(--accent);
+      background: var(--accent-soft);
+      color: #153b39;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1.25rem 0;
+      font-size: 0.97rem;
+    }
+    th, td {
+      padding: 10px 12px;
+      border: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: #f7f0e2;
+    }
+    img {
+      max-width: 100%;
+      height: auto;
+    }
+    ul, ol {
+      padding-left: 1.4rem;
+    }
+    @media (max-width: 700px) {
+      .shell {
+        padding: 16px 12px 56px;
+      }
+      .masthead, article {
+        padding: 20px;
+        border-radius: 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <section class="masthead">
+      <p class="eyebrow">PYTHON MARKETPLACE MASTER</p>
+      <h1>Installation Guide</h1>
+      <div class="meta">
+        Source: <a href="INSTALLATION.md">ai-usage-analytics/INSTALLATION.md</a><br>
+        Generated: 2026-04-26 14:18:46 EDT<br>
+        <a href="../HTML_EXPORT_INDEX.html">HTML export index</a>
+      </div>
+    </section>
+    <article>
+<h1>Installation Guide</h1>
+<p>Get MCPHooker Lite up and running in under 2 minutes.</p>
+<hr />
+<h2>Prerequisites</h2>
+<ul>
+<li>Python 3.7 or higher (already on virtually every Mac and Linux machine)</li>
+<li>No <code>pip install</code> needed</li>
+<li>No build tools, no compilers, no packages</li>
+</ul>
+<hr />
+<h2>Step 1: Place the Files</h2>
+<p>Put <code>hook.py</code> and/or <code>hook_v2.py</code> somewhere permanent on your system. Good locations:</p>
+<pre><code>~/tools/mcphooker/hook.py
+~/tools/mcphooker/hook_v2.py
+</code></pre>
+<p>Or anywhere you'll remember. They're standalone scripts — no directory structure required.</p>
+<hr />
+<h2>Step 2: Test It Works</h2>
+<p>Open your terminal and run:</p>
+<pre><code class="language-bash">echo '{&quot;event&quot;:&quot;BeforeTool&quot;,&quot;tool&quot;:&quot;Read&quot;,&quot;args&quot;:{&quot;file_path&quot;:&quot;test.py&quot;}}' | python3 /path/to/hook.py
+</code></pre>
+<p>Then check the output:</p>
+<pre><code class="language-bash">cat ~/.mcphooker/tool-usage.jsonl
+</code></pre>
+<p>You should see a JSON line like:</p>
+<pre><code class="language-json">{&quot;ts&quot;: 1770581639.0, &quot;tool&quot;: &quot;Read&quot;, &quot;source&quot;: &quot;unknown&quot;, &quot;status&quot;: &quot;ok&quot;, &quot;duration_ms&quot;: 0, &quot;args_keys&quot;: [&quot;file_path&quot;], &quot;error&quot;: null}
+</code></pre>
+<p>If you see that, it's working.</p>
+<hr />
+<h2>Step 3: Wire Into Your AI Assistant</h2>
+<h3>Claude Code</h3>
+<p>Edit <code>~/.claude/settings.json</code> (create it if it doesn't exist):</p>
+<pre><code class="language-json">{
+  &quot;hooks&quot;: {
+    &quot;PreToolUse&quot;: [{
+      &quot;matcher&quot;: &quot;.*&quot;,
+      &quot;hooks&quot;: [{
+        &quot;type&quot;: &quot;command&quot;,
+        &quot;command&quot;: &quot;MCP_HOOKER_SOURCE=claude python3 /path/to/hook_v2.py&quot;
+      }]
+    }],
+    &quot;PostToolUse&quot;: [{
+      &quot;matcher&quot;: &quot;.*&quot;,
+      &quot;hooks&quot;: [{
+        &quot;type&quot;: &quot;command&quot;,
+        &quot;command&quot;: &quot;MCP_HOOKER_SOURCE=claude python3 /path/to/hook_v2.py&quot;
+      }]
+    }]
+  }
+}
+</code></pre>
+<p>Replace <code>/path/to/hook_v2.py</code> with your actual file path.</p>
+<h3>Cursor</h3>
+<p>Cursor supports similar hook mechanisms. Check your Cursor settings for hook configuration, or use the environment variable approach:</p>
+<pre><code class="language-bash">MCP_HOOKER_SOURCE=cursor python3 /path/to/hook_v2.py
+</code></pre>
+<h3>Qwen / Qwen Code</h3>
+<pre><code class="language-bash">MCP_HOOKER_SOURCE=qwen python3 /path/to/hook_v2.py
+</code></pre>
+<h3>Gemini</h3>
+<pre><code class="language-bash">MCP_HOOKER_SOURCE=gemini python3 /path/to/hook_v2.py
+</code></pre>
+<h3>Any Other Tool</h3>
+<p>If your AI assistant supports stdin-based hooks or event callbacks, pipe the JSON payload to the script:</p>
+<pre><code class="language-bash">echo '{&quot;event&quot;:&quot;BeforeTool&quot;,&quot;tool&quot;:&quot;MyTool&quot;,&quot;args&quot;:{&quot;key&quot;:&quot;value&quot;}}' | python3 /path/to/hook.py
+</code></pre>
+<hr />
+<h2>Step 4: Verify It's Working</h2>
+<p>After wiring it in, use your AI assistant normally for a few minutes. Then check:</p>
+<pre><code class="language-bash"># How many tool calls were logged?
+wc -l ~/.mcphooker/tool-usage.jsonl
+
+# What tools were called?
+cat ~/.mcphooker/tool-usage.jsonl | jq -r '.tool' | sort | uniq -c | sort -rn
+
+# If using v2, what files were touched?
+cat ~/.mcphooker/file-changes.jsonl | jq -r '.file' | sort | uniq -c | sort -rn
+</code></pre>
+<hr />
+<h2>Log Directory Structure</h2>
+<p>After installation, this is what you'll have:</p>
+<pre><code>~/.mcphooker/
+├── tool-usage.jsonl     # All tool calls (created automatically)
+├── spans.jsonl          # Session spans (v1 only)
+└── file-changes.jsonl   # File change records (v2 only)
+</code></pre>
+<p>The directory is created on first use. You don't need to create it yourself.</p>
+<hr />
+<h2>Updating the Path</h2>
+<p>If you move the hook script to a different location later, just update the <code>command</code> path in your AI assistant's settings.json. No other changes needed — the log directory stays the same.</p>
+<hr />
+<h2>Troubleshooting</h2>
+<p><strong>Nothing appears in the log:</strong></p>
+<ul>
+<li>Make sure the path to <code>hook.py</code> or <code>hook_v2.py</code> is correct in your settings</li>
+<li>Test manually with the <code>echo</code> command from Step 2</li>
+<li>Check that your AI assistant actually fires hooks</li>
+</ul>
+<p><strong>I get a Python error:</strong></p>
+<ul>
+<li>Ensure you're running Python 3.7+ (<code>python3 --version</code>)</li>
+<li>The script uses only stdlib modules — if you get an import error, something is wrong with your Python installation</li>
+</ul>
+<p><strong>The AI assistant hangs or errors:</strong></p>
+<ul>
+<li>The hook script writes to stdout (the ACK response). If your assistant captures or suppresses stdout, it may not get the expected response. Verify the ACK format matches what your assistant expects.</li>
+</ul>
+<p><strong>Permission denied on the log directory:</strong></p>
+<ul>
+<li>Run <code>mkdir -p ~/.mcphooker &amp;&amp; chmod 755 ~/.mcphooker</code></li>
+</ul>
+<hr />
+<h2>Uninstalling</h2>
+<ol>
+<li>Remove the hook entries from your AI assistant's settings.json</li>
+<li>Delete the log directory: <code>rm -rf ~/.mcphooker/</code></li>
+<li>Delete the hook scripts</li>
+</ol>
+<p>That's it — zero footprint.</p>
+
+    </article>
+  </div>
+</body>
+</html>

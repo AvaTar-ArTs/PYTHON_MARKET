@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Real-World Usage Examples</title>
+  <style>
+    :root {
+      --bg: #f6f1e8;
+      --paper: #fffdf8;
+      --ink: #1f2933;
+      --muted: #5c6773;
+      --line: #e6dcc9;
+      --accent: #0f766e;
+      --accent-soft: #dff5f2;
+      --code: #f4efe5;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at top right, #f4e7cf 0, transparent 28%),
+        linear-gradient(180deg, #fbf7ef 0%, var(--bg) 100%);
+      font-family: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", serif;
+      line-height: 1.65;
+    }
+    .shell {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 32px 20px 80px;
+    }
+    .masthead {
+      margin-bottom: 24px;
+      padding: 24px 28px;
+      background: rgba(255, 253, 248, 0.88);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      backdrop-filter: blur(8px);
+    }
+    .eyebrow {
+      margin: 0 0 10px;
+      color: var(--accent);
+      font: 600 12px/1.2 ui-monospace, "SFMono-Regular", Menlo, monospace;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    h1 {
+      margin: 0;
+      font-size: clamp(2rem, 4vw, 3.4rem);
+      line-height: 1.05;
+    }
+    .meta {
+      margin-top: 14px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+    .meta a {
+      color: var(--accent);
+    }
+    article {
+      padding: 32px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      box-shadow: 0 10px 30px rgba(94, 82, 64, 0.08);
+      overflow-wrap: anywhere;
+    }
+    article > :first-child {
+      margin-top: 0;
+    }
+    h1, h2, h3, h4 {
+      line-height: 1.15;
+      margin-top: 1.4em;
+      margin-bottom: 0.5em;
+    }
+    p, li {
+      font-size: 1.02rem;
+    }
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+    code {
+      padding: 0.15em 0.4em;
+      background: var(--code);
+      border-radius: 6px;
+      font: 0.92em ui-monospace, "SFMono-Regular", Menlo, monospace;
+    }
+    pre {
+      overflow-x: auto;
+      padding: 16px 18px;
+      background: #1f2933;
+      color: #f8fafc;
+      border-radius: 14px;
+    }
+    pre code {
+      background: transparent;
+      padding: 0;
+      color: inherit;
+    }
+    blockquote {
+      margin: 1.25rem 0;
+      padding: 0.75rem 1rem;
+      border-left: 4px solid var(--accent);
+      background: var(--accent-soft);
+      color: #153b39;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1.25rem 0;
+      font-size: 0.97rem;
+    }
+    th, td {
+      padding: 10px 12px;
+      border: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: #f7f0e2;
+    }
+    img {
+      max-width: 100%;
+      height: auto;
+    }
+    ul, ol {
+      padding-left: 1.4rem;
+    }
+    @media (max-width: 700px) {
+      .shell {
+        padding: 16px 12px 56px;
+      }
+      .masthead, article {
+        padding: 20px;
+        border-radius: 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <section class="masthead">
+      <p class="eyebrow">PYTHON MARKETPLACE MASTER</p>
+      <h1>Real-World Usage Examples</h1>
+      <div class="meta">
+        Source: <a href="EXAMPLES.md">ai-usage-analytics/EXAMPLES.md</a><br>
+        Generated: 2026-04-26 14:18:46 EDT<br>
+        <a href="../HTML_EXPORT_INDEX.html">HTML export index</a>
+      </div>
+    </section>
+    <article>
+<h1>Real-World Usage Examples</h1>
+<p>See what MCPHooker Lite actually logs when you work with AI coding assistants.</p>
+<hr />
+<h2>Example 1: A Typical Claude Code Session</h2>
+<p>You ask Claude to &quot;refactor the auth module.&quot; Here's what gets logged:</p>
+<h3>What you said:</h3>
+<blockquote>
+<p>Refactor the auth module to use JWT instead of sessions.</p>
+</blockquote>
+<h3>What gets logged to <code>tool-usage.jsonl</code>:</h3>
+<pre><code class="language-json">{&quot;ts&quot;: 1770582000.0, &quot;event&quot;: &quot;BeforeTool&quot;, &quot;tool&quot;: &quot;Read&quot;, &quot;source&quot;: &quot;claude&quot;, &quot;status&quot;: &quot;ok&quot;, &quot;duration_ms&quot;: 12, &quot;args_keys&quot;: [&quot;file_path&quot;], &quot;files&quot;: [&quot;/Users/steven/project/auth.py&quot;], &quot;file_hashes&quot;: {&quot;/Users/steven/project/auth.py&quot;: &quot;a1b2c3d4e5f6&quot;}, &quot;error&quot;: null}
+{&quot;ts&quot;: 1770582001.0, &quot;event&quot;: &quot;AfterTool&quot;, &quot;tool&quot;: &quot;Read&quot;, &quot;source&quot;: &quot;claude&quot;, &quot;status&quot;: &quot;ok&quot;, &quot;duration_ms&quot;: 12, &quot;args_keys&quot;: [&quot;file_path&quot;], &quot;files&quot;: [&quot;/Users/steven/project/auth.py&quot;], &quot;file_hashes&quot;: {&quot;/Users/steven/project/auth.py&quot;: &quot;a1b2c3d4e5f6&quot;}, &quot;error&quot;: null}
+{&quot;ts&quot;: 1770582002.0, &quot;event&quot;: &quot;BeforeTool&quot;, &quot;tool&quot;: &quot;Read&quot;, &quot;source&quot;: &quot;claude&quot;, &quot;status&quot;: &quot;ok&quot;, &quot;duration_ms&quot;: 8, &quot;args_keys&quot;: [&quot;file_path&quot;], &quot;files&quot;: [&quot;/Users/steven/project/config.py&quot;], &quot;file_hashes&quot;: {&quot;/Users/steven/project/config.py&quot;: &quot;b2c3d4e5f6a1&quot;}, &quot;error&quot;: null}
+{&quot;ts&quot;: 1770582003.0, &quot;event&quot;: &quot;AfterTool&quot;, &quot;tool&quot;: &quot;Read&quot;, &quot;source&quot;: &quot;claude&quot;, &quot;status&quot;: &quot;ok&quot;, &quot;duration_ms&quot;: 8, &quot;args_keys&quot;: [&quot;file_path&quot;], &quot;files&quot;: [&quot;/Users/steven/project/config.py&quot;], &quot;file_hashes&quot;: {&quot;/Users/steven/project/config.py&quot;: &quot;b2c3d4e5f6a1&quot;}, &quot;error&quot;: null}
+{&quot;ts&quot;: 1770582010.0, &quot;event&quot;: &quot;BeforeTool&quot;, &quot;tool&quot;: &quot;Edit&quot;, &quot;source&quot;: &quot;claude&quot;, &quot;status&quot;: &quot;ok&quot;, &quot;duration_ms&quot;: 45, &quot;args_keys&quot;: [&quot;file_path&quot;, &quot;old_string&quot;, &quot;new_string&quot;], &quot;files&quot;: [&quot;/Users/steven/project/auth.py&quot;], &quot;file_hashes&quot;: {&quot;/Users/steven/project/auth.py&quot;: &quot;c3d4e5f6a1b2&quot;}, &quot;error&quot;: null}
+{&quot;ts&quot;: 1770582010.0, &quot;event&quot;: &quot;AfterTool&quot;, &quot;tool&quot;: &quot;Edit&quot;, &quot;source&quot;: &quot;claude&quot;, &quot;status&quot;: &quot;ok&quot;, &quot;duration_ms&quot;: 45, &quot;args_keys&quot;: [&quot;file_path&quot;, &quot;old_string&quot;, &quot;new_string&quot;], &quot;files&quot;: [&quot;/Users/steven/project/auth.py&quot;], &quot;file_hashes&quot;: {&quot;/Users/steven/project/auth.py&quot;: &quot;d4e5f6a1b2c3&quot;}, &quot;error&quot;: null}
+{&quot;ts&quot;: 1770582015.0, &quot;event&quot;: &quot;BeforeTool&quot;, &quot;tool&quot;: &quot;Bash&quot;, &quot;source&quot;: &quot;claude&quot;, &quot;status&quot;: &quot;ok&quot;, &quot;duration_ms&quot;: 3200, &quot;args_keys&quot;: [&quot;command&quot;], &quot;files&quot;: [], &quot;file_hashes&quot;: {}, &quot;error&quot;: null}
+{&quot;ts&quot;: 1770582015.0, &quot;event&quot;: &quot;AfterTool&quot;, &quot;tool&quot;: &quot;Bash&quot;, &quot;source&quot;: &quot;claude&quot;, &quot;status&quot;: &quot;ok&quot;, &quot;duration_ms&quot;: 3200, &quot;args_keys&quot;: [&quot;command&quot;], &quot;files&quot;: [], &quot;file_hashes&quot;: {}, &quot;error&quot;: null}
+</code></pre>
+<h3>What gets logged to <code>file-changes.jsonl</code> (v2):</h3>
+<pre><code class="language-json">{&quot;ts&quot;: 1770582001.0, &quot;file&quot;: &quot;/Users/steven/project/auth.py&quot;, &quot;tool&quot;: &quot;Read&quot;, &quot;source&quot;: &quot;claude&quot;, &quot;hash&quot;: &quot;a1b2c3d4e5f6&quot;, &quot;event&quot;: &quot;AfterTool&quot;}
+{&quot;ts&quot;: 1770582003.0, &quot;file&quot;: &quot;/Users/steven/project/config.py&quot;, &quot;tool&quot;: &quot;Read&quot;, &quot;source&quot;: &quot;claude&quot;, &quot;hash&quot;: &quot;b2c3d4e5f6a1&quot;, &quot;event&quot;: &quot;AfterTool&quot;}
+{&quot;ts&quot;: 1770582010.0, &quot;file&quot;: &quot;/Users/steven/project/auth.py&quot;, &quot;tool&quot;: &quot;Edit&quot;, &quot;source&quot;: &quot;claude&quot;, &quot;hash&quot;: &quot;d4e5f6a1b2c3&quot;, &quot;event&quot;: &quot;AfterTool&quot;}
+</code></pre>
+<h3>What you learn:</h3>
+<p>Notice the file hash for <code>auth.py</code> changed from <code>a1b2c3d4e5f6</code> (before edit) to <code>d4e5f6a1b2c3</code> (after edit). The Edit tool took 45ms. Claude read 2 files and edited 1. The Bash command took 3.2 seconds.</p>
+<hr />
+<h2>Example 2: Catching Silent Errors</h2>
+<p>You notice your app behaving weirdly. What does the log say?</p>
+<pre><code class="language-json">{&quot;ts&quot;: 1770583000.0, &quot;event&quot;: &quot;AfterTool&quot;, &quot;tool&quot;: &quot;Edit&quot;, &quot;source&quot;: &quot;claude&quot;, &quot;status&quot;: &quot;error&quot;, &quot;duration_ms&quot;: 5, &quot;args_keys&quot;: [&quot;file_path&quot;, &quot;old_string&quot;, &quot;new_string&quot;], &quot;files&quot;: [&quot;/Users/steven/project/models.py&quot;], &quot;file_hashes&quot;: {&quot;/Users/steven/project/models.py&quot;: &quot;e5f6a1b2c3d4&quot;}, &quot;error&quot;: &quot;Failed to match old_string in file. The file may have been modified.&quot;}
+{&quot;ts&quot;: 1770583005.0, &quot;event&quot;: &quot;AfterTool&quot;, &quot;tool&quot;: &quot;Bash&quot;, &quot;source&quot;: &quot;claude&quot;, &quot;status&quot;: &quot;error&quot;, &quot;duration_ms&quot;: 1200, &quot;args_keys&quot;: [&quot;command&quot;], &quot;files&quot;: [], &quot;file_hashes&quot;: {}, &quot;error&quot;: &quot;exit code 1: ModuleNotFoundError: No module named 'jwt'&quot;}
+{&quot;ts&quot;: 1770583010.0, &quot;event&quot;: &quot;AfterTool&quot;, &quot;tool&quot;: &quot;Edit&quot;, &quot;source&quot;: &quot;claude&quot;, &quot;status&quot;: &quot;error&quot;, &quot;duration_ms&quot;: 3, &quot;args_keys&quot;: [&quot;file_path&quot;, &quot;old_string&quot;, &quot;new_string&quot;], &quot;files&quot;: [&quot;/Users/steven/project/requirements.txt&quot;], &quot;file_hashes&quot;: {}, &quot;error&quot;: &quot;Failed to match old_string in file. The file may have been modified.&quot;}
+</code></pre>
+<p>Three errors in a row. Claude tried to edit a file with a stale <code>old_string</code>, then ran a command that failed because <code>jwt</code> isn't installed, then tried editing again and failed again. Without MCPHooker, you'd just see the app misbehaving. Now you see the exact chain of failures.</p>
+<hr />
+<h2>Example 3: Multi-Assistant Comparison</h2>
+<p>You use both Claude and Cursor on the same project. Set different <code>MCP_HOOKER_SOURCE</code> values for each, then compare:</p>
+<pre><code class="language-bash"># Who's doing more work?
+cat ~/.mcphooker/tool-usage.jsonl | jq -s 'group_by(.source) | map({source: .[0].source, tool_calls: length, total_duration_ms: (map(.duration_ms) | add)})'
+</code></pre>
+<p>Output:</p>
+<pre><code class="language-json">[
+  {&quot;source&quot;: &quot;claude&quot;, &quot;tool_calls&quot;: 347, &quot;total_duration_ms&quot;: 12450},
+  {&quot;source&quot;: &quot;cursor&quot;, &quot;tool_calls&quot;: 89, &quot;total_duration_ms&quot;: 3200}
+]
+</code></pre>
+<p>Claude made 347 tool calls vs Cursor's 89. Claude's total tool time was 12.4 seconds vs Cursor's 3.2 seconds. That tells you something about their working styles.</p>
+<hr />
+<h2>Example 4: Finding Your Most-Touched Files</h2>
+<p>After a week of development:</p>
+<pre><code class="language-bash">cat ~/.mcphooker/file-changes.jsonl | jq -r '.file' | sort | uniq -c | sort -rn | head -10
+</code></pre>
+<p>Output:</p>
+<pre><code>  42 /Users/steven/project/src/auth.py
+  31 /Users/steven/project/src/models.py
+  27 /Users/steven/project/tests/test_auth.py
+  19 /Users/steven/project/src/config.py
+  15 /Users/steven/project/src/api/routes.py
+  12 /Users/steven/project/src/middleware.py
+  11 /Users/steven/project/src/utils/helpers.py
+   8 /Users/steven/project/docker-compose.yml
+   6 /Users/steven/project/requirements.txt
+   4 /Users/steven/project/.env.example
+</code></pre>
+<p><code>auth.py</code> has been touched 42 times. Maybe it's too complex. Maybe the AI keeps getting it wrong. Either way, now you know where to focus your attention.</p>
+<hr />
+<h2>Example 5: Tracking Performance Over Time</h2>
+<pre><code class="language-bash"># Average tool duration by hour
+cat ~/.mcphooker/tool-usage.jsonl | jq -s 'group_by((.ts / 3600 | floor) * 3600) | map({hour: (.[0].ts | todate), avg_duration_ms: (map(.duration_ms) | add / length), call_count: length})'
+</code></pre>
+<p>Output:</p>
+<pre><code class="language-json">[
+  {&quot;hour&quot;: &quot;2026-04-08T09:00:00Z&quot;, &quot;avg_duration_ms&quot;: 15, &quot;call_count&quot;: 89},
+  {&quot;hour&quot;: &quot;2026-04-08T10:00:00Z&quot;, &quot;avg_duration_ms&quot;: 23, &quot;call_count&quot;: 142},
+  {&quot;hour&quot;: &quot;2026-04-08T11:00:00Z&quot;, &quot;avg_duration_ms&quot;: 45, &quot;call_count&quot;: 98},
+  {&quot;hour&quot;: &quot;2026-04-08T12:00:00Z&quot;, &quot;avg_duration_ms&quot;: 8, &quot;call_count&quot;: 12}
+]
+</code></pre>
+<p>At 11am, average tool duration spiked to 45ms — maybe the file system was under load, or the AI was doing heavy edits. At noon, activity dropped (lunch break).</p>
+<hr />
+<h2>Example 6: Bash Command Forensics</h2>
+<p>When Claude runs Bash commands, v2 extracts file paths from the command string:</p>
+<pre><code class="language-json">{&quot;ts&quot;: 1770584000.0, &quot;event&quot;: &quot;AfterTool&quot;, &quot;tool&quot;: &quot;Bash&quot;, &quot;source&quot;: &quot;claude&quot;, &quot;status&quot;: &quot;ok&quot;, &quot;duration_ms&quot;: 500, &quot;args_keys&quot;: [&quot;command&quot;], &quot;files&quot;: [&quot;/Users/steven/project/build/&quot;, &quot;/Users/steven/project/dist/output.js&quot;], &quot;file_hashes&quot;: {&quot;/Users/steven/project/build/&quot;: &quot;error&quot;, &quot;/Users/steven/project/dist/output.js&quot;: &quot;f6a1b2c3d4e5&quot;}, &quot;error&quot;: null}
+</code></pre>
+<p>The Bash command was something like <code>cp build/ dist/output.js</code> — and MCPHooker extracted both paths and hashed the output file.</p>
+<hr />
+<h2>Example 7: Error Rate Dashboard</h2>
+<pre><code class="language-bash"># Overall error rate
+cat ~/.mcphooker/tool-usage.jsonl | jq -s '{total: length, errors: map(select(.error != null)) | length, error_rate: ((map(select(.error != null)) | length) / length * 100 | . * 100 | round / 100)}'
+</code></pre>
+<p>Output:</p>
+<pre><code class="language-json">{&quot;total&quot;: 1247, &quot;errors&quot;: 38, &quot;error_rate&quot;: 3.05}
+</code></pre>
+<p>A 3% error rate. Now break it down by tool:</p>
+<pre><code class="language-bash">cat ~/.mcphooker/tool-usage.jsonl | jq -s 'group_by(.tool) | map({tool: .[0].tool, total: length, errors: map(select(.error != null)) | length, error_rate: ((map(select(.error != null)) | length) / length * 100 | . * 100 | round / 100)})'
+</code></pre>
+<pre><code class="language-json">[
+  {&quot;tool&quot;: &quot;Bash&quot;, &quot;total&quot;: 200, &quot;errors&quot;: 25, &quot;error_rate&quot;: 12.5},
+  {&quot;tool&quot;: &quot;Edit&quot;, &quot;total&quot;: 400, &quot;errors&quot;: 10, &quot;error_rate&quot;: 2.5},
+  {&quot;tool&quot;: &quot;Read&quot;, &quot;total&quot;: 500, &quot;errors&quot;: 0, &quot;error_rate&quot;: 0.0},
+  {&quot;tool&quot;: &quot;Grep&quot;, &quot;total&quot;: 147, &quot;errors&quot;: 3, &quot;error_rate&quot;: 2.04}
+]
+</code></pre>
+<p>Bash commands have a 12.5% error rate — worth investigating which commands are failing.</p>
+<hr />
+<h2>Example 8: Detecting Redundant Operations</h2>
+<pre><code class="language-bash"># Find tools called more than 50 times in a session
+cat ~/.mcphooker/tool-usage.jsonl | jq -s 'group_by(.tool) | map(select(length &gt; 50)) | map({tool: .[0].tool, count: length})'
+</code></pre>
+<p>Output:</p>
+<pre><code class="language-json">[{&quot;tool&quot;: &quot;Grep&quot;, &quot;count&quot;: 203}]
+</code></pre>
+<p>Grep was called 203 times. That's a lot of searching. Maybe your prompts are too vague and the AI is over-searching. Or maybe the codebase structure is unclear. Either way, this is actionable insight.</p>
+<hr />
+<h2>Building on Top of This</h2>
+<p>The JSONL format makes it trivial to build dashboards:</p>
+<pre><code class="language-python"># Simple Python dashboard script
+import json
+from collections import Counter
+
+tools = Counter()
+with open(f&quot;{Path.home()}/.mcphooker/tool-usage.jsonl&quot;) as f:
+    for line in f:
+        record = json.loads(line)
+        tools[record[&quot;tool&quot;]] += 1
+
+for tool, count in tools.most_common():
+    print(f&quot;{tool}: {count}&quot;)
+</code></pre>
+<p>Or pipe into Grafana, Logstash, Elasticsearch, or any tool that ingests JSON. The data is yours — it's just files on your disk.</p>
+<hr />
+<p>These examples are real patterns captured from actual development sessions. Your logs will look similar, adapted to your specific workflow and tools.</p>
+
+    </article>
+  </div>
+</body>
+</html>

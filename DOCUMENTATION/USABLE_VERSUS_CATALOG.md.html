@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Usable vs everything (refined)</title>
+  <style>
+    :root {
+      --bg: #f6f1e8;
+      --paper: #fffdf8;
+      --ink: #1f2933;
+      --muted: #5c6773;
+      --line: #e6dcc9;
+      --accent: #0f766e;
+      --accent-soft: #dff5f2;
+      --code: #f4efe5;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at top right, #f4e7cf 0, transparent 28%),
+        linear-gradient(180deg, #fbf7ef 0%, var(--bg) 100%);
+      font-family: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", serif;
+      line-height: 1.65;
+    }
+    .shell {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 32px 20px 80px;
+    }
+    .masthead {
+      margin-bottom: 24px;
+      padding: 24px 28px;
+      background: rgba(255, 253, 248, 0.88);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      backdrop-filter: blur(8px);
+    }
+    .eyebrow {
+      margin: 0 0 10px;
+      color: var(--accent);
+      font: 600 12px/1.2 ui-monospace, "SFMono-Regular", Menlo, monospace;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    h1 {
+      margin: 0;
+      font-size: clamp(2rem, 4vw, 3.4rem);
+      line-height: 1.05;
+    }
+    .meta {
+      margin-top: 14px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+    .meta a {
+      color: var(--accent);
+    }
+    article {
+      padding: 32px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      box-shadow: 0 10px 30px rgba(94, 82, 64, 0.08);
+      overflow-wrap: anywhere;
+    }
+    article > :first-child {
+      margin-top: 0;
+    }
+    h1, h2, h3, h4 {
+      line-height: 1.15;
+      margin-top: 1.4em;
+      margin-bottom: 0.5em;
+    }
+    p, li {
+      font-size: 1.02rem;
+    }
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+    code {
+      padding: 0.15em 0.4em;
+      background: var(--code);
+      border-radius: 6px;
+      font: 0.92em ui-monospace, "SFMono-Regular", Menlo, monospace;
+    }
+    pre {
+      overflow-x: auto;
+      padding: 16px 18px;
+      background: #1f2933;
+      color: #f8fafc;
+      border-radius: 14px;
+    }
+    pre code {
+      background: transparent;
+      padding: 0;
+      color: inherit;
+    }
+    blockquote {
+      margin: 1.25rem 0;
+      padding: 0.75rem 1rem;
+      border-left: 4px solid var(--accent);
+      background: var(--accent-soft);
+      color: #153b39;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1.25rem 0;
+      font-size: 0.97rem;
+    }
+    th, td {
+      padding: 10px 12px;
+      border: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: #f7f0e2;
+    }
+    img {
+      max-width: 100%;
+      height: auto;
+    }
+    ul, ol {
+      padding-left: 1.4rem;
+    }
+    @media (max-width: 700px) {
+      .shell {
+        padding: 16px 12px 56px;
+      }
+      .masthead, article {
+        padding: 20px;
+        border-radius: 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <section class="masthead">
+      <p class="eyebrow">PYTHON MARKETPLACE MASTER</p>
+      <h1>Usable vs everything (refined)</h1>
+      <div class="meta">
+        Source: <a href="USABLE_VERSUS_CATALOG.md">DOCUMENTATION/USABLE_VERSUS_CATALOG.md</a><br>
+        Generated: 2026-04-26 14:18:46 EDT<br>
+        <a href="../HTML_EXPORT_INDEX.html">HTML export index</a>
+      </div>
+    </section>
+    <article>
+<h1>Usable vs everything (refined)</h1>
+<p><strong>Usable</strong> = you (or a buyer) can <strong>run it today</strong> with bounded effort: clear entrypoint, dependencies stated, purpose obvious, no archaeology.</p>
+<p><strong>Everything</strong> = the full merged <strong>catalog</strong>: inventories, duplicates, sidecars, experiments, and docs that <strong>support</strong> selling but are not themselves the product.</p>
+<hr />
+<h2>Usable (prioritize time here)</h2>
+<table>
+<thead>
+<tr>
+<th>Location</th>
+<th>Why it counts as usable</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong><code>GAP_PRODUCTS/*/</code></strong></td>
+<td>Small CLIs + README + <code>requirements.txt</code> / stdlib; one job per folder.</td>
+</tr>
+<tr>
+<td><strong><code>FINISHED_PRODUCTS/*/</code></strong></td>
+<td>Curated zips-to-be: script + README + requirements + license per slug.</td>
+</tr>
+<tr>
+<td><strong><code>niche-market/*/</code></strong></td>
+<td>Go-to-market: profiles, listing starters, keywords, checklists—not code, but <strong>actionable</strong>.</td>
+</tr>
+<tr>
+<td><strong>Per-category <code>README.md</code> + <code>CATEGORY_MANIFEST.md</code> (01–08)</strong></td>
+<td>Navigation and counts; <strong>usable</strong> for you, not a buyer deliverable alone.</td>
+</tr>
+<tr>
+<td><strong>Marketplace dirs</strong> <code>GUMROAD/</code>, <code>FIVERR/</code>, etc.</td>
+<td>Uploaders + <code>run.sh</code>—<strong>usable</strong> when API keys and paths are configured.</td>
+</tr>
+<tr>
+<td><strong><code>build_finished_products.py</code></strong></td>
+<td>Regenerates <code>FINISHED_PRODUCTS/</code>—<strong>usable</strong> automation.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Rule of thumb:</strong> If you can <code>python3 something.py --help</code> or follow README in <strong>under 15 minutes</strong>, lean <strong>usable</strong>.</p>
+<hr />
+<h2>Everything (catalog / context — do not confuse with a SKU)</h2>
+<table>
+<thead>
+<tr>
+<th>Location</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Thousands of <code>.py</code> under <code>01</code>–<code>08</code></strong></td>
+<td><strong>Inventory</strong>; most files are candidates until bundled, tested, and documented.</td>
+</tr>
+<tr>
+<td><strong>Root-level giant CSVs</strong> (<code>COMPREHENSIVE_*</code>, <code>DISCOVERED_*</code>, <code>marketplace_inventory*.csv</code>)</td>
+<td><strong>Audit / research</strong> data—not a product.</td>
+</tr>
+<tr>
+<td><strong><code>AUTO_LISTINGS/</code></strong> (JSON volume &gt;&gt; packages)</td>
+<td><strong>Pipeline output</strong>; usable only after you reconcile listing ↔ package ↔ upload.</td>
+</tr>
+<tr>
+<td><strong><code>SEO_OPTIMIZED_LISTINGS/</code></strong></td>
+<td><strong>Copy assets</strong>; usable when paired with a real zip and storefront.</td>
+</tr>
+<tr>
+<td><strong><code>review/</code></strong>, <strong><code>backup/</code></strong></td>
+<td><strong>Internal</strong> analysis or snapshots.</td>
+</tr>
+<tr>
+<td><strong><code>MASTER_INDEX.md</code> / merge reports</strong></td>
+<td><strong>Orientation</strong> docs; not sold as-is.</td>
+</tr>
+<tr>
+<td><strong>Duplicate or legacy paths</strong> (old “Empire” paths in README sidecars)</td>
+<td><strong>Provenance</strong> only.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Rule of thumb:</strong> If the “product” is <strong>sheer count</strong> or <strong>scan coverage</strong>, it belongs in <strong>everything</strong>, not <strong>usable</strong>—until you carve out a <strong>single</strong> offer.</p>
+<hr />
+<h2>How to move something from “everything” → “usable”</h2>
+<ol>
+<li>Pick <strong>one</strong> script or <strong>one</strong> <code>FINISHED_PRODUCTS</code> slug.</li>
+<li>Run it; fix imports; add or verify <code>requirements.txt</code>.</li>
+<li>Write 10 lines: what it does, how to run, what it does <strong>not</strong> do.</li>
+<li>Zip → list → that folder is now <strong>usable</strong> as a SKU.</li>
+</ol>
+<hr />
+<h2>One-line summary</h2>
+<ul>
+<li><strong>Usable</strong> = shippable units (<code>GAP_PRODUCTS</code>, curated <code>FINISHED_PRODUCTS</code>, live uploaders, niche playbooks).</li>
+<li><strong>Everything</strong> = the empire <strong>corpus</strong> (inventories, bulk categories, scans)—fuel for picking winners, not the listing by itself.</li>
+</ul>
+
+    </article>
+  </div>
+</body>
+</html>

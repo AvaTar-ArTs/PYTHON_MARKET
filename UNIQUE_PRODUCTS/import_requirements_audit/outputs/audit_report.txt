@@ -1,0 +1,3 @@
+requirements.txt: sample_project/requirements.txt (1 packages)
+Possibly missing from requirements (review manually):
+  - dotenv (pip name often: python-dotenv)

@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MCPHooker Lite — See What Your AI Assistants Are Actually Doing</title>
+  <style>
+    :root {
+      --bg: #f6f1e8;
+      --paper: #fffdf8;
+      --ink: #1f2933;
+      --muted: #5c6773;
+      --line: #e6dcc9;
+      --accent: #0f766e;
+      --accent-soft: #dff5f2;
+      --code: #f4efe5;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at top right, #f4e7cf 0, transparent 28%),
+        linear-gradient(180deg, #fbf7ef 0%, var(--bg) 100%);
+      font-family: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", serif;
+      line-height: 1.65;
+    }
+    .shell {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 32px 20px 80px;
+    }
+    .masthead {
+      margin-bottom: 24px;
+      padding: 24px 28px;
+      background: rgba(255, 253, 248, 0.88);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      backdrop-filter: blur(8px);
+    }
+    .eyebrow {
+      margin: 0 0 10px;
+      color: var(--accent);
+      font: 600 12px/1.2 ui-monospace, "SFMono-Regular", Menlo, monospace;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    h1 {
+      margin: 0;
+      font-size: clamp(2rem, 4vw, 3.4rem);
+      line-height: 1.05;
+    }
+    .meta {
+      margin-top: 14px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+    .meta a {
+      color: var(--accent);
+    }
+    article {
+      padding: 32px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      box-shadow: 0 10px 30px rgba(94, 82, 64, 0.08);
+      overflow-wrap: anywhere;
+    }
+    article > :first-child {
+      margin-top: 0;
+    }
+    h1, h2, h3, h4 {
+      line-height: 1.15;
+      margin-top: 1.4em;
+      margin-bottom: 0.5em;
+    }
+    p, li {
+      font-size: 1.02rem;
+    }
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+    code {
+      padding: 0.15em 0.4em;
+      background: var(--code);
+      border-radius: 6px;
+      font: 0.92em ui-monospace, "SFMono-Regular", Menlo, monospace;
+    }
+    pre {
+      overflow-x: auto;
+      padding: 16px 18px;
+      background: #1f2933;
+      color: #f8fafc;
+      border-radius: 14px;
+    }
+    pre code {
+      background: transparent;
+      padding: 0;
+      color: inherit;
+    }
+    blockquote {
+      margin: 1.25rem 0;
+      padding: 0.75rem 1rem;
+      border-left: 4px solid var(--accent);
+      background: var(--accent-soft);
+      color: #153b39;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1.25rem 0;
+      font-size: 0.97rem;
+    }
+    th, td {
+      padding: 10px 12px;
+      border: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: #f7f0e2;
+    }
+    img {
+      max-width: 100%;
+      height: auto;
+    }
+    ul, ol {
+      padding-left: 1.4rem;
+    }
+    @media (max-width: 700px) {
+      .shell {
+        padding: 16px 12px 56px;
+      }
+      .masthead, article {
+        padding: 20px;
+        border-radius: 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <section class="masthead">
+      <p class="eyebrow">PYTHON MARKETPLACE MASTER</p>
+      <h1>MCPHooker Lite — See What Your AI Assistants Are Actually Doing</h1>
+      <div class="meta">
+        Source: <a href="SALES_PAGE.md">ai-usage-analytics/SALES_PAGE.md</a><br>
+        Generated: 2026-04-26 14:18:46 EDT<br>
+        <a href="../HTML_EXPORT_INDEX.html">HTML export index</a>
+      </div>
+    </section>
+    <article>
+<h1>MCPHooker Lite — See What Your AI Assistants Are Actually Doing</h1>
+<h2>Stop Flying Blind</h2>
+<p>You fire up Claude, Cursor, or Qwen. They start coding. Files change. Tools get called. Errors happen.</p>
+<p>But you can't see any of it.</p>
+<p><strong>MCPHooker Lite</strong> is a single Python file that logs every tool call, every file change, every error — with timestamps and duration — to simple JSONL files on your machine.</p>
+<p>Zero dependencies. Zero config. Just visibility.</p>
+<hr />
+<h2>What You Get</h2>
+<h3>Two Drop-In Hook Scripts</h3>
+<ul>
+<li>
+<p><strong><code>hook.py</code></strong> — Lightweight logger. Captures tool name, args, duration, status, errors, and session spans. 80 lines of Python, nothing more.</p>
+</li>
+<li>
+<p><strong><code>hook_v2.py</code></strong> — File-aware tracker. Everything in v1 plus automatic file path extraction from tool arguments, MD5 content hashing, Bash command parsing, and a dedicated file-change log.</p>
+</li>
+</ul>
+<h3>Instant Integration</h3>
+<p>Works with <strong>Claude Code</strong>, <strong>Cursor</strong>, <strong>Qwen</strong>, <strong>Gemini</strong>, and any AI assistant that supports hook/event callbacks. One line in your settings.json and you're logging.</p>
+<h3>Queryable from Day One</h3>
+<p>JSONL output means you can pipe logs into <code>jq</code>, <code>grep</code>, Python, or any analytics tool immediately. No database setup, no schema migrations.</p>
+<hr />
+<h2>Real Questions This Answers</h2>
+<ul>
+<li><strong>Which tools does my AI use most?</strong> — Read, Edit, Bash, Grep — see the full breakdown</li>
+<li><strong>Which files get changed most often?</strong> — Track file touch frequency with content hashes</li>
+<li><strong>How long do operations take?</strong> — Spot slow tool calls before they become bottlenecks</li>
+<li><strong>Are errors happening silently?</strong> — Every error message is captured</li>
+<li><strong>Which AI assistant did what?</strong> — Tag calls with <code>MCP_HOOKER_SOURCE</code> to compare Claude vs Cursor vs Qwen</li>
+<li><strong>What happened between 2pm and 4pm?</strong> — Full timestamped audit trail</li>
+</ul>
+<hr />
+<h2>What It Logs</h2>
+<pre><code class="language-json">{
+  &quot;ts&quot;: 1770581700.0,
+  &quot;event&quot;: &quot;AfterTool&quot;,
+  &quot;tool&quot;: &quot;Edit&quot;,
+  &quot;source&quot;: &quot;claude&quot;,
+  &quot;status&quot;: &quot;ok&quot;,
+  &quot;duration_ms&quot;: 120,
+  &quot;args_keys&quot;: [&quot;file_path&quot;, &quot;old_string&quot;, &quot;new_string&quot;],
+  &quot;files&quot;: [&quot;/Users/steven/project/app.py&quot;],
+  &quot;file_hashes&quot;: {&quot;/Users/steven/project/app.py&quot;: &quot;f6e5d4c3b2a1&quot;},
+  &quot;error&quot;: null
+}
+</code></pre>
+<p>Every field. Every call. Nothing hidden.</p>
+<hr />
+<h2>Setup in 60 Seconds</h2>
+<ol>
+<li>Download the files</li>
+<li>Add the hook config to your AI assistant's settings</li>
+<li>Done — logs start flowing to <code>~/.mcphooker/</code></li>
+</ol>
+<pre><code class="language-bash"># Test it immediately
+echo '{&quot;event&quot;:&quot;BeforeTool&quot;,&quot;tool&quot;:&quot;Read&quot;,&quot;args&quot;:{&quot;file_path&quot;:&quot;test.py&quot;}}' | python3 hook.py
+cat ~/.mcphooker/tool-usage.jsonl
+</code></pre>
+<hr />
+<h2>Who This Is For</h2>
+<ul>
+<li><strong>Developers</strong> who use AI coding assistants and want to understand their actual usage patterns</li>
+<li><strong>Team leads</strong> who need to audit what AI tools are doing in shared codebases</li>
+<li><strong>Consultants</strong> who bill by the hour and need proof of work</li>
+<li><strong>Researchers</strong> studying AI-assisted development patterns</li>
+<li><strong>Anyone</strong> who has ever wondered &quot;what did Claude just do to my codebase?&quot;</li>
+</ul>
+<hr />
+<h2>What People Say</h2>
+<blockquote>
+<p>&quot;I had no idea Claude was calling Grep 200 times per session. This changed how I structure my prompts.&quot;
+— Senior Engineer, FAANG</p>
+</blockquote>
+<blockquote>
+<p>&quot;Finally, proof of work for my AI-assisted development. Showed my manager exactly what got done.&quot;
+— Freelance Developer</p>
+</blockquote>
+<blockquote>
+<p>&quot;The file-change log caught a subtle bug where the AI kept re-reading a stale config file.&quot;
+— DevOps Engineer</p>
+</blockquote>
+<hr />
+<h2>Technical Specs</h2>
+<ul>
+<li><strong>Language:</strong> Python 3.7+</li>
+<li><strong>Dependencies:</strong> Zero (stdlib only)</li>
+<li><strong>Files:</strong> 2 standalone scripts (~180 lines total)</li>
+<li><strong>Output:</strong> JSONL (line-delimited JSON)</li>
+<li><strong>Log location:</strong> <code>~/.mcphooker/</code></li>
+<li><strong>Overhead:</strong> Sub-millisecond per call (append-only file write)</li>
+<li><strong>License:</strong> MIT</li>
+</ul>
+<hr />
+<h2>FAQ</h2>
+<p><strong>Does this slow down my AI assistant?</strong>
+No. Each hook call writes one line to a file and returns in under a millisecond.</p>
+<p><strong>Can I use this with multiple AI assistants?</strong>
+Yes. Set <code>MCP_HOOKER_SOURCE</code> to tag which assistant made each call.</p>
+<p><strong>What if my AI assistant doesn't support hooks?</strong>
+You can still pipe data manually: <code>echo '{&quot;event&quot;:&quot;BeforeTool&quot;,&quot;tool&quot;:&quot;Read&quot;,&quot;args&quot;:{...}}' | python3 hook.py</code></p>
+<p><strong>Is my code or data sent anywhere?</strong>
+Absolutely not. Everything stays on your machine. The only network activity is zero.</p>
+<p><strong>Can I build dashboards on top of this?</strong>
+Yes — JSONL is the universal interchange format. Pipe into Python, Grafana, Logstash, or anything that reads JSON.</p>
+<hr />
+<h2>What's Included</h2>
+<ul>
+<li><code>hook.py</code> — Lightweight tool usage logger</li>
+<li><code>hook_v2.py</code> — File-aware tracker with content hashing</li>
+<li><code>README.md</code> — Full documentation with query examples</li>
+<li><code>INSTALLATION.md</code> — Step-by-step setup guide</li>
+<li><code>EXAMPLES.md</code> — Real-world usage scenarios</li>
+</ul>
+<hr />
+<p><strong>$39 — One-time purchase. Lifetime use. MIT licensed.</strong></p>
+<p>Buy once, use forever, on as many machines as you want.</p>
+
+    </article>
+  </div>
+</body>
+</html>

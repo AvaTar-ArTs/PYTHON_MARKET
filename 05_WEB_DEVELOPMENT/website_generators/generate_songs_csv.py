@@ -58,12 +58,12 @@ with open(csv_output, mode="w", newline="") as file:
                 song_title,
                 "TrashCaTs (Customizable)",  # Customize later for each song
                 os.path.join(mp3_dir, mp3),  # MP3 path
-                os.path.join(txt_dir, analysis_file)
-                if analysis_file
-                else "",  # Analysis path
-                os.path.join(txt_dir, transcript_file)
-                if transcript_file
-                else "",  # Transcript path
+                (
+                    os.path.join(txt_dir, analysis_file) if analysis_file else ""
+                ),  # Analysis path
+                (
+                    os.path.join(txt_dir, transcript_file) if transcript_file else ""
+                ),  # Transcript path
                 "https://via.placeholder.com/150",  # Placeholder for an image
                 "Lorem ipsum dolor sit amet.",  # Placeholder description
             ]

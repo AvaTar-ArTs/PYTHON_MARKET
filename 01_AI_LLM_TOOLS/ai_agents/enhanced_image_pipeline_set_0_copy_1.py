@@ -34,7 +34,7 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Union, Tuple
-from dataclasses import dataclass, asdict
+from dataclasses import dataclass
 from io import BytesIO
 
 import backoff
@@ -175,7 +175,15 @@ class Config:
                 "warn_at_percentage": 80.0,
             },
             "image": {
-                "valid_extensions": [".jpg", ".jpeg", ".png", ".gif", ".bmp", ".tiff", ".webp"],
+                "valid_extensions": [
+                    ".jpg",
+                    ".jpeg",
+                    ".png",
+                    ".gif",
+                    ".bmp",
+                    ".tiff",
+                    ".webp",
+                ],
                 "max_size_mb": 20,
                 "quality_threshold": 0.7,
                 "resize_large_images": True,
@@ -226,7 +234,11 @@ class Config:
         """Deep merge two dictionaries."""
         result = base.copy()
         for key, value in update.items():
-            if key in result and isinstance(result[key], dict) and isinstance(value, dict):
+            if (
+                key in result
+                and isinstance(result[key], dict)
+                and isinstance(value, dict)
+            ):
                 result[key] = self._deep_merge(result[key], value)
             else:
                 result[key] = value
@@ -270,7 +282,9 @@ class CostTracker:
         warn_threshold = self.config.get("cost_limits", "warn_at_percentage") / 100.0
 
         if self.daily_spend > max_daily * warn_threshold:
-            self.logger.warning(f"Daily spend warning: ${self.daily_spend:.2f} / ${max_daily:.2f}")
+            self.logger.warning(
+                f"Daily spend warning: ${self.daily_spend:.2f} / ${max_daily:.2f}"
+            )
 
     def can_afford(self, api_name: str) -> bool:
         """Check if we can afford another API call."""
@@ -325,7 +339,9 @@ class GoogleVisionClient:
         self.client = vision.ImageAnnotatorClient()
         self.logger = logging.getLogger(__name__)
 
-    @backoff.on_exception(backoff.expo, Exception, max_tries=3, jitter=backoff.full_jitter)
+    @backoff.on_exception(
+        backoff.expo, Exception, max_tries=3, jitter=backoff.full_jitter
+    )
     def analyze_image(self, image_data: bytes) -> GoogleVisionResults:
         """Analyze image using Google Cloud Vision API."""
         if not self.cost_tracker.can_afford("google_vision"):
@@ -368,9 +384,14 @@ class GoogleVisionClient:
         # Labels
         if response.label_annotations:
             results.labels = [
-                {"description": label.description, "score": label.score, "confidence": label.score}
+                {
+                    "description": label.description,
+                    "score": label.score,
+                    "confidence": label.score,
+                }
                 for label in response.label_annotations
-                if label.score >= self.config.get("google_vision", "confidence_threshold")
+                if label.score
+                >= self.config.get("google_vision", "confidence_threshold")
             ]
 
         # Objects
@@ -380,7 +401,9 @@ class GoogleVisionClient:
                     "name": obj.name,
                     "score": obj.score,
                     "bounding_box": {
-                        "vertices": [(v.x, v.y) for v in obj.bounding_poly.normalized_vertices]
+                        "vertices": [
+                            (v.x, v.y) for v in obj.bounding_poly.normalized_vertices
+                        ]
                     },
                 }
                 for obj in response.localized_object_annotations
@@ -403,7 +426,9 @@ class GoogleVisionClient:
 
         # Text
         if response.text_annotations:
-            results.text_annotations = [text.description for text in response.text_annotations]
+            results.text_annotations = [
+                text.description for text in response.text_annotations
+            ]
 
         # Safe search
         if response.safe_search_annotation:
@@ -438,9 +463,14 @@ class OpenAIClient:
         self.cost_tracker = cost_tracker
         self.logger = logging.getLogger(__name__)
 
-    @backoff.on_exception(backoff.expo, Exception, max_tries=3, jitter=backoff.full_jitter)
+    @backoff.on_exception(
+        backoff.expo, Exception, max_tries=3, jitter=backoff.full_jitter
+    )
     def analyze_image(
-        self, image_data: str, mime_type: str, google_results: GoogleVisionResults = None
+        self,
+        image_data: str,
+        mime_type: str,
+        google_results: GoogleVisionResults = None,
     ) -> OpenAIResults:
         """Analyze image using OpenAI Vision API with context from Google Vision."""
         if not self.cost_tracker.can_afford("openai"):
@@ -448,10 +478,17 @@ class OpenAIClient:
 
         try:
             # Build context from Google Vision results
-            context = self._build_context_from_google(google_results) if google_results else ""
+            context = (
+                self._build_context_from_google(google_results)
+                if google_results
+                else ""
+            )
 
             messages = [
-                {"role": "system", "content": self.config.get("prompts", "openai_system")},
+                {
+                    "role": "system",
+                    "content": self.config.get("prompts", "openai_system"),
+                },
                 {
                     "role": "user",
                     "content": [
@@ -509,7 +546,9 @@ class OpenAIClient:
             context_parts.append(f"Safety ratings: {', '.join(safety_info)}")
 
         return (
-            "Context from technical analysis:\n" + "\n".join(context_parts) if context_parts else ""
+            "Context from technical analysis:\n" + "\n".join(context_parts)
+            if context_parts
+            else ""
         )
 
     def _parse_response(self, content: str) -> OpenAIResults:
@@ -583,7 +622,9 @@ class HybridImageProcessor:
                 metadata.width = img.width
                 metadata.height = img.height
                 metadata.format = img.format
-                metadata.aspect_ratio = round(img.width / img.height, 2) if img.height > 0 else None
+                metadata.aspect_ratio = (
+                    round(img.width / img.height, 2) if img.height > 0 else None
+                )
 
                 # Extract DPI information
                 dpi_info = img.info.get("dpi", (300, 300))
@@ -603,7 +644,9 @@ class HybridImageProcessor:
 
         return metadata
 
-    def process_single_image(self, image_path: Path, base_folder: Path) -> ProcessingResult:
+    def process_single_image(
+        self, image_path: Path, base_folder: Path
+    ) -> ProcessingResult:
         """Process a single image using hybrid approach."""
         start_time = time.time()
 
@@ -630,7 +673,9 @@ class HybridImageProcessor:
                     )
 
             # Step 3: Combine results
-            combined_analysis = self._combine_results(google_results, openai_results, metadata)
+            combined_analysis = self._combine_results(
+                google_results, openai_results, metadata
+            )
 
             # Generate source tag
             source_tag = self._build_source_tag(image_path, base_folder)
@@ -693,7 +738,9 @@ class HybridImageProcessor:
                     img.save(buffer, format=img.format or "JPEG", quality=85)
                     data = buffer.getvalue()
 
-                    self.logger.info(f"Resized {image_path.name} to {new_width}x{new_height}")
+                    self.logger.info(
+                        f"Resized {image_path.name} to {new_width}x{new_height}"
+                    )
 
             except Exception as e:
                 self.logger.warning(f"Failed to resize {image_path.name}: {e}")
@@ -732,7 +779,9 @@ class HybridImageProcessor:
             return True
 
         # Check for complexity indicators
-        complexity_indicators = self.config.get("analysis_rules", "complexity_indicators")
+        complexity_indicators = self.config.get(
+            "analysis_rules", "complexity_indicators"
+        )
 
         # Analyze Google results for complexity
         if google_results.labels:
@@ -756,7 +805,9 @@ class HybridImageProcessor:
                 return True
 
         # Check image properties for complexity
-        if metadata.aspect_ratio and (metadata.aspect_ratio < 0.5 or metadata.aspect_ratio > 2.0):
+        if metadata.aspect_ratio and (
+            metadata.aspect_ratio < 0.5 or metadata.aspect_ratio > 2.0
+        ):
             return True  # Unusual aspect ratios might be artistic
 
         # Default: use Google Vision only for straightforward images
@@ -773,7 +824,9 @@ class HybridImageProcessor:
 
         # From Google Vision
         if google_results.labels:
-            analysis.primary_objects = [label["description"] for label in google_results.labels[:5]]
+            analysis.primary_objects = [
+                label["description"] for label in google_results.labels[:5]
+            ]
 
         if google_results.colors:
             analysis.color_palette = [
@@ -825,7 +878,9 @@ class HybridImageProcessor:
                         products.extend(items[:2])
                         break
 
-        analysis.suggested_products = list(set(products[:5]))  # Remove duplicates, limit to 5
+        analysis.suggested_products = list(
+            set(products[:5])
+        )  # Remove duplicates, limit to 5
 
         # Generate dominant keyword
         if analysis.primary_objects:
@@ -838,7 +893,9 @@ class HybridImageProcessor:
         if openai_results.confidence > 0:
             confidences.append(openai_results.confidence)
 
-        analysis.overall_confidence = sum(confidences) / len(confidences) if confidences else 0.0
+        analysis.overall_confidence = (
+            sum(confidences) / len(confidences) if confidences else 0.0
+        )
 
         # Calculate processing cost
         analysis.processing_cost = sum(self.cost_tracker.costs_by_api.values())
@@ -910,7 +967,9 @@ class CSVWriter:
             "total_api_cost",
         ]
 
-    def write_results(self, results: List[ProcessingResult], cost_summary: Dict[str, Any]):
+    def write_results(
+        self, results: List[ProcessingResult], cost_summary: Dict[str, Any]
+    ):
         """Write processing results to CSV with cost summary."""
         with open(self.output_path, "w", newline="", encoding="utf-8") as csvfile:
             writer = csv.DictWriter(csvfile, fieldnames=self.fieldnames)
@@ -921,7 +980,9 @@ class CSVWriter:
                 writer.writerow(row)
 
         # Write cost summary to separate file
-        cost_file = self.output_path.parent / f"{self.output_path.stem}_cost_summary.json"
+        cost_file = (
+            self.output_path.parent / f"{self.output_path.stem}_cost_summary.json"
+        )
         with open(cost_file, "w", encoding="utf-8") as f:
             json.dump(cost_summary, f, indent=2)
 
@@ -940,7 +1001,9 @@ class CSVWriter:
             "created_date": result.metadata.created_date,
             "aspect_ratio": result.metadata.aspect_ratio,
             # Combined analysis
-            "primary_objects": json.dumps(ca.primary_objects) if ca.primary_objects else "[]",
+            "primary_objects": (
+                json.dumps(ca.primary_objects) if ca.primary_objects else "[]"
+            ),
             "color_palette": json.dumps(ca.color_palette) if ca.color_palette else "[]",
             "detected_text": ca.detected_text or "",
             "safety_rating": ca.safety_rating or "",
@@ -962,7 +1025,8 @@ class CSVWriter:
                 result.google_results.labels or result.google_results.objects
             ),
             "openai_used": bool(
-                result.openai_results.style_description or result.openai_results.seo_title
+                result.openai_results.style_description
+                or result.openai_results.seo_title
             ),
             "processing_cost": ca.processing_cost,
             # Raw API results
@@ -980,8 +1044,12 @@ class CSVWriter:
             "google_vision_cost": (
                 result.api_costs.get("google_vision", 0.0) if result.api_costs else 0.0
             ),
-            "openai_cost": result.api_costs.get("openai", 0.0) if result.api_costs else 0.0,
-            "total_api_cost": sum(result.api_costs.values()) if result.api_costs else 0.0,
+            "openai_cost": (
+                result.api_costs.get("openai", 0.0) if result.api_costs else 0.0
+            ),
+            "total_api_cost": (
+                sum(result.api_costs.values()) if result.api_costs else 0.0
+            ),
         }
 
         return row
@@ -1019,7 +1087,9 @@ class HybridImagePipeline:
             max_workers = self.config.get("processing", "max_workers")
 
             if max_workers > 1:
-                results = self._process_concurrent(image_paths, input_folder, max_workers)
+                results = self._process_concurrent(
+                    image_paths, input_folder, max_workers
+                )
             else:
                 results = self._process_sequential(image_paths, input_folder)
 
@@ -1036,19 +1106,25 @@ class HybridImagePipeline:
             google_used = sum(1 for r in results if r.google_results.labels)
             openai_used = sum(1 for r in results if r.openai_results.seo_title)
             total_time = time.time() - start_time
-            avg_time = sum(r.processing_time for r in results) / len(results) if results else 0
+            avg_time = (
+                sum(r.processing_time for r in results) / len(results) if results else 0
+            )
 
             self.logger.info("=" * 60)
             self.logger.info("HYBRID PIPELINE COMPLETE!")
             self.logger.info("=" * 60)
-            self.logger.info(f"Images processed: {successful}/{len(results)} successfully")
+            self.logger.info(
+                f"Images processed: {successful}/{len(results)} successfully"
+            )
             self.logger.info(f"Google Vision used: {google_used} times")
             self.logger.info(f"OpenAI used: {openai_used} times")
             self.logger.info(f"Total cost: ${cost_summary['total_spend']:.3f}")
             self.logger.info(
                 f"Average cost per image: ${cost_summary['average_cost_per_image']:.3f}"
             )
-            self.logger.info(f"Total time: {total_time:.1f}s, Average per image: {avg_time:.1f}s")
+            self.logger.info(
+                f"Total time: {total_time:.1f}s, Average per image: {avg_time:.1f}s"
+            )
             self.logger.info(f"Cost breakdown: {cost_summary['by_api']}")
 
             return True
@@ -1074,7 +1150,9 @@ class HybridImagePipeline:
 
                 # Update progress bar with cost info
                 cost_so_far = self.processor.cost_tracker.daily_spend
-                pbar.set_postfix({"current": image_path.name, "cost": f"${cost_so_far:.3f}"})
+                pbar.set_postfix(
+                    {"current": image_path.name, "cost": f"${cost_so_far:.3f}"}
+                )
 
                 if not result.success:
                     self.logger.warning(f"Failed to process: {image_path.name}")
@@ -1090,12 +1168,16 @@ class HybridImagePipeline:
         with ThreadPoolExecutor(max_workers=max_workers) as executor:
             # Submit all tasks
             future_to_path = {
-                executor.submit(self.processor.process_single_image, path, base_folder): path
+                executor.submit(
+                    self.processor.process_single_image, path, base_folder
+                ): path
                 for path in image_paths
             }
 
             # Process completed tasks with progress bar
-            with tqdm(total=len(image_paths), desc="Processing images", unit="image") as pbar:
+            with tqdm(
+                total=len(image_paths), desc="Processing images", unit="image"
+            ) as pbar:
                 for future in as_completed(future_to_path):
                     image_path = future_to_path[future]
                     try:
@@ -1105,15 +1187,23 @@ class HybridImagePipeline:
                         cost_so_far = self.processor.cost_tracker.daily_spend
                         if result.success:
                             pbar.set_postfix(
-                                {"completed": image_path.name, "cost": f"${cost_so_far:.3f}"}
+                                {
+                                    "completed": image_path.name,
+                                    "cost": f"${cost_so_far:.3f}",
+                                }
                             )
                         else:
                             pbar.set_postfix(
-                                {"failed": image_path.name, "cost": f"${cost_so_far:.3f}"}
+                                {
+                                    "failed": image_path.name,
+                                    "cost": f"${cost_so_far:.3f}",
+                                }
                             )
 
                     except Exception as e:
-                        self.logger.error(f"Unexpected error processing {image_path.name}: {e}")
+                        self.logger.error(
+                            f"Unexpected error processing {image_path.name}: {e}"
+                        )
                         failed_result = ProcessingResult(
                             image_path=image_path,
                             metadata=ImageMetadata(filename=image_path.name),
@@ -1157,7 +1247,9 @@ Environment Variables:
         """,
     )
 
-    parser.add_argument("input_folder", type=Path, help="Directory containing images to analyze")
+    parser.add_argument(
+        "input_folder", type=Path, help="Directory containing images to analyze"
+    )
 
     parser.add_argument(
         "-o",
@@ -1168,11 +1260,16 @@ Environment Variables:
     )
 
     parser.add_argument(
-        "-c", "--config", type=Path, help="Configuration file path (default: hybrid_config.json)"
+        "-c",
+        "--config",
+        type=Path,
+        help="Configuration file path (default: hybrid_config.json)",
     )
 
     parser.add_argument(
-        "--google-only", action="store_true", help="Use only Google Vision API (faster, cheaper)"
+        "--google-only",
+        action="store_true",
+        help="Use only Google Vision API (faster, cheaper)",
     )
 
     parser.add_argument(

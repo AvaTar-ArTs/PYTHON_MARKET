@@ -15,7 +15,9 @@ def create_advanced_nocturnemelodies_structure():
     """Create an advanced NocturneMelodies directory structure with AI-powered categorization"""
 
     # Define the base directory for the advanced NocturneMelodies content
-    base_dir = Path("/Users/steven/Music/nocTurneMeLoDieS/NOCTURNEMELODIES_WEB_STRUCTURE_V3")
+    base_dir = Path(
+        "/Users/steven/Music/nocTurneMeLoDieS/NOCTURNEMELODIES_WEB_STRUCTURE_V3"
+    )
     base_dir.mkdir(parents=True, exist_ok=True)
 
     # Create a comprehensive directory structure with AI-powered categorization
@@ -885,7 +887,9 @@ footer {
 
 
 def main_v3():
-    print("Creating advanced NocturneMelodies V3 HTML directory system with AI-powered categorization...")
+    print(
+        "Creating advanced NocturneMelodies V3 HTML directory system with AI-powered categorization..."
+    )
 
     # Create the advanced directory structure
     base_dir = create_advanced_nocturnemelodies_structure()
@@ -1151,7 +1155,9 @@ Generated on: {datetime.now().strftime("%Y-%m-%d %H:%M:%S")}
 
     print("\nNocturneMelodies V3 HTML directory system created successfully!")
     print(f"Base directory: {base_dir}")
-    print("Advanced directory structure created with AI-enhanced pages, CSS, JS, sitemap and robots.txt.")
+    print(
+        "Advanced directory structure created with AI-enhanced pages, CSS, JS, sitemap and robots.txt."
+    )
 
 
 if __name__ == "__main__":

@@ -11,7 +11,9 @@ from datetime import datetime
 from pathlib import Path
 
 # Set up logging
-logging.basicConfig(level=logging.INFO, format="%(asctime)s - %(levelname)s - %(message)s")
+logging.basicConfig(
+    level=logging.INFO, format="%(asctime)s - %(levelname)s - %(message)s"
+)
 logger = logging.getLogger(__name__)
 
 
@@ -996,7 +998,10 @@ def analyze_music_directory(directory_path, output_file):
                     ".txt",
                     ".md",
                 ]:
-                    if "_mobile.html" not in str(file_path) and "consolidation" not in str(file_path).lower():
+                    if (
+                        "_mobile.html" not in str(file_path)
+                        and "consolidation" not in str(file_path).lower()
+                    ):
                         files_to_analyze.add(file_path)
         except:
             continue  # Skip if the glob pattern doesn't match anything
@@ -1062,8 +1067,12 @@ def create_summary_report(results, output_path):
     sorted_themes = sorted(all_themes.items(), key=lambda x: x[1], reverse=True)
 
     # Calculate average confidence
-    avg_emotion_confidence = total_confidence["emotion"] / total_files if total_files > 0 else 0
-    avg_theme_confidence = total_confidence["theme"] / total_files if total_files > 0 else 0
+    avg_emotion_confidence = (
+        total_confidence["emotion"] / total_files if total_files > 0 else 0
+    )
+    avg_theme_confidence = (
+        total_confidence["theme"] / total_files if total_files > 0 else 0
+    )
 
     # Write summary report
     with open(output_path, "w", encoding="utf-8") as f:
@@ -1107,11 +1116,15 @@ def create_summary_report(results, output_path):
 
             if result["emotions"]:
                 top_emotion = max(result["emotions"].items(), key=lambda x: x[1])
-                f.write(f"  Dominant Emotion: {top_emotion[0].title()} ({top_emotion[1]} occurrences)\n")
+                f.write(
+                    f"  Dominant Emotion: {top_emotion[0].title()} ({top_emotion[1]} occurrences)\n"
+                )
 
             if result["themes"]:
                 top_theme = max(result["themes"].items(), key=lambda x: x[1])
-                f.write(f"  Dominant Theme: {top_theme[0].title()} ({top_theme[1]} occurrences)\n")
+                f.write(
+                    f"  Dominant Theme: {top_theme[0].title()} ({top_theme[1]} occurrences)\n"
+                )
 
             f.write(
                 f"  Confidence Scores - Emotion: {result['emotion_confidence']:.2f}, Theme: {result['theme_confidence']:.2f}\n"
@@ -1137,7 +1150,9 @@ def main():
         print("\nAnalysis completed successfully!")
         print(f"Found content in {len(results)} files")
         print(f"Detailed results saved to: {output_file}")
-        print(f"Summary report saved to: {output_file.replace('.json', '_summary.txt')}")
+        print(
+            f"Summary report saved to: {output_file.replace('.json', '_summary.txt')}"
+        )
     except Exception as e:
         logger.error(f"Error during analysis: {str(e)}")
         raise

@@ -14,7 +14,9 @@ def create_nocturnemelodies_structure():
     """Create the NocturneMelodies directory structure based on the avatararts.org findings"""
 
     # Define the base directory for the NocturneMelodies content
-    base_dir = Path("/Users/steven/Music/nocTurneMeLoDieS/NOCTURNEMELODIES_WEB_STRUCTURE")
+    base_dir = Path(
+        "/Users/steven/Music/nocTurneMeLoDieS/NOCTURNEMELODIES_WEB_STRUCTURE"
+    )
     base_dir.mkdir(parents=True, exist_ok=True)
 
     # Create the directory structure based on what we found in the FTP paths
@@ -590,7 +592,9 @@ def create_artist_pages(base_dir):
 </body>
 </html>"""
 
-    with open(base_dir / "pages" / "artists" / "index.html", "w", encoding="utf-8") as f:
+    with open(
+        base_dir / "pages" / "artists" / "index.html", "w", encoding="utf-8"
+    ) as f:
         f.write(artists_index)
 
     print("Created NocturneMelodies artist pages")
@@ -857,7 +861,9 @@ def create_automation_pages(base_dir):
 
 
 def main():
-    print("Creating NocturneMelodies HTML directory system based on avatararts.org structure...")
+    print(
+        "Creating NocturneMelodies HTML directory system based on avatararts.org structure..."
+    )
 
     # Create the directory structure
     base_dir = create_nocturnemelodies_structure()
@@ -984,8 +990,12 @@ Generated on: {datetime.now().strftime("%Y-%m-%d %H:%M:%S")}
 
     print("\nNocturneMelodies HTML directory system created successfully!")
     print(f"Base directory: {base_dir}")
-    print("Directory structure created with main pages, CSS, JS, sitemap and robots.txt.")
-    print("Based on the avatararts.org FTP structure found in /Users/steven/avatararts-ftp.txt")
+    print(
+        "Directory structure created with main pages, CSS, JS, sitemap and robots.txt."
+    )
+    print(
+        "Based on the avatararts.org FTP structure found in /Users/steven/avatararts-ftp.txt"
+    )
 
 
 if __name__ == "__main__":

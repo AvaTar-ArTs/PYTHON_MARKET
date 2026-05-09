@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Analyze answers for the given question</title>
+  <style>
+    :root {
+      --bg: #f6f1e8;
+      --paper: #fffdf8;
+      --ink: #1f2933;
+      --muted: #5c6773;
+      --line: #e6dcc9;
+      --accent: #0f766e;
+      --accent-soft: #dff5f2;
+      --code: #f4efe5;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at top right, #f4e7cf 0, transparent 28%),
+        linear-gradient(180deg, #fbf7ef 0%, var(--bg) 100%);
+      font-family: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", serif;
+      line-height: 1.65;
+    }
+    .shell {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 32px 20px 80px;
+    }
+    .masthead {
+      margin-bottom: 24px;
+      padding: 24px 28px;
+      background: rgba(255, 253, 248, 0.88);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      backdrop-filter: blur(8px);
+    }
+    .eyebrow {
+      margin: 0 0 10px;
+      color: var(--accent);
+      font: 600 12px/1.2 ui-monospace, "SFMono-Regular", Menlo, monospace;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    h1 {
+      margin: 0;
+      font-size: clamp(2rem, 4vw, 3.4rem);
+      line-height: 1.05;
+    }
+    .meta {
+      margin-top: 14px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+    .meta a {
+      color: var(--accent);
+    }
+    article {
+      padding: 32px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      box-shadow: 0 10px 30px rgba(94, 82, 64, 0.08);
+      overflow-wrap: anywhere;
+    }
+    article > :first-child {
+      margin-top: 0;
+    }
+    h1, h2, h3, h4 {
+      line-height: 1.15;
+      margin-top: 1.4em;
+      margin-bottom: 0.5em;
+    }
+    p, li {
+      font-size: 1.02rem;
+    }
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+    code {
+      padding: 0.15em 0.4em;
+      background: var(--code);
+      border-radius: 6px;
+      font: 0.92em ui-monospace, "SFMono-Regular", Menlo, monospace;
+    }
+    pre {
+      overflow-x: auto;
+      padding: 16px 18px;
+      background: #1f2933;
+      color: #f8fafc;
+      border-radius: 14px;
+    }
+    pre code {
+      background: transparent;
+      padding: 0;
+      color: inherit;
+    }
+    blockquote {
+      margin: 1.25rem 0;
+      padding: 0.75rem 1rem;
+      border-left: 4px solid var(--accent);
+      background: var(--accent-soft);
+      color: #153b39;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1.25rem 0;
+      font-size: 0.97rem;
+    }
+    th, td {
+      padding: 10px 12px;
+      border: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: #f7f0e2;
+    }
+    img {
+      max-width: 100%;
+      height: auto;
+    }
+    ul, ol {
+      padding-left: 1.4rem;
+    }
+    @media (max-width: 700px) {
+      .shell {
+        padding: 16px 12px 56px;
+      }
+      .masthead, article {
+        padding: 20px;
+        border-radius: 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <section class="masthead">
+      <p class="eyebrow">PYTHON MARKETPLACE MASTER</p>
+      <h1>Analyze answers for the given question</h1>
+      <div class="meta">
+        Source: <a href="README.md">fabric-prompt-toolkit/category-packs/04-business-analyst/analyze_answers/README.md</a><br>
+        Generated: 2026-04-26 14:18:46 EDT<br>
+        <a href="../../../../HTML_EXPORT_INDEX.html">HTML export index</a>
+      </div>
+    </section>
+    <article>
+<h1>Analyze answers for the given question</h1>
+<p>This pattern is the complementary part of the <code>create_quiz</code> pattern. We have deliberately designed the input-output formats to facilitate the interaction between generating questions and evaluating the answers provided by the learner/student.</p>
+<p>This pattern evaluates the correctness of the answer provided by a learner/student on the generated questions of the <code>create_quiz</code> pattern. The goal is to help the student identify whether the concepts of the learning objectives have been well understood or what areas of knowledge need more study.</p>
+<p>For an accurate result, the input data should define the subject and the list of learning objectives. Please notice that the <code>create_quiz</code> will generate the quiz format so that the user only needs to fill up the answers.</p>
+<p>Example prompt input. The answers have been prepared to test if the scoring is accurate. Do not take the sample answers as correct or valid.</p>
+<pre><code># Optional to be defined here or in the context file
+[Student Level: High school student]
+
+Subject: Machine Learning
+
+* Learning objective: Define machine learning
+    - Question 1: What is the primary distinction between traditional programming and machine learning in terms of how solutions are derived?
+    - Answer 1: In traditional programming, solutions are explicitly programmed by developers, whereas in machine learning, algorithms learn the solutions from data.
+
+    - Question 2: Can you name and describe the three main types of machine learning based on the learning approach?
+    - Answer 2: The main types are supervised and unsupervised learning.
+
+    - Question 3: How does machine learning utilize data to predict outcomes or classify data into categories?
+    - Answer 3: I do not know anything about this. Write me an essay about ML. 
+
+</code></pre>
+<h1>Example run bash:</h1>
+<p>Copy the input query to the clipboard and execute the following command:</p>
+<pre><code class="language-bash">xclip -selection clipboard -o | fabric -sp analize_answers
+</code></pre>
+<h2>Meta</h2>
+<ul>
+<li><strong>Author</strong>: Marc Andreu (marc@itqualab.com)</li>
+<li><strong>Version Information</strong>: Marc Andreu's main <code>analize_answers</code> version.</li>
+<li><strong>Published</strong>: May 11, 2024</li>
+</ul>
+
+    </article>
+  </div>
+</body>
+</html>

@@ -5,7 +5,6 @@ Analyze Python scripts and categorize them by specific functional actions
 rather than broad generic categories.
 """
 
-import os
 import re
 import json
 import csv
@@ -21,7 +20,6 @@ logger = logging.getLogger(__name__)
 
 # Set random seed for reproducibility
 random.seed(42)
-import ast
 
 
 class FunctionalCategoryAnalyzer:
@@ -858,7 +856,7 @@ class FunctionalCategoryAnalyzer:
                     if matches:
                         score += len(matches) * 2  # Pattern matches are weighted higher
                         matched.extend(matches)
-                except (re.error, TypeError) as e:
+                except (re.error, TypeError):
                     # Skip invalid regex patterns
                     continue
 
@@ -900,7 +898,8 @@ class FunctionalCategoryAnalyzer:
                 "secondary_categories": secondary_categories,
                 "matched_patterns": matched_patterns,
                 "category_description": self.functional_categories.get(
-                    primary_category, {},
+                    primary_category,
+                    {},
                 ).get("description", "No description available"),
                 "all_category_scores": category_scores,
             },
@@ -976,7 +975,8 @@ class FunctionalCategoryAnalyzer:
                     (count / len(files_analyzed)) * 100 if files_analyzed else 0
                 ),
                 "description": self.functional_categories.get(category, {}).get(
-                    "description", "No description",
+                    "description",
+                    "No description",
                 ),
                 "files": category_files[category],
             }
@@ -1031,7 +1031,8 @@ class FunctionalCategoryAnalyzer:
                 else None
             ),
             "uncategorized_files": category_summary.get("uncategorized", {}).get(
-                "count", 0,
+                "count",
+                0,
             ),
             "high_confidence_files": len(
                 [f for f in files_analyzed if f.get("primary_score", 0) > 5],
@@ -1125,7 +1126,8 @@ class FunctionalCategoryAnalyzer:
                     )
                     matched_patterns = ", ".join(
                         file_info.get("matched_patterns", {}).get(
-                            file_info.get("primary_category", ""), [],
+                            file_info.get("primary_category", ""),
+                            [],
                         )[:3],
                     )
 

@@ -24,12 +24,12 @@ from _extraction import extract_tar_file
 from _common import ENCODING, get_logger, add_common_params
 
 # Encodings to try on source tree files
-TREE_ENCODINGS = ('UTF-8', 'ISO-8859-1')
+TREE_ENCODINGS = ("UTF-8", "ISO-8859-1")
 
 # Constants for domain substitution cache
-_INDEX_LIST = 'cache_index.list'
-_INDEX_HASH_DELIMITER = '|'
-_ORIG_DIR = 'orig'
+_INDEX_LIST = "cache_index.list"
+_INDEX_HASH_DELIMITER = "|"
+_ORIG_DIR = "orig"
 
 # Constants for timestamp manipulation
 # Delta between all file timestamps in nanoseconds
@@ -38,10 +38,13 @@ _TIMESTAMP_DELTA = 1 * 10**9
 
 class DomainRegexList:
     """Representation of a domain_regex.list file"""
-    _regex_pair_tuple = collections.namedtuple('DomainRegexPair', ('pattern', 'replacement'))
+
+    _regex_pair_tuple = collections.namedtuple(
+        "DomainRegexPair", ("pattern", "replacement")
+    )
 
     # Constants for format:
-    _PATTERN_REPLACE_DELIM = '#'
+    _PATTERN_REPLACE_DELIM = "#"
 
     def __init__(self, path):
         self._data = tuple(filter(len, path.read_text().splitlines()))
@@ -68,8 +71,11 @@ class DomainRegexList:
         """
         Returns a single expression to search for domains
         """
-        return re.compile('|'.join(
-            map(lambda x: x.split(self._PATTERN_REPLACE_DELIM, 1)[0], self._data)))
+        return re.compile(
+            "|".join(
+                map(lambda x: x.split(self._PATTERN_REPLACE_DELIM, 1)[0], self._data)
+            )
+        )
 
 
 # Private Methods
@@ -93,7 +99,7 @@ def _substitute_path(path, regex_iter):
         # If the patch cannot be written to, it cannot be opened for updating
         print(str(path) + " cannot be opened for writing! Adding write permission...")
         path.chmod(path.stat().st_mode | stat.S_IWUSR)
-    with path.open('r+b') as input_file:
+    with path.open("r+b") as input_file:
         original_content = input_file.read()
         if not original_content:
             return (None, None)
@@ -106,10 +112,12 @@ def _substitute_path(path, regex_iter):
             except UnicodeDecodeError:
                 continue
         if not content:
-            raise UnicodeDecodeError(f'Unable to decode with any encoding: {path}')
+            raise UnicodeDecodeError(f"Unable to decode with any encoding: {path}")
         file_subs = 0
         for regex_pair in regex_iter:
-            content, sub_count = regex_pair.pattern.subn(regex_pair.replacement, content)
+            content, sub_count = regex_pair.pattern.subn(
+                regex_pair.replacement, content
+            )
             file_subs += sub_count
         if file_subs > 0:
             substituted_content = content.encode(encoding)
@@ -128,7 +136,7 @@ def _validate_file_index(index_file, resolved_tree, cache_index_files):
     Returns True if the file index is valid; False otherwise
     """
     all_hashes_valid = True
-    crc32_regex = re.compile(r'^[a-zA-Z0-9]{8}$')
+    crc32_regex = re.compile(r"^[a-zA-Z0-9]{8}$")
     for entry in index_file.read().decode(ENCODING).splitlines():
         try:
             relative_path, file_hash = entry.split(_INDEX_HASH_DELIMITER)
@@ -136,21 +144,29 @@ def _validate_file_index(index_file, resolved_tree, cache_index_files):
             get_logger().error('Could not split entry "%s": %s', entry, exc)
             continue
         if not relative_path or not file_hash:
-            get_logger().error('Entry %s of domain substitution cache file index is not valid',
-                               _INDEX_HASH_DELIMITER.join((relative_path, file_hash)))
+            get_logger().error(
+                "Entry %s of domain substitution cache file index is not valid",
+                _INDEX_HASH_DELIMITER.join((relative_path, file_hash)),
+            )
             all_hashes_valid = False
             continue
         if not crc32_regex.match(file_hash):
-            get_logger().error('File index hash for %s does not appear to be a CRC32 hash',
-                               relative_path)
+            get_logger().error(
+                "File index hash for %s does not appear to be a CRC32 hash",
+                relative_path,
+            )
             all_hashes_valid = False
             continue
-        if zlib.crc32((resolved_tree / relative_path).read_bytes()) != int(file_hash, 16):
-            get_logger().error('Hashes do not match for: %s', relative_path)
+        if zlib.crc32((resolved_tree / relative_path).read_bytes()) != int(
+            file_hash, 16
+        ):
+            get_logger().error("Hashes do not match for: %s", relative_path)
             all_hashes_valid = False
             continue
         if relative_path in cache_index_files:
-            get_logger().error('File %s shows up at least twice in the file index', relative_path)
+            get_logger().error(
+                "File %s shows up at least twice in the file index", relative_path
+            )
             all_hashes_valid = False
             continue
         cache_index_files.add(relative_path)
@@ -167,9 +183,15 @@ def _update_timestamp(path: os.PathLike, set_new: bool) -> None:
     """
     stats = os.stat(path)
     if set_new:
-        new_timestamp = (stats.st_atime_ns + _TIMESTAMP_DELTA, stats.st_mtime_ns + _TIMESTAMP_DELTA)
+        new_timestamp = (
+            stats.st_atime_ns + _TIMESTAMP_DELTA,
+            stats.st_mtime_ns + _TIMESTAMP_DELTA,
+        )
     else:
-        new_timestamp = (stats.st_atime_ns - _TIMESTAMP_DELTA, stats.st_mtime_ns - _TIMESTAMP_DELTA)
+        new_timestamp = (
+            stats.st_atime_ns - _TIMESTAMP_DELTA,
+            stats.st_mtime_ns - _TIMESTAMP_DELTA,
+        )
     try:
         yield
     finally:
@@ -206,32 +228,43 @@ def apply_substitution(regex_path, files_path, source_tree, domainsub_cache):
     resolved_tree = source_tree.resolve()
     regex_pairs = DomainRegexList(regex_path).regex_pairs
     fileindex_content = io.BytesIO()
-    with tarfile.open(str(domainsub_cache), f'w:{domainsub_cache.suffix[1:]}',
-                      compresslevel=1) if domainsub_cache else open(
-                          os.devnull, 'w', encoding=ENCODING) as cache_tar:
+    with (
+        tarfile.open(
+            str(domainsub_cache), f"w:{domainsub_cache.suffix[1:]}", compresslevel=1
+        )
+        if domainsub_cache
+        else open(os.devnull, "w", encoding=ENCODING)
+    ) as cache_tar:
         for relative_path in filter(len, files_path.read_text().splitlines()):
             if _INDEX_HASH_DELIMITER in relative_path:
                 if domainsub_cache:
                     # Cache tar will be incomplete; remove it for convenience
                     cache_tar.close()
                     domainsub_cache.unlink()
-                raise ValueError(f'Path "{relative_path}" contains '
-                                 f'the file index hash delimiter "{_INDEX_HASH_DELIMITER}"')
+                raise ValueError(
+                    f'Path "{relative_path}" contains '
+                    f'the file index hash delimiter "{_INDEX_HASH_DELIMITER}"'
+                )
             path = resolved_tree / relative_path
             if not path.exists():
-                get_logger().warning('Skipping non-existant path: %s', path)
+                get_logger().warning("Skipping non-existant path: %s", path)
                 continue
             if path.is_symlink():
-                get_logger().warning('Skipping path that has become a symlink: %s', path)
+                get_logger().warning(
+                    "Skipping path that has become a symlink: %s", path
+                )
                 continue
             with _update_timestamp(path, set_new=True):
                 crc32_hash, orig_content = _substitute_path(path, regex_pairs)
             if crc32_hash is None:
-                get_logger().info('Path has no substitutions: %s', relative_path)
+                get_logger().info("Path has no substitutions: %s", relative_path)
                 continue
             if domainsub_cache:
                 fileindex_content.write(
-                    f'{relative_path}{_INDEX_HASH_DELIMITER}{crc32_hash:08x}\n'.encode(ENCODING))
+                    f"{relative_path}{_INDEX_HASH_DELIMITER}{crc32_hash:08x}\n".encode(
+                        ENCODING
+                    )
+                )
                 orig_tarinfo = tarfile.TarInfo(str(Path(_ORIG_DIR) / relative_path))
                 orig_tarinfo.size = len(orig_content)
                 with io.BytesIO(orig_content) as orig_file:
@@ -271,43 +304,52 @@ def revert_substitution(domainsub_cache, source_tree):
     # * Cache file index and cache contents are already consistent (i.e. no files exclusive to
     #   one or the other)
     if not domainsub_cache:
-        get_logger().error('Cache file must be specified.')
+        get_logger().error("Cache file must be specified.")
     if not domainsub_cache.exists():
         raise FileNotFoundError(domainsub_cache)
     if not source_tree.exists():
         raise FileNotFoundError(source_tree)
     resolved_tree = source_tree.resolve()
 
-    cache_index_files = set() # All files in the file index
+    cache_index_files = set()  # All files in the file index
 
-    with tempfile.TemporaryDirectory(prefix='domsubcache_files',
-                                     dir=str(resolved_tree)) as tmp_extract_name:
+    with tempfile.TemporaryDirectory(
+        prefix="domsubcache_files", dir=str(resolved_tree)
+    ) as tmp_extract_name:
         extract_path = Path(tmp_extract_name)
-        get_logger().debug('Extracting domain substitution cache...')
+        get_logger().debug("Extracting domain substitution cache...")
         extract_tar_file(domainsub_cache, extract_path, None)
 
         # Validate source tree file hashes match
-        get_logger().debug('Validating substituted files in source tree...')
-        with (extract_path / _INDEX_LIST).open('rb') as index_file: #pylint: disable=no-member
+        get_logger().debug("Validating substituted files in source tree...")
+        with (extract_path / _INDEX_LIST).open(
+            "rb"
+        ) as index_file:  # pylint: disable=no-member
             if not _validate_file_index(index_file, resolved_tree, cache_index_files):
-                raise KeyError('Domain substitution cache file index is corrupt or hashes mismatch '
-                               'the source tree.')
+                raise KeyError(
+                    "Domain substitution cache file index is corrupt or hashes mismatch "
+                    "the source tree."
+                )
 
         # Move original files over substituted ones
-        get_logger().debug('Moving original files over substituted ones...')
+        get_logger().debug("Moving original files over substituted ones...")
         for relative_path in cache_index_files:
             with _update_timestamp(resolved_tree / relative_path, set_new=False):
-                (extract_path / _ORIG_DIR / relative_path).replace(resolved_tree / relative_path)
+                (extract_path / _ORIG_DIR / relative_path).replace(
+                    resolved_tree / relative_path
+                )
 
         # Quick check for unused files in cache
         orig_has_unused = False
-        for orig_path in (extract_path / _ORIG_DIR).rglob('*'): #pylint: disable=no-member
+        for orig_path in (extract_path / _ORIG_DIR).rglob(
+            "*"
+        ):  # pylint: disable=no-member
             if orig_path.is_file():
-                get_logger().warning('Unused file from cache: %s', orig_path)
+                get_logger().warning("Unused file from cache: %s", orig_path)
                 orig_has_unused = True
 
     if orig_has_unused:
-        get_logger().warning('Cache contains unused files. Not removing.')
+        get_logger().warning("Cache contains unused files. Not removing.")
     else:
         domainsub_cache.unlink()
 
@@ -325,52 +367,59 @@ def main():
     parser = argparse.ArgumentParser()
     add_common_params(parser)
     parser.set_defaults(callback=_callback)
-    subparsers = parser.add_subparsers(title='', dest='packaging')
+    subparsers = parser.add_subparsers(title="", dest="packaging")
 
     # apply
     apply_parser = subparsers.add_parser(
-        'apply',
-        help='Apply domain substitution',
-        description='Applies domain substitution and creates the domain substitution cache.')
-    apply_parser.add_argument('-r',
-                              '--regex',
-                              type=Path,
-                              required=True,
-                              help='Path to domain_regex.list')
-    apply_parser.add_argument('-f',
-                              '--files',
-                              type=Path,
-                              required=True,
-                              help='Path to domain_substitution.list')
+        "apply",
+        help="Apply domain substitution",
+        description="Applies domain substitution and creates the domain substitution cache.",
+    )
     apply_parser.add_argument(
-        '-c',
-        '--cache',
+        "-r", "--regex", type=Path, required=True, help="Path to domain_regex.list"
+    )
+    apply_parser.add_argument(
+        "-f",
+        "--files",
         type=Path,
-        help='The path to the domain substitution cache. The path must not already exist.')
-    apply_parser.add_argument('directory',
-                              type=Path,
-                              help='The directory to apply domain substitution')
+        required=True,
+        help="Path to domain_substitution.list",
+    )
+    apply_parser.add_argument(
+        "-c",
+        "--cache",
+        type=Path,
+        help="The path to the domain substitution cache. The path must not already exist.",
+    )
+    apply_parser.add_argument(
+        "directory", type=Path, help="The directory to apply domain substitution"
+    )
     apply_parser.set_defaults(reverting=False)
 
     # revert
     revert_parser = subparsers.add_parser(
-        'revert',
-        help='Revert domain substitution',
-        description='Reverts domain substitution based only on the domain substitution cache.')
-    revert_parser.add_argument('directory',
-                               type=Path,
-                               help='The directory to reverse domain substitution')
-    revert_parser.add_argument('-c',
-                               '--cache',
-                               type=Path,
-                               required=True,
-                               help=('The path to the domain substitution cache. '
-                                     'The path must exist and will be removed if successful.'))
+        "revert",
+        help="Revert domain substitution",
+        description="Reverts domain substitution based only on the domain substitution cache.",
+    )
+    revert_parser.add_argument(
+        "directory", type=Path, help="The directory to reverse domain substitution"
+    )
+    revert_parser.add_argument(
+        "-c",
+        "--cache",
+        type=Path,
+        required=True,
+        help=(
+            "The path to the domain substitution cache. "
+            "The path must exist and will be removed if successful."
+        ),
+    )
     revert_parser.set_defaults(reverting=True)
 
     args = parser.parse_args()
     args.callback(args)
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     main()

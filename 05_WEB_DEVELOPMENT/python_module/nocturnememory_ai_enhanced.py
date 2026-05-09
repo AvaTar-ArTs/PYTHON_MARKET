@@ -27,7 +27,12 @@ from typing import Any
 from dotenv import load_dotenv
 
 # Import our new modules
-from nocturnememory_ai_orchestrator import AIOrchestrator, ContentType, RoutingDecision, TaskComplexity
+from nocturnememory_ai_orchestrator import (
+    AIOrchestrator,
+    ContentType,
+    RoutingDecision,
+    TaskComplexity,
+)
 from nocturnememory_embeddings import EmbeddingsSystem
 
 
@@ -202,7 +207,9 @@ class NocturneMemoryAIEnhanced:
         self.cache_lock = threading.Lock()
 
         print("🚀 NocturneMemory AI Enhanced initialized")
-        print(f"   Available APIs: {', '.join(self.orchestrator.available_apis.keys())}")
+        print(
+            f"   Available APIs: {', '.join(self.orchestrator.available_apis.keys())}"
+        )
 
     def load_api_keys(self):
         """Load API keys from ~/.env.d/"""
@@ -437,10 +444,14 @@ class NocturneMemoryAIEnhanced:
             print(f"Error indexing {file_path}: {e}")
             return False
 
-    def _analyze_with_routing(self, content: str, category: str, routing: RoutingDecision) -> dict[str, Any]:
+    def _analyze_with_routing(
+        self, content: str, category: str, routing: RoutingDecision
+    ) -> dict[str, Any]:
         """Analyze content using routed model"""
         # Check cache first
-        cache_key = hashlib.md5(f"{content}_{routing.selected_model}".encode()).hexdigest()
+        cache_key = hashlib.md5(
+            f"{content}_{routing.selected_model}".encode()
+        ).hexdigest()
 
         with self.cache_lock:
             if cache_key in self.analysis_cache:
@@ -538,7 +549,9 @@ class NocturneMemoryAIEnhanced:
             print(f"Error storing content: {e}")
             return False
 
-    def analyze_content_basic(self, content: str, category_config: dict) -> tuple[float, dict]:
+    def analyze_content_basic(
+        self, content: str, category_config: dict
+    ) -> tuple[float, dict]:
         """Basic content analysis"""
         confidence = 0
         metadata = {}
@@ -562,7 +575,9 @@ class NocturneMemoryAIEnhanced:
 
         return min(confidence, 1.0), metadata
 
-    def semantic_search(self, query: str, category: str | None = None, top_k: int = 10) -> list[dict]:
+    def semantic_search(
+        self, query: str, category: str | None = None, top_k: int = 10
+    ) -> list[dict]:
         """Semantic search using embeddings"""
         # Generate query embedding
         try:
@@ -591,7 +606,9 @@ class NocturneMemoryAIEnhanced:
             return []
 
         # Find similar content
-        similar_items = self.embeddings.find_similar_content(query_embedding, content_ids, top_k=top_k, threshold=0.6)
+        similar_items = self.embeddings.find_similar_content(
+            query_embedding, content_ids, top_k=top_k, threshold=0.6
+        )
 
         # Get full content details
         results = []
@@ -626,7 +643,9 @@ class NocturneMemoryAIEnhanced:
 
         return results
 
-    def multi_ai_collaboration(self, content: str, content_type: ContentType, num_models: int = 3) -> dict[str, Any]:
+    def multi_ai_collaboration(
+        self, content: str, content_type: ContentType, num_models: int = 3
+    ) -> dict[str, Any]:
         """Use multiple AI models to collaborate on analysis"""
         # Execute parallel analysis
         results = self.orchestrator.execute_parallel_analysis(
@@ -636,10 +655,12 @@ class NocturneMemoryAIEnhanced:
         # Synthesize consensus
         if len(results) > 0:
             # Simple consensus (average confidence, combine analyses)
-            analyses = [r.get("analysis", "") for r in results.values() if "error" not in r]
-            avg_confidence = sum(r.get("confidence", 0.5) for r in results.values() if "error" not in r) / len(
-                [r for r in results.values() if "error" not in r]
-            )
+            analyses = [
+                r.get("analysis", "") for r in results.values() if "error" not in r
+            ]
+            avg_confidence = sum(
+                r.get("confidence", 0.5) for r in results.values() if "error" not in r
+            ) / len([r for r in results.values() if "error" not in r])
 
             consensus = {
                 "models_used": list(results.keys()),
@@ -653,7 +674,9 @@ class NocturneMemoryAIEnhanced:
 
         return {"error": "No models available"}
 
-    def find_relationships(self, content_id: str, threshold: float = 0.75) -> list[dict[str, Any]]:
+    def find_relationships(
+        self, content_id: str, threshold: float = 0.75
+    ) -> list[dict[str, Any]]:
         """Find relationships between content items"""
         # Get all content IDs
         conn = sqlite3.connect(self.db_path)
@@ -669,7 +692,9 @@ class NocturneMemoryAIEnhanced:
 
         return relationships
 
-    def synthesize_content(self, source_content_ids: list[str], synthesis_type: str = "combine") -> dict[str, Any]:
+    def synthesize_content(
+        self, source_content_ids: list[str], synthesis_type: str = "combine"
+    ) -> dict[str, Any]:
         """Synthesize new content from existing creative assets"""
         # Get source content
         conn = sqlite3.connect(self.db_path)
@@ -683,7 +708,9 @@ class NocturneMemoryAIEnhanced:
             )
             row = cursor.fetchone()
             if row:
-                source_contents.append({"id": content_id, "content": row[0], "category": row[1]})
+                source_contents.append(
+                    {"id": content_id, "content": row[0], "category": row[1]}
+                )
 
         conn.close()
 
@@ -749,7 +776,9 @@ class NocturneMemoryAIEnhanced:
         indexed = 0
         with ThreadPoolExecutor(max_workers=4) as executor:
             futures = {
-                executor.submit(self.enhanced_index_file, file_path, categories): file_path
+                executor.submit(
+                    self.enhanced_index_file, file_path, categories
+                ): file_path
                 for file_path, categories in files_to_index
             }
 
@@ -782,7 +811,9 @@ class NocturneMemoryAIEnhanced:
         cursor.execute("SELECT COUNT(*) FROM content_index")
         stats["total_content"] = cursor.fetchone()[0]
 
-        cursor.execute("SELECT COUNT(*) FROM content_index WHERE embedding_generated = 1")
+        cursor.execute(
+            "SELECT COUNT(*) FROM content_index WHERE embedding_generated = 1"
+        )
         stats["with_embeddings"] = cursor.fetchone()[0]
 
         # AI analysis stats
@@ -865,7 +896,9 @@ def main():
         results = memory.semantic_search(args.query, args.category, args.top_k)
         print(f"Semantic search results: {len(results)}")
         for result in results:
-            print(f"\n📄 {result['file_name']} (similarity: {result['similarity']:.3f})")
+            print(
+                f"\n📄 {result['file_name']} (similarity: {result['similarity']:.3f})"
+            )
 
     elif args.command == "relationships":
         if not args.content_id:
@@ -875,7 +908,9 @@ def main():
         relationships = memory.find_relationships(args.content_id)
         print(f"Found {len(relationships)} relationships")
         for rel in relationships[: args.top_k]:
-            print(f"\n🔗 {rel['relationship_type']} (similarity: {rel['similarity']:.3f})")
+            print(
+                f"\n🔗 {rel['relationship_type']} (similarity: {rel['similarity']:.3f})"
+            )
             print(f"   Target: {rel['target_id']}")
 
     elif args.command == "stats":

@@ -204,14 +204,18 @@ class TagItAll:
 
         # Phase 5: Master Tag Synthesis
         print("🎨 Phase 5: Master Tag Synthesis")
-        master_tags = self._synthesize_master_tags(system_results, integrated_tags, relationships, clusters)
+        master_tags = self._synthesize_master_tags(
+            system_results, integrated_tags, relationships, clusters
+        )
         tagging_results["detailed_results"]["master_tags"] = master_tags
 
         # Store everything
         self._store_comprehensive_tags(master_tags)
 
         tagging_results["content_processed"] = len(master_tags)
-        tagging_results["tags_applied"] = sum(len(tags.get("all_tags", [])) for tags in master_tags.values())
+        tagging_results["tags_applied"] = sum(
+            len(tags.get("all_tags", [])) for tags in master_tags.values()
+        )
         tagging_results["completed_at"] = datetime.now().isoformat()
 
         # Save comprehensive results
@@ -233,7 +237,9 @@ class TagItAll:
         if "nexus" in self.systems:
             print("  🧠 Running NocturneNexus analysis...")
             try:
-                nexus_results = self.systems["nexus"].deep_content_analysis(str(target_path))
+                nexus_results = self.systems["nexus"].deep_content_analysis(
+                    str(target_path)
+                )
                 system_results["nexus"] = {
                     "success": True,
                     "content_analyzed": nexus_results.get("total_content_processed", 0),
@@ -248,11 +254,17 @@ class TagItAll:
         if "melodies" in self.systems:
             print("  🌙 Running NocturneMelodies analysis...")
             try:
-                melodies_results = self.systems["melodies"].analyze_musical_content(str(target_path))
+                melodies_results = self.systems["melodies"].analyze_musical_content(
+                    str(target_path)
+                )
                 system_results["melodies"] = {
                     "success": True,
-                    "content_analyzed": melodies_results.get("total_content_analyzed", 0),
-                    "nocturne_themes": melodies_results.get("nocturne_themes_identified", []),
+                    "content_analyzed": melodies_results.get(
+                        "total_content_analyzed", 0
+                    ),
+                    "nocturne_themes": melodies_results.get(
+                        "nocturne_themes_identified", []
+                    ),
                     "melodic_analysis": melodies_results.get("melodic_analysis", []),
                     "raw_results": melodies_results,
                 }
@@ -263,11 +275,15 @@ class TagItAll:
         if "memory" in self.systems:
             print("  🤖 Running NocturneMemory AI analysis...")
             try:
-                memory_results = self.systems["memory"].run_multitier_autotag(str(target_path))
+                memory_results = self.systems["memory"].run_multitier_autotag(
+                    str(target_path)
+                )
                 system_results["memory"] = {
                     "success": True,
                     "tiers_completed": len(memory_results.get("tiers_completed", [])),
-                    "content_processed": memory_results.get("total_content_analyzed", 0),
+                    "content_processed": memory_results.get(
+                        "total_content_analyzed", 0
+                    ),
                     "raw_results": memory_results,
                 }
             except Exception as e:
@@ -289,7 +305,9 @@ class TagItAll:
 
         if "nexus" in system_results and system_results["nexus"]["success"]:
             nexus_data = system_results["nexus"]["raw_results"]
-            discovered = nexus_data.get("intelligence_layers", {}).get("discovered_content", [])
+            discovered = nexus_data.get("intelligence_layers", {}).get(
+                "discovered_content", []
+            )
             for item in discovered:
                 cat = item.get("intelligence_profile", {}).get("primary_category", "")
                 if cat:
@@ -326,7 +344,11 @@ class TagItAll:
                 )
 
         # Look for emotional connections
-        emotional_landscape = system_results.get("nexus", {}).get("raw_results", {}).get("emotional_landscape", {})
+        emotional_landscape = (
+            system_results.get("nexus", {})
+            .get("raw_results", {})
+            .get("emotional_landscape", {})
+        )
         dominant_emotions = emotional_landscape.get("dominant_emotions", {})
 
         for emotion, count in dominant_emotions.items():
@@ -351,11 +373,15 @@ class TagItAll:
 
         if "nexus" in system_results and system_results["nexus"]["success"]:
             discovered = (
-                system_results["nexus"]["raw_results"].get("intelligence_layers", {}).get("discovered_content", [])
+                system_results["nexus"]["raw_results"]
+                .get("intelligence_layers", {})
+                .get("discovered_content", [])
             )
 
             for item in discovered:
-                category = item.get("intelligence_profile", {}).get("primary_category", "unknown")
+                category = item.get("intelligence_profile", {}).get(
+                    "primary_category", "unknown"
+                )
                 if category not in category_clusters:
                     category_clusters[category] = []
                 category_clusters[category].append(item["path"])
@@ -388,7 +414,9 @@ class TagItAll:
         # Process Nexus results
         if "nexus" in system_results and system_results["nexus"]["success"]:
             discovered = (
-                system_results["nexus"]["raw_results"].get("intelligence_layers", {}).get("discovered_content", [])
+                system_results["nexus"]["raw_results"]
+                .get("intelligence_layers", {})
+                .get("discovered_content", [])
             )
 
             for item in discovered:
@@ -464,7 +492,9 @@ class TagItAll:
 
         return tags
 
-    def _enhance_with_system_tags(self, master_tags: dict, system_name: str, system_data: dict):
+    def _enhance_with_system_tags(
+        self, master_tags: dict, system_name: str, system_data: dict
+    ):
         """Enhance master tags with system-specific information"""
         for content_id, tags in master_tags.items():
             if system_name not in tags.get("from_systems", []):
@@ -473,7 +503,9 @@ class TagItAll:
             # Add system-specific enhancements
             if system_name == "melodies" and system_data.get("success"):
                 # Add musical intelligence tags
-                tags["all_tags"].extend(["system:melodies", "musical_intelligence:analyzed"])
+                tags["all_tags"].extend(
+                    ["system:melodies", "musical_intelligence:analyzed"]
+                )
 
             elif system_name == "memory" and system_data.get("success"):
                 # Add multi-tier autotag tags
@@ -594,7 +626,9 @@ class TagItAll:
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Tag It All - Comprehensive Content Tagging System")
+    parser = argparse.ArgumentParser(
+        description="Tag It All - Comprehensive Content Tagging System"
+    )
     parser.add_argument("command", choices=["tag", "report"], help="Command to run")
     parser.add_argument("--target", help="Target directory for comprehensive tagging")
 
@@ -608,7 +642,9 @@ def main():
             sys.exit(1)
 
         results = tagger.tag_everything(args.target)
-        print(f"🏷️  Tag It All complete: {results['content_processed']} items comprehensively tagged")
+        print(
+            f"🏷️  Tag It All complete: {results['content_processed']} items comprehensively tagged"
+        )
 
     elif args.command == "report":
         report = tagger.generate_tagging_report()

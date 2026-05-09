@@ -35,7 +35,9 @@ try:
     SENTENCE_TRANSFORMERS_AVAILABLE = True
 except ImportError:
     SENTENCE_TRANSFORMERS_AVAILABLE = False
-    print("Warning: sentence-transformers not available. Install with: pip install sentence-transformers")
+    print(
+        "Warning: sentence-transformers not available. Install with: pip install sentence-transformers"
+    )
 
 
 @dataclass
@@ -147,7 +149,9 @@ class EmbeddingsSystem:
         )
 
         # Create indexes
-        cursor.execute("CREATE INDEX IF NOT EXISTS idx_content_id ON content_embeddings(content_id)")
+        cursor.execute(
+            "CREATE INDEX IF NOT EXISTS idx_content_id ON content_embeddings(content_id)"
+        )
         cursor.execute(
             "CREATE INDEX IF NOT EXISTS idx_similarity_source ON similarity_relationships(source_content_id)"
         )
@@ -158,7 +162,9 @@ class EmbeddingsSystem:
         conn.commit()
         conn.close()
 
-    def generate_embedding(self, text: str, model: str = "auto", use_cache: bool = True) -> EmbeddingResult:
+    def generate_embedding(
+        self, text: str, model: str = "auto", use_cache: bool = True
+    ) -> EmbeddingResult:
         """
         Generate embedding for text
 
@@ -182,7 +188,9 @@ class EmbeddingsSystem:
 
         # Generate embedding
         if model == "local" or (
-            model == "auto" and not self.api_keys.get("openai") and not self.api_keys.get("gemini")
+            model == "auto"
+            and not self.api_keys.get("openai")
+            and not self.api_keys.get("gemini")
         ):
             result = self._generate_local_embedding(text)
         elif model.startswith("openai"):
@@ -218,9 +226,13 @@ class EmbeddingsSystem:
         # Use local model
         return "local"
 
-    def _generate_openai_embedding(self, text: str, model: str = "openai-small") -> EmbeddingResult:
+    def _generate_openai_embedding(
+        self, text: str, model: str = "openai-small"
+    ) -> EmbeddingResult:
         """Generate embedding using OpenAI API"""
-        model_config = self.EMBEDDING_MODELS.get(model, self.EMBEDDING_MODELS["openai-small"])
+        model_config = self.EMBEDDING_MODELS.get(
+            model, self.EMBEDDING_MODELS["openai-small"]
+        )
         api_key = self.api_keys.get("openai")
 
         if not api_key:
@@ -252,7 +264,9 @@ class EmbeddingsSystem:
                 cost=cost,
             )
         else:
-            raise Exception(f"OpenAI API error: {response.status_code} - {response.text}")
+            raise Exception(
+                f"OpenAI API error: {response.status_code} - {response.text}"
+            )
 
     def _generate_gemini_embedding(self, text: str) -> EmbeddingResult:
         """Generate embedding using Gemini API"""
@@ -267,7 +281,9 @@ class EmbeddingsSystem:
             headers={"Content-Type": "application/json"},
             json={
                 "model": f"models/{model_config['name']}",
-                "content": {"parts": [{"text": text[: model_config["max_tokens"] * 4]}]},
+                "content": {
+                    "parts": [{"text": text[: model_config["max_tokens"] * 4]}]
+                },
             },
             timeout=30,
         )
@@ -285,7 +301,9 @@ class EmbeddingsSystem:
                 cost=cost,
             )
         else:
-            raise Exception(f"Gemini API error: {response.status_code} - {response.text}")
+            raise Exception(
+                f"Gemini API error: {response.status_code} - {response.text}"
+            )
 
     def _generate_local_embedding(self, text: str) -> EmbeddingResult:
         """Generate embedding using local sentence-transformers model"""
@@ -306,7 +324,9 @@ class EmbeddingsSystem:
         conn = sqlite3.connect(self.db_path)
         cursor = conn.cursor()
 
-        embedding_id = hashlib.md5(f"{content_id}_{embedding_result.model}".encode()).hexdigest()
+        embedding_id = hashlib.md5(
+            f"{content_id}_{embedding_result.model}".encode()
+        ).hexdigest()
 
         # Serialize embedding
         embedding_blob = pickle.dumps(embedding_result.embedding)
@@ -330,7 +350,9 @@ class EmbeddingsSystem:
         conn.commit()
         conn.close()
 
-    def get_embedding(self, content_id: str, model: str | None = None) -> list[float] | None:
+    def get_embedding(
+        self, content_id: str, model: str | None = None
+    ) -> list[float] | None:
         """Retrieve embedding from database"""
         conn = sqlite3.connect(self.db_path)
         cursor = conn.cursor()
@@ -361,7 +383,9 @@ class EmbeddingsSystem:
             return pickle.loads(row[0])
         return None
 
-    def cosine_similarity(self, embedding1: list[float], embedding2: list[float]) -> float:
+    def cosine_similarity(
+        self, embedding1: list[float], embedding2: list[float]
+    ) -> float:
         """Calculate cosine similarity between two embeddings"""
         vec1 = np.array(embedding1)
         vec2 = np.array(embedding2)
@@ -438,7 +462,9 @@ class EmbeddingsSystem:
 
         return len(valid_ids)
 
-    def search_faiss(self, query_embedding: list[float], top_k: int = 10) -> list[tuple[str, float]]:
+    def search_faiss(
+        self, query_embedding: list[float], top_k: int = 10
+    ) -> list[tuple[str, float]]:
         """Search using FAISS index"""
         if not self.faiss_index:
             raise ValueError("FAISS index not built")
@@ -522,7 +548,9 @@ class EmbeddingsSystem:
         cursor = conn.cursor()
 
         for rel in relationships:
-            rel_id = hashlib.md5(f"{rel['source_id']}_{rel['target_id']}".encode()).hexdigest()
+            rel_id = hashlib.md5(
+                f"{rel['source_id']}_{rel['target_id']}".encode()
+            ).hexdigest()
 
             cursor.execute(
                 """

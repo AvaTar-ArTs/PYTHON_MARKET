@@ -83,7 +83,9 @@ class Granite3FCHandler(OSSHandler):
         inference_data["message"].append(
             {
                 "role": "assistant",
-                "content": model_response_data["model_responses_message_for_chat_history"],
+                "content": model_response_data[
+                    "model_responses_message_for_chat_history"
+                ],
             }
         )
         return inference_data

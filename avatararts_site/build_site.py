@@ -4,11 +4,12 @@ from pathlib import Path
 import re
 
 ROOT = Path(__file__).resolve().parent
-DIST = ROOT / 'dist'
-CONTENT = ROOT / 'content'
-TEMPLATE = ROOT / 'templates' / 'base.html'
+DIST = ROOT / "dist"
+CONTENT = ROOT / "content"
+TEMPLATE = ROOT / "templates" / "base.html"
 
 DIST.mkdir(parents=True, exist_ok=True)
+
 
 # very small markdown -> html (headings, lists, bold, paragraphs)
 def md_to_html(md: str) -> str:
@@ -19,34 +20,38 @@ def md_to_html(md: str) -> str:
         line = line.rstrip()
         if not line:
             if in_list:
-                html.append('</ul>')
+                html.append("</ul>")
                 in_list = False
             continue
-        if line.startswith('# '):
+        if line.startswith("# "):
             if in_list:
-                html.append('</ul>'); in_list=False
+                html.append("</ul>")
+                in_list = False
             html.append(f"<h1>{line[2:].strip()}</h1>")
-        elif line.startswith('## '):
+        elif line.startswith("## "):
             if in_list:
-                html.append('</ul>'); in_list=False
+                html.append("</ul>")
+                in_list = False
             html.append(f"<h2>{line[3:].strip()}</h2>")
-        elif line.startswith('- '):
+        elif line.startswith("- "):
             if not in_list:
-                html.append('<ul>'); in_list=True
+                html.append("<ul>")
+                in_list = True
             html.append(f"<li>{line[2:].strip()}</li>")
         else:
             # bold
-            line = re.sub(r'\*\*(.+?)\*\*', r'<strong>\1</strong>', line)
+            line = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", line)
             html.append(f"<p>{line}</p>")
     if in_list:
-        html.append('</ul>')
-    return '\n'.join(html)
+        html.append("</ul>")
+    return "\n".join(html)
+
 
 base = TEMPLATE.read_text()
 
 # render pages
-pages = list((CONTENT / 'pages').glob('*.md'))
-products = list((CONTENT / 'products').glob('*.md'))
+pages = list((CONTENT / "pages").glob("*.md"))
+products = list((CONTENT / "products").glob("*.md"))
 
 # CTA + pricing appended at build time only (does not mutate index.md on disk)
 cta = """
@@ -77,27 +82,27 @@ checkout_html = """
 # build pages
 for md_path in pages + products:
     md = md_path.read_text()
-    if md_path.name == 'index.md':
-        md = md + '\n' + cta
-    title_match = re.search(r'^#\s+(.+)$', md, re.M)
-    title = title_match.group(1) if title_match else 'AvatarArts'
+    if md_path.name == "index.md":
+        md = md + "\n" + cta
+    title_match = re.search(r"^#\s+(.+)$", md, re.M)
+    title = title_match.group(1) if title_match else "AvatarArts"
     body = md_to_html(md)
     # add checkout on product pages
-    if md_path.parent.name == 'products':
-        body = body + '\n' + checkout_html
-    html = base.replace('{{title}}', title).replace('{{content}}', body)
-    out = DIST / (md_path.stem + '.html')
+    if md_path.parent.name == "products":
+        body = body + "\n" + checkout_html
+    html = base.replace("{{title}}", title).replace("{{content}}", body)
+    out = DIST / (md_path.stem + ".html")
     out.write_text(html)
 
 # create a product index page with SEO list
 seo_index = ["# Products", "", "## All Products"]
 for p in products:
     md = p.read_text()
-    title_match = re.search(r'^#\s+(.+)$', md, re.M)
+    title_match = re.search(r"^#\s+(.+)$", md, re.M)
     title = title_match.group(1) if title_match else p.stem
     seo_index.append(f"- {title}")
-seo_html = md_to_html('\n'.join(seo_index))
-seo_page = base.replace('{{title}}', 'Products').replace('{{content}}', seo_html)
-(DIST / 'products.html').write_text(seo_page)
+seo_html = md_to_html("\n".join(seo_index))
+seo_page = base.replace("{{title}}", "Products").replace("{{content}}", seo_html)
+(DIST / "products.html").write_text(seo_page)
 
 print(DIST)

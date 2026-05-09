@@ -64,7 +64,9 @@ class NocturneNexusEnhanced:
         for tool in audio_tools:
             tool_path = self.pythons_dir / tool
             if tool_path.exists():
-                tool_name = tool.split("/")[-1].replace(".py", "").replace("transcription_", "")
+                tool_name = (
+                    tool.split("/")[-1].replace(".py", "").replace("transcription_", "")
+                )
                 tools[f"audio_{tool_name}"] = tool_path
 
         # Content analysis tools
@@ -180,7 +182,9 @@ class NocturneNexusEnhanced:
         discovered_content = self._ecosystem_content_discovery(target_path)
         analysis["analysis_phases"]["content_discovery"] = {
             "items_found": len(discovered_content),
-            "content_types": list({item.get("content_type", "unknown") for item in discovered_content}),
+            "content_types": list(
+                {item.get("content_type", "unknown") for item in discovered_content}
+            ),
         }
 
         # Phase 2: Multi-Tool Analysis Pipeline
@@ -188,7 +192,9 @@ class NocturneNexusEnhanced:
         tool_results = self._run_multi_tool_pipeline(discovered_content)
         analysis["analysis_phases"]["tool_pipeline"] = {
             "tools_executed": len(tool_results),
-            "successful_analyses": sum(1 for r in tool_results.values() if r.get("success")),
+            "successful_analyses": sum(
+                1 for r in tool_results.values() if r.get("success")
+            ),
         }
 
         # Phase 3: Audio Transcription & Analysis (if audio content found)
@@ -198,10 +204,14 @@ class NocturneNexusEnhanced:
 
         # Phase 4: Content Relationship Mapping
         print("🔗 Phase 4: Cross-Content Relationship Mapping")
-        relationships = self._map_content_relationships(discovered_content, tool_results)
+        relationships = self._map_content_relationships(
+            discovered_content, tool_results
+        )
         analysis["analysis_phases"]["relationship_mapping"] = {
             "relationships_found": len(relationships),
-            "relationship_types": list({r.get("type", "unknown") for r in relationships}),
+            "relationship_types": list(
+                {r.get("type", "unknown") for r in relationships}
+            ),
         }
 
         # Phase 5: Ecosystem Synthesis & Insights
@@ -216,7 +226,8 @@ class NocturneNexusEnhanced:
 
         analysis["completed_at"] = datetime.now().isoformat()
         analysis["total_processing_time"] = (
-            datetime.fromisoformat(analysis["completed_at"]) - datetime.fromisoformat(analysis["started_at"])
+            datetime.fromisoformat(analysis["completed_at"])
+            - datetime.fromisoformat(analysis["started_at"])
         ).total_seconds()
 
         print("\n✅ Ecosystem Analysis Complete!")
@@ -243,7 +254,9 @@ class NocturneNexusEnhanced:
                 file_path = Path(root) / file
                 content_item = self._analyze_content_with_ecosystem(file_path)
 
-                if content_item["intelligence_score"] > 0.2:  # Higher threshold for enhanced analysis
+                if (
+                    content_item["intelligence_score"] > 0.2
+                ):  # Higher threshold for enhanced analysis
                     discovered.append(content_item)
 
         return discovered
@@ -343,11 +356,15 @@ class NocturneNexusEnhanced:
                 continue  # Handle audio separately
 
             print(f"  Running {tool_name}...")
-            tool_results[tool_name] = self._execute_ecosystem_tool(tool_name, tool_path, content_list)
+            tool_results[tool_name] = self._execute_ecosystem_tool(
+                tool_name, tool_path, content_list
+            )
 
         return tool_results
 
-    def _execute_ecosystem_tool(self, tool_name: str, tool_path: Path, content_list: list[dict]) -> dict[str, Any]:
+    def _execute_ecosystem_tool(
+        self, tool_name: str, tool_path: Path, content_list: list[dict]
+    ) -> dict[str, Any]:
         """Execute a specific ecosystem tool"""
         results = {"success": False, "items_processed": 0, "insights_generated": 0}
 
@@ -424,7 +441,9 @@ class NocturneNexusEnhanced:
             "analysis_insights": [],
         }
 
-        audio_files = [item for item in content_list if item.get("content_type") == "audio"]
+        audio_files = [
+            item for item in content_list if item.get("content_type") == "audio"
+        ]
 
         if not audio_files:
             return audio_analysis
@@ -432,7 +451,9 @@ class NocturneNexusEnhanced:
         audio_analysis["audio_files_found"] = len(audio_files)
 
         # Use available transcription tools
-        transcription_tools = [name for name in self.ecosystem_tools.keys() if name.startswith("audio_")]
+        transcription_tools = [
+            name for name in self.ecosystem_tools.keys() if name.startswith("audio_")
+        ]
 
         for audio_file in audio_files[:2]:  # Limit for demo
             for tool_name in transcription_tools:
@@ -447,7 +468,10 @@ class NocturneNexusEnhanced:
                             "--file",
                             audio_file["path"],
                             "--output",
-                            str(self.nexus_dir / f"transcription_{audio_file['name']}.txt"),
+                            str(
+                                self.nexus_dir
+                                / f"transcription_{audio_file['name']}.txt"
+                            ),
                         ],
                         capture_output=True,
                         text=True,
@@ -471,7 +495,9 @@ class NocturneNexusEnhanced:
 
         return audio_analysis
 
-    def _map_content_relationships(self, content_list: list[dict], tool_results: dict) -> list[dict]:
+    def _map_content_relationships(
+        self, content_list: list[dict], tool_results: dict
+    ) -> list[dict]:
         """Map relationships between content items"""
         relationships = []
 
@@ -481,7 +507,9 @@ class NocturneNexusEnhanced:
 
             for category in categories:
                 related_items = [
-                    item["name"] for item in content_list if category.lower() in item.get("path", "").lower()
+                    item["name"]
+                    for item in content_list
+                    if category.lower() in item.get("path", "").lower()
                 ]
 
                 if len(related_items) > 1:
@@ -495,8 +523,12 @@ class NocturneNexusEnhanced:
                     )
 
         # Analyze content similarity relationships
-        if "content_analyzer" in tool_results and tool_results["content_analyzer"].get("success"):
-            processed_items = tool_results["content_analyzer"].get("processed_items", [])
+        if "content_analyzer" in tool_results and tool_results["content_analyzer"].get(
+            "success"
+        ):
+            processed_items = tool_results["content_analyzer"].get(
+                "processed_items", []
+            )
 
             # Simple similarity detection based on processing results
             if len(processed_items) > 1:
@@ -505,7 +537,9 @@ class NocturneNexusEnhanced:
                         "type": "content_similarity",
                         "analysis_tool": "content_analyzer",
                         "items_analyzed": len(processed_items),
-                        "similarity_clusters": len({item.get("analysis", "")[:50] for item in processed_items}),
+                        "similarity_clusters": len(
+                            {item.get("analysis", "")[:50] for item in processed_items}
+                        ),
                     }
                 )
 
@@ -529,13 +563,17 @@ class NocturneNexusEnhanced:
 
         # Calculate overall ecosystem score
         total_tools = len(self.ecosystem_tools)
-        successful_tools = sum(1 for result in tool_results.values() if result.get("success"))
+        successful_tools = sum(
+            1 for result in tool_results.values() if result.get("success")
+        )
 
         content_score = len(content_list) / 100.0  # Normalize
         tool_score = successful_tools / max(total_tools, 1)
         relationship_score = len(relationships) / max(len(content_list), 1)
 
-        synthesis["overall_ecosystem_score"] = min((content_score + tool_score + relationship_score) / 3.0, 1.0)
+        synthesis["overall_ecosystem_score"] = min(
+            (content_score + tool_score + relationship_score) / 3.0, 1.0
+        )
 
         # Intelligence breakdown
         synthesis["intelligence_breakdown"] = {
@@ -558,9 +596,16 @@ class NocturneNexusEnhanced:
         if tool_score < 0.5:
             synthesis["recommendations"].append("Improve ecosystem tool reliability")
         if len(relationships) < len(content_list) * 0.2:
-            synthesis["recommendations"].append("Enhance relationship mapping algorithms")
-        if audio_analysis.get("audio_files_found", 0) > 0 and audio_analysis.get("successful_transcriptions", 0) == 0:
-            synthesis["recommendations"].append("Implement audio transcription capabilities")
+            synthesis["recommendations"].append(
+                "Enhance relationship mapping algorithms"
+            )
+        if (
+            audio_analysis.get("audio_files_found", 0) > 0
+            and audio_analysis.get("successful_transcriptions", 0) == 0
+        ):
+            synthesis["recommendations"].append(
+                "Implement audio transcription capabilities"
+            )
 
         return synthesis
 
@@ -614,7 +659,9 @@ class NocturneNexusEnhanced:
 
 
 def main():
-    parser = argparse.ArgumentParser(description="NocturneNexus Enhanced - Full Ecosystem Integration")
+    parser = argparse.ArgumentParser(
+        description="NocturneNexus Enhanced - Full Ecosystem Integration"
+    )
     parser.add_argument("command", choices=["analyze", "report"], help="Command to run")
     parser.add_argument("--target", help="Target directory for comprehensive analysis")
 
@@ -642,7 +689,9 @@ def main():
         print(f"   Ecosystem tools: {report['ecosystem_tools_available']}")
         print(f"   Content analyzed: {report['content_analyzed']}")
         print(f"   Tools executed: {report['tools_executed']}")
-        print(f"   Success rate: {report.get('ecosystem_effectiveness', {}).get('success_rate', 0):.2%}")
+        print(
+            f"   Success rate: {report.get('ecosystem_effectiveness', {}).get('success_rate', 0):.2%}"
+        )
 
 
 if __name__ == "__main__":

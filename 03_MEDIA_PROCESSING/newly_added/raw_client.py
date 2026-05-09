@@ -9,9 +9,15 @@ from ....core.http_response import AsyncHttpResponse, HttpResponse
 from ....core.pydantic_utilities import parse_obj_as
 from ....core.request_options import RequestOptions
 from ....errors.bad_request_error import BadRequestError
-from .types.media_transcribe_request_callback_method import MediaTranscribeRequestCallbackMethod
-from .types.media_transcribe_request_custom_intent_mode import MediaTranscribeRequestCustomIntentMode
-from .types.media_transcribe_request_custom_topic_mode import MediaTranscribeRequestCustomTopicMode
+from .types.media_transcribe_request_callback_method import (
+    MediaTranscribeRequestCallbackMethod,
+)
+from .types.media_transcribe_request_custom_intent_mode import (
+    MediaTranscribeRequestCustomIntentMode,
+)
+from .types.media_transcribe_request_custom_topic_mode import (
+    MediaTranscribeRequestCustomTopicMode,
+)
 from .types.media_transcribe_request_encoding import MediaTranscribeRequestEncoding
 from .types.media_transcribe_request_model import MediaTranscribeRequestModel
 from .types.media_transcribe_request_summarize import MediaTranscribeRequestSummarize
@@ -38,10 +44,14 @@ class RawMediaClient:
         tag: typing.Optional[typing.Union[str, typing.Sequence[str]]] = None,
         topics: typing.Optional[bool] = None,
         custom_topic: typing.Optional[typing.Union[str, typing.Sequence[str]]] = None,
-        custom_topic_mode: typing.Optional[MediaTranscribeRequestCustomTopicMode] = None,
+        custom_topic_mode: typing.Optional[
+            MediaTranscribeRequestCustomTopicMode
+        ] = None,
         intents: typing.Optional[bool] = None,
         custom_intent: typing.Optional[typing.Union[str, typing.Sequence[str]]] = None,
-        custom_intent_mode: typing.Optional[MediaTranscribeRequestCustomIntentMode] = None,
+        custom_intent_mode: typing.Optional[
+            MediaTranscribeRequestCustomIntentMode
+        ] = None,
         detect_entities: typing.Optional[bool] = None,
         detect_language: typing.Optional[bool] = None,
         diarize: typing.Optional[bool] = None,
@@ -265,13 +275,23 @@ class RawMediaClient:
                 )
             _response_json = _response.json()
         except JSONDecodeError:
-            raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response.text)
-        raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
+            raise ApiError(
+                status_code=_response.status_code,
+                headers=dict(_response.headers),
+                body=_response.text,
+            )
+        raise ApiError(
+            status_code=_response.status_code,
+            headers=dict(_response.headers),
+            body=_response_json,
+        )
 
     def transcribe_file(
         self,
         *,
-        request: typing.Union[bytes, typing.Iterator[bytes], typing.AsyncIterator[bytes]],
+        request: typing.Union[
+            bytes, typing.Iterator[bytes], typing.AsyncIterator[bytes]
+        ],
         callback: typing.Optional[str] = None,
         callback_method: typing.Optional[MediaTranscribeRequestCallbackMethod] = None,
         extra: typing.Optional[typing.Union[str, typing.Sequence[str]]] = None,
@@ -280,10 +300,14 @@ class RawMediaClient:
         tag: typing.Optional[typing.Union[str, typing.Sequence[str]]] = None,
         topics: typing.Optional[bool] = None,
         custom_topic: typing.Optional[typing.Union[str, typing.Sequence[str]]] = None,
-        custom_topic_mode: typing.Optional[MediaTranscribeRequestCustomTopicMode] = None,
+        custom_topic_mode: typing.Optional[
+            MediaTranscribeRequestCustomTopicMode
+        ] = None,
         intents: typing.Optional[bool] = None,
         custom_intent: typing.Optional[typing.Union[str, typing.Sequence[str]]] = None,
-        custom_intent_mode: typing.Optional[MediaTranscribeRequestCustomIntentMode] = None,
+        custom_intent_mode: typing.Optional[
+            MediaTranscribeRequestCustomIntentMode
+        ] = None,
         detect_entities: typing.Optional[bool] = None,
         detect_language: typing.Optional[bool] = None,
         diarize: typing.Optional[bool] = None,
@@ -505,8 +529,16 @@ class RawMediaClient:
                 )
             _response_json = _response.json()
         except JSONDecodeError:
-            raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response.text)
-        raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
+            raise ApiError(
+                status_code=_response.status_code,
+                headers=dict(_response.headers),
+                body=_response.text,
+            )
+        raise ApiError(
+            status_code=_response.status_code,
+            headers=dict(_response.headers),
+            body=_response_json,
+        )
 
 
 class AsyncRawMediaClient:
@@ -525,10 +557,14 @@ class AsyncRawMediaClient:
         tag: typing.Optional[typing.Union[str, typing.Sequence[str]]] = None,
         topics: typing.Optional[bool] = None,
         custom_topic: typing.Optional[typing.Union[str, typing.Sequence[str]]] = None,
-        custom_topic_mode: typing.Optional[MediaTranscribeRequestCustomTopicMode] = None,
+        custom_topic_mode: typing.Optional[
+            MediaTranscribeRequestCustomTopicMode
+        ] = None,
         intents: typing.Optional[bool] = None,
         custom_intent: typing.Optional[typing.Union[str, typing.Sequence[str]]] = None,
-        custom_intent_mode: typing.Optional[MediaTranscribeRequestCustomIntentMode] = None,
+        custom_intent_mode: typing.Optional[
+            MediaTranscribeRequestCustomIntentMode
+        ] = None,
         detect_entities: typing.Optional[bool] = None,
         detect_language: typing.Optional[bool] = None,
         diarize: typing.Optional[bool] = None,
@@ -752,13 +788,23 @@ class AsyncRawMediaClient:
                 )
             _response_json = _response.json()
         except JSONDecodeError:
-            raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response.text)
-        raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
+            raise ApiError(
+                status_code=_response.status_code,
+                headers=dict(_response.headers),
+                body=_response.text,
+            )
+        raise ApiError(
+            status_code=_response.status_code,
+            headers=dict(_response.headers),
+            body=_response_json,
+        )
 
     async def transcribe_file(
         self,
         *,
-        request: typing.Union[bytes, typing.Iterator[bytes], typing.AsyncIterator[bytes]],
+        request: typing.Union[
+            bytes, typing.Iterator[bytes], typing.AsyncIterator[bytes]
+        ],
         callback: typing.Optional[str] = None,
         callback_method: typing.Optional[MediaTranscribeRequestCallbackMethod] = None,
         extra: typing.Optional[typing.Union[str, typing.Sequence[str]]] = None,
@@ -767,10 +813,14 @@ class AsyncRawMediaClient:
         tag: typing.Optional[typing.Union[str, typing.Sequence[str]]] = None,
         topics: typing.Optional[bool] = None,
         custom_topic: typing.Optional[typing.Union[str, typing.Sequence[str]]] = None,
-        custom_topic_mode: typing.Optional[MediaTranscribeRequestCustomTopicMode] = None,
+        custom_topic_mode: typing.Optional[
+            MediaTranscribeRequestCustomTopicMode
+        ] = None,
         intents: typing.Optional[bool] = None,
         custom_intent: typing.Optional[typing.Union[str, typing.Sequence[str]]] = None,
-        custom_intent_mode: typing.Optional[MediaTranscribeRequestCustomIntentMode] = None,
+        custom_intent_mode: typing.Optional[
+            MediaTranscribeRequestCustomIntentMode
+        ] = None,
         detect_entities: typing.Optional[bool] = None,
         detect_language: typing.Optional[bool] = None,
         diarize: typing.Optional[bool] = None,
@@ -992,5 +1042,13 @@ class AsyncRawMediaClient:
                 )
             _response_json = _response.json()
         except JSONDecodeError:
-            raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response.text)
-        raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
+            raise ApiError(
+                status_code=_response.status_code,
+                headers=dict(_response.headers),
+                body=_response.text,
+            )
+        raise ApiError(
+            status_code=_response.status_code,
+            headers=dict(_response.headers),
+            body=_response_json,
+        )

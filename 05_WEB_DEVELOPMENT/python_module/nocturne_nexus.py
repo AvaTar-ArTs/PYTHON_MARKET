@@ -236,7 +236,9 @@ class NocturneNexus:
         # Save comprehensive analysis
         self.save_nexus_analysis(analysis)
 
-        print(f"\n✅ Deep Analysis Complete: {len(discovered_content)} content items processed")
+        print(
+            f"\n✅ Deep Analysis Complete: {len(discovered_content)} content items processed"
+        )
         print(f"🧠 Intelligence layers: {len(analysis['intelligence_layers'])}")
         print(f"💭 Emotional dimensions: {len(analysis['emotional_landscape'])}")
         print(f"🔗 Relationship mappings: {len(analysis['contextual_network'])}")
@@ -261,14 +263,18 @@ class NocturneNexus:
                 # Advanced content assessment
                 intelligence_profile = self.assess_content_intelligence(file_path)
 
-                if intelligence_profile["intelligence_score"] > 0.1:  # Minimum threshold
+                if (
+                    intelligence_profile["intelligence_score"] > 0.1
+                ):  # Minimum threshold
                     content_item = {
                         "path": str(file_path),
                         "name": file,
                         "intelligence_profile": intelligence_profile,
                         "file_metadata": {
                             "size": file_path.stat().st_size,
-                            "modified": datetime.fromtimestamp(file_path.stat().st_mtime).isoformat(),
+                            "modified": datetime.fromtimestamp(
+                                file_path.stat().st_mtime
+                            ).isoformat(),
                             "extension": file_path.suffix.lower(),
                         },
                     }
@@ -315,8 +321,12 @@ class NocturneNexus:
 
                 # Emotional intelligence analysis
                 emotional_profile = self.analyze_emotional_spectrum(content)
-                intelligence["emotional_indicators"] = emotional_profile["detected_emotions"]
-                intelligence["intelligence_score"] += emotional_profile["emotional_depth"] * 0.3
+                intelligence["emotional_indicators"] = emotional_profile[
+                    "detected_emotions"
+                ]
+                intelligence["intelligence_score"] += (
+                    emotional_profile["emotional_depth"] * 0.3
+                )
 
                 # Contextual intelligence
                 contextual_markers = self.identify_contextual_markers(content)
@@ -343,10 +353,14 @@ class NocturneNexus:
         elif ext in [".mp3", ".wav", ".flac", ".midi"]:
             intelligence["content_type"] = "audio_recording"
             intelligence["primary_category"] = "musical_performance"
-            intelligence["intelligence_score"] = 0.7  # Audio files have inherent musical value
+            intelligence["intelligence_score"] = (
+                0.7  # Audio files have inherent musical value
+            )
 
         # Normalize intelligence score
-        intelligence["intelligence_score"] = min(intelligence["intelligence_score"], 1.0)
+        intelligence["intelligence_score"] = min(
+            intelligence["intelligence_score"], 1.0
+        )
 
         return intelligence
 
@@ -445,13 +459,16 @@ class NocturneNexus:
                     emotion_score += 1
 
             if emotion_score > 0:
-                detected_emotions.append({"emotion": emotion, "intensity": min(emotion_score / 3.0, 1.0)})
+                detected_emotions.append(
+                    {"emotion": emotion, "intensity": min(emotion_score / 3.0, 1.0)}
+                )
                 emotional_depth += emotion_score / len(keywords)
 
         return {
             "detected_emotions": detected_emotions,
             "emotional_depth": min(emotional_depth, 1.0),
-            "emotional_complexity": len(detected_emotions) / len(self.EMOTIONAL_SPECTRUM),
+            "emotional_complexity": len(detected_emotions)
+            / len(self.EMOTIONAL_SPECTRUM),
         }
 
     def identify_contextual_markers(self, content: str) -> list[str]:
@@ -460,7 +477,9 @@ class NocturneNexus:
         content_lower = content.lower()
 
         # Narrative flow markers
-        if any(word in content_lower for word in ["beginning", "start", "introduction"]):
+        if any(
+            word in content_lower for word in ["beginning", "start", "introduction"]
+        ):
             markers.append("narrative_opening")
         if any(word in content_lower for word in ["climax", "peak", "crisis"]):
             markers.append("narrative_climax")
@@ -519,7 +538,9 @@ class NocturneNexus:
         avg_words_per_sentence = len(words) / max(len(sentences), 1)
 
         # Semantic density combines diversity and complexity
-        density = (lexical_diversity * 0.6) + (min(avg_words_per_sentence / 20.0, 1.0) * 0.4)
+        density = (lexical_diversity * 0.6) + (
+            min(avg_words_per_sentence / 20.0, 1.0) * 0.4
+        )
 
         return min(density, 1.0)
 
@@ -534,16 +555,22 @@ class NocturneNexus:
 
         # Universal themes
         universal_themes = ["death", "birth", "love", "loss", "redemption", "sacrifice"]
-        resonance_factors += sum(1 for theme in universal_themes if theme in content_lower) * 2
+        resonance_factors += (
+            sum(1 for theme in universal_themes if theme in content_lower) * 2
+        )
 
         # Intensity modifiers
         intensity_words = ["deeply", "profoundly", "intensely", "eternally", "forever"]
-        resonance_factors += sum(1 for word in intensity_words if word in content_lower) * 1.5
+        resonance_factors += (
+            sum(1 for word in intensity_words if word in content_lower) * 1.5
+        )
 
         # Normalize to 0-1 scale
         return min(resonance_factors / 10.0, 1.0)
 
-    def analyze_emotional_intelligence(self, content_list: list[dict]) -> dict[str, Any]:
+    def analyze_emotional_intelligence(
+        self, content_list: list[dict]
+    ) -> dict[str, Any]:
         """Comprehensive emotional intelligence analysis"""
         emotional_landscape = {
             "dominant_emotions": {},
@@ -567,7 +594,9 @@ class NocturneNexus:
 
         # Calculate emotional complexity
         unique_emotions = len(set(all_emotions))
-        emotional_landscape["emotional_complexity"] = unique_emotions / len(self.EMOTIONAL_SPECTRUM)
+        emotional_landscape["emotional_complexity"] = unique_emotions / len(
+            self.EMOTIONAL_SPECTRUM
+        )
 
         return emotional_landscape
 
@@ -583,7 +612,9 @@ class NocturneNexus:
         # Simple relationship mapping based on categories
         categories = defaultdict(list)
         for item in content_list:
-            category = item.get("intelligence_profile", {}).get("primary_category", "other")
+            category = item.get("intelligence_profile", {}).get(
+                "primary_category", "other"
+            )
             categories[category].append(item["name"])
 
         # Identify clusters
@@ -611,7 +642,9 @@ class NocturneNexus:
         # Analyze patterns across all content
         all_patterns = []
         for item in content_list:
-            creative_elements = item.get("intelligence_profile", {}).get("creative_elements", [])
+            creative_elements = item.get("intelligence_profile", {}).get(
+                "creative_elements", []
+            )
             all_patterns.extend(creative_elements)
 
         # Calculate pattern frequency
@@ -640,7 +673,9 @@ class NocturneNexus:
         semantic_scores = []
         for item in content_list:
             density = item.get("intelligence_profile", {}).get("semantic_density", 0)
-            semantic_scores.append({"content": item["name"], "semantic_density": density})
+            semantic_scores.append(
+                {"content": item["name"], "semantic_density": density}
+            )
 
         semantic_network["semantic_density_distribution"] = semantic_scores
 
@@ -663,26 +698,43 @@ class NocturneNexus:
         # Calculate overall intelligence score
         content_count = analysis.get("total_content_processed", 0)
         emotional_layers = len(analysis.get("emotional_landscape", {}))
-        contextual_connections = len(analysis.get("contextual_network", {}).get("relationship_clusters", []))
+        contextual_connections = len(
+            analysis.get("contextual_network", {}).get("relationship_clusters", [])
+        )
 
         synthesis["overall_intelligence_score"] = min(
-            (content_count * 0.3 + emotional_layers * 0.3 + contextual_connections * 0.4) / 10.0,
+            (
+                content_count * 0.3
+                + emotional_layers * 0.3
+                + contextual_connections * 0.4
+            )
+            / 10.0,
             1.0,
         )
 
         # Determine dominant narrative
-        dominant_emotions = analysis.get("emotional_landscape", {}).get("dominant_emotions", {})
+        dominant_emotions = analysis.get("emotional_landscape", {}).get(
+            "dominant_emotions", {}
+        )
         if dominant_emotions:
             top_emotion = max(dominant_emotions.items(), key=lambda x: x[1])
-            synthesis["emotional_signature"] = f"Predominantly {top_emotion[0]} with {top_emotion[1]} expressions"
+            synthesis["emotional_signature"] = (
+                f"Predominantly {top_emotion[0]} with {top_emotion[1]} expressions"
+            )
 
         # Generate recommendations
         if synthesis["overall_intelligence_score"] > 0.7:
-            synthesis["recommendations"].append("High intelligence content - consider deeper analysis")
+            synthesis["recommendations"].append(
+                "High intelligence content - consider deeper analysis"
+            )
         if emotional_layers > 3:
-            synthesis["recommendations"].append("Rich emotional landscape - potential for therapeutic applications")
+            synthesis["recommendations"].append(
+                "Rich emotional landscape - potential for therapeutic applications"
+            )
         if contextual_connections > 2:
-            synthesis["recommendations"].append("Strong interconnected themes - narrative potential identified")
+            synthesis["recommendations"].append(
+                "Strong interconnected themes - narrative potential identified"
+            )
 
         return synthesis
 
@@ -746,7 +798,9 @@ class NocturneNexus:
         }
 
         # Intelligence metrics
-        cursor.execute("SELECT COUNT(*), AVG(intelligence_score), AVG(resonance_index) FROM content_intelligence")
+        cursor.execute(
+            "SELECT COUNT(*), AVG(intelligence_score), AVG(resonance_index) FROM content_intelligence"
+        )
         count, avg_intelligence, avg_resonance = cursor.fetchone()
         report["intelligence_metrics"] = {
             "total_content_analyzed": count or 0,
@@ -755,7 +809,9 @@ class NocturneNexus:
         }
 
         # Category breakdown
-        cursor.execute("SELECT primary_category, COUNT(*) FROM content_intelligence GROUP BY primary_category")
+        cursor.execute(
+            "SELECT primary_category, COUNT(*) FROM content_intelligence GROUP BY primary_category"
+        )
         report["intelligence_metrics"]["category_breakdown"] = dict(cursor.fetchall())
 
         conn.close()
@@ -769,7 +825,9 @@ class NocturneNexus:
 
 
 def main():
-    parser = argparse.ArgumentParser(description="NocturneNexus - Advanced AI Content Intelligence Network")
+    parser = argparse.ArgumentParser(
+        description="NocturneNexus - Advanced AI Content Intelligence Network"
+    )
     parser.add_argument("command", choices=["analyze", "report"], help="Command to run")
     parser.add_argument("--target", help="Target directory for deep analysis")
 
@@ -783,15 +841,25 @@ def main():
             sys.exit(1)
 
         results = nexus.deep_content_analysis(args.target)
-        print(f"🔮 NocturneNexus deep analysis complete: {results['total_content_processed']} items processed")
+        print(
+            f"🔮 NocturneNexus deep analysis complete: {results['total_content_processed']} items processed"
+        )
 
     elif args.command == "report":
         report = nexus.generate_nexus_report()
         print("🔮 NocturneNexus Intelligence Report:")
-        print(f"   Content analyzed: {report['intelligence_metrics']['total_content_analyzed']}")
-        print(f"   Intelligence score: {report['intelligence_metrics']['average_intelligence_score']:.2f}")
-        print(f"   Resonance index: {report['intelligence_metrics']['average_resonance_index']:.2f}")
-        print(f"   Categories identified: {len(report['intelligence_metrics']['category_breakdown'])}")
+        print(
+            f"   Content analyzed: {report['intelligence_metrics']['total_content_analyzed']}"
+        )
+        print(
+            f"   Intelligence score: {report['intelligence_metrics']['average_intelligence_score']:.2f}"
+        )
+        print(
+            f"   Resonance index: {report['intelligence_metrics']['average_resonance_index']:.2f}"
+        )
+        print(
+            f"   Categories identified: {len(report['intelligence_metrics']['category_breakdown'])}"
+        )
 
 
 if __name__ == "__main__":

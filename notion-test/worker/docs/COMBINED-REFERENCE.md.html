@@ -1,0 +1,1365 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Notion Workers — Combined Reference &amp; Business Guide</title>
+  <style>
+    :root {
+      --bg: #f6f1e8;
+      --paper: #fffdf8;
+      --ink: #1f2933;
+      --muted: #5c6773;
+      --line: #e6dcc9;
+      --accent: #0f766e;
+      --accent-soft: #dff5f2;
+      --code: #f4efe5;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at top right, #f4e7cf 0, transparent 28%),
+        linear-gradient(180deg, #fbf7ef 0%, var(--bg) 100%);
+      font-family: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", serif;
+      line-height: 1.65;
+    }
+    .shell {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 32px 20px 80px;
+    }
+    .masthead {
+      margin-bottom: 24px;
+      padding: 24px 28px;
+      background: rgba(255, 253, 248, 0.88);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      backdrop-filter: blur(8px);
+    }
+    .eyebrow {
+      margin: 0 0 10px;
+      color: var(--accent);
+      font: 600 12px/1.2 ui-monospace, "SFMono-Regular", Menlo, monospace;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    h1 {
+      margin: 0;
+      font-size: clamp(2rem, 4vw, 3.4rem);
+      line-height: 1.05;
+    }
+    .meta {
+      margin-top: 14px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+    .meta a {
+      color: var(--accent);
+    }
+    article {
+      padding: 32px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      box-shadow: 0 10px 30px rgba(94, 82, 64, 0.08);
+      overflow-wrap: anywhere;
+    }
+    article > :first-child {
+      margin-top: 0;
+    }
+    h1, h2, h3, h4 {
+      line-height: 1.15;
+      margin-top: 1.4em;
+      margin-bottom: 0.5em;
+    }
+    p, li {
+      font-size: 1.02rem;
+    }
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+    code {
+      padding: 0.15em 0.4em;
+      background: var(--code);
+      border-radius: 6px;
+      font: 0.92em ui-monospace, "SFMono-Regular", Menlo, monospace;
+    }
+    pre {
+      overflow-x: auto;
+      padding: 16px 18px;
+      background: #1f2933;
+      color: #f8fafc;
+      border-radius: 14px;
+    }
+    pre code {
+      background: transparent;
+      padding: 0;
+      color: inherit;
+    }
+    blockquote {
+      margin: 1.25rem 0;
+      padding: 0.75rem 1rem;
+      border-left: 4px solid var(--accent);
+      background: var(--accent-soft);
+      color: #153b39;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1.25rem 0;
+      font-size: 0.97rem;
+    }
+    th, td {
+      padding: 10px 12px;
+      border: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: #f7f0e2;
+    }
+    img {
+      max-width: 100%;
+      height: auto;
+    }
+    ul, ol {
+      padding-left: 1.4rem;
+    }
+    @media (max-width: 700px) {
+      .shell {
+        padding: 16px 12px 56px;
+      }
+      .masthead, article {
+        padding: 20px;
+        border-radius: 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <section class="masthead">
+      <p class="eyebrow">PYTHON MARKETPLACE MASTER</p>
+      <h1>Notion Workers — Combined Reference &amp; Business Guide</h1>
+      <div class="meta">
+        Source: <a href="COMBINED-REFERENCE.md">notion-test/worker/docs/COMBINED-REFERENCE.md</a><br>
+        Generated: 2026-04-26 14:18:46 EDT<br>
+        <a href="../../../HTML_EXPORT_INDEX.html">HTML export index</a>
+      </div>
+    </section>
+    <article>
+<h1>Notion Workers — Combined Reference &amp; Business Guide</h1>
+<blockquote>
+<p><strong>Generated:</strong> April 10, 2026
+<strong>Merged from:</strong> Root project + worker project (AGENTS.alpha.md, AGENTS.md, CLAUDE.md, README.md, package.json, tsconfig.json, workers.json, src/index.ts, examples, docs)</p>
+</blockquote>
+<hr />
+<h2>Table of Contents</h2>
+<ol>
+<li><a href="#1-project-overview">Project Overview</a></li>
+<li><a href="#2-notion-worker-quickstart">Notion Worker Quickstart</a></li>
+<li><a href="#3-worker--capability-api-complete">Worker &amp; Capability API (Complete)</a>
+<ul>
+<li><a href="#31-agent-tools">Agent Tools</a></li>
+<li><a href="#32-syncs">Syncs</a></li>
+<li><a href="#33-automations">Automations</a></li>
+<li><a href="#34-oauth">OAuth</a></li>
+</ul>
+</li>
+<li><a href="#4-build-test--deploy">Build, Test &amp; Deploy</a></li>
+<li><a href="#5-workers-cli--complete-command-reference">Workers CLI — Complete Command Reference</a></li>
+<li><a href="#6-debugging--monitoring">Debugging &amp; Monitoring</a></li>
+<li><a href="#7-coding-style--conventions">Coding Style &amp; Conventions</a></li>
+<li><a href="#8-configuration-reference">Configuration Reference</a></li>
+<li><a href="#9-example-workers">Example Workers</a></li>
+<li><a href="#10-notion-agents--templates--business-analysis">Notion Agents &amp; Templates — Business Analysis</a></li>
+</ol>
+<hr />
+<h2>1. Project Overview</h2>
+<p>A <strong>worker</strong> is a small Node/TypeScript program hosted by Notion that registers capabilities (third-party data syncs, custom agent tools, custom automations) to extend Notion. The worker lives in <code>src/index.ts</code> and exports a single <code>Worker</code> instance.</p>
+<h3>Project Structure</h3>
+<ul>
+<li><code>src/index.ts</code> — defines the worker and capabilities</li>
+<li><code>.examples/</code> — focused samples (sync, tool, automation, OAuth)</li>
+<li><code>docs/</code> — screenshots and business documentation</li>
+<li><code>dist/</code> — generated build output</li>
+<li><code>workers.json</code> — CLI config (generated)</li>
+</ul>
+<h3>Prerequisites</h3>
+<ul>
+<li>Node &gt;= 22</li>
+<li>npm &gt;= 10.9.2</li>
+</ul>
+<h3>Dependencies</h3>
+<pre><code class="language-json">{
+  &quot;dependencies&quot;: {
+    &quot;@project-ajax/sdk&quot;: &quot;&gt;=0.0.0&quot;
+  },
+  &quot;devDependencies&quot;: {
+    &quot;@project-ajax/cli&quot;: &quot;&gt;=0.0.0&quot;,
+    &quot;@types/node&quot;: &quot;^22.9.0&quot;,
+    &quot;tsx&quot;: &quot;^4.20.6&quot;,
+    &quot;typescript&quot;: &quot;^5.8.0&quot;
+  }
+}
+</code></pre>
+<h3>TypeScript Configuration</h3>
+<pre><code class="language-json">{
+  &quot;compilerOptions&quot;: {
+    &quot;target&quot;: &quot;ES2020&quot;,
+    &quot;module&quot;: &quot;nodenext&quot;,
+    &quot;outDir&quot;: &quot;./dist&quot;,
+    &quot;rootDir&quot;: &quot;./src&quot;,
+    &quot;strict&quot;: true,
+    &quot;esModuleInterop&quot;: true,
+    &quot;skipLibCheck&quot;: true,
+    &quot;forceConsistentCasingInFileNames&quot;: true,
+    &quot;resolveJsonModule&quot;: true,
+    &quot;moduleResolution&quot;: &quot;nodenext&quot;
+  },
+  &quot;include&quot;: [&quot;src/**/*&quot;],
+  &quot;exclude&quot;: [&quot;node_modules&quot;, &quot;dist&quot;]
+}
+</code></pre>
+<h3>Glossary</h3>
+<ul>
+<li><strong>Worker:</strong> The Node/TypeScript program you deploy, defined in <code>src/index.ts</code>.</li>
+<li><strong>Capability:</strong> A named sync, tool, automation, or OAuth definition registered on a worker.</li>
+<li><strong>Secret:</strong> A key/value stored with <code>npx workers secrets</code>, exposed as environment variables (e.g., <code>process.env.SECRET_NAME</code>). Use <code>KEY=VALUE</code> pairs when setting secrets.</li>
+</ul>
+<hr />
+<h2>2. Notion Worker Quickstart</h2>
+<pre><code class="language-shell">npm init @project-ajax@latest
+cd my-worker
+npm install
+</code></pre>
+<p>Connect to a Notion workspace and deploy:</p>
+<pre><code class="language-shell">npx workers deploy
+# or target a specific environment:
+npx workers deploy --env=dev
+</code></pre>
+<p>Run the sample sync to create a database:</p>
+<pre><code class="language-shell">npx workers exec tasksSync
+</code></pre>
+<h3>Minimal Worker</h3>
+<pre><code class="language-ts">import { Worker } from &quot;@project-ajax/sdk&quot;;
+
+const worker = new Worker();
+export default worker;
+</code></pre>
+<hr />
+<h2>3. Worker &amp; Capability API (Complete)</h2>
+<p><code>@project-ajax/sdk</code> provides <code>Worker</code>, schema helpers, and builders; <code>@project-ajax/cli</code> powers <code>npx workers ...</code>.</p>
+<h3>Capability Availability</h3>
+<table>
+<thead>
+<tr>
+<th>Capability</th>
+<th>Availability</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Agent tools</td>
+<td>Generally available</td>
+</tr>
+<tr>
+<td>OAuth (user-managed)</td>
+<td>Generally available</td>
+</tr>
+<tr>
+<td>OAuth (Notion-managed)</td>
+<td>Private alpha</td>
+</tr>
+<tr>
+<td>Syncs</td>
+<td>Private alpha</td>
+</tr>
+<tr>
+<td>Automations</td>
+<td>Private alpha</td>
+</tr>
+</tbody>
+</table>
+<p>All <code>execute</code> handlers receive a Notion SDK client in the second argument as <code>context.notion</code>.</p>
+<hr />
+<h3>3.1 Agent Tools</h3>
+<p>Tools are callable by Notion custom agents. A worker with one or more tools is attachable to Notion agents. Each <code>tool</code> becomes a callable function for the agent:</p>
+<ul>
+<li><code>title</code> and <code>description</code> are used both in the Notion UI and as a helpful description to your agent.</li>
+<li><code>schema</code> specifies what data the agent must supply.</li>
+</ul>
+<pre><code class="language-ts">import { Worker } from &quot;@project-ajax/sdk&quot;;
+
+const worker = new Worker();
+export default worker;
+
+worker.tool(&quot;sayHello&quot;, {
+	title: &quot;Say Hello&quot;,
+	description: &quot;Return a greeting&quot;,
+	schema: {
+		type: &quot;object&quot;,
+		properties: { name: { type: &quot;string&quot; } },
+		required: [&quot;name&quot;],
+		additionalProperties: false,
+	},
+	execute: ({ name }, _context) =&gt; `Hello, ${name}`,
+});
+</code></pre>
+<h4>Tool with Input &amp; Output Schemas</h4>
+<pre><code class="language-ts">worker.tool&lt;
+	{ query: string | null; limit: number | null },
+	{ results: string[] }
+&gt;(&quot;myTool&quot;, {
+	title: &quot;My Tool&quot;,
+	description: &quot;Search for items by keyword or ID&quot;,
+	schema: {
+		type: &quot;object&quot;,
+		properties: {
+			query: {
+				anyOf: [{ type: &quot;string&quot; }, { type: &quot;null&quot; }],
+				description: &quot;The search query&quot;,
+			},
+			limit: {
+				anyOf: [{ type: &quot;number&quot; }, { type: &quot;null&quot; }],
+				description: &quot;Maximum number of results&quot;,
+			},
+		},
+		required: [&quot;query&quot;, &quot;limit&quot;],
+		additionalProperties: false,
+	},
+	outputSchema: {
+		type: &quot;object&quot;,
+		properties: {
+			results: {
+				type: &quot;array&quot;,
+				items: { type: &quot;string&quot; },
+			},
+		},
+		required: [&quot;results&quot;],
+		additionalProperties: false,
+	},
+	execute: async (input, { notion: _notion }) =&gt; {
+		const { query: _query, limit: _limit = 10 } = input;
+		const results: string[] = [];
+		return { results };
+	},
+});
+</code></pre>
+<hr />
+<h3>3.2 Syncs</h3>
+<p>Syncs create or update a Notion database from your source data.</p>
+<blockquote>
+<p><strong>Note:</strong> Syncs are in private alpha.</p>
+</blockquote>
+<h4>Basic Sync (Replace Mode)</h4>
+<p>The simplest sync returns all data that should be copied on each run. Notion will delete stale rows (rows not returned) after each run.</p>
+<pre><code class="language-ts">import * as Builder from &quot;@project-ajax/sdk/builder&quot;;
+import * as Schema from &quot;@project-ajax/sdk/schema&quot;;
+
+worker.sync(&quot;tasksSync&quot;, {
+	primaryKeyProperty: &quot;ID&quot;,
+	schema: {
+		defaultName: &quot;Tasks&quot;,
+		properties: {
+			Name: Schema.title(),
+			ID: Schema.richText(),
+		},
+	},
+	execute: async (_state, { notion }) =&gt; ({
+		changes: [{
+			type: &quot;upsert&quot;,
+			key: &quot;1&quot;,
+			properties: {
+				Name: Builder.title(&quot;Write docs&quot;),
+				ID: Builder.richText(&quot;1&quot;),
+			},
+		}],
+		hasMore: false,
+	}),
+});
+</code></pre>
+<h4>Sync Strategy (<code>mode</code>)</h4>
+<table>
+<thead>
+<tr>
+<th>Mode</th>
+<th>Best For</th>
+<th>Behavior</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>replace</code></td>
+<td>Smaller datasets (&lt;10k)</td>
+<td>Each cycle must return the full dataset. Stale rows are deleted.</td>
+</tr>
+<tr>
+<td><code>incremental</code></td>
+<td>Large datasets (&gt;10k)</td>
+<td>Returns only changes. Deletions must be explicit. State persists between cycles.</td>
+</tr>
+</tbody>
+</table>
+<p>Syncs run in a &quot;sync cycle&quot;: a back-to-back chain of <code>execute</code> calls that starts at a scheduled trigger and ends when an execution returns <code>hasMore: false</code>.</p>
+<p><strong>Schedule:</strong> By default, syncs run every 30 minutes. Set <code>schedule</code> to an interval like <code>&quot;15m&quot;</code>, <code>&quot;1h&quot;</code>, <code>&quot;1d&quot;</code> (min <code>&quot;1m&quot;</code>, max <code>&quot;7d&quot;</code>), or <code>&quot;continuous&quot;</code> to run as fast as possible.</p>
+<h4>Paginated Sync (Replace Mode)</h4>
+<pre><code class="language-ts">worker.sync(&quot;paginatedSync&quot;, {
+	mode: &quot;replace&quot;,
+	primaryKeyProperty: &quot;ID&quot;,
+	schema: {
+		defaultName: &quot;Records&quot;,
+		properties: { Name: Schema.title(), ID: Schema.richText() },
+	},
+	execute: async (state, { notion }) =&gt; {
+		const page = state?.page ?? 1;
+		const pageSize = 100;
+		const { items, hasMore } = await fetchPage(page, pageSize);
+		return {
+			changes: items.map((item) =&gt; ({
+				type: &quot;upsert&quot;,
+				key: item.id,
+				properties: {
+					Name: Builder.title(item.name),
+					ID: Builder.richText(item.id),
+				},
+			})),
+			hasMore,
+			nextState: hasMore ? { page: page + 1 } : undefined,
+		};
+	},
+});
+</code></pre>
+<p><strong>How pagination works:</strong></p>
+<ol>
+<li>Return a batch of changes with <code>hasMore: true</code> and a <code>nextState</code> value</li>
+<li>The runtime calls <code>execute</code> again with that state</li>
+<li>Continue until you return <code>hasMore: false</code></li>
+<li>At the start of the next cycle, Notion calls <code>execute</code> with <code>state</code> undefined</li>
+</ol>
+<p><strong>State types:</strong> The <code>nextState</code> can be any serializable value — a cursor string, page number, timestamp, or complex object. Type your execute function's <code>state</code> to match.</p>
+<h4>Incremental Sync (with Deletes)</h4>
+<pre><code class="language-ts">worker.sync(&quot;incrementalSync&quot;, {
+	primaryKeyProperty: &quot;ID&quot;,
+	mode: &quot;incremental&quot;,
+	schema: {
+		defaultName: &quot;Records&quot;,
+		properties: { Name: Schema.title(), ID: Schema.richText() },
+	},
+	execute: async (state, { notion }) =&gt; {
+		const { upserts, deletes, nextCursor } = await fetchChanges(state?.cursor);
+		return {
+			changes: [
+				...upserts.map((item) =&gt; ({
+					type: &quot;upsert&quot;,
+					key: item.id,
+					properties: {
+						Name: Builder.title(item.name),
+						ID: Builder.richText(item.id),
+					},
+				})),
+				...deletes.map((id) =&gt; ({ type: &quot;delete&quot;, key: id })),
+			],
+			hasMore: Boolean(nextCursor),
+			nextState: nextCursor ? { cursor: nextCursor } : undefined,
+		};
+	},
+});
+</code></pre>
+<p><strong>Delete markers:</strong></p>
+<pre><code class="language-ts">changes: [
+	{ type: &quot;upsert&quot;, key: item.id, properties: { ... } },
+	{ type: &quot;delete&quot;, key: deletedId },
+]
+</code></pre>
+<h4>Pagination Best Practices</h4>
+<ul>
+<li>Always use pagination, when available. Returning too many changes in one execution will fail.</li>
+<li>Start with batch sizes of ~100 changes.</li>
+<li><code>mode=replace</code> is simpler, and fine for smaller syncs (&lt;10k).</li>
+<li>Use <code>mode=incremental</code> when the sync could return a lot of data (&gt;10k), e.g., for SaaS tools like Salesforce or Stripe.</li>
+<li>When using <code>mode=incremental</code>, emit delete markers as needed if easy to do.</li>
+</ul>
+<h4>Relations</h4>
+<p>Two syncs can relate to one another using <code>Schema.relation(relatedSyncKey)</code> and <code>Builder.relation(primaryKey)</code> entries inside an array.</p>
+<pre><code class="language-ts">worker.sync(&quot;projectsSync&quot;, {
+	primaryKeyProperty: &quot;Project ID&quot;,
+	schema: {
+		defaultName: &quot;Projects&quot;,
+		properties: {
+			&quot;Project Name&quot;: Schema.title(),
+			&quot;Project ID&quot;: Schema.richText(),
+		},
+	},
+	execute: async () =&gt; {
+		return {
+			changes: [{
+				type: &quot;upsert&quot; as const,
+				key: &quot;project-1&quot;,
+				properties: {
+					&quot;Project Name&quot;: Builder.title(&quot;Example Project&quot;),
+					&quot;Project ID&quot;: Builder.richText(&quot;project-1&quot;),
+				},
+			}],
+			hasMore: false,
+		};
+	},
+});
+
+worker.sync(&quot;tasksSync&quot;, {
+	primaryKeyProperty: &quot;Task ID&quot;,
+	schema: {
+		defaultName: &quot;Tasks&quot;,
+		properties: {
+			Title: Schema.title(),
+			ID: Schema.richText(),
+			Project: Schema.relation(&quot;projectsSync&quot;, {
+				twoWay: true,
+				relatedPropertyName: &quot;Tasks&quot;,
+			}),
+		},
+	},
+	execute: async () =&gt; {
+		const tasks = fetchTasks();
+		const changes = tasks.map((task) =&gt; ({
+			type: &quot;upsert&quot; as const,
+			key: task.id,
+			properties: {
+				Title: Builder.title(task.title),
+				ID: Builder.richText(task.id),
+				Project: [Builder.relation(task.projectId)],
+			},
+		}));
+		return { changes, hasMore: false };
+	},
+});
+</code></pre>
+<hr />
+<h3>3.3 Automations</h3>
+<p>Automations run from Notion database buttons or automations.</p>
+<blockquote>
+<p><strong>Note:</strong> Automations are in private alpha.</p>
+</blockquote>
+<pre><code class="language-ts">worker.automation(&quot;sendWelcomeEmail&quot;, {
+	title: &quot;Send Welcome Email&quot;,
+	description: &quot;Runs from a database automation&quot;,
+	execute: async (event, { notion }) =&gt; {
+		const { pageId } = event;
+		console.log(&quot;Triggered for page&quot;, pageId);
+	},
+});
+</code></pre>
+<h4>Full Automation Example</h4>
+<pre><code class="language-ts">type RichTextProperty = {
+	type: &quot;rich_text&quot;;
+	rich_text: Array&lt;{ plain_text: string }&gt;;
+};
+
+worker.automation(&quot;questionAnswerAutomation&quot;, {
+	title: &quot;Question Answer Automation&quot;,
+	description: &quot;Reads questions from database pages and updates them with answers&quot;,
+	execute: async (event, { notion }) =&gt; {
+		const { pageId, pageData } = event;
+		const emailProperty = pageData?.properties?.Email as RichTextProperty | undefined;
+
+		let emailValue = &quot;&quot;;
+		if (emailProperty?.type === &quot;rich_text&quot;) {
+			emailValue = emailProperty.rich_text.map((rt) =&gt; rt.plain_text).join(&quot;&quot;);
+		}
+
+		if (!emailValue || !pageId) {
+			return;
+		}
+
+		await sendEmail(emailValue);
+
+		await notion.pages.update({
+			page_id: pageId,
+			properties: {
+				EmailSent: { checkbox: true },
+			},
+		});
+	},
+});
+
+async function sendEmail(email: string): Promise&lt;void&gt; {
+	console.log(`Sending email to ${email}`);
+}
+</code></pre>
+<hr />
+<h3>3.4 OAuth</h3>
+<p>OAuth capabilities let your worker access third-party APIs.</p>
+<h4>Notion-Managed Provider (Private Alpha)</h4>
+<p>Notion owns the OAuth app credentials and the backend has pre-configured provider settings.</p>
+<pre><code class="language-ts">const googleAuth = worker.oauth(&quot;googleAuth&quot;, {
+	name: &quot;google-calendar&quot;,
+	provider: &quot;google&quot;,
+});
+</code></pre>
+<h4>User-Managed Provider (Generally Available)</h4>
+<p>You own the OAuth app credentials. Keep client credentials in worker secrets and read them from <code>process.env</code>.</p>
+<pre><code class="language-ts">const myCustomAuth = worker.oauth(&quot;myCustomAuth&quot;, {
+	name: &quot;my-custom-provider&quot;,
+	authorizationEndpoint: &quot;https://provider.example.com/oauth/authorize&quot;,
+	tokenEndpoint: &quot;https://provider.example.com/oauth/token&quot;,
+	scope: &quot;read write&quot;,
+	clientId: &quot;1234567890&quot;,
+	clientSecret: process.env.MY_CUSTOM_OAUTH_CLIENT_SECRET ?? &quot;&quot;,
+	authorizationParams: {
+		access_type: &quot;offline&quot;,
+		prompt: &quot;consent&quot;,
+	},
+});
+</code></pre>
+<p><strong>Parameters:</strong> <code>name</code>, <code>authorizationEndpoint</code>, <code>tokenEndpoint</code>, <code>clientId</code>, <code>clientSecret</code>, and <code>scope</code> (optional: <code>authorizationParams</code>, <code>callbackUrl</code>, <code>accessTokenExpireMs</code>).</p>
+<h4>Using OAuth in Capabilities</h4>
+<p>After deploying, start OAuth from the CLI:</p>
+<pre><code class="language-shell">npx workers oauth start &lt;capabilityKey&gt;
+</code></pre>
+<p>Where <code>capabilityKey</code> is the OAuth capability's key (see <code>npx workers capabilities list</code>). Once OAuth completes, the worker runtime exposes the access token via an environment variable and <code>accessToken()</code> reads it.</p>
+<pre><code class="language-ts">// In a sync
+worker.sync(&quot;googleCalendarSync&quot;, {
+	primaryKeyProperty: &quot;eventId&quot;,
+	schema: {
+		defaultName: &quot;Calendar Events&quot;,
+		properties: {
+			eventId: { type: &quot;text&quot; },
+			title: { type: &quot;title&quot; },
+		},
+	},
+	execute: async () =&gt; {
+		const token = await googleAuth.accessToken();
+		console.log(&quot;Using Google token:&quot;, `${token.slice(0, 10)}...`);
+		return { changes: [], hasMore: false };
+	},
+});
+
+// In a tool
+worker.tool(&quot;customApiTool&quot;, {
+	title: &quot;Custom API Tool&quot;,
+	description: &quot;Calls a custom API using OAuth&quot;,
+	schema: {
+		type: &quot;object&quot;,
+		properties: {},
+		required: [],
+		additionalProperties: false,
+	},
+	execute: async () =&gt; {
+		const token = await myCustomAuth.accessToken();
+		console.log(&quot;Using custom provider token:&quot;, `${token.slice(0, 10)}...`);
+		return { success: true };
+	},
+});
+</code></pre>
+<hr />
+<h3>Complete Capability Registration Example</h3>
+<pre><code class="language-ts">import { Worker } from &quot;@project-ajax/sdk&quot;;
+import * as Builder from &quot;@project-ajax/sdk/builder&quot;;
+import * as Schema from &quot;@project-ajax/sdk/schema&quot;;
+
+const worker = new Worker();
+export default worker;
+
+// Sync
+worker.sync(&quot;tasksSync&quot;, {
+	primaryKeyProperty: &quot;ID&quot;,
+	schema: {
+		defaultName: &quot;Tasks&quot;,
+		properties: { Name: Schema.title(), ID: Schema.richText() },
+	},
+	execute: async (_state, { notion }) =&gt; ({
+		changes: [{
+			type: &quot;upsert&quot;,
+			key: &quot;1&quot;,
+			properties: {
+				Name: Builder.title(&quot;Write docs&quot;),
+				ID: Builder.richText(&quot;1&quot;),
+			},
+		}],
+		hasMore: false,
+	}),
+});
+
+// Tool
+worker.tool(&quot;sayHello&quot;, {
+	title: &quot;Say Hello&quot;,
+	description: &quot;Return a greeting&quot;,
+	schema: {
+		type: &quot;object&quot;,
+		properties: { name: { type: &quot;string&quot; } },
+		required: [&quot;name&quot;],
+		additionalProperties: false,
+	},
+	execute: ({ name }, { notion }) =&gt; `Hello, ${name}`,
+});
+
+// Automation
+worker.automation(&quot;sendWelcomeEmail&quot;, {
+	title: &quot;Send Welcome Email&quot;,
+	description: &quot;Runs from a database automation&quot;,
+	execute: async (event, { notion }) =&gt; {},
+});
+
+// OAuth
+worker.oauth(&quot;googleAuth&quot;, { name: &quot;my-google-auth&quot;, provider: &quot;google&quot; });
+</code></pre>
+<hr />
+<h2>4. Build, Test &amp; Deploy</h2>
+<pre><code class="language-shell">npm run dev    # run src/index.ts with live reload
+npm run build  # compile TypeScript to dist/
+npm run check  # type-check only (no emit)
+</code></pre>
+<pre><code class="language-shell">npx workers auth login [--env=dev]   # connect to a Notion workspace
+npx workers deploy                   # build and publish capabilities
+npx workers exec &lt;capability&gt;        # run a sync or tool (run after deploy)
+npx workers pack                     # create a tarball
+</code></pre>
+<p><strong><code>npx workers pack</code>:</strong> Creates a tarball; uses Git when available (respects <code>.gitignore</code>), always skips <code>node_modules</code>, <code>dist</code>, <code>workers.json</code>, <code>workers.*.json</code>, <code>.env</code>, and <code>.env.*</code>, and works in non-git repos.</p>
+<hr />
+<h2>5. Workers CLI — Complete Command Reference</h2>
+<h3>Authentication</h3>
+<pre><code class="language-shell">npx workers auth login [--env=dev]     # Log in (auto-handled by deploy)
+npx workers auth show                   # Show active auth token
+npx workers auth logout                 # Clear stored auth token
+</code></pre>
+<h3>Deploy &amp; List</h3>
+<pre><code class="language-shell">npx workers deploy                      # Build and upload worker bundle
+npx workers deploy --env=dev            # Deploy to dev environment
+npx workers list                        # List workers in active space
+npx workers list --plain                # Tab-separated output
+npx workers list --json                 # JSON output
+npx workers list --human                # Human-friendly output (default for TTY)
+</code></pre>
+<h3>Execute Capabilities</h3>
+<pre><code class="language-shell">npx workers exec tasksSync              # Run a sync or tool capability
+npx workers capabilities list           # List deployed capabilities
+npx workers capabilities enable tasksSync    # Enable a sync capability
+npx workers capabilities disable tasksSync   # Disable a sync capability
+</code></pre>
+<h3>Secrets Management</h3>
+<pre><code class="language-shell">npx workers secrets set API_KEY=my-secret                # Store a secret
+npx workers secrets set FOO=bar BAZ=&quot;qux&quot; ASDF=&quot;x=y&quot;     # Multiple secrets
+npx workers secrets list                                  # List secret keys
+npx workers secrets rm API_KEY                            # Remove a secret
+</code></pre>
+<h3>OAuth</h3>
+<pre><code class="language-shell">npx workers oauth start googleAuth      # Start an OAuth flow for a capability
+</code></pre>
+<h3>Environment</h3>
+<pre><code class="language-shell">npx workers env pull .env               # Write remote env vars to local .env file
+</code></pre>
+<h3>Runs &amp; Logs</h3>
+<pre><code class="language-shell">npx workers runs list                   # List recent runs
+npx workers runs logs &lt;runId&gt;           # Fetch logs for a run
+</code></pre>
+<h3>Bundle</h3>
+<pre><code class="language-shell">npx workers bundle download             # Download the deployed bundle
+</code></pre>
+<hr />
+<h2>6. Debugging &amp; Monitoring</h2>
+<p>Use <code>npx workers runs</code> to inspect run history and logs.</p>
+<p><strong>List recent runs:</strong></p>
+<pre><code class="language-shell">npx workers runs list
+</code></pre>
+<p><strong>Get logs for a specific run:</strong></p>
+<pre><code class="language-shell">npx workers runs logs &lt;runId&gt;
+</code></pre>
+<p><strong>Get logs for the latest run (any capability):</strong></p>
+<pre><code class="language-shell">npx workers runs list --plain | head -n1 | cut -f1 | xargs npx workers runs logs
+</code></pre>
+<p><strong>Get logs for the latest run of a specific capability:</strong></p>
+<pre><code class="language-shell">npx workers runs list --plain | grep tasksSync | head -n1 | cut -f1 | xargs npx workers runs logs
+</code></pre>
+<p>The <code>--plain</code> flag outputs tab-separated values without formatting, making it easy to pipe to other commands.</p>
+<hr />
+<h2>7. Coding Style &amp; Conventions</h2>
+<ul>
+<li>TypeScript with <code>strict</code> enabled; keep types explicit when shaping I/O.</li>
+<li>Use tabs for indentation; capability keys in lowerCamelCase.</li>
+<li>No test runner configured; validate with <code>npm run check</code> and a deploy/exec loop.</li>
+</ul>
+<h3>Commit &amp; Pull Request Guidelines</h3>
+<ul>
+<li>Messages typically use <code>feat(scope): ...</code>, <code>TASK-123: ...</code>, or version bumps.</li>
+<li>PRs should describe changes, list commands run, and update examples if behavior changes.</li>
+</ul>
+<hr />
+<h2>8. Configuration Reference</h2>
+<h3>package.json</h3>
+<pre><code class="language-json">{
+	&quot;name&quot;: &quot;@project-ajax/template&quot;,
+	&quot;version&quot;: &quot;0.0.0&quot;,
+	&quot;private&quot;: true,
+	&quot;scripts&quot;: {
+		&quot;build&quot;: &quot;tsc&quot;,
+		&quot;check&quot;: &quot;tsc --noEmit&quot;
+	},
+	&quot;engines&quot;: {
+		&quot;node&quot;: &quot;&gt;=22.0.0&quot;,
+		&quot;npm&quot;: &quot;&gt;=10.9.2&quot;
+	},
+	&quot;devDependencies&quot;: {
+		&quot;@project-ajax/cli&quot;: &quot;&gt;=0.0.0&quot;,
+		&quot;@types/node&quot;: &quot;^22.9.0&quot;,
+		&quot;tsx&quot;: &quot;^4.20.6&quot;,
+		&quot;typescript&quot;: &quot;^5.8.0&quot;
+	},
+	&quot;dependencies&quot;: {
+		&quot;@project-ajax/sdk&quot;: &quot;&gt;=0.0.0&quot;
+	}
+}
+</code></pre>
+<h3>tsconfig.json</h3>
+<pre><code class="language-json">{
+	&quot;compilerOptions&quot;: {
+		&quot;target&quot;: &quot;ES2020&quot;,
+		&quot;module&quot;: &quot;nodenext&quot;,
+		&quot;outDir&quot;: &quot;./dist&quot;,
+		&quot;rootDir&quot;: &quot;./src&quot;,
+		&quot;strict&quot;: true,
+		&quot;esModuleInterop&quot;: true,
+		&quot;skipLibCheck&quot;: true,
+		&quot;forceConsistentCasingInFileNames&quot;: true,
+		&quot;resolveJsonModule&quot;: true,
+		&quot;moduleResolution&quot;: &quot;nodenext&quot;
+	},
+	&quot;include&quot;: [&quot;src/**/*&quot;],
+	&quot;exclude&quot;: [&quot;node_modules&quot;, &quot;dist&quot;]
+}
+</code></pre>
+<h3>workers.json</h3>
+<pre><code class="language-json">{
+  &quot;version&quot;: &quot;1&quot;,
+  &quot;environment&quot;: &quot;prod&quot;,
+  &quot;spaceId&quot;: &quot;40f571c9-e3e6-4003-973a-0ccb1594dc70&quot;,
+  &quot;workerId&quot;: null
+}
+</code></pre>
+<hr />
+<h2>9. Example Workers</h2>
+<h3>Tool Example (<code>.examples/tool-example.ts</code>)</h3>
+<pre><code class="language-ts">import { Worker } from &quot;@project-ajax/sdk&quot;;
+
+const worker = new Worker();
+export default worker;
+
+worker.tool&lt;
+	{ query: string | null; limit: number | null },
+	{ results: string[] }
+&gt;(&quot;myTool&quot;, {
+	title: &quot;My Tool&quot;,
+	description: &quot;Search for items by keyword or ID&quot;,
+	schema: {
+		type: &quot;object&quot;,
+		properties: {
+			query: {
+				anyOf: [{ type: &quot;string&quot; }, { type: &quot;null&quot; }],
+				description: &quot;The search query&quot;,
+			},
+			limit: {
+				anyOf: [{ type: &quot;number&quot; }, { type: &quot;null&quot; }],
+				description: &quot;Maximum number of results&quot;,
+			},
+		},
+		required: [&quot;query&quot;, &quot;limit&quot;],
+		additionalProperties: false,
+	},
+	outputSchema: {
+		type: &quot;object&quot;,
+		properties: {
+			results: { type: &quot;array&quot;, items: { type: &quot;string&quot; } },
+		},
+		required: [&quot;results&quot;],
+		additionalProperties: false,
+	},
+	execute: async (input, { notion: _notion }) =&gt; {
+		const { query: _query, limit: _limit = 10 } = input;
+		const results: string[] = [];
+		return { results };
+	},
+});
+</code></pre>
+<h3>Sync Example (<code>.examples/sync-example.ts</code>)</h3>
+<pre><code class="language-ts">import { Worker } from &quot;@project-ajax/sdk&quot;;
+import * as Builder from &quot;@project-ajax/sdk/builder&quot;;
+import * as Schema from &quot;@project-ajax/sdk/schema&quot;;
+
+const worker = new Worker();
+export default worker;
+
+const projectId = &quot;project-1&quot;;
+const projectName = &quot;Example Project&quot;;
+
+worker.sync(&quot;projectsSync&quot;, {
+	primaryKeyProperty: &quot;Project ID&quot;,
+	schema: {
+		defaultName: &quot;Projects&quot;,
+		properties: {
+			&quot;Project Name&quot;: Schema.title(),
+			&quot;Project ID&quot;: Schema.richText(),
+		},
+	},
+	execute: async () =&gt; {
+		return {
+			changes: [{
+				type: &quot;upsert&quot; as const,
+				key: projectId,
+				properties: {
+					&quot;Project Name&quot;: Builder.title(projectName),
+					&quot;Project ID&quot;: Builder.richText(projectId),
+				},
+			}],
+			hasMore: false,
+		};
+	},
+});
+
+worker.sync(&quot;mySync&quot;, {
+	primaryKeyProperty: &quot;ID&quot;,
+	schema: {
+		defaultName: &quot;My Data&quot;,
+		properties: {
+			Title: Schema.title(),
+			ID: Schema.richText(),
+			Project: Schema.relation(&quot;projectsSync&quot;),
+		},
+	},
+	execute: async (_state, { notion: _notion }) =&gt; {
+		return {
+			changes: [{
+				type: &quot;upsert&quot; as const,
+				key: &quot;1&quot;,
+				properties: {
+					Title: Builder.title(&quot;Item 1&quot;),
+					ID: Builder.richText(&quot;1&quot;),
+					Project: [Builder.relation(projectId)],
+				},
+			}],
+			hasMore: false,
+		};
+	},
+});
+</code></pre>
+<h3>OAuth Example (<code>.examples/oauth-example.ts</code>)</h3>
+<pre><code class="language-ts">import { Worker } from &quot;@project-ajax/sdk&quot;;
+
+const worker = new Worker();
+export default worker;
+
+// Option 1: Notion-managed provider (private alpha)
+const googleAuth = worker.oauth(&quot;googleAuth&quot;, {
+	name: &quot;google-calendar&quot;,
+	provider: &quot;google&quot;,
+});
+
+// Option 2: User-managed provider (generally available)
+const myCustomAuth = worker.oauth(&quot;myCustomAuth&quot;, {
+	name: &quot;my-custom-provider&quot;,
+	authorizationEndpoint: &quot;https://provider.example.com/oauth/authorize&quot;,
+	tokenEndpoint: &quot;https://provider.example.com/oauth/token&quot;,
+	scope: &quot;read write&quot;,
+	clientId: &quot;1234567890&quot;,
+	clientSecret: process.env.MY_CUSTOM_OAUTH_CLIENT_SECRET ?? &quot;&quot;,
+	authorizationParams: {
+		access_type: &quot;offline&quot;,
+		prompt: &quot;consent&quot;,
+	},
+});
+
+// Use OAuth in capabilities
+worker.sync(&quot;googleCalendarSync&quot;, {
+	primaryKeyProperty: &quot;eventId&quot;,
+	schema: {
+		defaultName: &quot;Calendar Events&quot;,
+		properties: {
+			eventId: { type: &quot;text&quot; },
+			title: { type: &quot;title&quot; },
+		},
+	},
+	execute: async () =&gt; {
+		const token = await googleAuth.accessToken();
+		console.log(&quot;Using Google token:&quot;, `${token.slice(0, 10)}...`);
+		return { changes: [], hasMore: false };
+	},
+});
+
+worker.tool(&quot;customApiTool&quot;, {
+	title: &quot;Custom API Tool&quot;,
+	description: &quot;Calls a custom API using OAuth&quot;,
+	schema: { type: &quot;object&quot;, properties: {}, required: [], additionalProperties: false },
+	execute: async () =&gt; {
+		const token = await myCustomAuth.accessToken();
+		console.log(&quot;Using custom provider token:&quot;, `${token.slice(0, 10)}...`);
+		return { success: true };
+	},
+});
+</code></pre>
+<h3>Automation Example (<code>.examples/automation-example.ts</code>)</h3>
+<pre><code class="language-ts">import { Worker } from &quot;@project-ajax/sdk&quot;;
+
+const worker = new Worker();
+export default worker;
+
+type RichTextProperty = {
+	type: &quot;rich_text&quot;;
+	rich_text: Array&lt;{ plain_text: string }&gt;;
+};
+
+worker.automation(&quot;questionAnswerAutomation&quot;, {
+	title: &quot;Question Answer Automation&quot;,
+	description: &quot;Reads questions from database pages and updates them with answers&quot;,
+	execute: async (event, { notion }) =&gt; {
+		const { pageId, pageData } = event;
+		const emailProperty = pageData?.properties?.Email as RichTextProperty | undefined;
+
+		let emailValue = &quot;&quot;;
+		if (emailProperty?.type === &quot;rich_text&quot;) {
+			emailValue = emailProperty.rich_text.map((rt) =&gt; rt.plain_text).join(&quot;&quot;);
+		}
+
+		if (!emailValue || !pageId) return;
+
+		await sendEmail(emailValue);
+
+		await notion.pages.update({
+			page_id: pageId,
+			properties: { EmailSent: { checkbox: true } },
+		});
+	},
+});
+
+async function sendEmail(email: string): Promise&lt;void&gt; {
+	console.log(`Sending email to ${email}`);
+}
+</code></pre>
+<h3>Current Worker (<code>src/index.ts</code>)</h3>
+<pre><code class="language-ts">import { Worker } from &quot;@project-ajax/sdk&quot;;
+
+const worker = new Worker();
+export default worker;
+
+type HelloInput = { name: string };
+
+worker.tool&lt;HelloInput, string&gt;(&quot;sayHello&quot;, {
+	title: &quot;Say Hello&quot;,
+	description: &quot;Returns a friendly greeting for the given name.&quot;,
+	schema: {
+		type: &quot;object&quot;,
+		properties: {
+			name: { type: &quot;string&quot;, description: &quot;The name to greet.&quot; },
+		},
+		required: [&quot;name&quot;],
+		additionalProperties: false,
+	},
+	execute: ({ name }) =&gt; `Hello, ${name}!`,
+});
+</code></pre>
+<hr />
+<h2>10. Notion Agents &amp; Templates — Business Analysis</h2>
+<blockquote>
+<p>Full standalone analysis saved in: <a href="./notion-agents-templates-business-analysis.md.html"><code>notion-agents-templates-business-analysis.md</code></a></p>
+</blockquote>
+<h3>Market Snapshot (April 2026)</h3>
+<ul>
+<li><strong>Notion valuation:</strong> $11–12 billion (Dec 2025)</li>
+<li><strong>ARR:</strong> $600M+ (late 2025)</li>
+<li><strong>Custom agents built in beta:</strong> 21,000+</li>
+<li><strong>Custom Agents launched:</strong> Feb 24, 2026 (Notion 3.3)</li>
+<li><strong>Agent run cost:</strong> ~$0.11–$0.22 per run ($10/1,000 credits starting May 4, 2026)</li>
+<li><strong>Real-world adoption:</strong> Ramp runs 300+ agents; Remote saves 20 hrs/week; Notion internal runs 2,800 agents</li>
+</ul>
+<h3>Two Revenue Streams</h3>
+<table>
+<thead>
+<tr>
+<th>Stream</th>
+<th>Status</th>
+<th>Revenue Potential</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Templates</strong></td>
+<td>Mature market</td>
+<td>$500–$5,000+/month in 3–6 months</td>
+</tr>
+<tr>
+<td><strong>Custom Agents</strong></td>
+<td>Emerging (Feb 2026)</td>
+<td>First-mover consulting opportunity</td>
+</tr>
+<tr>
+<td><strong>Workers (@project-ajax/sdk)</strong></td>
+<td>Infrastructure phase</td>
+<td>Build skills now; marketplace likely coming</td>
+</tr>
+</tbody>
+</table>
+<h3>Best-Selling Template Niches (Saturated vs. Open)</h3>
+<table>
+<thead>
+<tr>
+<th>Saturated (Avoid)</th>
+<th>High-Converting (Target)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Generic productivity dashboards</td>
+<td>Freelancer Client Management / Invoicing</td>
+</tr>
+<tr>
+<td>Basic habit trackers</td>
+<td>Content Creator Workflows</td>
+</tr>
+<tr>
+<td>Simple to-do lists</td>
+<td>ADHD Daily Planning Systems</td>
+</tr>
+<tr>
+<td></td>
+<td>Real Estate Deal Trackers / CRMs</td>
+</tr>
+<tr>
+<td></td>
+<td>Therapist / Coach Client Management</td>
+</tr>
+<tr>
+<td></td>
+<td>SOPs &amp; Operations Manuals for small biz</td>
+</tr>
+</tbody>
+</table>
+<h3>Pricing Strategy</h3>
+<table>
+<thead>
+<tr>
+<th>Tier</th>
+<th>Product</th>
+<th>Price</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Entry</td>
+<td>Single-use case template</td>
+<td>$7–$12</td>
+</tr>
+<tr>
+<td>Mid</td>
+<td>Multi-database, documented system</td>
+<td>$15–$25</td>
+</tr>
+<tr>
+<td>Premium</td>
+<td>Bundles (5+ templates)</td>
+<td>$35–$79</td>
+</tr>
+<tr>
+<td>Elite</td>
+<td>Complete workspace + training</td>
+<td>$75–$200</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Launch strategy:</strong> Start 30% below target price, raise 20–30% after 10–20 reviews.</p>
+<h3>Proven Creator Revenue Numbers</h3>
+<table>
+<thead>
+<tr>
+<th>Stage</th>
+<th>Timeline</th>
+<th>Monthly Revenue</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Beginner</td>
+<td>Days 1–30</td>
+<td>$0–$200</td>
+</tr>
+<tr>
+<td>Early</td>
+<td>Days 46–90</td>
+<td>$200–$800</td>
+</tr>
+<tr>
+<td>Growing</td>
+<td>6 months (5–10 templates + Pinterest)</td>
+<td>$500–$2,000</td>
+</tr>
+<tr>
+<td>Established</td>
+<td>12 months</td>
+<td>$800–$2,500</td>
+</tr>
+<tr>
+<td>Pro</td>
+<td>20+ templates + audience</td>
+<td>$5,000–$15,000+</td>
+</tr>
+<tr>
+<td>Top tier</td>
+<td>Easlo</td>
+<td>$239K in one year</td>
+</tr>
+<tr>
+<td>Top tier</td>
+<td>Thomas Frank</td>
+<td>$1M+ from 2 templates</td>
+</tr>
+</tbody>
+</table>
+<h3>Where to Sell — Platform Comparison</h3>
+<table>
+<thead>
+<tr>
+<th>Platform</th>
+<th>Fees</th>
+<th>Best For</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Gumroad</strong></td>
+<td>10%</td>
+<td>Direct sales, automated delivery, built-in email marketing</td>
+</tr>
+<tr>
+<td><strong>Etsy</strong></td>
+<td>~6.5% + $0.20 listing + 3% processing</td>
+<td>Organic search traffic, discovery</td>
+</tr>
+<tr>
+<td><strong>Notion Marketplace</strong></td>
+<td>10% + $0.40/transaction</td>
+<td>Official platform credibility, featured program</td>
+</tr>
+<tr>
+<td><strong>Payhip</strong></td>
+<td>5% (free tier)</td>
+<td>Low-fee alternative</td>
+</tr>
+<tr>
+<td><strong>Own storefront</strong></td>
+<td>0% transaction + platform cost</td>
+<td>Full brand control, own customer data</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Cross-listing strategy:</strong> List on Gumroad + Etsy + Notion Marketplace simultaneously. No policy restrictions prevent this.</p>
+<h3>Quick-Start: Build &amp; Sell This Week</h3>
+<table>
+<thead>
+<tr>
+<th>Day</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1–2</td>
+<td>Research pain points on Reddit (r/Notion, r/freelance, r/smallbusiness). Pick specific profession + specific problem. Build template.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Set sharing permissions (disable editing/comments, enable duplicates). Take screenshots (1280×720). Price at $7–$12. Write listing.</td>
+</tr>
+<tr>
+<td>4</td>
+<td>List on Gumroad (&lt; 10 min setup). Create Etsy listing ($0.20 fee). Submit to Notion Marketplace.</td>
+</tr>
+<tr>
+<td>5–7</td>
+<td>Post 3–5 Pinterest pins per template. Share in relevant subreddits. Document build on X/Twitter.</td>
+</tr>
+<tr>
+<td>Weeks 2–4</td>
+<td>After 10–20 reviews, raise price 20–30%. Bundle 3+ templates at $35–$59. Build second template.</td>
+</tr>
+</tbody>
+</table>
+<h3>Custom Agents — Consulting Opportunity</h3>
+<p><strong>No public marketplace exists yet.</strong> Agents are workspace-scoped and cannot be externally shared. But the consulting/implementation opportunity is wide open:</p>
+<ul>
+<li>Workflow auditing and agent design</li>
+<li>Prompt/instruction engineering</li>
+<li>Permission mapping and enterprise rollout</li>
+<li>Managed agent services and ongoing optimization</li>
+<li>Training programs for teams</li>
+</ul>
+<p><strong>Enterprise proof points:</strong></p>
+<ul>
+<li>Ramp: 300+ agents, &quot;Product Oracle&quot; answers dozens of daily questions</li>
+<li>Remote: 20 hrs/week saved, 95% triage accuracy, 25% auto-resolved tickets</li>
+<li>Braintrust: Competitive intel agent saves marketing VP 20 mins/day</li>
+</ul>
+<h3>Workers Platform — Future Monetization</h3>
+<ul>
+<li>Workers run in isolated Firecracker microVMs on Vercel Sandbox</li>
+<li>API keys injected at network level via firewall proxy — credentials never touch execution environment</li>
+<li>Active-CPU billing: costs only during actual code execution, not I/O wait</li>
+<li><strong>Monetization paths now:</strong>
+<ol>
+<li>Build Workers as part of consulting engagements</li>
+<li>Use Workers to power Custom Agents you configure for clients</li>
+<li>Package Workers + Agents + Templates as complete workspace solutions</li>
+<li>Future: Workers marketplace (infrastructure is being built for it)</li>
+</ol>
+</li>
+</ul>
+<h3>Quick-Start Product Ideas</h3>
+<table>
+<thead>
+<tr>
+<th>Product</th>
+<th>Price</th>
+<th>Effort</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Freelancer Client Management System</td>
+<td>$29</td>
+<td>8–16 hours</td>
+</tr>
+<tr>
+<td>Content Creator OS</td>
+<td>$25</td>
+<td>8–16 hours</td>
+</tr>
+<tr>
+<td>ADHD Daily Planner</td>
+<td>$15</td>
+<td>4–8 hours</td>
+</tr>
+<tr>
+<td>Deal Alert Agent (Custom Agent config)</td>
+<td>$49</td>
+<td>2–4 hours</td>
+</tr>
+<tr>
+<td>Sales OS (template + agent + training)</td>
+<td>$99</td>
+<td>20–30 hours</td>
+</tr>
+<tr>
+<td>Consulting: Agent/Worker implementation</td>
+<td>$250–$500/session</td>
+<td>2 hours</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<p><em>End of combined reference.</em></p>
+
+    </article>
+  </div>
+</body>
+</html>

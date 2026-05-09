@@ -362,7 +362,11 @@ class AIOrchestrator:
 
             # Content type preference
             if model_key in preferred_models:
-                score += 0.3 * (len(preferred_models) - preferred_models.index(model_key)) / len(preferred_models)
+                score += (
+                    0.3
+                    * (len(preferred_models) - preferred_models.index(model_key))
+                    / len(preferred_models)
+                )
 
             # Complexity handling
             complexity_score = capability.complexity_handling.get(complexity.value, 0.5)
@@ -415,13 +419,16 @@ class AIOrchestrator:
                         provider=capability.provider,
                         confidence=0.5,
                         reasoning="Fallback: Only available model",
-                        estimated_cost=(estimated_tokens / 1000) * capability.cost_per_1k_tokens,
+                        estimated_cost=(estimated_tokens / 1000)
+                        * capability.cost_per_1k_tokens,
                         estimated_time=1.0 / capability.speed_score,
                     )
             raise ValueError("No available AI models")
 
         # Select best model
-        best_model_key = max(model_scores.keys(), key=lambda k: model_scores[k]["score"])
+        best_model_key = max(
+            model_scores.keys(), key=lambda k: model_scores[k]["score"]
+        )
         best_info = model_scores[best_model_key]
         capability = best_info["capability"]
 
@@ -476,7 +483,9 @@ class AIOrchestrator:
                 if model_key in self.MODEL_CAPABILITIES:
                     capability = self.MODEL_CAPABILITIES[model_key]
                     if self.api_keys.get(capability.provider):
-                        future = executor.submit(self._analyze_with_model, content, content_type, model_key)
+                        future = executor.submit(
+                            self._analyze_with_model, content, content_type, model_key
+                        )
                         futures[future] = model_key
 
             for future in as_completed(futures):
@@ -489,7 +498,9 @@ class AIOrchestrator:
 
         return results
 
-    def _analyze_with_model(self, content: str, content_type: ContentType, model_key: str) -> dict[str, Any]:
+    def _analyze_with_model(
+        self, content: str, content_type: ContentType, model_key: str
+    ) -> dict[str, Any]:
         """Internal method to analyze with a specific model"""
         capability = self.MODEL_CAPABILITIES[model_key]
         start_time = time.time()
@@ -518,7 +529,9 @@ class AIOrchestrator:
             self._update_stats(capability.provider, success=False)
             raise
 
-    def _update_stats(self, provider: str, success: bool, tokens: int = 0, time: float = 0.0):
+    def _update_stats(
+        self, provider: str, success: bool, tokens: int = 0, time: float = 0.0
+    ):
         """Update usage statistics"""
         with self.lock:
             if provider not in self.usage_stats:
@@ -557,9 +570,15 @@ class AIOrchestrator:
                     "total_calls": stats.total_calls,
                     "total_tokens": stats.total_tokens,
                     "total_cost": stats.total_cost,
-                    "success_rate": (stats.success_count / stats.total_calls if stats.total_calls > 0 else 0),
+                    "success_rate": (
+                        stats.success_count / stats.total_calls
+                        if stats.total_calls > 0
+                        else 0
+                    ),
                     "avg_response_time": stats.avg_response_time,
-                    "last_used": (stats.last_used.isoformat() if stats.last_used else None),
+                    "last_used": (
+                        stats.last_used.isoformat() if stats.last_used else None
+                    ),
                 }
                 for provider, stats in self.usage_stats.items()
             }
@@ -580,7 +599,11 @@ class AIOrchestrator:
                     # Restore stats (simplified)
                     for provider, stats_data in data.items():
                         if provider in self.usage_stats:
-                            self.usage_stats[provider].total_calls = stats_data.get("total_calls", 0)
-                            self.usage_stats[provider].total_cost = stats_data.get("total_cost", 0.0)
+                            self.usage_stats[provider].total_calls = stats_data.get(
+                                "total_calls", 0
+                            )
+                            self.usage_stats[provider].total_cost = stats_data.get(
+                                "total_cost", 0.0
+                            )
             except Exception as e:
                 print(f"Error loading stats: {e}")

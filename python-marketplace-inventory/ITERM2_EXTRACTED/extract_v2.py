@@ -15,9 +15,10 @@ import json
 LOGDIR = "/Users/steven/.iterm2"
 OUTDIR = "/Users/steven/python-marketplace-inventory/ITERM2_EXTRACTED"
 
+
 def extract_date_from_filename(filename):
     """Extract date from iTerm2 log filename like 20260205_113548..."""
-    match = re.match(r'(\d{8})_(\d{6})', filename)
+    match = re.match(r"(\d{8})_(\d{6})", filename)
     if match:
         date_str = match.group(1)
         time_str = match.group(2)
@@ -27,6 +28,7 @@ def extract_date_from_filename(filename):
         except ValueError:
             return date_str
     return "unknown"
+
 
 def fast_grep(filepath, pattern, context=0, max_lines=200, ignore_case=True):
     """Use system grep for fast pattern matching."""
@@ -47,14 +49,16 @@ def fast_grep(filepath, pattern, context=0, max_lines=200, ignore_case=True):
     except (subprocess.TimeoutExpired, Exception):
         return ""
 
+
 def grep_file_with_source(filepath, pattern, context=0, max_lines=200):
     """Grep with source filename for attribution."""
     output = fast_grep(filepath, pattern, context, max_lines)
     if output:
         basename = os.path.basename(filepath)
-        lines = output.strip().split('\n')
+        lines = output.strip().split("\n")
         return [f"[📁 {basename}] {line}" for line in lines]
     return []
+
 
 def main():
     print("=" * 60)
@@ -93,87 +97,162 @@ def main():
     categories = {
         "commands": {
             "patterns": [
-                "python3 ", "pip install", "pip3 install", "uv pip",
-                "git commit", "git push", "git pull", "git add", "git checkout",
-                "npm ", "npx ", "docker ", "curl ", "wget ",
-                "mkdir ", "cp ", "mv ", "rm ", "chmod ",
-                "brew ", "conda ", "mamba ", "export ", "source ",
-                "uv add", "uv run", "uv init",
+                "python3 ",
+                "pip install",
+                "pip3 install",
+                "uv pip",
+                "git commit",
+                "git push",
+                "git pull",
+                "git add",
+                "git checkout",
+                "npm ",
+                "npx ",
+                "docker ",
+                "curl ",
+                "wget ",
+                "mkdir ",
+                "cp ",
+                "mv ",
+                "rm ",
+                "chmod ",
+                "brew ",
+                "conda ",
+                "mamba ",
+                "export ",
+                "source ",
+                "uv add",
+                "uv run",
+                "uv init",
             ],
             "context": 0,
             "max_per_pattern": 50,
-            "header": "COMMANDS HISTORY"
+            "header": "COMMANDS HISTORY",
         },
         "ai_sessions": {
             "patterns": [
-                "qwen", "claude", "aider", "cursor", "copilot",
-                "Qwen Code", "Initializing...", "system prompt",
-                "/clear", "/exit", "/quit", "anthropic", "openai",
+                "qwen",
+                "claude",
+                "aider",
+                "cursor",
+                "copilot",
+                "Qwen Code",
+                "Initializing...",
+                "system prompt",
+                "/clear",
+                "/exit",
+                "/quit",
+                "anthropic",
+                "openai",
             ],
             "context": 5,
             "max_per_pattern": 100,
-            "header": "AI SESSIONS"
+            "header": "AI SESSIONS",
         },
         "code": {
             "patterns": [
-                r"^\s*def \w+", r"^\s*class \w+", r"^\s*import \w+",
-                r"^\s*from \w+.*import", r"async def", r"@app\.route",
-                r"if __name__", r"#!/usr/bin/env",
+                r"^\s*def \w+",
+                r"^\s*class \w+",
+                r"^\s*import \w+",
+                r"^\s*from \w+.*import",
+                r"async def",
+                r"@app\.route",
+                r"if __name__",
+                r"#!/usr/bin/env",
             ],
             "context": 2,
             "max_per_pattern": 50,
-            "header": "CODE CREATED/EDITED"
+            "header": "CODE CREATED/EDITED",
         },
         "outputs": {
             "patterns": [
-                "success", "complete", "created", "saved to",
-                "generated", "report", "analysis", "summary",
-                "total", "found", "files", "results",
+                "success",
+                "complete",
+                "created",
+                "saved to",
+                "generated",
+                "report",
+                "analysis",
+                "summary",
+                "total",
+                "found",
+                "files",
+                "results",
             ],
             "context": 3,
             "max_per_pattern": 50,
-            "header": "IMPORTANT OUTPUTS & RESULTS"
+            "header": "IMPORTANT OUTPUTS & RESULTS",
         },
         "errors": {
             "patterns": [
-                "error", "failed", "exception", "traceback",
-                "warning", "cannot", "refused", "timeout", "denied",
-                "not found", "no such", "invalid", "ModuleNotFoundError",
-                "PermissionError", "CommandNotFoundError",
+                "error",
+                "failed",
+                "exception",
+                "traceback",
+                "warning",
+                "cannot",
+                "refused",
+                "timeout",
+                "denied",
+                "not found",
+                "no such",
+                "invalid",
+                "ModuleNotFoundError",
+                "PermissionError",
+                "CommandNotFoundError",
             ],
             "context": 5,
             "max_per_pattern": 50,
-            "header": "ERRORS & SOLUTIONS"
+            "header": "ERRORS & SOLUTIONS",
         },
         "marketplace": {
             "patterns": [
-                "gumroad", "upwork", "fiverr", "codester",
-                "sellfy", "payhip", "etsy", "codecanyon",
-                "product", "listing", "price", "revenue",
-                "marketplace", "bundle", "AVATARARTS",
+                "gumroad",
+                "upwork",
+                "fiverr",
+                "codester",
+                "sellfy",
+                "payhip",
+                "etsy",
+                "codecanyon",
+                "product",
+                "listing",
+                "price",
+                "revenue",
+                "marketplace",
+                "bundle",
+                "AVATARARTS",
             ],
             "context": 3,
             "max_per_pattern": 50,
-            "header": "MARKETPLACE WORK"
+            "header": "MARKETPLACE WORK",
         },
         "config": {
             "patterns": [
-                "export ", ".env", "PATH=", "PYTHONPATH=",
-                "pip install", "npm install", "uv add",
-                "requirements.txt", "pyproject.toml", "installed",
-                "configur", "setting",
+                "export ",
+                ".env",
+                "PATH=",
+                "PYTHONPATH=",
+                "pip install",
+                "npm install",
+                "uv add",
+                "requirements.txt",
+                "pyproject.toml",
+                "installed",
+                "configur",
+                "setting",
             ],
             "context": 2,
             "max_per_pattern": 50,
-            "header": "CONFIGURATION CHANGES"
-        }
+            "header": "CONFIGURATION CHANGES",
+        },
     }
 
     # Open output files
     output_files = {}
     for cat_name, cat_config in categories.items():
         filepath = os.path.join(OUTDIR, f"{cat_name}.txt")
-        output_files[cat_name] = open(filepath, 'w', encoding='utf-8')
+        output_files[cat_name] = open(filepath, "w", encoding="utf-8")
         f = output_files[cat_name]
         f.write(f"{'='*80}\n")
         f.write(f"{cat_config['header']} - Extracted from iTerm2 Logs\n")
@@ -191,7 +270,9 @@ def main():
     for i, (filepath, size) in enumerate(large_files):
         if (i + 1) % 10 == 0:
             pct = (i + 1) / len(large_files) * 100
-            print(f"  [{i+1}/{len(large_files)}] {pct:.0f}% - {os.path.basename(filepath)[:60]}...")
+            print(
+                f"  [{i+1}/{len(large_files)}] {pct:.0f}% - {os.path.basename(filepath)[:60]}..."
+            )
 
         basename = os.path.basename(filepath)
         file_date = extract_date_from_filename(basename)
@@ -202,9 +283,10 @@ def main():
 
             for pattern in cat_config["patterns"]:
                 results = grep_file_with_source(
-                    filepath, pattern,
+                    filepath,
+                    pattern,
                     context=cat_config["context"],
-                    max_lines=cat_config["max_per_pattern"]
+                    max_lines=cat_config["max_per_pattern"],
                 )
                 if results:
                     cat_results.extend(results)
@@ -212,7 +294,9 @@ def main():
 
             if cat_results:
                 output_files[cat_name].write(f"\n{'─'*80}\n")
-                output_files[cat_name].write(f"📅 Date: {file_date} | 📁 File: {basename} | 📊 Size: {size/(1024*1024):.1f}MB\n")
+                output_files[cat_name].write(
+                    f"📅 Date: {file_date} | 📁 File: {basename} | 📊 Size: {size/(1024*1024):.1f}MB\n"
+                )
                 output_files[cat_name].write(f"{'─'*80}\n")
                 for result in cat_results:
                     output_files[cat_name].write(f"{result}\n")
@@ -220,7 +304,9 @@ def main():
                 stats[cat_name]["matches"] += len(cat_results)
 
     # Phase 2: Quick scan small files for AI only (high value)
-    print(f"\nPhase 2: Quick scanning {len(small_files)} small files for AI patterns...")
+    print(
+        f"\nPhase 2: Quick scanning {len(small_files)} small files for AI patterns..."
+    )
     ai_patterns = categories["ai_sessions"]["patterns"]
 
     ai_files_found = 0
@@ -238,7 +324,7 @@ def main():
                 continue
 
             has_ai = False
-            with open(filepath, 'r', encoding='utf-8', errors='replace') as f:
+            with open(filepath, "r", encoding="utf-8", errors="replace") as f:
                 content = f.read(50000)  # Read first 50KB only
                 for pattern in ai_patterns:
                     if pattern.lower() in content.lower():
@@ -248,12 +334,16 @@ def main():
             if has_ai:
                 cat_results = []
                 for pattern in ai_patterns:
-                    results = grep_file_with_source(filepath, pattern, context=5, max_lines=50)
+                    results = grep_file_with_source(
+                        filepath, pattern, context=5, max_lines=50
+                    )
                     cat_results.extend(results)
 
                 if cat_results:
                     output_files["ai_sessions"].write(f"\n{'─'*80}\n")
-                    output_files["ai_sessions"].write(f"📅 Date: {file_date} | 📁 File: {basename}\n")
+                    output_files["ai_sessions"].write(
+                        f"📅 Date: {file_date} | 📁 File: {basename}\n"
+                    )
                     output_files["ai_sessions"].write(f"{'─'*80}\n")
                     for result in cat_results:
                         output_files["ai_sessions"].write(f"{result}\n")
@@ -274,50 +364,58 @@ def main():
     for cat_name in categories:
         stats_data[cat_name] = dict(stats[cat_name])
 
-    with open(os.path.join(OUTDIR, "_stats.json"), 'w') as sf:
+    with open(os.path.join(OUTDIR, "_stats.json"), "w") as sf:
         json.dump(stats_data, sf, indent=2)
 
     # Generate MASTER_INDEX.md
     print("\nGenerating MASTER_INDEX.md...")
-    with open(os.path.join(OUTDIR, "MASTER_INDEX.md"), 'w', encoding='utf-8') as idx:
+    with open(os.path.join(OUTDIR, "MASTER_INDEX.md"), "w", encoding="utf-8") as idx:
         idx.write("# iTerm2 Log Extraction - Master Index\n\n")
         idx.write(f"**Extracted:** {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}\n\n")
 
         idx.write("## 📊 Source Statistics\n\n")
-        idx.write(f"| Metric | Value |\n")
-        idx.write(f"|--------|-------|\n")
+        idx.write("| Metric | Value |\n")
+        idx.write("|--------|-------|\n")
         idx.write(f"| Total log files | {len(all_files)} |\n")
         idx.write(f"| Total size | {total_size / (1024**3):.2f} GB |\n")
-        idx.write(f"| Large files processed (>1MB) | {len(large_files)} ({large_size / (1024**3):.2f} GB) |\n")
+        idx.write(
+            f"| Large files processed (>1MB) | {len(large_files)} ({large_size / (1024**3):.2f} GB) |\n"
+        )
         idx.write(f"| Small files scanned (AI only) | {len(small_files)} |\n\n")
 
         idx.write("## 📋 Extraction Results Summary\n\n")
-        idx.write(f"| Category | Files with Matches | Total Matches | Output File |\n")
-        idx.write(f"|----------|-------------------|---------------|-------------|\n")
+        idx.write("| Category | Files with Matches | Total Matches | Output File |\n")
+        idx.write("|----------|-------------------|---------------|-------------|\n")
         for cat_name, cat_config in categories.items():
             s = stats[cat_name]
-            idx.write(f"| {cat_config['header']} | {s['files_processed']} | {s['matches']} | `{cat_name}.txt` |\n")
+            idx.write(
+                f"| {cat_config['header']} | {s['files_processed']} | {s['matches']} | `{cat_name}.txt` |\n"
+            )
 
         # Date range
         dates = set()
         for f, _ in all_files:
             basename = os.path.basename(f)
-            date_match = re.match(r'(\d{8})', basename)
+            date_match = re.match(r"(\d{8})", basename)
             if date_match:
                 dates.add(date_match.group(1))
 
         sorted_dates = sorted(dates)
-        idx.write(f"\n## 📅 Date Range of Logs\n\n")
+        idx.write("\n## 📅 Date Range of Logs\n\n")
         if sorted_dates:
-            idx.write(f"- **First log:** {sorted_dates[0][:4]}-{sorted_dates[0][4:6]}-{sorted_dates[0][6:8]}\n")
-            idx.write(f"- **Last log:** {sorted_dates[-1][:4]}-{sorted_dates[-1][4:6]}-{sorted_dates[-1][6:8]}\n")
+            idx.write(
+                f"- **First log:** {sorted_dates[0][:4]}-{sorted_dates[0][4:6]}-{sorted_dates[0][6:8]}\n"
+            )
+            idx.write(
+                f"- **Last log:** {sorted_dates[-1][:4]}-{sorted_dates[-1][4:6]}-{sorted_dates[-1][6:8]}\n"
+            )
             idx.write(f"- **Unique dates covered:** {len(sorted_dates)} days\n\n")
 
             # Group by date
             date_file_counts = defaultdict(int)
             for f, _ in all_files:
                 basename = os.path.basename(f)
-                date_match = re.match(r'(\d{8})', basename)
+                date_match = re.match(r"(\d{8})", basename)
                 if date_match:
                     date_file_counts[date_match.group(1)] += 1
 
@@ -330,9 +428,9 @@ def main():
                 idx.write(f"| {formatted_date} | {count} | |\n")
 
         # Top 20 largest files
-        idx.write(f"\n## 📦 Top 20 Largest Source Files\n\n")
-        idx.write(f"| # | File | Size | Date |\n")
-        idx.write(f"|---|------|------|------|\n")
+        idx.write("\n## 📦 Top 20 Largest Source Files\n\n")
+        idx.write("| # | File | Size | Date |\n")
+        idx.write("|---|------|------|------|\n")
         for rank, (filepath, size) in enumerate(all_files[:20], 1):
             basename = os.path.basename(filepath)
             date_str = extract_date_from_filename(basename)
@@ -341,21 +439,30 @@ def main():
             idx.write(f"| {rank} | `{short_name}` | {size_mb:.1f} MB | {date_str} |\n")
 
         # Space analysis
-        extracted_size = sum(os.path.getsize(os.path.join(OUTDIR, f"{c}.txt"))
-                           for c in categories)
-        idx.write(f"\n## 💾 Space Analysis\n\n")
-        idx.write(f"| Item | Size |\n")
-        idx.write(f"|------|------|\n")
+        extracted_size = sum(
+            os.path.getsize(os.path.join(OUTDIR, f"{c}.txt")) for c in categories
+        )
+        idx.write("\n## 💾 Space Analysis\n\n")
+        idx.write("| Item | Size |\n")
+        idx.write("|------|------|\n")
         idx.write(f"| Original iTerm2 logs | {total_size / (1024**3):.2f} GB |\n")
         idx.write(f"| Extracted content | {extracted_size / (1024**2):.1f} MB |\n")
-        idx.write(f"| **Space freed by deletion** | **{total_size / (1024**3):.2f} GB** |\n")
-        idx.write(f"| Compression ratio | {extracted_size / total_size * 100:.4f}% |\n\n")
+        idx.write(
+            f"| **Space freed by deletion** | **{total_size / (1024**3):.2f} GB** |\n"
+        )
+        idx.write(
+            f"| Compression ratio | {extracted_size / total_size * 100:.4f}% |\n\n"
+        )
 
-        idx.write(f"> 💡 **The extracted content represents the valuable signal from {total_size / (1024**3):.2f} GB of terminal logs.**\n")
-        idx.write(f"> After reviewing the extracted files, you can safely delete the `{LOGDIR}` directory.\n")
+        idx.write(
+            f"> 💡 **The extracted content represents the valuable signal from {total_size / (1024**3):.2f} GB of terminal logs.**\n"
+        )
+        idx.write(
+            f"> After reviewing the extracted files, you can safely delete the `{LOGDIR}` directory.\n"
+        )
 
         # File descriptions
-        idx.write(f"\n## 📁 Output File Descriptions\n\n")
+        idx.write("\n## 📁 Output File Descriptions\n\n")
         descriptions = {
             "commands_history.txt": "All important shell commands executed during terminal sessions (python3, git, pip, npm, docker, curl, etc.)",
             "ai_sessions.txt": "AI assistant interactions and sessions (Qwen, Claude, Aider, Cursor, Copilot). Includes prompts, responses, and session boundaries.",
@@ -369,13 +476,21 @@ def main():
             idx.write(f"- **`{filename}`**: {desc}\n")
 
         # Recommended actions
-        idx.write(f"\n## ✅ Recommended Actions\n\n")
-        idx.write(f"1. **Review extracted files** in `{OUTDIR}/` to verify important content was captured\n")
-        idx.write(f"2. **Check `ai_sessions.txt`** for valuable AI conversation context\n")
-        idx.write(f"3. **Check `commands_history.txt`** for important work done\n")
-        idx.write(f"4. **Check `errors_solutions.txt`** to remember how problems were solved\n")
-        idx.write(f"5. **Once satisfied, delete** `{LOGDIR}` to free {total_size / (1024**3):.2f} GB\n")
-        idx.write(f"6. **Keep this extraction directory** as your permanent reference\n")
+        idx.write("\n## ✅ Recommended Actions\n\n")
+        idx.write(
+            f"1. **Review extracted files** in `{OUTDIR}/` to verify important content was captured\n"
+        )
+        idx.write(
+            "2. **Check `ai_sessions.txt`** for valuable AI conversation context\n"
+        )
+        idx.write("3. **Check `commands_history.txt`** for important work done\n")
+        idx.write(
+            "4. **Check `errors_solutions.txt`** to remember how problems were solved\n"
+        )
+        idx.write(
+            f"5. **Once satisfied, delete** `{LOGDIR}` to free {total_size / (1024**3):.2f} GB\n"
+        )
+        idx.write("6. **Keep this extraction directory** as your permanent reference\n")
 
     # Print summary to console
     print("\n" + "=" * 60)
@@ -387,10 +502,13 @@ def main():
     print(f"  {'─'*50}")
     for cat_name, cat_config in categories.items():
         s = stats[cat_name]
-        print(f"  {cat_config['header']:<30} {s['files_processed']:<10} {s['matches']:<10}")
+        print(
+            f"  {cat_config['header']:<30} {s['files_processed']:<10} {s['matches']:<10}"
+        )
 
-    extracted_size = sum(os.path.getsize(os.path.join(OUTDIR, f"{c}.txt"))
-                       for c in categories)
+    extracted_size = sum(
+        os.path.getsize(os.path.join(OUTDIR, f"{c}.txt")) for c in categories
+    )
     print()
     print(f"  📦 Total extracted: {extracted_size / (1024*1024):.1f} MB")
     print(f"  💾 Space to free: {total_size / (1024**3):.2f} GB")

@@ -145,7 +145,9 @@ AVAILABLE_TYPES = [
 ]  # python
 
 entry_id_with_problem = set()
-test_categories_total, test_filename_total = parse_test_category_argument(["single_turn"])
+test_categories_total, test_filename_total = parse_test_category_argument(
+    ["single_turn"]
+)
 
 
 def format_checker(func_description: dict):

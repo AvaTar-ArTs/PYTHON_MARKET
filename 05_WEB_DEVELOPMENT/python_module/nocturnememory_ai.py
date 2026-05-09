@@ -190,7 +190,9 @@ class NocturneMemoryAI:
         conn.commit()
         conn.close()
 
-    def analyze_with_ai(self, content: str, content_type: str, api_preference: str = None) -> dict[str, Any]:
+    def analyze_with_ai(
+        self, content: str, content_type: str, api_preference: str = None
+    ) -> dict[str, Any]:
         """Use AI to analyze content for deeper insights"""
 
         if not self.available_apis:
@@ -228,7 +230,9 @@ class NocturneMemoryAI:
             "Source_Originals": ["gemini", "openai", "anthropic"],
         }
 
-        preferred_apis = api_priority.get(content_type, ["openai", "anthropic", "gemini"])
+        preferred_apis = api_priority.get(
+            content_type, ["openai", "anthropic", "gemini"]
+        )
 
         for api in preferred_apis:
             if api in self.available_apis:
@@ -249,7 +253,9 @@ class NocturneMemoryAI:
             "Source_Originals": "Analyze this creative source file. Extract: content type, quality indicators, and usage suggestions.",
         }
 
-        system_prompt = prompt_map.get(content_type, "Analyze this creative content and provide insights.")
+        system_prompt = prompt_map.get(
+            content_type, "Analyze this creative content and provide insights."
+        )
         user_prompt = f"Content to analyze:\n\n{content[:2000]}"  # Limit content length
 
         response = requests.post(
@@ -361,7 +367,9 @@ class NocturneMemoryAI:
             except:
                 pass
 
-            raise Exception(f"Anthropic API error: {response.status_code} - {response.text[:200]}")
+            raise Exception(
+                f"Anthropic API error: {response.status_code} - {response.text[:200]}"
+            )
 
     def analyze_with_gemini(self, content: str, content_type: str) -> dict[str, Any]:
         """Analyze content using Google Gemini"""
@@ -379,7 +387,9 @@ class NocturneMemoryAI:
             f"https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key={api_key}",
             headers={"Content-Type": "application/json"},
             json={
-                "contents": [{"parts": [{"text": f"{system_prompt}\n\n{user_prompt}"}]}],
+                "contents": [
+                    {"parts": [{"text": f"{system_prompt}\n\n{user_prompt}"}]}
+                ],
                 "generationConfig": {"maxOutputTokens": 500, "temperature": 0.3},
             },
             timeout=30,
@@ -494,7 +504,9 @@ class NocturneMemoryAI:
             return False
 
     # Include the basic analysis methods from the original NocturneMemory
-    def analyze_content_basic(self, content: str, category_config: dict) -> tuple[float, dict]:
+    def analyze_content_basic(
+        self, content: str, category_config: dict
+    ) -> tuple[float, dict]:
         """Basic content analysis (same as original)"""
         # [Copy the analyze_content method from nocturnememory.py]
         confidence = 0
@@ -549,7 +561,9 @@ class NocturneMemoryAI:
                 metadata["style"] = match.group(1).strip()
                 break
 
-        subject_match = re.search(r"^(?:a |an )?([^-,\.\n]+?)(?:\s*[-,]|$)", content.strip(), re.IGNORECASE)
+        subject_match = re.search(
+            r"^(?:a |an )?([^-,\.\n]+?)(?:\s*[-,]|$)", content.strip(), re.IGNORECASE
+        )
         if subject_match:
             metadata["subject"] = subject_match.group(1).strip()
 
@@ -624,7 +638,9 @@ class NocturneMemoryAI:
         if tempo_match:
             metadata["tempo"] = int(tempo_match.group(1))
 
-        key_match = re.search(r"key.*([A-G][#b]?)\s*(major|minor)", content, re.IGNORECASE)
+        key_match = re.search(
+            r"key.*([A-G][#b]?)\s*(major|minor)", content, re.IGNORECASE
+        )
         if key_match:
             metadata["key"] = f"{key_match.group(1)} {key_match.group(2)}"
 
@@ -712,7 +728,9 @@ class NocturneMemoryAI:
 
             # Extract terms from AI analysis if available
             if "error" not in ai_analysis and ai_analysis.get("analysis"):
-                analysis_terms = re.findall(r"\b\w{3,}\b", ai_analysis["analysis"].lower())
+                analysis_terms = re.findall(
+                    r"\b\w{3,}\b", ai_analysis["analysis"].lower()
+                )
                 search_terms.update(analysis_terms[:20])  # Limit analysis terms
 
             # Store search terms
@@ -742,7 +760,9 @@ class NocturneMemoryAI:
             print(f"Error storing AI content: {e}")
             return False
 
-    def scan_directory_ai(self, target_dir: str, recursive: bool = True, api_preference: str = None):
+    def scan_directory_ai(
+        self, target_dir: str, recursive: bool = True, api_preference: str = None
+    ):
         """Scan directory for creative content with AI analysis"""
         target_path = Path(target_dir).expanduser().resolve()
 
@@ -777,7 +797,9 @@ class NocturneMemoryAI:
 
         print(f"✅ Indexed {indexed} creative content files with AI analysis")
 
-    def search(self, query: str, category: str | None = None, limit: int = 20) -> list[dict]:
+    def search(
+        self, query: str, category: str | None = None, limit: int = 20
+    ) -> list[dict]:
         """Search the content index"""
         conn = sqlite3.connect(self.db_path)
         cursor = conn.cursor()
@@ -1010,13 +1032,19 @@ class NocturneMemoryAI:
 
 
 def main():
-    parser = argparse.ArgumentParser(description="NocturneMemory AI - Enhanced Creative Content Cache")
-    parser.add_argument("command", choices=["scan", "search", "analyze", "stats"], help="Command to run")
+    parser = argparse.ArgumentParser(
+        description="NocturneMemory AI - Enhanced Creative Content Cache"
+    )
+    parser.add_argument(
+        "command", choices=["scan", "search", "analyze", "stats"], help="Command to run"
+    )
     parser.add_argument("--path", help="Path to scan (for scan command)")
     parser.add_argument("--query", help="Search query (for search command)")
     parser.add_argument("--category", help="Filter by category")
     parser.add_argument("--api", help="Preferred API for analysis")
-    parser.add_argument("--recursive", action="store_true", default=True, help="Scan recursively")
+    parser.add_argument(
+        "--recursive", action="store_true", default=True, help="Scan recursively"
+    )
 
     args = parser.parse_args()
 
@@ -1072,7 +1100,9 @@ def main():
 
         for result in results:
             print(f"📄 {result['file_name']}")
-            print(f"   Category: {result['category']} (confidence: {result['confidence']:.2f})")
+            print(
+                f"   Category: {result['category']} (confidence: {result['confidence']:.2f})"
+            )
             if "ai_confidence" in result:
                 print(f"   AI Confidence: {result['ai_confidence']:.2f}")
             print(f"   Path: {result['file_path']}")

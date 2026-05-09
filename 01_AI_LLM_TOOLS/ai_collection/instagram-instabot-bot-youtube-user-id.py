@@ -1,4 +1,3 @@
-
 # Constants
 CONSTANT_100 = 100
 CONSTANT_117 = 117

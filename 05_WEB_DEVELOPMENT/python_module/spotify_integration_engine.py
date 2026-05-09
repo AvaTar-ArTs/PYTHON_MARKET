@@ -93,9 +93,14 @@ class SpotifyAPI:
                 if response.status == 200:
                     token_data = await response.json()
                     self.access_token = token_data["access_token"]
-                    self.token_expires_at = datetime.now() + timedelta(seconds=token_data["expires_in"])
+                    self.token_expires_at = datetime.now() + timedelta(
+                        seconds=token_data["expires_in"]
+                    )
 
-                    self.headers = {"Authorization": f"Bearer {self.access_token}", "Content-Type": "application/json"}
+                    self.headers = {
+                        "Authorization": f"Bearer {self.access_token}",
+                        "Content-Type": "application/json",
+                    }
                     logger.info("Successfully refreshed Spotify access token")
                 else:
                     logger.error(f"Failed to refresh Spotify token: {response.status}")
@@ -107,7 +112,9 @@ class SpotifyAPI:
         try:
             params = {"q": query, "type": "track", "limit": 10}
 
-            async with self.session.get(f"{self.base_url}/search", headers=self.headers, params=params) as response:
+            async with self.session.get(
+                f"{self.base_url}/search", headers=self.headers, params=params
+            ) as response:
                 if response.status == 200:
                     data = await response.json()
                     return data
@@ -118,12 +125,16 @@ class SpotifyAPI:
             logger.error(f"Error searching Spotify: {str(e)}")
             return None
 
-    async def get_artist_profile(self, artist_name: str = "AvatarArts") -> Optional[Dict[str, Any]]:
+    async def get_artist_profile(
+        self, artist_name: str = "AvatarArts"
+    ) -> Optional[Dict[str, Any]]:
         """Get artist profile information from Spotify"""
         try:
             params = {"q": f"artist:{artist_name}", "type": "artist", "limit": 1}
 
-            async with self.session.get(f"{self.base_url}/search", headers=self.headers, params=params) as response:
+            async with self.session.get(
+                f"{self.base_url}/search", headers=self.headers, params=params
+            ) as response:
                 if response.status == 200:
                     data = await response.json()
                     if data["artists"]["items"]:
@@ -131,7 +142,8 @@ class SpotifyAPI:
 
                         # Get additional artist information
                         async with self.session.get(
-                            f"{self.base_url}/artists/{artist['id']}", headers=self.headers
+                            f"{self.base_url}/artists/{artist['id']}",
+                            headers=self.headers,
                         ) as artist_response:
                             if artist_response.status == 200:
                                 artist_details = await artist_response.json()
@@ -149,14 +161,17 @@ class SpotifyAPI:
         try:
             # Get top tracks
             async with self.session.get(
-                f"{self.base_url}/artists/{artist_id}/top-tracks", headers=self.headers, params={"market": "US"}
+                f"{self.base_url}/artists/{artist_id}/top-tracks",
+                headers=self.headers,
+                params={"market": "US"},
             ) as response:
                 if response.status == 200:
                     top_tracks = await response.json()
 
                     # Get related artists
                     async with self.session.get(
-                        f"{self.base_url}/artists/{artist_id}/related-artists", headers=self.headers
+                        f"{self.base_url}/artists/{artist_id}/related-artists",
+                        headers=self.headers,
                     ) as related_response:
                         if related_response.status == 200:
                             related_artists = await related_response.json()
@@ -164,8 +179,12 @@ class SpotifyAPI:
                             analytics = {
                                 "top_tracks": top_tracks["tracks"],
                                 "related_artists": related_artists["artists"],
-                                "followers": await self._get_artist_followers(artist_id),
-                                "monthly_listeners": await self._get_monthly_listeners(artist_id),
+                                "followers": await self._get_artist_followers(
+                                    artist_id
+                                ),
+                                "monthly_listeners": await self._get_monthly_listeners(
+                                    artist_id
+                                ),
                             }
 
                             return analytics
@@ -179,7 +198,9 @@ class SpotifyAPI:
     async def _get_artist_followers(self, artist_id: str) -> int:
         """Get follower count for an artist"""
         try:
-            async with self.session.get(f"{self.base_url}/artists/{artist_id}", headers=self.headers) as response:
+            async with self.session.get(
+                f"{self.base_url}/artists/{artist_id}", headers=self.headers
+            ) as response:
                 if response.status == 200:
                     data = await response.json()
                     return data.get("followers", {}).get("total", 0)
@@ -198,7 +219,9 @@ class SpotifyAPI:
         """Create a thematic playlist based on AvatarArts themes"""
         try:
             # Get user ID for playlist creation
-            async with self.session.get(f"{self.base_url}/me", headers=self.headers) as user_response:
+            async with self.session.get(
+                f"{self.base_url}/me", headers=self.headers
+            ) as user_response:
                 if user_response.status == 200:
                     user_data = await user_response.json()
                     user_id = user_data["id"]
@@ -211,18 +234,24 @@ class SpotifyAPI:
                     }
 
                     async with self.session.post(
-                        f"{self.base_url}/users/{user_id}/playlists", headers=self.headers, json=playlist_data
+                        f"{self.base_url}/users/{user_id}/playlists",
+                        headers=self.headers,
+                        json=playlist_data,
                     ) as create_response:
                         if create_response.status == 201:
                             playlist = await create_response.json()
 
                             # Add tracks to playlist
                             track_uris = [
-                                f"spotify:track:{track_id}" for track_id in tracks if track_id.startswith("spotify:")
+                                f"spotify:track:{track_id}"
+                                for track_id in tracks
+                                if track_id.startswith("spotify:")
                             ]
 
                             if track_uris:
-                                add_data = {"uris": track_uris[:100]}  # Spotify limits to 100 tracks per request
+                                add_data = {
+                                    "uris": track_uris[:100]
+                                }  # Spotify limits to 100 tracks per request
 
                                 async with self.session.post(
                                     f"{self.base_url}/playlists/{playlist['id']}/tracks",
@@ -230,7 +259,9 @@ class SpotifyAPI:
                                     json=add_data,
                                 ) as add_response:
                                     if add_response.status == 201:
-                                        logger.info(f"Created thematic playlist: {playlist['name']}")
+                                        logger.info(
+                                            f"Created thematic playlist: {playlist['name']}"
+                                        )
 
                                         playlist_obj = SpotifyPlaylist(
                                             playlist_id=playlist["id"],
@@ -246,13 +277,19 @@ class SpotifyAPI:
 
                                         return playlist_obj
                                     else:
-                                        logger.error(f"Error adding tracks to playlist: {add_response.status}")
+                                        logger.error(
+                                            f"Error adding tracks to playlist: {add_response.status}"
+                                        )
                                         return None
                         else:
-                            logger.error(f"Error creating Spotify playlist: {create_response.status}")
+                            logger.error(
+                                f"Error creating Spotify playlist: {create_response.status}"
+                            )
                             return None
                 else:
-                    logger.error(f"Error getting Spotify user info: {user_response.status}")
+                    logger.error(
+                        f"Error getting Spotify user info: {user_response.status}"
+                    )
                     return None
         except Exception as e:
             logger.error(f"Error creating thematic playlist: {str(e)}")
@@ -283,7 +320,9 @@ class SpotifyAPI:
                                 name=item["name"],
                                 description=item.get("description", ""),
                                 track_count=item["tracks"]["total"],
-                                thematic_focus=self._infer_theme_from_name(item["name"]),
+                                thematic_focus=self._infer_theme_from_name(
+                                    item["name"]
+                                ),
                                 created_at=datetime.now().isoformat(),  # Would get actual date from API
                                 updated_at=datetime.now().isoformat(),
                                 url=item["external_urls"]["spotify"],
@@ -305,15 +344,29 @@ class SpotifyAPI:
         """Infer theme from playlist name"""
         name_lower = name.lower()
 
-        if any(word in name_lower for word in ["alley", "street", "urban", "city", "hide"]):
+        if any(
+            word in name_lower for word in ["alley", "street", "urban", "city", "hide"]
+        ):
             return "urban_mythology"
-        elif any(word in name_lower for word in ["willow", "nature", "forest", "whisper", "echo"]):
+        elif any(
+            word in name_lower
+            for word in ["willow", "nature", "forest", "whisper", "echo"]
+        ):
             return "nature_mythology"
-        elif any(word in name_lower for word in ["summer", "love", "heart", "beautiful", "mess"]):
+        elif any(
+            word in name_lower
+            for word in ["summer", "love", "heart", "beautiful", "mess"]
+        ):
             return "emotional_journey"
-        elif any(word in name_lower for word in ["hero", "villain", "rise", "overthrow", "epic"]):
+        elif any(
+            word in name_lower
+            for word in ["hero", "villain", "rise", "overthrow", "epic"]
+        ):
             return "hero_mythology"
-        elif any(word in name_lower for word in ["orpheus", "eurydice", "hecate", "greek", "mythology"]):
+        elif any(
+            word in name_lower
+            for word in ["orpheus", "eurydice", "hecate", "greek", "mythology"]
+        ):
             return "classical_mythology"
         else:
             return "general_theme"
@@ -382,9 +435,12 @@ class AvatarArtsSpotifyManager:
 
                 if theme_tracks:
                     description = theme_descriptions.get(
-                        theme, f"Thematic collection of {theme.replace('_', ' ')} content"
+                        theme,
+                        f"Thematic collection of {theme.replace('_', ' ')} content",
                     )
-                    playlist = await api.create_thematic_playlist(theme, theme_tracks, description)
+                    playlist = await api.create_thematic_playlist(
+                        theme, theme_tracks, description
+                    )
 
                     if playlist:
                         created_playlists.append(playlist)
@@ -444,7 +500,11 @@ class AvatarArtsSpotifyManager:
             existing_playlists = await api.get_user_playlists()
 
             # Create thematic playlists if they don't exist
-            theme_playlists = [p for p in existing_playlists if p.thematic_focus in self.avatararts_themes]
+            theme_playlists = [
+                p
+                for p in existing_playlists
+                if p.thematic_focus in self.avatararts_themes
+            ]
 
             if len(theme_playlists) < len(self.avatararts_themes):
                 new_playlists = await self.create_thematic_playlists()
@@ -476,9 +536,21 @@ class AvatarArtsSpotifyManager:
                 "total_streams": 1247,  # Mock value based on alley chronicles plays
                 "monthly_listeners": 156,
                 "top_tracks": [
-                    {"track": "In This Alley Where I Hide", "streams": 1247, "theme": "urban_mythology"},
-                    {"track": "Willow Whispers", "streams": 321, "theme": "nature_mythology"},
-                    {"track": "Summer Love", "streams": 287, "theme": "emotional_journey"},
+                    {
+                        "track": "In This Alley Where I Hide",
+                        "streams": 1247,
+                        "theme": "urban_mythology",
+                    },
+                    {
+                        "track": "Willow Whispers",
+                        "streams": 321,
+                        "theme": "nature_mythology",
+                    },
+                    {
+                        "track": "Summer Love",
+                        "streams": 287,
+                        "theme": "emotional_journey",
+                    },
                 ],
                 "thematic_performance": {
                     "urban_mythology": {"streams": 4500, "listeners": 120},
@@ -506,7 +578,9 @@ async def main():
     client_secret = os.getenv("SPOTIFY_CLIENT_SECRET")  # Should be set in environment
 
     if not client_id or not client_secret:
-        logger.error("SPOTIFY_CLIENT_ID and SPOTIFY_CLIENT_SECRET environment variables not set")
+        logger.error(
+            "SPOTIFY_CLIENT_ID and SPOTIFY_CLIENT_SECRET environment variables not set"
+        )
         return
 
     manager = AvatarArtsSpotifyManager(client_id, client_secret)

@@ -83,7 +83,9 @@ class Config:
                 "DIS5K+HRSOD+HRS10K": -20,
                 "P3M-10k": -20,
             }[self.task],
-        ][1]  # choose 0 to skip
+        ][
+            1
+        ]  # choose 0 to skip
         self.lr = (1e-4 if "DIS5K" in self.task else 1e-5) * math.sqrt(
             self.batch_size / 4
         )  # DIS needs high lr to converge faster. Adapt the lr linearly
@@ -288,9 +290,9 @@ class Attention(nn.Module):
         sr_ratio=1,
     ):
         super().__init__()
-        assert dim % num_heads == 0, (
-            f"dim {dim} should be divided by num_heads {num_heads}."
-        )
+        assert (
+            dim % num_heads == 0
+        ), f"dim {dim} should be divided by num_heads {num_heads}."
 
         self.dim = dim
         self.num_heads = num_heads
@@ -1094,9 +1096,9 @@ class SwinTransformerBlock(nn.Module):
         self.window_size = window_size
         self.shift_size = shift_size
         self.mlp_ratio = mlp_ratio
-        assert 0 <= self.shift_size < self.window_size, (
-            "shift_size must in 0-window_size"
-        )
+        assert (
+            0 <= self.shift_size < self.window_size
+        ), "shift_size must in 0-window_size"
 
         self.norm1 = norm_layer(dim)
         self.attn = WindowAttention(
@@ -1290,9 +1292,9 @@ class BasicLayer(nn.Module):
                     qk_scale=qk_scale,
                     drop=drop,
                     attn_drop=attn_drop,
-                    drop_path=drop_path[i]
-                    if isinstance(drop_path, list)
-                    else drop_path,
+                    drop_path=(
+                        drop_path[i] if isinstance(drop_path, list) else drop_path
+                    ),
                     norm_layer=norm_layer,
                 )
                 for i in range(depth)
@@ -1924,12 +1926,9 @@ class ResBlk(nn.Module):
 
 ### models/modules/lateral_blocks.py
 
-from functools import partial
 
-import numpy as np
 import torch
 import torch.nn as nn
-import torch.nn.functional as F
 
 # from config import Config
 
@@ -1952,7 +1951,6 @@ class BasicLatBlk(nn.Module):
 
 import torch
 import torch.nn as nn
-import torch.nn.functional as F
 
 # from models.deform_conv import DeformableConv2d
 # from config import Config
@@ -2025,9 +2023,11 @@ class ASPP(nn.Module):
         self.global_avg_pool = nn.Sequential(
             nn.AdaptiveAvgPool2d((1, 1)),
             nn.Conv2d(in_channels, self.in_channelster, 1, stride=1, bias=False),
-            nn.BatchNorm2d(self.in_channelster)
-            if config.batch_size > 1
-            else nn.Identity(),
+            (
+                nn.BatchNorm2d(self.in_channelster)
+                if config.batch_size > 1
+                else nn.Identity()
+            ),
             nn.ReLU(inplace=True),
         )
         self.conv1 = nn.Conv2d(self.in_channelster * 5, out_channels, 1, bias=False)
@@ -2101,9 +2101,11 @@ class ASPPDeformable(nn.Module):
         self.global_avg_pool = nn.Sequential(
             nn.AdaptiveAvgPool2d((1, 1)),
             nn.Conv2d(in_channels, self.in_channelster, 1, stride=1, bias=False),
-            nn.BatchNorm2d(self.in_channelster)
-            if config.batch_size > 1
-            else nn.Identity(),
+            (
+                nn.BatchNorm2d(self.in_channelster)
+                if config.batch_size > 1
+                else nn.Identity()
+            ),
             nn.ReLU(inplace=True),
         )
         self.conv1 = nn.Conv2d(

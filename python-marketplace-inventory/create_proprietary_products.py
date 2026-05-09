@@ -18,11 +18,9 @@ Each product gets:
 """
 
 import os
-import json
 import shutil
 from pathlib import Path
 from datetime import datetime
-from collections import defaultdict
 
 # ============================================================
 # Configuration
@@ -225,7 +223,13 @@ PRODUCTS = [
             "Local SEO for small businesses",
             "Competitor analysis and strategy",
         ],
-        "tech_stack": ["Python 3.8+", "BeautifulSoup", "Requests", "Selenium", "Pandas"],
+        "tech_stack": [
+            "Python 3.8+",
+            "BeautifulSoup",
+            "Requests",
+            "Selenium",
+            "Pandas",
+        ],
         "price_tier": "Premium",
         "price": 349,
         "marketplaces": ["Gumroad", "Upwork", "Fiverr"],
@@ -319,62 +323,63 @@ PRODUCTS = [
 # Product Creation Engine
 # ============================================================
 
+
 class ProprietaryProductCreator:
     """Create unique, proprietary products from source content."""
-    
+
     def __init__(self):
         self.products_created = 0
         self.total_files = 0
         self.total_size = 0
-    
+
     def create_all_products(self):
         """Create all defined products."""
-        
-        print("="*70)
+
+        print("=" * 70)
         print("🚀 CREATING PROPRIETARY PRODUCTS")
-        print("="*70)
-        
+        print("=" * 70)
+
         for product in PRODUCTS:
             self.create_product(product)
-        
+
         # Create master catalog
         self.create_master_catalog()
-        
-        print("\n" + "="*70)
+
+        print("\n" + "=" * 70)
         print("✅ ALL PRODUCTS CREATED!")
-        print("="*70)
+        print("=" * 70)
         print(f"\n📦 Products Created: {self.products_created}")
         print(f"📁 Total Files: {self.total_files:,}")
         print(f"💾 Total Size: {self.total_size / (1024*1024):.1f} MB")
         print(f"\n📂 Location: {PRODUCTS_DIR}")
-        print("="*70)
-    
+        print("=" * 70)
+
     def create_product(self, product: dict):
         """Create a single proprietary product."""
-        
+
         print(f"\n{'='*70}")
         print(f"📦 Creating: {product['name']}")
         print(f"{'='*70}")
-        
+
         # Create product directory
-        product_slug = product['name'].lower().replace(' ', '-').replace('&', 'and')
+        product_slug = product["name"].lower().replace(" ", "-").replace("&", "and")
         product_dir = PRODUCTS_DIR / product_slug
         product_dir.mkdir(parents=True, exist_ok=True)
-        
+
         # Create subdirectories
         (product_dir / "src").mkdir(exist_ok=True)
         (product_dir / "docs").mkdir(exist_ok=True)
         (product_dir / "examples").mkdir(exist_ok=True)
         (product_dir / "scripts").mkdir(exist_ok=True)
-        
+
         # Copy source content
-        source_path = P_MARKET / product['source']
+        source_path = P_MARKET / product["source"]
         if source_path.exists():
             if source_path.is_dir():
                 self.copy_directory(source_path, product_dir / "src")
             else:
                 shutil.copy2(source_path, product_dir / "src")
-        
+
         # Create product files
         self.create_readme(product, product_dir)
         self.create_license(product, product_dir)
@@ -386,28 +391,28 @@ class ProprietaryProductCreator:
         self.create_marketplace_listing(product, product_dir)
         self.create_env_example(product, product_dir)
         self.create_requirements(product, product_dir)
-        
+
         self.products_created += 1
         print(f"   ✅ Product created: {product_dir}")
-    
+
     def copy_directory(self, src: Path, dest: Path):
         """Copy directory and track stats."""
         if dest.exists():
             shutil.rmtree(dest)
         shutil.copytree(src, dest)
-        
+
         # Count files
-        file_count = sum(1 for _ in dest.rglob('*') if _.is_file())
-        total_size = sum(f.stat().st_size for f in dest.rglob('*') if f.is_file())
-        
+        file_count = sum(1 for _ in dest.rglob("*") if _.is_file())
+        total_size = sum(f.stat().st_size for f in dest.rglob("*") if f.is_file())
+
         self.total_files += file_count
         self.total_size += total_size
-        
+
         print(f"   📂 Copied {file_count} files ({total_size / 1024:.1f} KB)")
-    
+
     def create_readme(self, product: dict, product_dir: Path):
         """Create professional README.md."""
-        
+
         readme = f"""# {product['name']}
 
 > **{product['tagline']}**
@@ -427,18 +432,18 @@ class ProprietaryProductCreator:
 ## ✨ Key Features
 
 """
-        for i, feature in enumerate(product['features'], 1):
+        for i, feature in enumerate(product["features"], 1):
             readme += f"{i}. **{feature}**\n"
-        
-        readme += f"""
+
+        readme += """
 ---
 
 ## 🚀 Use Cases
 
 """
-        for i, use_case in enumerate(product['use_cases'], 1):
+        for i, use_case in enumerate(product["use_cases"], 1):
             readme += f"{i}. **{use_case}**\n"
-        
+
         readme += f"""
 ---
 
@@ -525,15 +530,15 @@ app.run()
 
 *© {datetime.now().year} Your Company. All rights reserved.*
 """
-        
-        with open(product_dir / "README.md", 'w') as f:
+
+        with open(product_dir / "README.md", "w") as f:
             f.write(readme)
-        
-        print(f"   📄 Created README.md")
-    
+
+        print("   📄 Created README.md")
+
     def create_license(self, product: dict, product_dir: Path):
         """Create LICENSE.md."""
-        
+
         license_text = f"""# LICENSE AGREEMENT
 
 ## {product['name']}
@@ -596,15 +601,15 @@ In no event shall the authors be liable for any claim, damages, or other liabili
 
 *© {datetime.now().year} Your Company. All rights reserved.*
 """
-        
-        with open(product_dir / "LICENSE.md", 'w') as f:
+
+        with open(product_dir / "LICENSE.md", "w") as f:
             f.write(license_text)
-        
-        print(f"   📄 Created LICENSE.md")
-    
+
+        print("   📄 Created LICENSE.md")
+
     def create_changelog(self, product: dict, product_dir: Path):
         """Create CHANGELOG.md."""
-        
+
         changelog = f"""# CHANGELOG
 
 ## {product['name']}
@@ -622,9 +627,9 @@ In no event shall the authors be liable for any claim, damages, or other liabili
 
 ### 🎯 Features
 """
-        for feature in product['features']:
+        for feature in product["features"]:
             changelog += f"- {feature}\n"
-        
+
         changelog += f"""
 ### 🛠️ Tech Stack
 - {', '.join(product['tech_stack'])}
@@ -633,15 +638,15 @@ In no event shall the authors be liable for any claim, damages, or other liabili
 
 *For support, contact: support@yourdomain.com*
 """
-        
-        with open(product_dir / "CHANGELOG.md", 'w') as f:
+
+        with open(product_dir / "CHANGELOG.md", "w") as f:
             f.write(changelog)
-        
-        print(f"   📄 Created CHANGELOG.md")
-    
+
+        print("   📄 Created CHANGELOG.md")
+
     def create_install_script(self, product: dict, product_dir: Path):
         """Create install.sh script."""
-        
+
         install_script = f"""#!/bin/bash
 # Installation Script for {product['name']}
 # ===========================================
@@ -675,17 +680,17 @@ echo "   3. Run example: python3 examples/basic_usage.py"
 echo ""
 echo "📞 Need help? Contact: support@yourdomain.com"
 """
-        
+
         install_path = product_dir / "scripts" / "install.sh"
-        with open(install_path, 'w') as f:
+        with open(install_path, "w") as f:
             f.write(install_script)
         os.chmod(install_path, 0o755)
-        
-        print(f"   📄 Created scripts/install.sh")
-    
+
+        print("   📄 Created scripts/install.sh")
+
     def create_usage_examples(self, product: dict, product_dir: Path):
         """Create usage examples."""
-        
+
         example = f'''#!/usr/bin/env python3
 """
 {product['name']} - Basic Usage Example
@@ -730,15 +735,15 @@ def main():
 if __name__ == "__main__":
     main()
 '''
-        
-        with open(product_dir / "examples" / "basic_usage.py", 'w') as f:
+
+        with open(product_dir / "examples" / "basic_usage.py", "w") as f:
             f.write(example)
-        
-        print(f"   📄 Created examples/basic_usage.py")
-    
+
+        print("   📄 Created examples/basic_usage.py")
+
     def create_features_doc(self, product: dict, product_dir: Path):
         """Create FEATURES.md documentation."""
-        
+
         features_doc = f"""# {product['name']} - Features Guide
 
 ## Overview
@@ -750,7 +755,7 @@ if __name__ == "__main__":
 ## Core Features
 
 """
-        for i, feature in enumerate(product['features'], 1):
+        for i, feature in enumerate(product["features"], 1):
             features_doc += f"""### {i}. {feature}
 
 **Description:** Detailed description of this feature and how it works.
@@ -769,11 +774,11 @@ if __name__ == "__main__":
 ---
 
 """
-        
-        features_doc += f"""## Use Cases
+
+        features_doc += """## Use Cases
 
 """
-        for i, use_case in enumerate(product['use_cases'], 1):
+        for i, use_case in enumerate(product["use_cases"], 1):
             features_doc += f"""### {i}. {use_case}
 
 **How it works:** Explanation of how {product['name']} solves this use case.
@@ -787,16 +792,18 @@ if __name__ == "__main__":
 ---
 
 """
-        
+
         features_doc += f"""## Tech Stack
 
 {product['name']} is built with:
 
 """
-        for tech in product['tech_stack']:
-            features_doc += f"- **{tech}** - Description of why this technology is used\n"
-        
-        features_doc += f"""
+        for tech in product["tech_stack"]:
+            features_doc += (
+                f"- **{tech}** - Description of why this technology is used\n"
+            )
+
+        features_doc += """
 ---
 
 ## Performance
@@ -819,15 +826,15 @@ if __name__ == "__main__":
 
 *For support, contact: support@yourdomain.com*
 """
-        
-        with open(product_dir / "docs" / "FEATURES.md", 'w') as f:
+
+        with open(product_dir / "docs" / "FEATURES.md", "w") as f:
             f.write(features_doc)
-        
-        print(f"   📄 Created docs/FEATURES.md")
-    
+
+        print("   📄 Created docs/FEATURES.md")
+
     def create_support_info(self, product: dict, product_dir: Path):
         """Create SUPPORT.md."""
-        
+
         support = f"""# Support - {product['name']}
 
 ## Getting Help
@@ -898,15 +905,15 @@ A: Yes! You can modify and customize the code for your projects.
 
 *Thank you for purchasing {product['name']}!*
 """
-        
-        with open(product_dir / "docs" / "SUPPORT.md", 'w') as f:
+
+        with open(product_dir / "docs" / "SUPPORT.md", "w") as f:
             f.write(support)
-        
-        print(f"   📄 Created docs/SUPPORT.md")
-    
+
+        print("   📄 Created docs/SUPPORT.md")
+
     def create_marketplace_listing(self, product: dict, product_dir: Path):
         """Create marketplace listing copy."""
-        
+
         listing = f"""# {product['name']} - Marketplace Listing
 
 ## Title
@@ -930,16 +937,16 @@ A: Yes! You can modify and customize the code for your projects.
 ### Features
 
 """
-        for feature in product['features']:
+        for feature in product["features"]:
             listing += f"- ✅ {feature}\n"
-        
-        listing += f"""
+
+        listing += """
 ### Use Cases
 
 """
-        for use_case in product['use_cases']:
+        for use_case in product["use_cases"]:
             listing += f"- {use_case}\n"
-        
+
         listing += f"""
 ### Tech Stack
 
@@ -971,23 +978,23 @@ A: Yes! You can modify and customize the code for your projects.
 
 **Ready to get started?** Purchase now and start building!
 """
-        
-        with open(product_dir / "MARKETPLACE_LISTING.md", 'w') as f:
+
+        with open(product_dir / "MARKETPLACE_LISTING.md", "w") as f:
             f.write(listing)
-        
-        print(f"   📄 Created MARKETPLACE_LISTING.md")
-    
+
+        print("   📄 Created MARKETPLACE_LISTING.md")
+
     def count_source_files(self, product: dict) -> str:
         """Count source files in product."""
-        source_path = P_MARKET / product['source']
+        source_path = P_MARKET / product["source"]
         if source_path.exists() and source_path.is_dir():
-            count = sum(1 for _ in source_path.rglob('*') if _.is_file())
+            count = sum(1 for _ in source_path.rglob("*") if _.is_file())
             return f"{count} files"
         return "multiple files"
-    
+
     def create_env_example(self, product: dict, product_dir: Path):
         """Create .env.example file."""
-        
+
         env_example = f"""# {product['name']} - Environment Configuration
 # Copy this file to .env and fill in your values
 
@@ -1006,15 +1013,15 @@ LOG_LEVEL=info
 ENABLE_ANALYTICS=true
 ENABLE_NOTIFICATIONS=false
 """
-        
-        with open(product_dir / ".env.example", 'w') as f:
+
+        with open(product_dir / ".env.example", "w") as f:
             f.write(env_example)
-        
-        print(f"   📄 Created .env.example")
-    
+
+        print("   📄 Created .env.example")
+
     def create_requirements(self, product: dict, product_dir: Path):
         """Create requirements.txt."""
-        
+
         # Map tech stack to actual packages
         package_map = {
             "Python 3.8+": "",
@@ -1045,46 +1052,50 @@ ENABLE_NOTIFICATIONS=false
             "CSV": "",
             "Struct": "",
         }
-        
+
         requirements = []
-        for tech in product['tech_stack']:
+        for tech in product["tech_stack"]:
             if tech in package_map and package_map[tech]:
                 requirements.append(package_map[tech])
-        
-        with open(product_dir / "requirements.txt", 'w') as f:
+
+        with open(product_dir / "requirements.txt", "w") as f:
             f.write("\n".join(requirements))
-        
-        print(f"   📄 Created requirements.txt")
-    
+
+        print("   📄 Created requirements.txt")
+
     def create_master_catalog(self):
         """Create master product catalog."""
-        
+
         catalog_path = PRODUCTS_DIR / "PRODUCT_CATALOG.md"
-        
-        with open(catalog_path, 'w', encoding='utf-8') as f:
+
+        with open(catalog_path, "w", encoding="utf-8") as f:
             f.write("# 📦 PROPRIETARY PRODUCT CATALOG\n\n")
             f.write(f"**Generated:** {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}\n")
             f.write(f"**Total Products:** {len(PRODUCTS)}\n\n")
-            
+
             f.write("---\n\n")
             f.write("## 📊 CATALOG OVERVIEW\n\n")
             f.write("| Product | Category | Price | Tier | Marketplaces |\n")
             f.write("|---------|----------|-------|------|-------------|\n")
-            
+
             total_value = 0
             for product in PRODUCTS:
-                marketplaces = ", ".join(product['marketplaces'])
+                marketplaces = ", ".join(product["marketplaces"])
                 f.write(f"| {product['name']} | {product['category']} | ")
-                f.write(f"${product['price']} | {product['price_tier']} | {marketplaces} |\n")
-                total_value += product['price']
-            
+                f.write(
+                    f"${product['price']} | {product['price_tier']} | {marketplaces} |\n"
+                )
+                total_value += product["price"]
+
             f.write(f"\n**Total Catalog Value:** ${total_value:,}\n\n")
-            
+
             f.write("---\n\n")
             f.write("## 🎯 PRODUCT DETAILS\n\n")
-            
+
             for product in PRODUCTS:
-                product_slug = product['name'].lower().replace(' ', '-').replace('&', 'and')
+                product_slug = (
+                    product["name"].lower().replace(" ", "-").replace("&", "and")
+                )
                 f.write(f"### {product['name']}\n\n")
                 f.write(f"**Tagline:** {product['tagline']}\n\n")
                 f.write(f"**Description:** {product['description']}\n\n")
@@ -1093,7 +1104,7 @@ ENABLE_NOTIFICATIONS=false
                 f.write(f"**Marketplaces:** {', '.join(product['marketplaces'])}\n\n")
                 f.write(f"**Location:** `[{product_slug}](/{product_slug}/)`\n\n")
                 f.write("---\n\n")
-            
+
             f.write("## 🚀 HOW TO USE\n\n")
             f.write("1. **Browse the catalog** above\n")
             f.write("2. **Choose a product** that fits your needs\n")
@@ -1101,16 +1112,18 @@ ENABLE_NOTIFICATIONS=false
             f.write("4. **Run installation:** `bash scripts/install.sh`\n")
             f.write("5. **Check examples:** `ls examples/`\n")
             f.write("6. **Start using!**\n\n")
-            
+
             f.write("---\n\n")
-            f.write(f"**Catalog created:** {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}\n")
-        
+            f.write(
+                f"**Catalog created:** {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}\n"
+            )
+
         print(f"\n📄 Master catalog created: {catalog_path}")
 
 
 def main():
     """Create all proprietary products."""
-    
+
     creator = ProprietaryProductCreator()
     creator.create_all_products()
 

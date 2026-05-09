@@ -3,7 +3,9 @@ import os
 import time
 from typing import Any, Dict
 
-LOG_PATH = os.environ.get("MCP_HOOKER_TOOL_LOG", os.path.expanduser("~/.mcphooker/tool-usage.jsonl"))
+LOG_PATH = os.environ.get(
+    "MCP_HOOKER_TOOL_LOG", os.path.expanduser("~/.mcphooker/tool-usage.jsonl")
+)
 
 
 def log_tool_use(event: Dict[str, Any]) -> None:
@@ -13,7 +15,13 @@ def log_tool_use(event: Dict[str, Any]) -> None:
         f.write(json.dumps(event, ensure_ascii=False) + "\n")
 
 
-def track_tool(tool_name: str, args: Dict[str, Any], status: str, duration_ms: int, error: str | None = None) -> None:
+def track_tool(
+    tool_name: str,
+    args: Dict[str, Any],
+    status: str,
+    duration_ms: int,
+    error: str | None = None,
+) -> None:
     log_tool_use(
         {
             "tool": tool_name,

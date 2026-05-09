@@ -272,7 +272,9 @@ class IntelligentAnalyzer:
         start_time = time.time()
 
         # Initialize project analysis
-        project_analysis = ProjectAnalysis(project_name=project_path.name, project_path=project_path)
+        project_analysis = ProjectAnalysis(
+            project_name=project_path.name, project_path=project_path
+        )
 
         # Find and analyze all files
         file_analyses = []
@@ -294,7 +296,9 @@ class IntelligentAnalyzer:
         self.stats["projects_analyzed"] += 1
         self.stats["analysis_time"] += time.time() - start_time
 
-        logger.info(f"Completed analysis of {project_path.name}: {len(file_analyses)} files")
+        logger.info(
+            f"Completed analysis of {project_path.name}: {len(file_analyses)} files"
+        )
         return project_analysis
 
     def analyze_all_projects(self) -> Dict[str, ProjectAnalysis]:
@@ -317,7 +321,9 @@ class IntelligentAnalyzer:
                     self.stats["errors"] += 1
 
         total_time = time.time() - start_time
-        logger.info(f"Analysis complete: {self.stats['projects_analyzed']} projects in {total_time:.2f}s")
+        logger.info(
+            f"Analysis complete: {self.stats['projects_analyzed']} projects in {total_time:.2f}s"
+        )
 
         return self.project_analyses
 
@@ -371,7 +377,9 @@ class IntelligentAnalyzer:
 
             # Perform language-specific analysis
             if language in self.language_detectors:
-                language_analysis = self.language_detectors[language](file_path, content)
+                language_analysis = self.language_detectors[language](
+                    file_path, content
+                )
                 analysis = self._merge_analyses(analysis, language_analysis)
 
             # Perform general analysis
@@ -630,7 +638,11 @@ class IntelligentAnalyzer:
         # Extract keywords
         words = re.findall(r"\b\w+\b", content.lower())
         word_counts = Counter(words)
-        analysis.keywords = [word for word, count in word_counts.most_common(10) if len(word) > 3 and count > 1]
+        analysis.keywords = [
+            word
+            for word, count in word_counts.most_common(10)
+            if len(word) > 3 and count > 1
+        ]
 
         # Detect common patterns
         if "TODO" in content or "FIXME" in content:
@@ -684,7 +696,9 @@ class IntelligentAnalyzer:
             indicators = config["indicators"]
             threshold = config["confidence_threshold"]
 
-            matches = sum(1 for indicator in indicators if indicator.lower() in content.lower())
+            matches = sum(
+                1 for indicator in indicators if indicator.lower() in content.lower()
+            )
 
             if matches / len(indicators) >= threshold:
                 patterns.append(pattern_name)
@@ -694,7 +708,9 @@ class IntelligentAnalyzer:
             indicators = config["indicators"]
             threshold = config["confidence_threshold"]
 
-            matches = sum(1 for indicator in indicators if indicator.lower() in content.lower())
+            matches = sum(
+                1 for indicator in indicators if indicator.lower() in content.lower()
+            )
 
             if matches / len(indicators) >= threshold:
                 patterns.append(f"anti-pattern:{pattern_name}")
@@ -711,22 +727,32 @@ class IntelligentAnalyzer:
 
         # Quality suggestions
         if analysis.quality_score < 0.5:
-            suggestions.append("Improve code quality with better structure and documentation")
+            suggestions.append(
+                "Improve code quality with better structure and documentation"
+            )
 
         # File size suggestions
         if analysis.size_bytes > CONSTANT_100000:  # 100KB
-            suggestions.append("Consider splitting this large file into smaller modules")
+            suggestions.append(
+                "Consider splitting this large file into smaller modules"
+            )
 
         # Pattern-based suggestions
         if "anti-pattern:god_class" in analysis.patterns_detected:
-            suggestions.append("Break down this large class into smaller, focused classes")
+            suggestions.append(
+                "Break down this large class into smaller, focused classes"
+            )
 
         if "anti-pattern:duplicate_code" in analysis.patterns_detected:
-            suggestions.append("Extract common functionality to reduce code duplication")
+            suggestions.append(
+                "Extract common functionality to reduce code duplication"
+            )
 
         return suggestions
 
-    def _merge_analyses(self, base_analysis: FileAnalysis, language_analysis: Dict[str, Any]) -> FileAnalysis:
+    def _merge_analyses(
+        self, base_analysis: FileAnalysis, language_analysis: Dict[str, Any]
+    ) -> FileAnalysis:
         """Merge language-specific analysis with base analysis."""
         base_analysis.complexity_score = language_analysis.get("complexity_score", 0.0)
         base_analysis.quality_score = language_analysis.get("quality_score", 0.0)
@@ -744,8 +770,12 @@ class IntelligentAnalyzer:
 
         # Basic counts
         project_analysis.total_files = len(project_analysis.file_analyses)
-        project_analysis.total_lines = sum(fa.lines_of_code for fa in project_analysis.file_analyses)
-        project_analysis.total_size = sum(fa.size_bytes for fa in project_analysis.file_analyses)
+        project_analysis.total_lines = sum(
+            fa.lines_of_code for fa in project_analysis.file_analyses
+        )
+        project_analysis.total_size = sum(
+            fa.size_bytes for fa in project_analysis.file_analyses
+        )
 
         # Language distribution
         language_counts = Counter(fa.language for fa in project_analysis.file_analyses)
@@ -769,35 +799,47 @@ class IntelligentAnalyzer:
 
         # Health and complexity scores
         if project_analysis.file_analyses:
-            project_analysis.health_score = sum(fa.quality_score for fa in project_analysis.file_analyses) / len(
-                project_analysis.file_analyses
-            )
-            project_analysis.complexity_score = sum(fa.complexity_score for fa in project_analysis.file_analyses) / len(
-                project_analysis.file_analyses
-            )
+            project_analysis.health_score = sum(
+                fa.quality_score for fa in project_analysis.file_analyses
+            ) / len(project_analysis.file_analyses)
+            project_analysis.complexity_score = sum(
+                fa.complexity_score for fa in project_analysis.file_analyses
+            ) / len(project_analysis.file_analyses)
 
         # Generate project-level recommendations
-        project_analysis.recommendations = self._generate_project_recommendations(project_analysis)
+        project_analysis.recommendations = self._generate_project_recommendations(
+            project_analysis
+        )
 
-    def _generate_project_recommendations(self, project_analysis: ProjectAnalysis) -> List[str]:
+    def _generate_project_recommendations(
+        self, project_analysis: ProjectAnalysis
+    ) -> List[str]:
         """Generate project-level recommendations."""
         recommendations = []
 
         # Complexity recommendations
         if project_analysis.complexity_score > 0.7:
-            recommendations.append("Consider refactoring to reduce overall project complexity")
+            recommendations.append(
+                "Consider refactoring to reduce overall project complexity"
+            )
 
         # Quality recommendations
         if project_analysis.health_score < 0.6:
-            recommendations.append("Improve overall code quality with better documentation and structure")
+            recommendations.append(
+                "Improve overall code quality with better documentation and structure"
+            )
 
         # Language diversity
         if len(project_analysis.languages) > 5:
-            recommendations.append("Consider consolidating technologies to reduce maintenance overhead")
+            recommendations.append(
+                "Consider consolidating technologies to reduce maintenance overhead"
+            )
 
         # File organization
         if project_analysis.total_files > CONSTANT_100:
-            recommendations.append("Consider organizing files into subdirectories for better structure")
+            recommendations.append(
+                "Consider organizing files into subdirectories for better structure"
+            )
 
         return recommendations
 
@@ -961,7 +1003,9 @@ class PythonASTAnalyzer(ast.NodeVisitor):
 
         # Factor 1: Documentation
         doc_ratio = sum(
-            1 for f in self.functions + self.classes if f in [name for name in self.functions + self.classes]
+            1
+            for f in self.functions + self.classes
+            if f in [name for name in self.functions + self.classes]
         ) / max(len(self.functions + self.classes), 1)
         quality_factors.append(doc_ratio)
 
@@ -976,14 +1020,18 @@ class PythonASTAnalyzer(ast.NodeVisitor):
         issue_factor = max(0, 1 - len(self.issues) / 10.0)
         quality_factors.append(issue_factor)
 
-        self.quality_score = sum(quality_factors) / len(quality_factors) if quality_factors else 0.0
+        self.quality_score = (
+            sum(quality_factors) / len(quality_factors) if quality_factors else 0.0
+        )
 
 
 def main():
     """Main function for command-line usage."""
     import argparse
 
-    parser = argparse.ArgumentParser(description="Intelligent Organization System Analyzer")
+    parser = argparse.ArgumentParser(
+        description="Intelligent Organization System Analyzer"
+    )
     parser.add_argument("path", help="Path to analyze")
     parser.add_argument("--output", "-o", help="Output file for report")
     parser.add_argument("--config", "-c", help="Configuration file path")
@@ -991,7 +1039,9 @@ def main():
     args = parser.parse_args()
 
     # Initialize analyzer
-    analyzer = IntelligentAnalyzer(args.path, Path(args.config) if args.config else None)
+    analyzer = IntelligentAnalyzer(
+        args.path, Path(args.config) if args.config else None
+    )
 
     # Analyze projects
     if Path(args.path).is_dir():

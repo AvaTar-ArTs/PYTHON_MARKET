@@ -15,7 +15,9 @@ def create_final_nocturnemelodies_structure():
     """Create the final NocturneMelodies directory structure within the correct location"""
 
     # Define the base directory for the final NocturneMelodies content
-    base_dir = Path("/Users/steven/Music/nocTurneMeLoDieS/NOCTURNEMELODIES_FINAL_ORGANIZATION")
+    base_dir = Path(
+        "/Users/steven/Music/nocTurneMeLoDieS/NOCTURNEMELODIES_FINAL_ORGANIZATION"
+    )
     base_dir.mkdir(parents=True, exist_ok=True)
 
     # Create the directory structure
@@ -620,14 +622,18 @@ def create_final_artist_pages(base_dir):
 </body>
 </html>"""
 
-    with open(base_dir / "pages" / "artists" / "index.html", "w", encoding="utf-8") as f:
+    with open(
+        base_dir / "pages" / "artists" / "index.html", "w", encoding="utf-8"
+    ) as f:
         f.write(artists_index)
 
     print("Created final NocturneMelodies artist pages")
 
 
 def main():
-    print("Creating final NocturneMelodies HTML directory system within /Users/steven/Music/nocTurneMeLoDieS...")
+    print(
+        "Creating final NocturneMelodies HTML directory system within /Users/steven/Music/nocTurneMeLoDieS..."
+    )
 
     # Create the directory structure
     base_dir = create_final_nocturnemelodies_structure()
@@ -743,8 +749,12 @@ Generated on: {datetime.now().strftime("%Y-%m-%d %H:%M:%S")}
 
     print("\nFinal NocturneMelodies HTML directory system created successfully!")
     print(f"Base directory: {base_dir}")
-    print("Directory structure created with main pages, CSS, JS, sitemap and robots.txt.")
-    print("All content properly organized within /Users/steven/Music/nocTurneMeLoDieS as requested.")
+    print(
+        "Directory structure created with main pages, CSS, JS, sitemap and robots.txt."
+    )
+    print(
+        "All content properly organized within /Users/steven/Music/nocTurneMeLoDieS as requested."
+    )
 
 
 if __name__ == "__main__":

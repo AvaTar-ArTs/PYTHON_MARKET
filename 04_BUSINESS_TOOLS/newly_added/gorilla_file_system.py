@@ -1,5 +1,4 @@
 import datetime
-import subprocess
 from copy import deepcopy
 from typing import Dict, List, Optional, Union
 
@@ -309,14 +308,18 @@ class GorillaFileSystem:
             if self._current_dir.parent:
                 self._current_dir = self._current_dir.parent
             elif self.root == self._current_dir:
-                return {"error": "Current directory is already the root. Cannot go back."}
+                return {
+                    "error": "Current directory is already the root. Cannot go back."
+                }
             else:
                 return {"error": "cd: ..: No such directory"}
             return {}
 
         # Handle absolute or relative paths
         target_dir = self._navigate_to_directory(folder)
-        if isinstance(target_dir, dict):  # This means there was an error from _navigate_to_directory
+        if isinstance(
+            target_dir, dict
+        ):  # This means there was an error from _navigate_to_directory
             return target_dir
         self._current_dir = target_dir
         return {"current_working_directory": target_dir.name}
@@ -338,7 +341,9 @@ class GorillaFileSystem:
                 "error": f"mkdir: cannot create directory '{dir_name}': Invalid character"
             }
         if dir_name in self._current_dir.contents:
-            return {"error": f"mkdir: cannot create directory '{dir_name}': File exists"}
+            return {
+                "error": f"mkdir: cannot create directory '{dir_name}': File exists"
+            }
 
         self._current_dir._add_directory(dir_name)
         return None
@@ -517,7 +522,9 @@ class GorillaFileSystem:
             if isinstance(file, File):
                 content = file._read()
 
-                matching_lines = [line for line in content.splitlines() if pattern in line]
+                matching_lines = [
+                    line for line in content.splitlines() if pattern in line
+                ]
 
                 return {"matching_lines": matching_lines}
 
@@ -614,7 +621,9 @@ class GorillaFileSystem:
 
                 return {"diff_lines": "\n".join(diff_lines)}
 
-        return {"error": f"diff: {file_name1} or {file_name2}: No such file or directory"}
+        return {
+            "error": f"diff: {file_name1} or {file_name2}: No such file or directory"
+        }
 
     def mv(self, source: str, destination: str) -> Dict[str, str]:
         """
@@ -692,7 +701,9 @@ class GorillaFileSystem:
                     "error": f"rm: cannot remove '{file_name}': Not a file or directory"
                 }
         else:
-            return {"error": f"rm: cannot remove '{file_name}': No such file or directory"}
+            return {
+                "error": f"rm: cannot remove '{file_name}': No such file or directory"
+            }
 
     def rmdir(self, dir_name: str) -> Dict[str, str]:
         """

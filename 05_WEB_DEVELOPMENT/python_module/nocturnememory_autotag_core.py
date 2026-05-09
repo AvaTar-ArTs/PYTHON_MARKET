@@ -175,7 +175,11 @@ class NocturneMemoryAutoTagCore:
         self._save_results(results)
 
         # Generate summary
-        successful_tiers = sum(1 for t in results["tiers_completed"] if t["results"].get("status") == "success")
+        successful_tiers = sum(
+            1
+            for t in results["tiers_completed"]
+            if t["results"].get("status") == "success"
+        )
         print(
             f"\n✅ Multi-Tier Analysis Complete: {successful_tiers}/{len(results['tiers_completed'])} tiers successful"
         )
@@ -232,7 +236,9 @@ class NocturneMemoryAutoTagCore:
                 "json",
             ]
 
-            result = subprocess.run(cmd, capture_output=True, text=True, timeout=600, cwd=str(output_dir))
+            result = subprocess.run(
+                cmd, capture_output=True, text=True, timeout=600, cwd=str(output_dir)
+            )
 
             if result.returncode == 0:
                 # Look for output file
@@ -291,7 +297,9 @@ class NocturneMemoryAutoTagCore:
                 csv_file = output_dir / "nocturnememory_full_analysis_results.csv"
 
                 if csv_file.exists():
-                    self._store_tier_results(3, target_path, "full_pipeline", {"csv_output": str(csv_file)})
+                    self._store_tier_results(
+                        3, target_path, "full_pipeline", {"csv_output": str(csv_file)}
+                    )
                     return {
                         "status": "success",
                         "full_pipeline_complete": True,
@@ -333,14 +341,18 @@ class NocturneMemoryAutoTagCore:
                     if ext in [".txt", ".md", ".html", ".json", ".csv"]:
                         # Basic analysis
                         try:
-                            with open(file_path, encoding="utf-8", errors="ignore") as f:
+                            with open(
+                                file_path, encoding="utf-8", errors="ignore"
+                            ) as f:
                                 content = f.read()[:2000]  # First 2000 chars
 
                             # Determine category based on content and extension
                             category = self._categorize_file(file_path, content)
 
                             # Store in database
-                            file_id = hashlib.md5(str(file_path).encode()).hexdigest()[:16]
+                            file_id = hashlib.md5(str(file_path).encode()).hexdigest()[
+                                :16
+                            ]
                             stat = file_path.stat()
 
                             conn = sqlite3.connect(self.db_path)
@@ -390,9 +402,15 @@ class NocturneMemoryAutoTagCore:
         content_lower = content.lower()
 
         if ext == ".txt":
-            if any(word in content_lower for word in ["verse", "chorus", "lyrics", "melody"]):
+            if any(
+                word in content_lower
+                for word in ["verse", "chorus", "lyrics", "melody"]
+            ):
                 return "Song_Lyrics"
-            elif any(word in content_lower for word in ["prompt", "generate", "render", "digital art"]):
+            elif any(
+                word in content_lower
+                for word in ["prompt", "generate", "render", "digital art"]
+            ):
                 return "AI_Image_Prompts"
         elif ext == ".md":
             if "ai" in content_lower or "machine learning" in content_lower:
@@ -405,7 +423,9 @@ class NocturneMemoryAutoTagCore:
 
         return "Source_Originals"  # Default category
 
-    def _store_tier_results(self, tier: int, target_path: str, system: str, results: dict):
+    def _store_tier_results(
+        self, tier: int, target_path: str, system: str, results: dict
+    ):
         """Store tier results in database"""
         conn = sqlite3.connect(self.db_path)
         cursor = conn.cursor()
@@ -481,7 +501,9 @@ class NocturneMemoryAutoTagCore:
 
 
 def main():
-    parser = argparse.ArgumentParser(description="NocturneMemory AI - Multi-Tier AutoTag Core")
+    parser = argparse.ArgumentParser(
+        description="NocturneMemory AI - Multi-Tier AutoTag Core"
+    )
     parser.add_argument("command", choices=["analyze", "report"], help="Command to run")
     parser.add_argument("--target", help="Target directory for analysis")
 

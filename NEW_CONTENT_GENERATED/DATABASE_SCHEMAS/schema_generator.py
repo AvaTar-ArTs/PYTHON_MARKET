@@ -55,7 +55,6 @@ CREATE INDEX idx_posts_author ON posts(author_id);
 CREATE INDEX idx_posts_status ON posts(status);
 CREATE INDEX idx_comments_post ON comments(post_id);
 """,
-    
     "ecommerce": """-- E-commerce Database Schema
 -- Generated: {date}
 
@@ -97,7 +96,6 @@ CREATE TABLE IF NOT EXISTS order_items (
 CREATE INDEX idx_orders_user ON orders(user_id);
 CREATE INDEX idx_products_slug ON products(slug);
 """,
-    
     "saas": """-- SaaS Application Database Schema
 -- Generated: {date}
 
@@ -129,30 +127,32 @@ CREATE TABLE IF NOT EXISTS subscriptions (
 
 CREATE INDEX idx_users_tenant ON users(tenant_id);
 CREATE INDEX idx_subscriptions_tenant ON subscriptions(tenant_id);
-"""
+""",
 }
+
 
 def main():
     parser = argparse.ArgumentParser(description="Database Schema Generator")
     parser.add_argument("--template", choices=list(TEMPLATES.keys()), default="blog")
     parser.add_argument("--output", type=str, default="schema.sql")
     parser.add_argument("--list", action="store_true", help="List available templates")
-    
+
     args = parser.parse_args()
-    
+
     if args.list:
         print("\n📋 Available Schema Templates:")
         for name in TEMPLATES.keys():
             print(f"  - {name}")
         return
-    
+
     schema = TEMPLATES[args.template].format(date=datetime.now().strftime("%Y-%m-%d"))
     output_path = Path(args.output)
-    
-    with open(output_path, 'w') as f:
+
+    with open(output_path, "w") as f:
         f.write(schema)
-    
+
     print(f"✅ Generated {args.template} schema -> {output_path}")
+
 
 if __name__ == "__main__":
     main()

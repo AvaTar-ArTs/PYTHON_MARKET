@@ -15,7 +15,9 @@ def create_enhanced_nocturnemelodies_structure():
     """Create an enhanced NocturneMelodies directory structure with better categorization"""
 
     # Define the base directory for the enhanced NocturneMelodies content
-    base_dir = Path("/Users/steven/Music/nocTurneMeLoDieS/NOCTURNEMELODIES_WEB_STRUCTURE_V2")
+    base_dir = Path(
+        "/Users/steven/Music/nocTurneMeLoDieS/NOCTURNEMELODIES_WEB_STRUCTURE_V2"
+    )
     base_dir.mkdir(parents=True, exist_ok=True)
 
     # Create a more detailed directory structure
@@ -738,7 +740,9 @@ Generated on: {datetime.now().strftime("%Y-%m-%d %H:%M:%S")}
 
     print("\nNocturneMelodies V2 HTML directory system created successfully!")
     print(f"Base directory: {base_dir}")
-    print("Enhanced directory structure created with improved pages, CSS, JS, sitemap and robots.txt.")
+    print(
+        "Enhanced directory structure created with improved pages, CSS, JS, sitemap and robots.txt."
+    )
 
 
 if __name__ == "__main__":

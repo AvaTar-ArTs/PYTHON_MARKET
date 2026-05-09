@@ -29,8 +29,6 @@ Each category gets:
 - Marketplace-ready packaging
 """
 
-import os
-import json
 from pathlib import Path
 from datetime import datetime
 
@@ -477,7 +475,7 @@ def main():
 if __name__ == "__main__":
     main()
 ''',
-            "README.md": '''# 3D Models & Tools Package
+            "README.md": """# 3D Models & Tools Package
 
 ## 📦 What's Included
 
@@ -522,10 +520,9 @@ python mesh_optimizer.py input.obj output.obj --reduce 50
 ## 📞 Support
 
 Email support included for installation and usage questions.
-'''
-        }
+""",
+        },
     },
-    
     "GAME_ASSETS": {
         "category": "Game Asset Tools",
         "description": "Tools for generating, managing, and optimizing game assets",
@@ -762,7 +759,7 @@ def main():
 if __name__ == "__main__":
     main()
 ''',
-            "README.md": '''# Game Asset Tools Package
+            "README.md": """# Game Asset Tools Package
 
 ## 📦 What's Included
 
@@ -795,10 +792,9 @@ python asset_manager.py duplicates /path/to/assets
 ## 💼 Licensing
 
 Personal and commercial use allowed. Cannot resell tools as-is.
-'''
-        }
+""",
+        },
     },
-    
     "NFT_TOOLS": {
         "category": "NFT Collection Tools",
         "description": "Tools for creating, managing, and analyzing NFT collections",
@@ -1038,7 +1034,7 @@ def main():
 if __name__ == "__main__":
     main()
 ''',
-            "README.md": '''# NFT Collection Tools Package
+            "README.md": """# NFT Collection Tools Package
 
 ## 📦 What's Included
 
@@ -1069,10 +1065,9 @@ python nft_analyzer.py collection.json --report report.json
 ## 💼 Licensing
 
 Personal and commercial use allowed. Cannot resell tools as-is.
-'''
-        }
+""",
+        },
     },
-    
     "CRYPTO_TOOLS": {
         "category": "Cryptocurrency Tools",
         "description": "Portfolio trackers, analyzers, and trading tools",
@@ -1195,7 +1190,7 @@ def main():
 if __name__ == "__main__":
     main()
 ''',
-            "README.md": '''# Cryptocurrency Tools Package
+            "README.md": """# Cryptocurrency Tools Package
 
 ## 📦 What's Included
 
@@ -1226,10 +1221,9 @@ python portfolio_tracker.py --export portfolio.csv
 ## 💼 Licensing
 
 Personal and commercial use allowed. Cannot resell tools as-is.
-'''
-        }
+""",
+        },
     },
-    
     "MUSIC_AUDIO": {
         "category": "Music & Audio Tools",
         "description": "Audio processing, generation, and analysis tools",
@@ -1371,7 +1365,7 @@ def main():
 if __name__ == "__main__":
     main()
 ''',
-            "README.md": '''# Music & Audio Tools Package
+            "README.md": """# Music & Audio Tools Package
 
 ## 📦 What's Included
 
@@ -1397,10 +1391,9 @@ python audio_generator.py --beat 120 --bars 4 --output beat.wav
 ## 💼 Licensing
 
 Personal and commercial use allowed. Cannot resell tools as-is.
-'''
-        }
+""",
+        },
     },
-    
     "VIDEO_TOOLS": {
         "category": "Video Editing Tools",
         "description": "Video processing, effects, and automation tools",
@@ -1514,7 +1507,7 @@ def main():
 if __name__ == "__main__":
     main()
 ''',
-            "README.md": '''# Video Editing Tools Package
+            "README.md": """# Video Editing Tools Package
 
 ## 📦 What's Included
 
@@ -1544,10 +1537,9 @@ python video_processor.py convert input.avi --format mp4 --output output.mp4
 ## 💼 Licensing
 
 Personal and commercial use allowed. Cannot resell tools as-is.
-'''
-        }
+""",
+        },
     },
-    
     "IMAGE_PROMPTS": {
         "category": "Image Generation Prompts",
         "description": "Prompt libraries, generators, and optimizers for AI image generation",
@@ -1685,7 +1677,7 @@ def main():
 if __name__ == "__main__":
     main()
 ''',
-            "README.md": '''# Image Generation Prompts Package
+            "README.md": """# Image Generation Prompts Package
 
 ## 📦 What's Included
 
@@ -1716,10 +1708,9 @@ python prompt_library.py --export prompts.json
 ## 💼 Licensing
 
 Personal and commercial use allowed. Cannot resell tools as-is.
-'''
-        }
+""",
+        },
     },
-    
     "DATABASE_SCHEMAS": {
         "category": "Database Schema Tools",
         "description": "Schema generators, templates, and migration tools",
@@ -1885,7 +1876,7 @@ def main():
 if __name__ == "__main__":
     main()
 ''',
-            "README.md": '''# Database Schema Tools Package
+            "README.md": """# Database Schema Tools Package
 
 ## 📦 What's Included
 
@@ -1913,10 +1904,9 @@ python schema_generator.py --template ecommerce --output shop.sql
 ## 💼 Licensing
 
 Personal and commercial use allowed. Cannot resell tools as-is.
-'''
-        }
+""",
+        },
     },
-    
     "MARKETING_TOOLS": {
         "category": "Platform Marketing Tools Suite",
         "description": "Consolidated social media marketing automation suite",
@@ -2055,7 +2045,7 @@ def main():
 if __name__ == "__main__":
     main()
 ''',
-            "README.md": '''# Platform Marketing Tools Suite
+            "README.md": """# Platform Marketing Tools Suite
 
 ## 📦 What's Included
 
@@ -2099,122 +2089,123 @@ python social_media_suite.py --export posts.json
 ## 💼 Licensing
 
 Personal and commercial use allowed. Cannot resell tools as-is.
-'''
-        }
-    }
+""",
+        },
+    },
 }
 
 # ============================================================
 # Content Generation Engine
 # ============================================================
 
+
 class ContentGenerationEngine:
     """Generate content for all 'no content' categories."""
-    
+
     def __init__(self, output_base: Path):
         self.output_base = output_base
         self.generated_count = 0
         self.total_files = 0
-    
+
     def generate_all(self):
         """Generate content for all categories."""
-        
-        print("="*70)
+
+        print("=" * 70)
         print("🚀 GENERATING CONTENT FOR 'NO CONTENT' CATEGORIES")
-        print("="*70)
-        
+        print("=" * 70)
+
         for category_key, category_data in CONTENT_TEMPLATES.items():
             self.generate_category(category_key, category_data)
-        
+
         # Generate master index
         self.generate_master_index()
-        
-        print("\n" + "="*70)
+
+        print("\n" + "=" * 70)
         print("✅ CONTENT GENERATION COMPLETE!")
-        print("="*70)
-        print(f"\n📊 Summary:")
+        print("=" * 70)
+        print("\n📊 Summary:")
         print(f"   Categories Created: {self.generated_count}")
         print(f"   Total Files: {self.total_files}")
         print(f"\n📁 Location: {self.output_base}")
-        print("="*70)
-    
+        print("=" * 70)
+
     def generate_category(self, category_key: str, category_data: dict):
         """Generate content for one category."""
-        
+
         print(f"\\n📂 Creating {category_data['category']}...")
-        
+
         # Create category directory
         cat_dir = self.output_base / category_key
         cat_dir.mkdir(parents=True, exist_ok=True)
-        
+
         files_created = 0
-        
+
         # Create each file
-        for filename, content in category_data['files'].items():
+        for filename, content in category_data["files"].items():
             file_path = cat_dir / filename
-            
-            with open(file_path, 'w', encoding='utf-8') as f:
+
+            with open(file_path, "w", encoding="utf-8") as f:
                 f.write(content)
-            
+
             files_created += 1
             self.total_files += 1
-        
+
         # Create category README if not exists
-        if 'README.md' not in category_data['files']:
-            readme_path = cat_dir / 'README.md'
-            with open(readme_path, 'w') as f:
+        if "README.md" not in category_data["files"]:
+            readme_path = cat_dir / "README.md"
+            with open(readme_path, "w") as f:
                 f.write(f"# {category_data['category']}\\n\\n")
                 f.write(f"**Description:** {category_data['description']}\\n")
                 f.write(f"**Marketplace:** {category_data['marketplace']}\\n")
                 f.write(f"**Price Range:** {category_data['price_range']}\\n\\n")
-                f.write(f"## 📦 Files\\n\\n")
-                for filename in category_data['files'].keys():
+                f.write("## 📦 Files\\n\\n")
+                for filename in category_data["files"].keys():
                     f.write(f"- `{filename}`\\n")
             files_created += 1
             self.total_files += 1
-        
+
         print(f"   ✅ Created {files_created} files")
         self.generated_count += 1
-    
+
     def generate_master_index(self):
         """Generate master index of all generated content."""
-        
+
         index_path = self.output_base / "GENERATED_CONTENT_INDEX.md"
-        
-        with open(index_path, 'w', encoding='utf-8') as f:
+
+        with open(index_path, "w", encoding="utf-8") as f:
             f.write("# 📦 Generated Content Index\\n\\n")
             f.write(f"**Generated:** {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}\\n")
             f.write(f"**Total Categories:** {len(CONTENT_TEMPLATES)}\\n")
             f.write(f"**Total Files:** {self.total_files}\\n\\n")
-            
+
             f.write("## 📂 Categories\\n\\n")
             f.write("| Category | Files | Marketplace | Price Range |\\n")
             f.write("|----------|-------|-------------|-------------|\\n")
-            
+
             for cat_key, cat_data in CONTENT_TEMPLATES.items():
-                file_count = len(cat_data['files'])
+                file_count = len(cat_data["files"])
                 f.write(f"| {cat_data['category']} | {file_count} | ")
                 f.write(f"{cat_data['marketplace']} | {cat_data['price_range']} |\\n")
-            
+
             f.write("\\n## 🚀 Quick Start\\n\\n")
             f.write("Each category folder contains:\\n")
             f.write("- Python scripts/tools\\n")
             f.write("- README.md with usage instructions\\n")
             f.write("- Ready to package and sell\\n\\n")
-            
+
             f.write("## 💰 Packaging for Sale\\n\\n")
             f.write("1. Review tools in each category\\n")
             f.write("2. Test functionality\\n")
             f.write("3. Create ZIP packages\\n")
             f.write("4. List on recommended marketplaces\\n")
             f.write("5. Set prices within recommended range\\n")
-        
+
         print(f"\\n📄 Master index created: {index_path}")
 
 
 def main():
     """Generate all content."""
-    
+
     engine = ContentGenerationEngine(OUTPUT_BASE)
     engine.generate_all()
 

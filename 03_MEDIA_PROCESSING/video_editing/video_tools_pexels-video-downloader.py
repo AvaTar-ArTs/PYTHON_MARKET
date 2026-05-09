@@ -36,7 +36,6 @@ CONSTANT_1080 = 1080
 CONSTANT_1920 = 1920
 
 
-
 # download background video from pexels - https://www.pexels.com/api/documentation/#videos-search__parameters
 def downloadVideo(id) -> str:
     """Downloads video from Pexels with the according video ID"""
@@ -69,7 +68,9 @@ def scrapeVideos(pexelsApiKey: str):
         pexels_auth_header = {"Authorization": pexelsApiKey}
         logger.info("Trying to request Pexels page with your api key")
         resp = requests.get(
-            "https://api.pexels.com/videos/search", headers=pexels_auth_header, params=parameters
+            "https://api.pexels.com/videos/search",
+            headers=pexels_auth_header,
+            params=parameters,
         )
         statusCode = resp.status_code
         if statusCode != CONSTANT_200:
@@ -95,7 +96,11 @@ def scrapeVideos(pexelsApiKey: str):
         logger.info("Error in pexels json data ?")
         return None
     if results == 0:
-        logger.info("No video results for your query: ", parameters["query"], Path("\nExiting..."))
+        logger.info(
+            "No video results for your query: ",
+            parameters["query"],
+            Path("\nExiting..."),
+        )
         return None
     return data
 
@@ -145,24 +150,31 @@ def videoIntro(introText, videoNumber) -> CompositeVideoClip:
         size=(CONSTANT_800, 0),
         font="Roboto-Regular",
         color="white",
-        method="caption").set_position("center")
+        method="caption",
+    ).set_position("center")
 
     intro_width, intro_height = intro_text_clip.size
     intro_color_clip = ColorClip(
         size=(intro_width + CONSTANT_100, intro_height + 50), color=(0, 0, 0)
     ).set_opacity(0.6)
-    intro_clip = VideoFileClip("intro_clip/glitch.mp4").resize((CONSTANT_1080, CONSTANT_1920))
+    intro_clip = VideoFileClip("intro_clip/glitch.mp4").resize(
+        (CONSTANT_1080, CONSTANT_1920)
+    )
     intro_clip_duration = 6
     text_with_bg = (
         CompositeVideoClip([intro_color_clip, intro_text_clip])
         .set_position(lambda t: ("center", CONSTANT_200 + t))
         .set_duration(intro_clip_duration)
     )
-    intro_final = CompositeVideoClip([intro_clip, text_with_bg]).set_duration(intro_clip_duration)
+    intro_final = CompositeVideoClip([intro_clip, text_with_bg]).set_duration(
+        intro_clip_duration
+    )
     return intro_final
 
 
-def createVideo(quoteText: str, bgMusic: str, bgVideo: str, videoNumber: int, ttsAudio: bool):
+def createVideo(
+    quoteText: str, bgMusic: str, bgVideo: str, videoNumber: int, ttsAudio: bool
+):
     """Creates the entire video with everything together - this should be split up in different methods"""
     introText = [
         "A quote about never giving up on your dreams",
@@ -203,24 +215,27 @@ def createVideo(quoteText: str, bgMusic: str, bgVideo: str, videoNumber: int, tt
             size=(CONSTANT_800, 0),
             font="Roboto-Regular",
             color="white",
-            method="caption").set_position("center")
+            method="caption",
+        ).set_position("center")
         # make background for the text
         tc_width, tc_height = text_clip.size
-        color_clip = ColorClip(size=(tc_width + CONSTANT_100, tc_height + 50), color=(0, 0, 0)).set_opacity(
-            0.6
-        )
+        color_clip = ColorClip(
+            size=(tc_width + CONSTANT_100, tc_height + 50), color=(0, 0, 0)
+        ).set_opacity(0.6)
 
         text_together = (
-            CompositeVideoClip([color_clip, text_clip]).set_duration(time).set_position("center")
+            CompositeVideoClip([color_clip, text_clip])
+            .set_duration(time)
+            .set_position("center")
         )
         audio_clip = AudioFileClip(save_as)
         new_audioclip = CompositeAudioClip([audio_clip])
         text_together.audio = new_audioclip
         completedVideoParts.append(text_together)
 
-    combined_quote_text_with_audio = concatenate_videoclips(completedVideoParts).set_position(
-        "center"
-    )
+    combined_quote_text_with_audio = concatenate_videoclips(
+        completedVideoParts
+    ).set_position("center")
     combined_quote_text_with_audio.set_position("center")
 
     # calculate total time
@@ -233,7 +248,11 @@ def createVideo(quoteText: str, bgMusic: str, bgVideo: str, videoNumber: int, tt
     # Set audio
     backgroundMusic = AudioFileClip(bgMusic)
     totalAudio = audioClip(
-        ttsAudio, backgroundMusic, final_export_video, total_video_time, intro_final.duration
+        ttsAudio,
+        backgroundMusic,
+        final_export_video,
+        total_video_time,
+        intro_final.duration,
     )
 
     final = concatenate_videoclips([intro_final, final_export_video])
@@ -242,7 +261,11 @@ def createVideo(quoteText: str, bgMusic: str, bgVideo: str, videoNumber: int, tt
 
 
 def audioClip(
-    ttsAudio: bool, backgroundMusic, final_export_video, total_video_time, introDuration: int
+    ttsAudio: bool,
+    backgroundMusic,
+    final_export_video,
+    total_video_time,
+    introDuration: int,
 ) -> CompositeAudioClip:
     """Makes the audioclip for the entire video, ttsAudio is the boolean that the user sets (yes/no TTS in the quotetext)"""
     new_audioclip = None
@@ -348,23 +371,30 @@ def launchImageMagicksInstaller():
         f"In the installer, make sure to select this option(3rd screen):{bcolors.WARNING}legacy utilities(e.g. Convert){bcolors.ENDC}"
     )
     subprocess.run(
-        ["imageMagicksInstaller/ImageMagick-7.1.0-52-Q16-HDRI-x64-dll.exe"], stdout=subprocess.PIPE
+        ["imageMagicksInstaller/ImageMagick-7.1.0-52-Q16-HDRI-x64-dll.exe"],
+        stdout=subprocess.PIPE,
     )
 
 
 def checkIfImageMagicksIsInstalled() -> bool:
     terminalOutput = ""
     try:
-        result = subprocess.run(["magick", "identify", "--version"], stdout=subprocess.PIPE)
+        result = subprocess.run(
+            ["magick", "identify", "--version"], stdout=subprocess.PIPE
+        )
         terminalOutput = str(result.stdout)
     except FileNotFoundError:
         logger.info("ImageMagick installation is not found!")
     if "ImageMagick" in terminalOutput:
         logger.info("ImageMagicks installation is found")
-        logger.info("Checking if you selected 'Install legacy utilities(e.g. Convert)' ")
+        logger.info(
+            "Checking if you selected 'Install legacy utilities(e.g. Convert)' "
+        )
         try:
             TextClip(txt="text")  # trying to make a textclip
-            logger.info(f"{bcolors.OKGREEN}ImageMagicks is installed correctly{changes}{bcolors.ENDC}")
+            logger.info(
+                f"{bcolors.OKGREEN}ImageMagicks is installed correctly{changes}{bcolors.ENDC}"
+            )
             return True
         except (ValueError, TypeError):
             print(
@@ -421,20 +451,22 @@ Options menu:
         changes = ""
         match int(choice):
             case 1:
-                changeJsonValue("Amount of videos to create: ", data, "amountOfVideosToMake")
+                changeJsonValue(
+                    "Amount of videos to create: ", data, "amountOfVideosToMake"
+                )
                 changes = "updated video's to create successfully"
             case 2:
                 changeJsonValue("Your Pexels API key: ", data, "pexelsAPIKey")
-                changes = f"updated your API key successfully to - {data['pexelsAPIKey']}"
+                changes = (
+                    f"updated your API key successfully to - {data['pexelsAPIKey']}"
+                )
             case 3:
                 verifyData(data)
                 installed = checkIfImageMagicksIsInstalled()
                 if installed:
                     videoloop = mainVideoLoop(data)
                     if videoloop:
-                        changes = (
-                            f"Succesfully completed making {data['amountOfVideosToMake']} video(s)"
-                        )
+                        changes = f"Succesfully completed making {data['amountOfVideosToMake']} video(s)"
                     else:
                         changes = "An error occurred somewhere above ^ (copy -> sent to developer)"
                 else:

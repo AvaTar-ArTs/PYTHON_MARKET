@@ -23,11 +23,14 @@ import math
 from pathlib import Path
 from typing import List, Tuple
 
+
 class AssetGenerator:
     """Generate procedural game assets."""
-    
+
     @staticmethod
-    def generate_texture(size: int = 256, style: str = "noise") -> List[List[Tuple[int, int, int]]]:
+    def generate_texture(
+        size: int = 256, style: str = "noise"
+    ) -> List[List[Tuple[int, int, int]]]:
         """Generate procedural texture."""
         texture = []
         for y in range(size):
@@ -54,9 +57,11 @@ class AssetGenerator:
                 row.append((r, g, b))
             texture.append(row)
         return texture
-    
+
     @staticmethod
-    def generate_tilemap(width: int = 16, height: int = 16, tile_count: int = 8) -> dict:
+    def generate_tilemap(
+        width: int = 16, height: int = 16, tile_count: int = 8
+    ) -> dict:
         """Generate procedural tilemap."""
         tilemap = []
         for y in range(height):
@@ -72,15 +77,15 @@ class AssetGenerator:
                 else:
                     row.append(random.randint(3, tile_count - 1))
             tilemap.append(row)
-        
+
         return {
             "width": width,
             "height": height,
             "tile_size": 32,
             "tiles": tilemap,
-            "tile_count": tile_count
+            "tile_count": tile_count,
         }
-    
+
     @staticmethod
     def generate_sprite_sheet(sprite_count: int = 8, sprite_size: int = 32) -> dict:
         """Generate sprite sheet data."""
@@ -92,43 +97,49 @@ class AssetGenerator:
                 "y": 0,
                 "width": sprite_size,
                 "height": sprite_size,
-                "name": f"sprite_{i}"
+                "name": f"sprite_{i}",
             }
             sprites.append(sprite)
-        
+
         return {
             "sprite_count": sprite_count,
             "sprite_size": sprite_size,
             "sheet_width": sprite_count * sprite_size,
             "sheet_height": sprite_size,
-            "sprites": sprites
+            "sprites": sprites,
         }
+
 
 def main():
     parser = argparse.ArgumentParser(description="Game Asset Generator")
-    parser.add_argument("--type", choices=["texture", "tilemap", "sprites"], default="texture")
+    parser.add_argument(
+        "--type", choices=["texture", "tilemap", "sprites"], default="texture"
+    )
     parser.add_argument("--size", type=int, default=256)
-    parser.add_argument("--style", choices=["noise", "gradient", "checker", "wood"], default="noise")
+    parser.add_argument(
+        "--style", choices=["noise", "gradient", "checker", "wood"], default="noise"
+    )
     parser.add_argument("--width", type=int, default=16)
     parser.add_argument("--height", type=int, default=16)
     parser.add_argument("--output", type=str, default="output.json")
-    
+
     args = parser.parse_args()
-    
+
     generator = AssetGenerator()
-    
+
     if args.type == "texture":
         data = generator.generate_texture(args.size, args.style)
     elif args.type == "tilemap":
         data = generator.generate_tilemap(args.width, args.height)
     elif args.type == "sprites":
         data = generator.generate_sprite_sheet(args.width, args.height)
-    
+
     output_path = Path(args.output)
-    with open(output_path, 'w') as f:
+    with open(output_path, "w") as f:
         json.dump(data, f, indent=2)
-    
+
     print(f"✅ Generated {args.type} -> {output_path}")
+
 
 if __name__ == "__main__":
     main()

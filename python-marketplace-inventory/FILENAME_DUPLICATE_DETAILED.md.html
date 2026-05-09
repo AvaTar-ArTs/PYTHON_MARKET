@@ -1,0 +1,1839 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>📁 FILENAME DUPLICATE DETAILED ANALYSIS</title>
+  <style>
+    :root {
+      --bg: #f6f1e8;
+      --paper: #fffdf8;
+      --ink: #1f2933;
+      --muted: #5c6773;
+      --line: #e6dcc9;
+      --accent: #0f766e;
+      --accent-soft: #dff5f2;
+      --code: #f4efe5;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at top right, #f4e7cf 0, transparent 28%),
+        linear-gradient(180deg, #fbf7ef 0%, var(--bg) 100%);
+      font-family: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", serif;
+      line-height: 1.65;
+    }
+    .shell {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 32px 20px 80px;
+    }
+    .masthead {
+      margin-bottom: 24px;
+      padding: 24px 28px;
+      background: rgba(255, 253, 248, 0.88);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      backdrop-filter: blur(8px);
+    }
+    .eyebrow {
+      margin: 0 0 10px;
+      color: var(--accent);
+      font: 600 12px/1.2 ui-monospace, "SFMono-Regular", Menlo, monospace;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    h1 {
+      margin: 0;
+      font-size: clamp(2rem, 4vw, 3.4rem);
+      line-height: 1.05;
+    }
+    .meta {
+      margin-top: 14px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+    .meta a {
+      color: var(--accent);
+    }
+    article {
+      padding: 32px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      box-shadow: 0 10px 30px rgba(94, 82, 64, 0.08);
+      overflow-wrap: anywhere;
+    }
+    article > :first-child {
+      margin-top: 0;
+    }
+    h1, h2, h3, h4 {
+      line-height: 1.15;
+      margin-top: 1.4em;
+      margin-bottom: 0.5em;
+    }
+    p, li {
+      font-size: 1.02rem;
+    }
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+    code {
+      padding: 0.15em 0.4em;
+      background: var(--code);
+      border-radius: 6px;
+      font: 0.92em ui-monospace, "SFMono-Regular", Menlo, monospace;
+    }
+    pre {
+      overflow-x: auto;
+      padding: 16px 18px;
+      background: #1f2933;
+      color: #f8fafc;
+      border-radius: 14px;
+    }
+    pre code {
+      background: transparent;
+      padding: 0;
+      color: inherit;
+    }
+    blockquote {
+      margin: 1.25rem 0;
+      padding: 0.75rem 1rem;
+      border-left: 4px solid var(--accent);
+      background: var(--accent-soft);
+      color: #153b39;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1.25rem 0;
+      font-size: 0.97rem;
+    }
+    th, td {
+      padding: 10px 12px;
+      border: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: #f7f0e2;
+    }
+    img {
+      max-width: 100%;
+      height: auto;
+    }
+    ul, ol {
+      padding-left: 1.4rem;
+    }
+    @media (max-width: 700px) {
+      .shell {
+        padding: 16px 12px 56px;
+      }
+      .masthead, article {
+        padding: 20px;
+        border-radius: 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <section class="masthead">
+      <p class="eyebrow">PYTHON MARKETPLACE MASTER</p>
+      <h1>📁 FILENAME DUPLICATE DETAILED ANALYSIS</h1>
+      <div class="meta">
+        Source: <a href="FILENAME_DUPLICATE_DETAILED.md">python-marketplace-inventory/FILENAME_DUPLICATE_DETAILED.md</a><br>
+        Generated: 2026-04-26 14:18:46 EDT<br>
+        <a href="../HTML_EXPORT_INDEX.html">HTML export index</a>
+      </div>
+    </section>
+    <article>
+<h1>📁 FILENAME DUPLICATE DETAILED ANALYSIS</h1>
+<p><strong>Date:</strong> 2026-04-11 02:27:08</p>
+<hr />
+<h2>1. EXECUTIVE SUMMARY</h2>
+<h3>Overview</h3>
+<p>This report analyzes filename duplicates across 5 directories to identify
+redundant files and provide actionable cleanup recommendations.</p>
+<h3>Key Numbers</h3>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Total Unique Filenames</strong></td>
+<td>0</td>
+</tr>
+<tr>
+<td><strong>Identical Duplicates</strong></td>
+<td>3,073 filenames</td>
+</tr>
+<tr>
+<td><strong>Similar Files (same size)</strong></td>
+<td>2 filenames</td>
+</tr>
+<tr>
+<td><strong>Different Files (different sizes)</strong></td>
+<td>184 filenames</td>
+</tr>
+<tr>
+<td><strong>Total Wasted Space</strong></td>
+<td>804.2 MB</td>
+</tr>
+<tr>
+<td><strong>Files Safe to Delete</strong></td>
+<td>11,687</td>
+</tr>
+</tbody>
+</table>
+<h3>Directories Scanned</h3>
+<table>
+<thead>
+<tr>
+<th>Directory</th>
+<th>Total Files</th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>p-market</strong></td>
+<td>6,566</td>
+<td>✅ PRIMARY - Final organized marketplace</td>
+</tr>
+<tr>
+<td><strong>PYTHON_MARKETPLACE_MASTER</strong></td>
+<td>21,243</td>
+<td>📦 ARCHIVE - Original source</td>
+</tr>
+<tr>
+<td><strong>python-marketplace-inventory</strong></td>
+<td>73</td>
+<td>✅ KEEP - Analysis tools</td>
+</tr>
+<tr>
+<td><strong>agent-transcripts</strong></td>
+<td>54</td>
+<td>✅ KEEP - Unique content</td>
+</tr>
+<tr>
+<td><strong>agent_forge</strong></td>
+<td>72</td>
+<td>✅ KEEP - Unique content</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>2. TOP 50 LARGEST IDENTICAL DUPLICATES</h2>
+<p>These files have <strong>identical content</strong> across all copies. Safe to keep only one.</p>
+<p><strong>Total wasted space: 804.2 MB</strong></p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Filename</th>
+<th>Copies</th>
+<th>Dirs</th>
+<th>Size</th>
+<th>Wasted</th>
+<th>Keep In</th>
+<th>Delete From</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><code>functions.csv</code></td>
+<td>4</td>
+<td>2</td>
+<td>47218.4 KB</td>
+<td>141655.2 KB</td>
+<td>p-market</td>
+<td>PYTHON_MARKETPLACE_MASTER</td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>extra_paths_python.csv</code></td>
+<td>4</td>
+<td>2</td>
+<td>15356.4 KB</td>
+<td>46069.2 KB</td>
+<td>p-market</td>
+<td>PYTHON_MARKETPLACE_MASTER</td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>COMPREHENSIVE_CONTENT_SCAN.csv</code></td>
+<td>3</td>
+<td>3</td>
+<td>20794.3 KB</td>
+<td>41588.6 KB</td>
+<td>p-market</td>
+<td>PYTHON_MARKETPLACE_MASTER, python-marketplace-inventory</td>
+</tr>
+<tr>
+<td>4</td>
+<td><code>DISCOVERED_CONTENT.csv</code></td>
+<td>3</td>
+<td>3</td>
+<td>20794.3 KB</td>
+<td>41588.6 KB</td>
+<td>p-market</td>
+<td>PYTHON_MARKETPLACE_MASTER, python-marketplace-inventory</td>
+</tr>
+<tr>
+<td>5</td>
+<td><code>missed_python_paths.csv</code></td>
+<td>4</td>
+<td>2</td>
+<td>13426.1 KB</td>
+<td>40278.3 KB</td>
+<td>p-market</td>
+<td>PYTHON_MARKETPLACE_MASTER</td>
+</tr>
+<tr>
+<td>6</td>
+<td><code>PY_02_media_processing_image_tools_...</code></td>
+<td>10</td>
+<td>2</td>
+<td>2552.6 KB</td>
+<td>22973.4 KB</td>
+<td>p-market</td>
+<td>PYTHON_MARKETPLACE_MASTER</td>
+</tr>
+<tr>
+<td>7</td>
+<td><code>PY_02_media_processing_image_tools_...</code></td>
+<td>10</td>
+<td>2</td>
+<td>2552.6 KB</td>
+<td>22973.4 KB</td>
+<td>p-market</td>
+<td>PYTHON_MARKETPLACE_MASTER</td>
+</tr>
+<tr>
+<td>8</td>
+<td><code>get-pip_1.py</code></td>
+<td>10</td>
+<td>2</td>
+<td>2416.6 KB</td>
+<td>21749.4 KB</td>
+<td>p-market</td>
+<td>PYTHON_MARKETPLACE_MASTER</td>
+</tr>
+<tr>
+<td>9</td>
+<td><code>pyfiles_merged.csv</code></td>
+<td>4</td>
+<td>2</td>
+<td>4801.5 KB</td>
+<td>14404.5 KB</td>
+<td>p-market</td>
+<td>PYTHON_MARKETPLACE_MASTER</td>
+</tr>
+<tr>
+<td>10</td>
+<td><code>marketplace_inventory_OLD_20260410_...</code></td>
+<td>4</td>
+<td>2</td>
+<td>4612.7 KB</td>
+<td>13838.1 KB</td>
+<td>PYTHON_MARKETPLACE_MASTER</td>
+<td>python-marketplace-inventory</td>
+</tr>
+<tr>
+<td>11</td>
+<td><code>COMPREHENSIVE_SCAN_RESULTS.csv</code></td>
+<td>5</td>
+<td>3</td>
+<td>3279.9 KB</td>
+<td>13119.6 KB</td>
+<td>p-market</td>
+<td>PYTHON_MARKETPLACE_MASTER, python-marketplace-inventory</td>
+</tr>
+<tr>
+<td>12</td>
+<td><code>marketplace_inventory_CLEANED_OLD_2...</code></td>
+<td>4</td>
+<td>2</td>
+<td>4370.7 KB</td>
+<td>13112.1 KB</td>
+<td>PYTHON_MARKETPLACE_MASTER</td>
+<td>python-marketplace-inventory</td>
+</tr>
+<tr>
+<td>13</td>
+<td><code>pyfiles.csv</code></td>
+<td>4</td>
+<td>2</td>
+<td>4301.4 KB</td>
+<td>12904.2 KB</td>
+<td>p-market</td>
+<td>PYTHON_MARKETPLACE_MASTER</td>
+</tr>
+<tr>
+<td>14</td>
+<td><code>python-source-files.csv</code></td>
+<td>2</td>
+<td>2</td>
+<td>11172.0 KB</td>
+<td>11172.0 KB</td>
+<td>p-market</td>
+<td>PYTHON_MARKETPLACE_MASTER</td>
+</tr>
+<tr>
+<td>15</td>
+<td><code>miscellaneous_pip-installer-bootstr...</code></td>
+<td>5</td>
+<td>2</td>
+<td>2583.3 KB</td>
+<td>10333.2 KB</td>
+<td>p-market</td>
+<td>PYTHON_MARKETPLACE_MASTER</td>
+</tr>
+<tr>
+<td>16</td>
+<td><code>miscellaneous_pip-installer-bootstr...</code></td>
+<td>5</td>
+<td>2</td>
+<td>2583.3 KB</td>
+<td>10333.2 KB</td>
+<td>p-market</td>
+<td>PYTHON_MARKETPLACE_MASTER</td>
+</tr>
+<tr>
+<td>17</td>
+<td><code>get-pip_set_183_copy_920.py</code></td>
+<td>5</td>
+<td>2</td>
+<td>2574.1 KB</td>
+<td>10296.4 KB</td>
+<td>p-market</td>
+<td>PYTHON_MARKETPLACE_MASTER</td>
+</tr>
+<tr>
+<td>18</td>
+<td><code>PY_02_media_processing_image_tools_...</code></td>
+<td>5</td>
+<td>2</td>
+<td>2574.1 KB</td>
+<td>10296.4 KB</td>
+<td>p-market</td>
+<td>PYTHON_MARKETPLACE_MASTER</td>
+</tr>
+<tr>
+<td>19</td>
+<td><code>PY_02_media_processing_image_tools_...</code></td>
+<td>5</td>
+<td>2</td>
+<td>2574.1 KB</td>
+<td>10296.4 KB</td>
+<td>p-market</td>
+<td>PYTHON_MARKETPLACE_MASTER</td>
+</tr>
+<tr>
+<td>20</td>
+<td><code>PY_02_media_processing_image_tools_...</code></td>
+<td>5</td>
+<td>2</td>
+<td>2574.1 KB</td>
+<td>10296.4 KB</td>
+<td>p-market</td>
+<td>PYTHON_MARKETPLACE_MASTER</td>
+</tr>
+<tr>
+<td>21</td>
+<td><code>pip-installer-bootstrap_2.py</code></td>
+<td>5</td>
+<td>2</td>
+<td>2561.8 KB</td>
+<td>10247.2 KB</td>
+<td>p-market</td>
+<td>PYTHON_MARKETPLACE_MASTER</td>
+</tr>
+<tr>
+<td>22</td>
+<td><code>PY_02_media_processing_image_tools_...</code></td>
+<td>5</td>
+<td>2</td>
+<td>2552.6 KB</td>
+<td>10210.4 KB</td>
+<td>p-market</td>
+<td>PYTHON_MARKETPLACE_MASTER</td>
+</tr>
+<tr>
+<td>23</td>
+<td><code>PY_02_media_processing_image_tools_...</code></td>
+<td>5</td>
+<td>2</td>
+<td>2552.6 KB</td>
+<td>10210.4 KB</td>
+<td>p-market</td>
+<td>PYTHON_MARKETPLACE_MASTER</td>
+</tr>
+<tr>
+<td>24</td>
+<td><code>PY_02_media_processing_image_tools_...</code></td>
+<td>5</td>
+<td>2</td>
+<td>2552.6 KB</td>
+<td>10210.4 KB</td>
+<td>p-market</td>
+<td>PYTHON_MARKETPLACE_MASTER</td>
+</tr>
+<tr>
+<td>25</td>
+<td><code>PY_02_media_processing_image_tools_...</code></td>
+<td>5</td>
+<td>2</td>
+<td>2552.6 KB</td>
+<td>10210.4 KB</td>
+<td>p-market</td>
+<td>PYTHON_MARKETPLACE_MASTER</td>
+</tr>
+<tr>
+<td>26</td>
+<td><code>MASTER_INVENTORY.csv</code></td>
+<td>4</td>
+<td>2</td>
+<td>3051.1 KB</td>
+<td>9153.3 KB</td>
+<td>p-market</td>
+<td>PYTHON_MARKETPLACE_MASTER</td>
+</tr>
+<tr>
+<td>27</td>
+<td><code>all-directories-inventory.csv</code></td>
+<td>2</td>
+<td>2</td>
+<td>9007.2 KB</td>
+<td>9007.2 KB</td>
+<td>p-market</td>
+<td>PYTHON_MARKETPLACE_MASTER</td>
+</tr>
+<tr>
+<td>28</td>
+<td><code>SCRIPT_ANALYSIS_REPORT_OLD_20260410...</code></td>
+<td>4</td>
+<td>2</td>
+<td>2944.8 KB</td>
+<td>8834.4 KB</td>
+<td>PYTHON_MARKETPLACE_MASTER</td>
+<td>python-marketplace-inventory</td>
+</tr>
+<tr>
+<td>29</td>
+<td><code>MISSED_SCRIPTS.csv</code></td>
+<td>5</td>
+<td>3</td>
+<td>2157.6 KB</td>
+<td>8630.4 KB</td>
+<td>p-market</td>
+<td>PYTHON_MARKETPLACE_MASTER, python-marketplace-inventory</td>
+</tr>
+<tr>
+<td>30</td>
+<td><code>YOUR_PYTHON_SCRIPTS_OLD_20260410_19...</code></td>
+<td>4</td>
+<td>2</td>
+<td>2733.1 KB</td>
+<td>8199.3 KB</td>
+<td>PYTHON_MARKETPLACE_MASTER</td>
+<td>python-marketplace-inventory</td>
+</tr>
+<tr>
+<td>31</td>
+<td><code>added_scripts.csv</code></td>
+<td>4</td>
+<td>2</td>
+<td>2677.8 KB</td>
+<td>8033.4 KB</td>
+<td>p-market</td>
+<td>PYTHON_MARKETPLACE_MASTER</td>
+</tr>
+<tr>
+<td>32</td>
+<td><code>miscellaneous_simplify.py</code></td>
+<td>16</td>
+<td>2</td>
+<td>502.4 KB</td>
+<td>7536.0 KB</td>
+<td>p-market</td>
+<td>PYTHON_MARKETPLACE_MASTER</td>
+</tr>
+<tr>
+<td>33</td>
+<td><code>topics.py</code></td>
+<td>8</td>
+<td>2</td>
+<td>728.1 KB</td>
+<td>5096.7 KB</td>
+<td>p-market</td>
+<td>PYTHON_MARKETPLACE_MASTER</td>
+</tr>
+<tr>
+<td>34</td>
+<td><code>miscellaneous_simplify_1.py</code></td>
+<td>8</td>
+<td>2</td>
+<td>502.4 KB</td>
+<td>3516.8 KB</td>
+<td>p-market</td>
+<td>PYTHON_MARKETPLACE_MASTER</td>
+</tr>
+<tr>
+<td>35</td>
+<td><code>miscellaneous_simplify_2.py</code></td>
+<td>8</td>
+<td>2</td>
+<td>502.4 KB</td>
+<td>3516.8 KB</td>
+<td>p-market</td>
+<td>PYTHON_MARKETPLACE_MASTER</td>
+</tr>
+<tr>
+<td>36</td>
+<td><code>simplify_1_1.py</code></td>
+<td>8</td>
+<td>2</td>
+<td>502.4 KB</td>
+<td>3516.8 KB</td>
+<td>p-market</td>
+<td>PYTHON_MARKETPLACE_MASTER</td>
+</tr>
+<tr>
+<td>37</td>
+<td><code>user_agents.py</code></td>
+<td>20</td>
+<td>2</td>
+<td>111.7 KB</td>
+<td>2122.3 KB</td>
+<td>p-market</td>
+<td>PYTHON_MARKETPLACE_MASTER</td>
+</tr>
+<tr>
+<td>38</td>
+<td><code>instagram-social-platforms-instagra...</code></td>
+<td>18</td>
+<td>2</td>
+<td>117.3 KB</td>
+<td>1994.1 KB</td>
+<td>p-market</td>
+<td>PYTHON_MARKETPLACE_MASTER</td>
+</tr>
+<tr>
+<td>39</td>
+<td><code>instagram-social-platforms-instagra...</code></td>
+<td>16</td>
+<td>2</td>
+<td>117.3 KB</td>
+<td>1759.5 KB</td>
+<td>p-market</td>
+<td>PYTHON_MARKETPLACE_MASTER</td>
+</tr>
+<tr>
+<td>40</td>
+<td><code>python-intelligent-rename.py</code></td>
+<td>18</td>
+<td>2</td>
+<td>96.0 KB</td>
+<td>1632.0 KB</td>
+<td>p-market</td>
+<td>PYTHON_MARKETPLACE_MASTER</td>
+</tr>
+<tr>
+<td>41</td>
+<td><code>user_agents_1.py</code></td>
+<td>15</td>
+<td>2</td>
+<td>111.7 KB</td>
+<td>1563.8 KB</td>
+<td>p-market</td>
+<td>PYTHON_MARKETPLACE_MASTER</td>
+</tr>
+<tr>
+<td>42</td>
+<td><code>BeautifulSoup.py</code></td>
+<td>18</td>
+<td>2</td>
+<td>87.6 KB</td>
+<td>1489.2 KB</td>
+<td>p-market</td>
+<td>PYTHON_MARKETPLACE_MASTER</td>
+</tr>
+<tr>
+<td>43</td>
+<td><code>social_automation_instagram-social-...</code></td>
+<td>13</td>
+<td>2</td>
+<td>117.1 KB</td>
+<td>1405.2 KB</td>
+<td>p-market</td>
+<td>PYTHON_MARKETPLACE_MASTER</td>
+</tr>
+<tr>
+<td>44</td>
+<td><code>instagram-social-platforms-instagra...</code></td>
+<td>13</td>
+<td>2</td>
+<td>117.1 KB</td>
+<td>1405.2 KB</td>
+<td>p-market</td>
+<td>PYTHON_MARKETPLACE_MASTER</td>
+</tr>
+<tr>
+<td>45</td>
+<td><code>social_automation_instagram-social-...</code></td>
+<td>13</td>
+<td>2</td>
+<td>117.1 KB</td>
+<td>1405.2 KB</td>
+<td>p-market</td>
+<td>PYTHON_MARKETPLACE_MASTER</td>
+</tr>
+<tr>
+<td>46</td>
+<td><code>user_agents_4.py</code></td>
+<td>13</td>
+<td>2</td>
+<td>111.7 KB</td>
+<td>1340.4 KB</td>
+<td>p-market</td>
+<td>PYTHON_MARKETPLACE_MASTER</td>
+</tr>
+<tr>
+<td>47</td>
+<td><code>long_context.py</code></td>
+<td>8</td>
+<td>2</td>
+<td>185.9 KB</td>
+<td>1301.3 KB</td>
+<td>p-market</td>
+<td>PYTHON_MARKETPLACE_MASTER</td>
+</tr>
+<tr>
+<td>48</td>
+<td><code>marketplace_inventory_REMOVED_OLD_2...</code></td>
+<td>4</td>
+<td>2</td>
+<td>410.5 KB</td>
+<td>1231.5 KB</td>
+<td>PYTHON_MARKETPLACE_MASTER</td>
+<td>python-marketplace-inventory</td>
+</tr>
+<tr>
+<td>49</td>
+<td><code>missed_python_paths_filtered.csv</code></td>
+<td>4</td>
+<td>2</td>
+<td>404.9 KB</td>
+<td>1214.7 KB</td>
+<td>p-market</td>
+<td>PYTHON_MARKETPLACE_MASTER</td>
+</tr>
+<tr>
+<td>50</td>
+<td><code>instagram_1.py</code></td>
+<td>13</td>
+<td>2</td>
+<td>94.7 KB</td>
+<td>1136.4 KB</td>
+<td>p-market</td>
+<td>PYTHON_MARKETPLACE_MASTER</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>3. DIRECTORY-BY-DIRECTORY BREAKDOWN</h2>
+<h3>Duplicate Files per Directory</h3>
+<table>
+<thead>
+<tr>
+<th>Directory</th>
+<th>Duplicate Files</th>
+<th>Wasted Space</th>
+<th>Recommendation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PYTHON_MARKETPLACE_MASTER</td>
+<td>9,713</td>
+<td>648.5 MB</td>
+<td>📦 ARCHIVE after verification</td>
+</tr>
+<tr>
+<td>p-market</td>
+<td>5,011</td>
+<td>94.3 MB</td>
+<td>✅ KEEP - Primary source</td>
+</tr>
+<tr>
+<td>python-marketplace-inventory</td>
+<td>36</td>
+<td>61.3 MB</td>
+<td>✅ KEEP - Analysis tools</td>
+</tr>
+</tbody>
+</table>
+<h3>Source of Truth Recommendation</h3>
+<table>
+<thead>
+<tr>
+<th>Priority</th>
+<th>Directory</th>
+<th>Reason</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>1st</strong></td>
+<td>p-market</td>
+<td>Final organized marketplace with products</td>
+</tr>
+<tr>
+<td><strong>2nd</strong></td>
+<td>python-marketplace-inventory</td>
+<td>Analysis tools and reports</td>
+</tr>
+<tr>
+<td><strong>3rd</strong></td>
+<td>agent-transcripts</td>
+<td>Unique agent conversation data</td>
+</tr>
+<tr>
+<td><strong>4th</strong></td>
+<td>agent_forge</td>
+<td>Unique agent framework project</td>
+</tr>
+<tr>
+<td><strong>Archive</strong></td>
+<td>PYTHON_MARKETPLACE_MASTER</td>
+<td>Original source, can be compressed</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>4. FILE TYPE ANALYSIS</h2>
+<h3>Duplicates by File Type</h3>
+<table>
+<thead>
+<tr>
+<th>File Type</th>
+<th>Duplicate Groups</th>
+<th>Wasted Space</th>
+<th>% of Total</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>.csv</td>
+<td>42</td>
+<td>436.4 MB</td>
+<td>54.3%</td>
+</tr>
+<tr>
+<td>.py</td>
+<td>1,250</td>
+<td>354.9 MB</td>
+<td>44.1%</td>
+</tr>
+<tr>
+<td>.json</td>
+<td>1,329</td>
+<td>9.8 MB</td>
+<td>1.2%</td>
+</tr>
+<tr>
+<td>.md</td>
+<td>412</td>
+<td>1.5 MB</td>
+<td>0.2%</td>
+</tr>
+<tr>
+<td>.db</td>
+<td>1</td>
+<td>0.9 MB</td>
+<td>0.1%</td>
+</tr>
+<tr>
+<td>.zip</td>
+<td>8</td>
+<td>0.4 MB</td>
+<td>0.0%</td>
+</tr>
+<tr>
+<td>.html</td>
+<td>27</td>
+<td>0.3 MB</td>
+<td>0.0%</td>
+</tr>
+<tr>
+<td>.txt</td>
+<td>3</td>
+<td>0.0 MB</td>
+<td>0.0%</td>
+</tr>
+<tr>
+<td>.sh</td>
+<td>1</td>
+<td>0.0 MB</td>
+<td>0.0%</td>
+</tr>
+</tbody>
+</table>
+<h3>Key Insights</h3>
+<ul>
+<li><strong>Most duplicated type:</strong> .csv (42 groups, 436.4 MB)</li>
+<li><strong>CSV files waste:</strong> 436.4 MB</li>
+<li><strong>Python files waste:</strong> 354.9 MB</li>
+</ul>
+<hr />
+<h2>5. ACTIONABLE CLEANUP PLAN</h2>
+<h3>Phase 1: Immediate Safe Deletes (Low Risk)</h3>
+<p><strong>Target:</strong> 3,073 identical duplicate groups
+<strong>Space Savings:</strong> 804.2 MB
+<strong>Time Estimate:</strong> 30-60 minutes</p>
+<p><strong>Steps:</strong></p>
+<ol>
+<li>Review the top 50 duplicates list above</li>
+<li>For each group, keep the copy in <code>p-market</code></li>
+<li>Delete copies from <code>PYTHON_MARKETPLACE_MASTER</code></li>
+<li>Verify p-market still has all files</li>
+<li>Re-run duplicate scan to confirm</li>
+</ol>
+<h3>Phase 2: Review Needed (Medium Risk)</h3>
+<p><strong>Target:</strong> 2 similar file groups
+<strong>Space Savings:</strong> TBD
+<strong>Time Estimate:</strong> 15-30 minutes</p>
+<p><strong>Steps:</strong></p>
+<ol>
+<li>Review files with same name and size but different content</li>
+<li>Compare content using diff tool</li>
+<li>Keep the most recent or complete version</li>
+<li>Delete outdated versions</li>
+</ol>
+<h3>Phase 3: Keep All Versions (No Action)</h3>
+<p><strong>Target:</strong> 184 different file groups
+<strong>Space Savings:</strong> 0 MB (keep all)</p>
+<p><strong>Reason:</strong> These files have different sizes, indicating different content.
+Each version may serve a different purpose. Keep all versions.</p>
+<hr />
+<h2>6. RECOMMENDED SOURCE OF TRUTH</h2>
+<h3>Directory Roles</h3>
+<h4>🏆 p-market (PRIMARY)</h4>
+<ul>
+<li><strong>Role:</strong> Final organized marketplace with proprietary products</li>
+<li><strong>Keep:</strong> All files</li>
+<li><strong>Status:</strong> Source of truth for all marketplace content</li>
+</ul>
+<h4>📦 PYTHON_MARKETPLACE_MASTER (ARCHIVE)</h4>
+<ul>
+<li><strong>Role:</strong> Original source content</li>
+<li><strong>Keep:</strong> Only files NOT in p-market</li>
+<li><strong>Status:</strong> Can be archived as .zip after verification</li>
+<li><strong>Action:</strong> Delete duplicates, archive remainder</li>
+</ul>
+<h4>🔧 python-marketplace-inventory (KEEP)</h4>
+<ul>
+<li><strong>Role:</strong> Analysis tools and reports</li>
+<li><strong>Keep:</strong> All unique analysis scripts</li>
+<li><strong>Status:</strong> Keep as-is, contains unique tools</li>
+</ul>
+<h4>📝 agent-transcripts (KEEP)</h4>
+<ul>
+<li><strong>Role:</strong> Unique agent conversation data</li>
+<li><strong>Keep:</strong> All files</li>
+<li><strong>Status:</strong> Unique content, no overlap with other dirs</li>
+</ul>
+<h4>🤖 agent_forge (KEEP)</h4>
+<ul>
+<li><strong>Role:</strong> Unique agent framework project</li>
+<li><strong>Keep:</strong> All files</li>
+<li><strong>Status:</strong> Unique content, no overlap with other dirs</li>
+</ul>
+<hr />
+<h2>7. ESTIMATED TIME AND EFFORT</h2>
+<table>
+<thead>
+<tr>
+<th>Phase</th>
+<th>Action</th>
+<th>Files</th>
+<th>Space</th>
+<th>Time</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Phase 1</strong></td>
+<td>Delete identical duplicates</td>
+<td>{sum(d['count'] - 1 for d in identical):,}</td>
+<td>{total_wasted_mb:.1f} MB</td>
+<td>30-60 min</td>
+</tr>
+<tr>
+<td><strong>Phase 2</strong></td>
+<td>Review similar files</td>
+<td>{len(similar):,}</td>
+<td>TBD</td>
+<td>15-30 min</td>
+</tr>
+<tr>
+<td><strong>Phase 3</strong></td>
+<td>Keep different files</td>
+<td>{len(different):,}</td>
+<td>0 MB</td>
+<td>0 min</td>
+</tr>
+<tr>
+<td><strong>Archive</strong></td>
+<td>Compress MASTER</td>
+<td>1 dir</td>
+<td>~700 MB</td>
+<td>10-20 min</td>
+</tr>
+<tr>
+<td><strong>TOTAL</strong></td>
+<td></td>
+<td></td>
+<td><strong>~{total_wasted_mb + 700:.0f} MB</strong></td>
+<td><strong>~1-2 hours</strong></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>8. DETAILED DUPLICATE LISTINGS</h2>
+<h3>All Identical Duplicates (Top 100)</h3>
+<table>
+<thead>
+<tr>
+<th>Filename</th>
+<th>Copies</th>
+<th>Dirs</th>
+<th>Size</th>
+<th>Wasted</th>
+<th>Locations</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>functions.csv</code></td>
+<td>4</td>
+<td>2</td>
+<td>47218.4 KB</td>
+<td>141655.2 KB</td>
+<td>PYTHON_MARKETPLACE_MASTER, p-market</td>
+</tr>
+<tr>
+<td><code>extra_paths_python.csv</code></td>
+<td>4</td>
+<td>2</td>
+<td>15356.4 KB</td>
+<td>46069.2 KB</td>
+<td>PYTHON_MARKETPLACE_MASTER, p-market</td>
+</tr>
+<tr>
+<td><code>COMPREHENSIVE_CONTENT_SCAN.csv</code></td>
+<td>3</td>
+<td>3</td>
+<td>20794.3 KB</td>
+<td>41588.6 KB</td>
+<td>PYTHON_MARKETPLACE_MASTER, p-market, python-marketplace-inventory</td>
+</tr>
+<tr>
+<td><code>DISCOVERED_CONTENT.csv</code></td>
+<td>3</td>
+<td>3</td>
+<td>20794.3 KB</td>
+<td>41588.6 KB</td>
+<td>PYTHON_MARKETPLACE_MASTER, p-market, python-marketplace-inventory</td>
+</tr>
+<tr>
+<td><code>missed_python_paths.csv</code></td>
+<td>4</td>
+<td>2</td>
+<td>13426.1 KB</td>
+<td>40278.3 KB</td>
+<td>PYTHON_MARKETPLACE_MASTER, p-market</td>
+</tr>
+<tr>
+<td><code>PY_02_media_processing_image_tools_get-p...</code></td>
+<td>10</td>
+<td>2</td>
+<td>2552.6 KB</td>
+<td>22973.4 KB</td>
+<td>PYTHON_MARKETPLACE_MASTER, p-market</td>
+</tr>
+<tr>
+<td><code>PY_02_media_processing_image_tools_get-p...</code></td>
+<td>10</td>
+<td>2</td>
+<td>2552.6 KB</td>
+<td>22973.4 KB</td>
+<td>PYTHON_MARKETPLACE_MASTER, p-market</td>
+</tr>
+<tr>
+<td><code>get-pip_1.py</code></td>
+<td>10</td>
+<td>2</td>
+<td>2416.6 KB</td>
+<td>21749.4 KB</td>
+<td>PYTHON_MARKETPLACE_MASTER, p-market</td>
+</tr>
+<tr>
+<td><code>pyfiles_merged.csv</code></td>
+<td>4</td>
+<td>2</td>
+<td>4801.5 KB</td>
+<td>14404.5 KB</td>
+<td>PYTHON_MARKETPLACE_MASTER, p-market</td>
+</tr>
+<tr>
+<td><code>marketplace_inventory_OLD_20260410_19080...</code></td>
+<td>4</td>
+<td>2</td>
+<td>4612.7 KB</td>
+<td>13838.1 KB</td>
+<td>PYTHON_MARKETPLACE_MASTER, python-marketplace-inventory</td>
+</tr>
+<tr>
+<td><code>COMPREHENSIVE_SCAN_RESULTS.csv</code></td>
+<td>5</td>
+<td>3</td>
+<td>3279.9 KB</td>
+<td>13119.6 KB</td>
+<td>PYTHON_MARKETPLACE_MASTER, p-market, python-marketplace-inventory</td>
+</tr>
+<tr>
+<td><code>marketplace_inventory_CLEANED_OLD_202604...</code></td>
+<td>4</td>
+<td>2</td>
+<td>4370.7 KB</td>
+<td>13112.1 KB</td>
+<td>PYTHON_MARKETPLACE_MASTER, python-marketplace-inventory</td>
+</tr>
+<tr>
+<td><code>pyfiles.csv</code></td>
+<td>4</td>
+<td>2</td>
+<td>4301.4 KB</td>
+<td>12904.2 KB</td>
+<td>PYTHON_MARKETPLACE_MASTER, p-market</td>
+</tr>
+<tr>
+<td><code>python-source-files.csv</code></td>
+<td>2</td>
+<td>2</td>
+<td>11172.0 KB</td>
+<td>11172.0 KB</td>
+<td>PYTHON_MARKETPLACE_MASTER, p-market</td>
+</tr>
+<tr>
+<td><code>miscellaneous_pip-installer-bootstrap_2.py</code></td>
+<td>5</td>
+<td>2</td>
+<td>2583.3 KB</td>
+<td>10333.2 KB</td>
+<td>PYTHON_MARKETPLACE_MASTER, p-market</td>
+</tr>
+<tr>
+<td><code>miscellaneous_pip-installer-bootstrap_1.py</code></td>
+<td>5</td>
+<td>2</td>
+<td>2583.3 KB</td>
+<td>10333.2 KB</td>
+<td>PYTHON_MARKETPLACE_MASTER, p-market</td>
+</tr>
+<tr>
+<td><code>get-pip_set_183_copy_920.py</code></td>
+<td>5</td>
+<td>2</td>
+<td>2574.1 KB</td>
+<td>10296.4 KB</td>
+<td>PYTHON_MARKETPLACE_MASTER, p-market</td>
+</tr>
+<tr>
+<td><code>PY_02_media_processing_image_tools_get-p...</code></td>
+<td>5</td>
+<td>2</td>
+<td>2574.1 KB</td>
+<td>10296.4 KB</td>
+<td>PYTHON_MARKETPLACE_MASTER, p-market</td>
+</tr>
+<tr>
+<td><code>PY_02_media_processing_image_tools_get-p...</code></td>
+<td>5</td>
+<td>2</td>
+<td>2574.1 KB</td>
+<td>10296.4 KB</td>
+<td>PYTHON_MARKETPLACE_MASTER, p-market</td>
+</tr>
+<tr>
+<td><code>PY_02_media_processing_image_tools_get-p...</code></td>
+<td>5</td>
+<td>2</td>
+<td>2574.1 KB</td>
+<td>10296.4 KB</td>
+<td>PYTHON_MARKETPLACE_MASTER, p-market</td>
+</tr>
+<tr>
+<td><code>pip-installer-bootstrap_2.py</code></td>
+<td>5</td>
+<td>2</td>
+<td>2561.8 KB</td>
+<td>10247.2 KB</td>
+<td>PYTHON_MARKETPLACE_MASTER, p-market</td>
+</tr>
+<tr>
+<td><code>PY_02_media_processing_image_tools_get-p...</code></td>
+<td>5</td>
+<td>2</td>
+<td>2552.6 KB</td>
+<td>10210.4 KB</td>
+<td>PYTHON_MARKETPLACE_MASTER, p-market</td>
+</tr>
+<tr>
+<td><code>PY_02_media_processing_image_tools_get-p...</code></td>
+<td>5</td>
+<td>2</td>
+<td>2552.6 KB</td>
+<td>10210.4 KB</td>
+<td>PYTHON_MARKETPLACE_MASTER, p-market</td>
+</tr>
+<tr>
+<td><code>PY_02_media_processing_image_tools_get-p...</code></td>
+<td>5</td>
+<td>2</td>
+<td>2552.6 KB</td>
+<td>10210.4 KB</td>
+<td>PYTHON_MARKETPLACE_MASTER, p-market</td>
+</tr>
+<tr>
+<td><code>PY_02_media_processing_image_tools_get-p...</code></td>
+<td>5</td>
+<td>2</td>
+<td>2552.6 KB</td>
+<td>10210.4 KB</td>
+<td>PYTHON_MARKETPLACE_MASTER, p-market</td>
+</tr>
+<tr>
+<td><code>MASTER_INVENTORY.csv</code></td>
+<td>4</td>
+<td>2</td>
+<td>3051.1 KB</td>
+<td>9153.3 KB</td>
+<td>PYTHON_MARKETPLACE_MASTER, p-market</td>
+</tr>
+<tr>
+<td><code>all-directories-inventory.csv</code></td>
+<td>2</td>
+<td>2</td>
+<td>9007.2 KB</td>
+<td>9007.2 KB</td>
+<td>PYTHON_MARKETPLACE_MASTER, p-market</td>
+</tr>
+<tr>
+<td><code>SCRIPT_ANALYSIS_REPORT_OLD_20260410_1908...</code></td>
+<td>4</td>
+<td>2</td>
+<td>2944.8 KB</td>
+<td>8834.4 KB</td>
+<td>PYTHON_MARKETPLACE_MASTER, python-marketplace-inventory</td>
+</tr>
+<tr>
+<td><code>MISSED_SCRIPTS.csv</code></td>
+<td>5</td>
+<td>3</td>
+<td>2157.6 KB</td>
+<td>8630.4 KB</td>
+<td>PYTHON_MARKETPLACE_MASTER, p-market, python-marketplace-inventory</td>
+</tr>
+<tr>
+<td><code>YOUR_PYTHON_SCRIPTS_OLD_20260410_190806....</code></td>
+<td>4</td>
+<td>2</td>
+<td>2733.1 KB</td>
+<td>8199.3 KB</td>
+<td>PYTHON_MARKETPLACE_MASTER, python-marketplace-inventory</td>
+</tr>
+<tr>
+<td><code>added_scripts.csv</code></td>
+<td>4</td>
+<td>2</td>
+<td>2677.8 KB</td>
+<td>8033.4 KB</td>
+<td>PYTHON_MARKETPLACE_MASTER, p-market</td>
+</tr>
+<tr>
+<td><code>miscellaneous_simplify.py</code></td>
+<td>16</td>
+<td>2</td>
+<td>502.4 KB</td>
+<td>7536.0 KB</td>
+<td>PYTHON_MARKETPLACE_MASTER, p-market</td>
+</tr>
+<tr>
+<td><code>topics.py</code></td>
+<td>8</td>
+<td>2</td>
+<td>728.1 KB</td>
+<td>5096.7 KB</td>
+<td>PYTHON_MARKETPLACE_MASTER, p-market</td>
+</tr>
+<tr>
+<td><code>miscellaneous_simplify_1.py</code></td>
+<td>8</td>
+<td>2</td>
+<td>502.4 KB</td>
+<td>3516.8 KB</td>
+<td>PYTHON_MARKETPLACE_MASTER, p-market</td>
+</tr>
+<tr>
+<td><code>miscellaneous_simplify_2.py</code></td>
+<td>8</td>
+<td>2</td>
+<td>502.4 KB</td>
+<td>3516.8 KB</td>
+<td>PYTHON_MARKETPLACE_MASTER, p-market</td>
+</tr>
+<tr>
+<td><code>simplify_1_1.py</code></td>
+<td>8</td>
+<td>2</td>
+<td>502.4 KB</td>
+<td>3516.8 KB</td>
+<td>PYTHON_MARKETPLACE_MASTER, p-market</td>
+</tr>
+<tr>
+<td><code>user_agents.py</code></td>
+<td>20</td>
+<td>2</td>
+<td>111.7 KB</td>
+<td>2122.3 KB</td>
+<td>PYTHON_MARKETPLACE_MASTER, p-market</td>
+</tr>
+<tr>
+<td><code>instagram-social-platforms-instagram-scr...</code></td>
+<td>18</td>
+<td>2</td>
+<td>117.3 KB</td>
+<td>1994.1 KB</td>
+<td>PYTHON_MARKETPLACE_MASTER, p-market</td>
+</tr>
+<tr>
+<td><code>instagram-social-platforms-instagram-scr...</code></td>
+<td>16</td>
+<td>2</td>
+<td>117.3 KB</td>
+<td>1759.5 KB</td>
+<td>PYTHON_MARKETPLACE_MASTER, p-market</td>
+</tr>
+<tr>
+<td><code>python-intelligent-rename.py</code></td>
+<td>18</td>
+<td>2</td>
+<td>96.0 KB</td>
+<td>1632.0 KB</td>
+<td>PYTHON_MARKETPLACE_MASTER, p-market</td>
+</tr>
+<tr>
+<td><code>user_agents_1.py</code></td>
+<td>15</td>
+<td>2</td>
+<td>111.7 KB</td>
+<td>1563.8 KB</td>
+<td>PYTHON_MARKETPLACE_MASTER, p-market</td>
+</tr>
+<tr>
+<td><code>BeautifulSoup.py</code></td>
+<td>18</td>
+<td>2</td>
+<td>87.6 KB</td>
+<td>1489.2 KB</td>
+<td>PYTHON_MARKETPLACE_MASTER, p-market</td>
+</tr>
+<tr>
+<td><code>social_automation_instagram-social-platf...</code></td>
+<td>13</td>
+<td>2</td>
+<td>117.1 KB</td>
+<td>1405.2 KB</td>
+<td>PYTHON_MARKETPLACE_MASTER, p-market</td>
+</tr>
+<tr>
+<td><code>instagram-social-platforms-instagram-scr...</code></td>
+<td>13</td>
+<td>2</td>
+<td>117.1 KB</td>
+<td>1405.2 KB</td>
+<td>PYTHON_MARKETPLACE_MASTER, p-market</td>
+</tr>
+<tr>
+<td><code>social_automation_instagram-social-platf...</code></td>
+<td>13</td>
+<td>2</td>
+<td>117.1 KB</td>
+<td>1405.2 KB</td>
+<td>PYTHON_MARKETPLACE_MASTER, p-market</td>
+</tr>
+<tr>
+<td><code>user_agents_4.py</code></td>
+<td>13</td>
+<td>2</td>
+<td>111.7 KB</td>
+<td>1340.4 KB</td>
+<td>PYTHON_MARKETPLACE_MASTER, p-market</td>
+</tr>
+<tr>
+<td><code>long_context.py</code></td>
+<td>8</td>
+<td>2</td>
+<td>185.9 KB</td>
+<td>1301.3 KB</td>
+<td>PYTHON_MARKETPLACE_MASTER, p-market</td>
+</tr>
+<tr>
+<td><code>marketplace_inventory_REMOVED_OLD_202604...</code></td>
+<td>4</td>
+<td>2</td>
+<td>410.5 KB</td>
+<td>1231.5 KB</td>
+<td>PYTHON_MARKETPLACE_MASTER, python-marketplace-inventory</td>
+</tr>
+<tr>
+<td><code>missed_python_paths_filtered.csv</code></td>
+<td>4</td>
+<td>2</td>
+<td>404.9 KB</td>
+<td>1214.7 KB</td>
+<td>PYTHON_MARKETPLACE_MASTER, p-market</td>
+</tr>
+<tr>
+<td><code>instagram_1.py</code></td>
+<td>13</td>
+<td>2</td>
+<td>94.7 KB</td>
+<td>1136.4 KB</td>
+<td>PYTHON_MARKETPLACE_MASTER, p-market</td>
+</tr>
+<tr>
+<td><code>user_agents_3.py</code></td>
+<td>10</td>
+<td>2</td>
+<td>111.7 KB</td>
+<td>1005.3 KB</td>
+<td>PYTHON_MARKETPLACE_MASTER, p-market</td>
+</tr>
+<tr>
+<td><code>user_agents_2.py</code></td>
+<td>10</td>
+<td>2</td>
+<td>111.7 KB</td>
+<td>1005.3 KB</td>
+<td>PYTHON_MARKETPLACE_MASTER, p-market</td>
+</tr>
+<tr>
+<td><code>intelligent_medium_automation_1.py</code></td>
+<td>13</td>
+<td>2</td>
+<td>78.6 KB</td>
+<td>943.2 KB</td>
+<td>PYTHON_MARKETPLACE_MASTER, p-market</td>
+</tr>
+<tr>
+<td><code>re_custom.py</code></td>
+<td>13</td>
+<td>2</td>
+<td>75.9 KB</td>
+<td>910.8 KB</td>
+<td>PYTHON_MARKETPLACE_MASTER, p-market</td>
+</tr>
+<tr>
+<td><code>_pydecimal.py</code></td>
+<td>5</td>
+<td>2</td>
+<td>223.3 KB</td>
+<td>893.2 KB</td>
+<td>PYTHON_MARKETPLACE_MASTER, p-market</td>
+</tr>
+<tr>
+<td><code>agent.py</code></td>
+<td>13</td>
+<td>2</td>
+<td>74.3 KB</td>
+<td>891.6 KB</td>
+<td>PYTHON_MARKETPLACE_MASTER, p-market</td>
+</tr>
+<tr>
+<td><code>listings_database.db</code></td>
+<td>2</td>
+<td>2</td>
+<td>880.0 KB</td>
+<td>880.0 KB</td>
+<td>PYTHON_MARKETPLACE_MASTER, p-market</td>
+</tr>
+<tr>
+<td><code>file_management_python-intelligent-renam...</code></td>
+<td>10</td>
+<td>2</td>
+<td>95.6 KB</td>
+<td>860.4 KB</td>
+<td>PYTHON_MARKETPLACE_MASTER, p-market</td>
+</tr>
+<tr>
+<td><code>ultra.py</code></td>
+<td>10</td>
+<td>2</td>
+<td>94.2 KB</td>
+<td>847.8 KB</td>
+<td>PYTHON_MARKETPLACE_MASTER, p-market</td>
+</tr>
+<tr>
+<td><code>miscellaneous_ultra.py</code></td>
+<td>10</td>
+<td>2</td>
+<td>82.8 KB</td>
+<td>745.2 KB</td>
+<td>PYTHON_MARKETPLACE_MASTER, p-market</td>
+</tr>
+<tr>
+<td><code>TOP_MARKETABLE_SCRIPTS.csv</code></td>
+<td>5</td>
+<td>3</td>
+<td>176.3 KB</td>
+<td>705.2 KB</td>
+<td>PYTHON_MARKETPLACE_MASTER, p-market, python-marketplace-inventory</td>
+</tr>
+<tr>
+<td><code>automation_platform_1.py</code></td>
+<td>15</td>
+<td>2</td>
+<td>50.1 KB</td>
+<td>701.4 KB</td>
+<td>PYTHON_MARKETPLACE_MASTER, p-market</td>
+</tr>
+<tr>
+<td><code>miscellaneous_hot_trending_content_engin...</code></td>
+<td>13</td>
+<td>2</td>
+<td>57.5 KB</td>
+<td>690.0 KB</td>
+<td>PYTHON_MARKETPLACE_MASTER, p-market</td>
+</tr>
+<tr>
+<td><code>seo_domination_engine.py</code></td>
+<td>13</td>
+<td>2</td>
+<td>57.3 KB</td>
+<td>687.6 KB</td>
+<td>PYTHON_MARKETPLACE_MASTER, p-market</td>
+</tr>
+<tr>
+<td><code>trainer_builder_1.py</code></td>
+<td>15</td>
+<td>2</td>
+<td>47.5 KB</td>
+<td>665.0 KB</td>
+<td>PYTHON_MARKETPLACE_MASTER, p-market</td>
+</tr>
+<tr>
+<td><code>synthesize.py</code></td>
+<td>13</td>
+<td>2</td>
+<td>55.0 KB</td>
+<td>660.0 KB</td>
+<td>PYTHON_MARKETPLACE_MASTER, p-market</td>
+</tr>
+<tr>
+<td><code>ECOSYSTEM_MANAGEMENT_AGENT.py</code></td>
+<td>15</td>
+<td>2</td>
+<td>46.7 KB</td>
+<td>653.8 KB</td>
+<td>PYTHON_MARKETPLACE_MASTER, p-market</td>
+</tr>
+<tr>
+<td><code>organize-files-intelligent.py</code></td>
+<td>18</td>
+<td>2</td>
+<td>37.7 KB</td>
+<td>640.9 KB</td>
+<td>PYTHON_MARKETPLACE_MASTER, p-market</td>
+</tr>
+<tr>
+<td><code>ADVANCED_CONTENT_AWARE_ANALYZER.py</code></td>
+<td>15</td>
+<td>2</td>
+<td>45.1 KB</td>
+<td>631.4 KB</td>
+<td>PYTHON_MARKETPLACE_MASTER, p-market</td>
+</tr>
+<tr>
+<td><code>TOP_MARKETABLE_SCRIPTS_OLD_20260410_1908...</code></td>
+<td>4</td>
+<td>2</td>
+<td>192.5 KB</td>
+<td>577.5 KB</td>
+<td>PYTHON_MARKETPLACE_MASTER, python-marketplace-inventory</td>
+</tr>
+<tr>
+<td><code>turtle.py</code></td>
+<td>5</td>
+<td>2</td>
+<td>140.4 KB</td>
+<td>561.6 KB</td>
+<td>PYTHON_MARKETPLACE_MASTER, p-market</td>
+</tr>
+<tr>
+<td><code>audio_intelligence_seo.py</code></td>
+<td>18</td>
+<td>2</td>
+<td>32.9 KB</td>
+<td>559.3 KB</td>
+<td>PYTHON_MARKETPLACE_MASTER, p-market</td>
+</tr>
+<tr>
+<td><code>COPIED_FILES_INDEX.csv</code></td>
+<td>4</td>
+<td>2</td>
+<td>185.5 KB</td>
+<td>556.5 KB</td>
+<td>PYTHON_MARKETPLACE_MASTER, p-market</td>
+</tr>
+<tr>
+<td><code>intelligent_medium_automation_1_1.py</code></td>
+<td>8</td>
+<td>2</td>
+<td>78.6 KB</td>
+<td>550.2 KB</td>
+<td>PYTHON_MARKETPLACE_MASTER, p-market</td>
+</tr>
+<tr>
+<td><code>intelligent_medium_automation_2.py</code></td>
+<td>8</td>
+<td>2</td>
+<td>78.6 KB</td>
+<td>550.2 KB</td>
+<td>PYTHON_MARKETPLACE_MASTER, p-market</td>
+</tr>
+<tr>
+<td><code>convert_vid_from_file-organizer_1.py</code></td>
+<td>10</td>
+<td>2</td>
+<td>61.0 KB</td>
+<td>549.0 KB</td>
+<td>PYTHON_MARKETPLACE_MASTER, p-market</td>
+</tr>
+<tr>
+<td><code>enhanced_content_analyzer_set_149_copy_7...</code></td>
+<td>15</td>
+<td>2</td>
+<td>37.6 KB</td>
+<td>526.4 KB</td>
+<td>PYTHON_MARKETPLACE_MASTER, p-market</td>
+</tr>
+<tr>
+<td><code>model_config.py</code></td>
+<td>8</td>
+<td>2</td>
+<td>73.9 KB</td>
+<td>517.3 KB</td>
+<td>PYTHON_MARKETPLACE_MASTER, p-market</td>
+</tr>
+<tr>
+<td><code>hot_trending_content_engine_1.py</code></td>
+<td>10</td>
+<td>2</td>
+<td>57.2 KB</td>
+<td>514.8 KB</td>
+<td>PYTHON_MARKETPLACE_MASTER, p-market</td>
+</tr>
+<tr>
+<td><code>miscellaneous_dualdomainstrategy-v1.py</code></td>
+<td>15</td>
+<td>2</td>
+<td>36.7 KB</td>
+<td>513.8 KB</td>
+<td>PYTHON_MARKETPLACE_MASTER, p-market</td>
+</tr>
+<tr>
+<td><code>enhance_heavenly_hands.py</code></td>
+<td>15</td>
+<td>2</td>
+<td>36.3 KB</td>
+<td>508.2 KB</td>
+<td>PYTHON_MARKETPLACE_MASTER, p-market</td>
+</tr>
+<tr>
+<td><code>enhance_heavenly_hands_working.py</code></td>
+<td>15</td>
+<td>2</td>
+<td>35.9 KB</td>
+<td>502.6 KB</td>
+<td>PYTHON_MARKETPLACE_MASTER, p-market</td>
+</tr>
+<tr>
+<td><code>downloader_3.py</code></td>
+<td>10</td>
+<td>2</td>
+<td>55.2 KB</td>
+<td>496.8 KB</td>
+<td>PYTHON_MARKETPLACE_MASTER, p-market</td>
+</tr>
+<tr>
+<td><code>inspect.py</code></td>
+<td>5</td>
+<td>2</td>
+<td>121.5 KB</td>
+<td>486.0 KB</td>
+<td>PYTHON_MARKETPLACE_MASTER, p-market</td>
+</tr>
+<tr>
+<td><code>content_aware_analyzer_1.py</code></td>
+<td>10</td>
+<td>2</td>
+<td>53.1 KB</td>
+<td>477.9 KB</td>
+<td>PYTHON_MARKETPLACE_MASTER, p-market</td>
+</tr>
+<tr>
+<td><code>instagram-social-platforms-instagram-scr...</code></td>
+<td>5</td>
+<td>2</td>
+<td>117.3 KB</td>
+<td>469.2 KB</td>
+<td>PYTHON_MARKETPLACE_MASTER, p-market</td>
+</tr>
+<tr>
+<td><code>instagram-social-platforms-instagram-scr...</code></td>
+<td>5</td>
+<td>2</td>
+<td>117.3 KB</td>
+<td>469.2 KB</td>
+<td>PYTHON_MARKETPLACE_MASTER, p-market</td>
+</tr>
+<tr>
+<td><code>instagram-social-platforms-instagram-scr...</code></td>
+<td>5</td>
+<td>2</td>
+<td>117.3 KB</td>
+<td>469.2 KB</td>
+<td>PYTHON_MARKETPLACE_MASTER, p-market</td>
+</tr>
+<tr>
+<td><code>instagram-social-platforms-instagram-scr...</code></td>
+<td>5</td>
+<td>2</td>
+<td>117.3 KB</td>
+<td>469.2 KB</td>
+<td>PYTHON_MARKETPLACE_MASTER, p-market</td>
+</tr>
+<tr>
+<td><code>instagram-social-platforms-instagram-scr...</code></td>
+<td>5</td>
+<td>2</td>
+<td>117.3 KB</td>
+<td>469.2 KB</td>
+<td>PYTHON_MARKETPLACE_MASTER, p-market</td>
+</tr>
+<tr>
+<td><code>social_automation_instagram-social-platf...</code></td>
+<td>5</td>
+<td>2</td>
+<td>117.1 KB</td>
+<td>468.4 KB</td>
+<td>PYTHON_MARKETPLACE_MASTER, p-market</td>
+</tr>
+<tr>
+<td><code>instagram-social-platforms-instagram-scr...</code></td>
+<td>5</td>
+<td>2</td>
+<td>117.1 KB</td>
+<td>468.4 KB</td>
+<td>PYTHON_MARKETPLACE_MASTER, p-market</td>
+</tr>
+<tr>
+<td><code>instagram-social-platforms-instagram-scr...</code></td>
+<td>5</td>
+<td>2</td>
+<td>117.1 KB</td>
+<td>468.4 KB</td>
+<td>PYTHON_MARKETPLACE_MASTER, p-market</td>
+</tr>
+<tr>
+<td><code>instagram-social-platforms-instagram-scr...</code></td>
+<td>5</td>
+<td>2</td>
+<td>117.1 KB</td>
+<td>468.4 KB</td>
+<td>PYTHON_MARKETPLACE_MASTER, p-market</td>
+</tr>
+<tr>
+<td><code>instagram-social-platforms-instagram-scr...</code></td>
+<td>5</td>
+<td>2</td>
+<td>117.1 KB</td>
+<td>468.4 KB</td>
+<td>PYTHON_MARKETPLACE_MASTER, p-market</td>
+</tr>
+<tr>
+<td><code>instagram-social-platforms-instagram-scr...</code></td>
+<td>5</td>
+<td>2</td>
+<td>117.1 KB</td>
+<td>468.4 KB</td>
+<td>PYTHON_MARKETPLACE_MASTER, p-market</td>
+</tr>
+<tr>
+<td><code>social_automation_instagram-social-platf...</code></td>
+<td>5</td>
+<td>2</td>
+<td>117.1 KB</td>
+<td>468.4 KB</td>
+<td>PYTHON_MARKETPLACE_MASTER, p-market</td>
+</tr>
+<tr>
+<td><code>social_automation_instagram-social-platf...</code></td>
+<td>5</td>
+<td>2</td>
+<td>117.1 KB</td>
+<td>468.4 KB</td>
+<td>PYTHON_MARKETPLACE_MASTER, p-market</td>
+</tr>
+<tr>
+<td><code>enhanced_image_pipeline_set_0_copy_1_1.py</code></td>
+<td>10</td>
+<td>2</td>
+<td>51.6 KB</td>
+<td>464.4 KB</td>
+<td>PYTHON_MARKETPLACE_MASTER, p-market</td>
+</tr>
+<tr>
+<td><code>parse_vid_from_file-organizer_1.py</code></td>
+<td>10</td>
+<td>2</td>
+<td>51.5 KB</td>
+<td>463.5 KB</td>
+<td>PYTHON_MARKETPLACE_MASTER, p-market</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<p><strong>Report generated:</strong> 2026-04-11 02:27:08
+<strong>Report saved:</strong> /Users/steven/python-marketplace-inventory/FILENAME_DUPLICATE_DETAILED.md</p>
+
+    </article>
+  </div>
+</body>
+</html>

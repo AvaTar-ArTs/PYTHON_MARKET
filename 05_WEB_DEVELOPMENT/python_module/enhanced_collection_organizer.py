@@ -148,8 +148,12 @@ class NocturneCollectionOrganizer:
                                 "filename": file,
                                 "original_path": str(file_path),
                                 "file_size": stat.st_size,
-                                "created_at": datetime.fromtimestamp(stat.st_ctime).isoformat(),
-                                "modified_at": datetime.fromtimestamp(stat.st_mtime).isoformat(),
+                                "created_at": datetime.fromtimestamp(
+                                    stat.st_ctime
+                                ).isoformat(),
+                                "modified_at": datetime.fromtimestamp(
+                                    stat.st_mtime
+                                ).isoformat(),
                             }
 
                             tracks_found.append(track_info)
@@ -163,7 +167,9 @@ class NocturneCollectionOrganizer:
 
         # Extract album name from path structure
         original_path = Path(track_info["original_path"])
-        album_name = original_path.parent.name  # Assuming parent directory is album name
+        album_name = (
+            original_path.parent.name
+        )  # Assuming parent directory is album name
 
         # Insert or update track
         cursor.execute(
@@ -267,7 +273,9 @@ class NocturneCollectionOrganizer:
 
         with open(report_path, "w") as f:
             f.write("# NocturneMelodies Collection Organization Report\n\n")
-            f.write(f"**Generated on:** {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}\n\n")
+            f.write(
+                f"**Generated on:** {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}\n\n"
+            )
 
             f.write("## Collection Summary\n")
             f.write(f"- **Total Tracks:** {self.metadata['total_tracks']:,}\n")
@@ -275,7 +283,9 @@ class NocturneCollectionOrganizer:
             f.write(
                 f"- **Total Size:** {self.metadata['total_size']:,} bytes ({self.metadata['total_size'] / (1024 * 1024):.2f} MB)\n"
             )
-            f.write(f"- **Organization Version:** {self.metadata['organization_version']}\n\n")
+            f.write(
+                f"- **Organization Version:** {self.metadata['organization_version']}\n\n"
+            )
 
             # Get top albums by track count
             conn = sqlite3.connect(self.db_path)

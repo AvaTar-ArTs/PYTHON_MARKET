@@ -154,7 +154,7 @@ class DDPM(torch.nn.Module):
             if reset_ema:
                 assert self.use_ema
                 print(
-                    f"Resetting ema to pure model weights. This is useful when restoring from an ema-only checkpoint."
+                    "Resetting ema to pure model weights. This is useful when restoring from an ema-only checkpoint."
                 )
                 self.model_ema = LitEma(self.model)
         if reset_num_ema_updates:
@@ -214,9 +214,9 @@ class DDPM(torch.nn.Module):
         self.num_timesteps = int(timesteps)
         self.linear_start = linear_start
         self.linear_end = linear_end
-        assert alphas_cumprod.shape[0] == self.num_timesteps, (
-            "alphas have to be defined for each timestep"
-        )
+        assert (
+            alphas_cumprod.shape[0] == self.num_timesteps
+        ), "alphas have to be defined for each timestep"
 
         to_torch = partial(torch.tensor, dtype=torch.float32)
 
@@ -330,7 +330,7 @@ class DDPM(torch.nn.Module):
                 desc="Fitting old weights to new weights",
                 total=n_params,
             ):
-                if not name in sd:
+                if name not in sd:
                     continue
                 old_shape = sd[name].shape
                 new_shape = param.shape
@@ -731,7 +731,7 @@ class LatentDiffusion(DDPM):
             if reset_ema:
                 assert self.use_ema
                 print(
-                    f"Resetting ema to pure model weights. This is useful when restoring from an ema-only checkpoint."
+                    "Resetting ema to pure model weights. This is useful when restoring from an ema-only checkpoint."
                 )
                 self.model_ema = LitEma(self.model)
         if reset_num_ema_updates:
@@ -764,9 +764,9 @@ class LatentDiffusion(DDPM):
             and batch_idx == 0
             and not self.restarted_from_ckpt
         ):
-            assert self.scale_factor == 1.0, (
-                "rather not use custom rescaling and std-rescaling simultaneously"
-            )
+            assert (
+                self.scale_factor == 1.0
+            ), "rather not use custom rescaling and std-rescaling simultaneously"
             # set rescale weight to 1./std of encodings
             print("### USING STD-RESCALING ###")
             x = super().get_input(batch, self.first_stage_key)
@@ -1288,9 +1288,11 @@ class LatentDiffusion(DDPM):
         if cond is not None:
             if isinstance(cond, dict):
                 cond = {
-                    key: cond[key][:batch_size]
-                    if not isinstance(cond[key], list)
-                    else list(map(lambda x: x[:batch_size], cond[key]))
+                    key: (
+                        cond[key][:batch_size]
+                        if not isinstance(cond[key], list)
+                        else list(map(lambda x: x[:batch_size], cond[key]))
+                    )
                     for key in cond
                 }
             else:
@@ -1437,9 +1439,11 @@ class LatentDiffusion(DDPM):
         if cond is not None:
             if isinstance(cond, dict):
                 cond = {
-                    key: cond[key][:batch_size]
-                    if not isinstance(cond[key], list)
-                    else list(map(lambda x: x[:batch_size], cond[key]))
+                    key: (
+                        cond[key][:batch_size]
+                        if not isinstance(cond[key], list)
+                        else list(map(lambda x: x[:batch_size], cond[key]))
+                    )
                     for key in cond
                 }
             else:
@@ -2188,9 +2192,9 @@ class LatentInpaintDiffusion(LatentFinetuneDiffusion):
         self, batch, k, cond_key=None, bs=None, return_first_stage_outputs=False
     ):
         # note: restricted to non-trainable encoders currently
-        assert not self.cond_stage_trainable, (
-            "trainable cond stages not yet supported for inpainting"
-        )
+        assert (
+            not self.cond_stage_trainable
+        ), "trainable cond stages not yet supported for inpainting"
         z, c, x, xrec, xc = super().get_input(
             batch,
             self.first_stage_key,
@@ -2249,9 +2253,9 @@ class LatentDepth2ImageDiffusion(LatentFinetuneDiffusion):
         self, batch, k, cond_key=None, bs=None, return_first_stage_outputs=False
     ):
         # note: restricted to non-trainable encoders currently
-        assert not self.cond_stage_trainable, (
-            "trainable cond stages not yet supported for depth2img"
-        )
+        assert (
+            not self.cond_stage_trainable
+        ), "trainable cond stages not yet supported for depth2img"
         z, c, x, xrec, xc = super().get_input(
             batch,
             self.first_stage_key,
@@ -2336,9 +2340,9 @@ class LatentUpscaleFinetuneDiffusion(LatentFinetuneDiffusion):
         self, batch, k, cond_key=None, bs=None, return_first_stage_outputs=False
     ):
         # note: restricted to non-trainable encoders currently
-        assert not self.cond_stage_trainable, (
-            "trainable cond stages not yet supported for upscaling-ft"
-        )
+        assert (
+            not self.cond_stage_trainable
+        ), "trainable cond stages not yet supported for upscaling-ft"
         z, c, x, xrec, xc = super().get_input(
             batch,
             self.first_stage_key,

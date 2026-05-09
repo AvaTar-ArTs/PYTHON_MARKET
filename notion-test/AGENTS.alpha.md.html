@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Repository Guidelines</title>
+  <style>
+    :root {
+      --bg: #f6f1e8;
+      --paper: #fffdf8;
+      --ink: #1f2933;
+      --muted: #5c6773;
+      --line: #e6dcc9;
+      --accent: #0f766e;
+      --accent-soft: #dff5f2;
+      --code: #f4efe5;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at top right, #f4e7cf 0, transparent 28%),
+        linear-gradient(180deg, #fbf7ef 0%, var(--bg) 100%);
+      font-family: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", serif;
+      line-height: 1.65;
+    }
+    .shell {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 32px 20px 80px;
+    }
+    .masthead {
+      margin-bottom: 24px;
+      padding: 24px 28px;
+      background: rgba(255, 253, 248, 0.88);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      backdrop-filter: blur(8px);
+    }
+    .eyebrow {
+      margin: 0 0 10px;
+      color: var(--accent);
+      font: 600 12px/1.2 ui-monospace, "SFMono-Regular", Menlo, monospace;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    h1 {
+      margin: 0;
+      font-size: clamp(2rem, 4vw, 3.4rem);
+      line-height: 1.05;
+    }
+    .meta {
+      margin-top: 14px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+    .meta a {
+      color: var(--accent);
+    }
+    article {
+      padding: 32px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      box-shadow: 0 10px 30px rgba(94, 82, 64, 0.08);
+      overflow-wrap: anywhere;
+    }
+    article > :first-child {
+      margin-top: 0;
+    }
+    h1, h2, h3, h4 {
+      line-height: 1.15;
+      margin-top: 1.4em;
+      margin-bottom: 0.5em;
+    }
+    p, li {
+      font-size: 1.02rem;
+    }
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+    code {
+      padding: 0.15em 0.4em;
+      background: var(--code);
+      border-radius: 6px;
+      font: 0.92em ui-monospace, "SFMono-Regular", Menlo, monospace;
+    }
+    pre {
+      overflow-x: auto;
+      padding: 16px 18px;
+      background: #1f2933;
+      color: #f8fafc;
+      border-radius: 14px;
+    }
+    pre code {
+      background: transparent;
+      padding: 0;
+      color: inherit;
+    }
+    blockquote {
+      margin: 1.25rem 0;
+      padding: 0.75rem 1rem;
+      border-left: 4px solid var(--accent);
+      background: var(--accent-soft);
+      color: #153b39;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1.25rem 0;
+      font-size: 0.97rem;
+    }
+    th, td {
+      padding: 10px 12px;
+      border: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: #f7f0e2;
+    }
+    img {
+      max-width: 100%;
+      height: auto;
+    }
+    ul, ol {
+      padding-left: 1.4rem;
+    }
+    @media (max-width: 700px) {
+      .shell {
+        padding: 16px 12px 56px;
+      }
+      .masthead, article {
+        padding: 20px;
+        border-radius: 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <section class="masthead">
+      <p class="eyebrow">PYTHON MARKETPLACE MASTER</p>
+      <h1>Repository Guidelines</h1>
+      <div class="meta">
+        Source: <a href="AGENTS.alpha.md">notion-test/AGENTS.alpha.md</a><br>
+        Generated: 2026-04-26 14:18:46 EDT<br>
+        <a href="../HTML_EXPORT_INDEX.html">HTML export index</a>
+      </div>
+    </section>
+    <article>
+<h1>Repository Guidelines</h1>
+<h2>Project Structure &amp; Module Organization</h2>
+<ul>
+<li><code>src/index.ts</code> defines the worker and capabilities.</li>
+<li><code>.examples/</code> has focused samples (sync, tool, automation, OAuth).</li>
+<li>Generated: <code>dist/</code> build output, <code>workers.json</code> CLI config.</li>
+</ul>
+<h2>Worker &amp; Capability API (SDK)</h2>
+<ul>
+<li><code>@project-ajax/sdk</code> provides <code>Worker</code>, schema helpers, and builders; <code>@project-ajax/cli</code> powers <code>npx workers ...</code>.</li>
+<li>Capability keys are unique strings used by the CLI (e.g., <code>npx workers exec tasksSync</code>).</li>
+</ul>
+<pre><code class="language-ts">import { Worker } from &quot;@project-ajax/sdk&quot;;
+import * as Builder from &quot;@project-ajax/sdk/builder&quot;;
+import * as Schema from &quot;@project-ajax/sdk/schema&quot;;
+
+const worker = new Worker();
+export default worker;
+
+worker.sync(&quot;tasksSync&quot;, {
+	primaryKeyProperty: &quot;ID&quot;,
+	schema: { defaultName: &quot;Tasks&quot;, properties: { Name: Schema.title(), ID: Schema.richText() } },
+	execute: async (_state, { notion }) =&gt; ({
+		changes: [{ type: &quot;upsert&quot;, key: &quot;1&quot;, properties: { Name: Builder.title(&quot;Write docs&quot;), ID: Builder.richText(&quot;1&quot;) } }],
+		hasMore: false,
+	}),
+});
+
+worker.tool(&quot;sayHello&quot;, {
+	title: &quot;Say Hello&quot;,
+	description: &quot;Return a greeting&quot;,
+	schema: { type: &quot;object&quot;, properties: { name: { type: &quot;string&quot; } }, required: [&quot;name&quot;], additionalProperties: false },
+	execute: ({ name }, { notion }) =&gt; `Hello, ${name}`,
+});
+
+worker.automation(&quot;sendWelcomeEmail&quot;, {
+	title: &quot;Send Welcome Email&quot;,
+	description: &quot;Runs from a database automation&quot;,
+	execute: async (event, { notion }) =&gt; {},
+});
+
+worker.oauth(&quot;googleAuth&quot;, { name: &quot;my-google-auth&quot;, provider: &quot;google&quot; });
+</code></pre>
+<ul>
+<li>
+<p>All <code>execute</code> handlers receive a Notion SDK client in the second argument as <code>context.notion</code>.</p>
+</li>
+<li>
+<p>For user-managed OAuth, supply <code>name</code>, <code>authorizationEndpoint</code>, <code>tokenEndpoint</code>, <code>clientId</code>, <code>clientSecret</code>, and <code>scope</code> (optional: <code>authorizationParams</code>, <code>callbackUrl</code>, <code>accessTokenExpireMs</code>).</p>
+</li>
+</ul>
+<h3>Sync</h3>
+<h4>Strategy and Pagination</h4>
+<p>Syncs run in a &quot;sync cycle&quot;: a back-to-back chain of <code>execute</code> calls that starts at a scheduled trigger and ends when an execution returns <code>hasMore: false</code>. By default, syncs run every 30 minutes. Set <code>schedule</code> to an interval like <code>&quot;15m&quot;</code>, <code>&quot;1h&quot;</code>, <code>&quot;1d&quot;</code> (min <code>&quot;1m&quot;</code>, max <code>&quot;7d&quot;</code>), or <code>&quot;continuous&quot;</code> to run as fast as possible.</p>
+<ul>
+<li>Always use pagination, when available. Returning too many changes in one execution will fail. Start with batch sizes of ~100 changes.</li>
+<li><code>mode=replace</code> is simpler, and fine for smaller syncs (&lt;10k)</li>
+<li>Use <code>mode=incremental</code> when the sync could return a lot of data (&gt;10k), eg for SaaS tools like Salesforce or Stripe</li>
+<li>When using <code>mode=incremental</code>, emit delete markers as needed if easy to do (below)</li>
+</ul>
+<p><strong>Sync strategy (<code>mode</code>):</strong></p>
+<ul>
+<li><code>replace</code>: each sync cycle must return the full dataset. After the final <code>hasMore: false</code>, any records not seen during that cycle are deleted.</li>
+<li><code>incremental</code>: each sync cycle returns a subset of the full dataset (usually the changes since the last run). Deletions must be explicit via <code>{ type: &quot;delete&quot;, key: &quot;...&quot; }</code>. Records not mentioned are left unchanged.</li>
+</ul>
+<p><strong>How pagination works:</strong></p>
+<ol>
+<li>Return a batch of changes with <code>hasMore: true</code> and a <code>nextState</code> value</li>
+<li>The runtime calls <code>execute</code> again with that state</li>
+<li>Continue until you return <code>hasMore: false</code></li>
+</ol>
+<p><strong>Example replace sync:</strong></p>
+<pre><code class="language-ts">worker.sync(&quot;paginatedSync&quot;, {
+	mode: &quot;replace&quot;,
+	primaryKeyProperty: &quot;ID&quot;,
+	schema: { defaultName: &quot;Records&quot;, properties: { Name: Schema.title(), ID: Schema.richText() } },
+	execute: async (state, { notion }) =&gt; {
+		const page = state?.page ?? 1;
+		const pageSize = 100;
+		const { items, hasMore } = await fetchPage(page, pageSize);
+		return {
+			changes: items.map((item) =&gt; ({
+				type: &quot;upsert&quot;,
+				key: item.id,
+				properties: { Name: Builder.title(item.name), ID: Builder.richText(item.id) },
+			})),
+			hasMore,
+			nextState: hasMore ? { page: page + 1 } : undefined,
+		};
+	},
+});
+</code></pre>
+<p><strong>State types:</strong> The <code>nextState</code> can be any serializable value—a cursor string, page number, timestamp, or complex object. Type your execute function's <code>state</code> to match.</p>
+<p><strong>Incremental example (changes only, with deletes):</strong></p>
+<pre><code class="language-ts">worker.sync(&quot;incrementalSync&quot;, {
+	primaryKeyProperty: &quot;ID&quot;,
+	mode: &quot;incremental&quot;,
+	schema: { defaultName: &quot;Records&quot;, properties: { Name: Schema.title(), ID: Schema.richText() } },
+	execute: async (state, { notion }) =&gt; {
+		const { upserts, deletes, nextCursor } = await fetchChanges(state?.cursor);
+		return {
+			changes: [
+				...upserts.map((item) =&gt; ({
+					type: &quot;upsert&quot;,
+					key: item.id,
+					properties: { Name: Builder.title(item.name), ID: Builder.richText(item.id) },
+				})),
+				...deletes.map((id) =&gt; ({ type: &quot;delete&quot;, key: id })),
+			],
+			hasMore: Boolean(nextCursor),
+			nextState: nextCursor ? { cursor: nextCursor } : undefined,
+		};
+	},
+});
+</code></pre>
+<h4>Relations</h4>
+<p>Two syncs can relate to one another using <code>Schema.relation(relatedSyncKey)</code> and <code>Builder.relation(primaryKey)</code> entries inside an array.</p>
+<pre><code class="language-ts">worker.sync(&quot;projectsSync&quot;, {
+	primaryKeyProperty: &quot;Project ID&quot;,
+	...
+});
+
+// Example sync worker that syncs sample tasks to a database
+worker.sync(&quot;tasksSync&quot;, {
+	primaryKeyProperty: &quot;Task ID&quot;,
+	...
+	schema: {
+		...
+		properties: {
+			...
+			Project: Schema.relation(&quot;projectsSync&quot;, {
+				// Optionally configure a two-way relation. This will automatically create the
+				// &quot;Tasks&quot; property on the project synced database: there is no need
+				// to configure &quot;Tasks&quot; on the projectSync capability.
+				twoWay: true, relatedPropertyName: &quot;Tasks&quot;
+			}),
+		},
+	},
+
+	execute: async () =&gt; {
+		// Return sample tasks as database entries
+		const tasks = fetchTasks()
+		const changes = tasks.map((task) =&gt; ({
+			type: &quot;upsert&quot; as const,
+			key: task.id,
+			properties: {
+				...
+				Project: [Builder.relation(task.projectId)],
+			},
+		}));
+
+		return {
+			changes,
+			hasMore: false,
+		};
+	},
+});
+</code></pre>
+<h2>Build, Test, and Development Commands</h2>
+<ul>
+<li>Node &gt;= 22 and npm &gt;= 10.9.2 (see <code>package.json</code> engines).</li>
+<li><code>npm run dev</code>: run <code>src/index.ts</code> with live reload.</li>
+<li><code>npm run build</code>: compile TypeScript to <code>dist/</code>.</li>
+<li><code>npm run check</code>: type-check only (no emit).</li>
+<li><code>npx workers auth login [--env=dev]</code>: connect to a Notion workspace.</li>
+<li><code>npx workers deploy</code>: build and publish capabilities.</li>
+<li><code>npx workers exec &lt;capability&gt;</code>: run a sync or tool.</li>
+<li><code>npx workers pack</code>: create a tarball; uses Git when available (respects <code>.gitignore</code>), always skips <code>node_modules</code>, <code>dist</code>, <code>workers.json</code>, <code>workers.*.json</code>, <code>.env</code>, and <code>.env.*</code>, and works in non-git repos.</li>
+</ul>
+<h2>Debugging &amp; Monitoring Runs</h2>
+<p>Use <code>npx workers runs</code> to inspect run history and logs.</p>
+<p><strong>List recent runs:</strong></p>
+<pre><code class="language-shell">npx workers runs list
+</code></pre>
+<p><strong>Get logs for a specific run:</strong></p>
+<pre><code class="language-shell">npx workers runs logs &lt;runId&gt;
+</code></pre>
+<p><strong>Get logs for the latest run (any capability):</strong></p>
+<pre><code class="language-shell">npx workers runs list --plain | head -n1 | cut -f1 | xargs npx workers runs logs
+</code></pre>
+<p><strong>Get logs for the latest run of a specific capability:</strong></p>
+<pre><code class="language-shell">npx workers runs list --plain | grep tasksSync | head -n1 | cut -f1 | xargs npx workers runs logs
+</code></pre>
+<p>The <code>--plain</code> flag outputs tab-separated values without formatting, making it easy to pipe to other commands.</p>
+<h2>Coding Style &amp; Naming Conventions</h2>
+<ul>
+<li>TypeScript with <code>strict</code> enabled; keep types explicit when shaping I/O.</li>
+<li>Use tabs for indentation; capability keys in lowerCamelCase.</li>
+</ul>
+<h2>Testing Guidelines</h2>
+<ul>
+<li>No test runner configured; validate with <code>npm run check</code> and a deploy/exec loop.</li>
+</ul>
+<h2>Commit &amp; Pull Request Guidelines</h2>
+<ul>
+<li>Messages typically use <code>feat(scope): ...</code>, <code>TASK-123: ...</code>, or version bumps.</li>
+<li>PRs should describe changes, list commands run, and update examples if behavior changes.</li>
+</ul>
+
+    </article>
+  </div>
+</body>
+</html>

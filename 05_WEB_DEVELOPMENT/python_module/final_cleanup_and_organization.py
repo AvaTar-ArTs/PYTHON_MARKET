@@ -94,19 +94,32 @@ def classify_directory_content(dir_path):
         ]
     ):
         return "MUSIC/COLLECTIONS/In_This_Alley_Where_I_Hide"
-    elif any(keyword in dir_name for keyword in ["willow", "whisp", "willow whispers", "whispers"]):
+    elif any(
+        keyword in dir_name
+        for keyword in ["willow", "whisp", "willow whispers", "whispers"]
+    ):
         return "MUSIC/COLLECTIONS/Willow_Whispers"
     elif any(keyword in dir_name for keyword in ["summer", "summer love"]):
         return "MUSIC/COLLECTIONS/Summer_Love"
     elif any(keyword in dir_name for keyword in ["junk", "junkyard", "symphony"]):
         return "MUSIC/COLLECTIONS/Junkyard_Symphony"
-    elif any(keyword in dir_name for keyword in ["hero", "heroes", "rise", "villain", "villains"]):
+    elif any(
+        keyword in dir_name
+        for keyword in ["hero", "heroes", "rise", "villain", "villains"]
+    ):
         return "MUSIC/COLLECTIONS/Heroes_Rise_Villains_Overthrow"
-    elif any(keyword in dir_name for keyword in ["trash", "raccoon", "raccoon", "trashcat", "trashy"]):
+    elif any(
+        keyword in dir_name
+        for keyword in ["trash", "raccoon", "raccoon", "trashcat", "trashy"]
+    ):
         return "MUSIC/COLLECTIONS/TrashCat_Collections"
-    elif any(keyword in dir_name for keyword in ["echo", "echoes", "moonlight", "moon"]):
+    elif any(
+        keyword in dir_name for keyword in ["echo", "echoes", "moonlight", "moon"]
+    ):
         return "MUSIC/COLLECTIONS/Echoes_of_Moonlight"
-    elif any(keyword in dir_name for keyword in ["heart", "heartbreak", "heartbeat", "dark"]):
+    elif any(
+        keyword in dir_name for keyword in ["heart", "heartbreak", "heartbeat", "dark"]
+    ):
         return "MUSIC/COLLECTIONS/Heartbeats_in_the_Dark"
     elif any(keyword in dir_name for keyword in ["love", "loves", "imperfection"]):
         return "MUSIC/COLLECTIONS/Love_in_Imperfection"
@@ -118,7 +131,10 @@ def classify_directory_content(dir_path):
         return "MUSIC/COLLECTIONS/Feather_Fang"
 
     # Analysis-related directories
-    elif any(keyword in dir_name for keyword in ["analysis", "transcript", "report", "analyze"]):
+    elif any(
+        keyword in dir_name
+        for keyword in ["analysis", "transcript", "report", "analyze"]
+    ):
         return "ANALYSIS/REPORTS"
     elif any(keyword in dir_name for keyword in ["lyrics", "lyric", "text"]):
         return "ANALYSIS/TRANSCRIPTS"
@@ -150,7 +166,9 @@ def classify_directory_content(dir_path):
         return "WEB_ASSETS/IMAGES"
 
     # Archive directories
-    elif any(keyword in dir_name for keyword in ["archive", "backup", "snapshot", "export"]):
+    elif any(
+        keyword in dir_name for keyword in ["archive", "backup", "snapshot", "export"]
+    ):
         return "ARCHIVES/BACKUP_SETS"
 
     # Default for other directories
@@ -190,7 +208,12 @@ def organize_remaining_content():
 
     for item in all_items:
         # Skip already organized directories, system directories, and files
-        if item.name in organized_dirs or item.name in system_dirs or item.name.startswith(".") or item.is_file():
+        if (
+            item.name in organized_dirs
+            or item.name in system_dirs
+            or item.name.startswith(".")
+            or item.is_file()
+        ):
             if item.is_file():
                 # Handle loose files
                 item.name.lower()
@@ -240,7 +263,11 @@ def organize_remaining_content():
 
                 elif extension in [".csv", ".json", ".xlsx", ".xls"]:
                     # Data files
-                    target_dir = base_path / "DATA" / "CSV" if extension == ".csv" else base_path / "DATA" / "JSON"
+                    target_dir = (
+                        base_path / "DATA" / "CSV"
+                        if extension == ".csv"
+                        else base_path / "DATA" / "JSON"
+                    )
                     target_dir.mkdir(exist_ok=True)
 
                     target_file = target_dir / item.name
@@ -274,7 +301,9 @@ def organize_remaining_content():
 
                     try:
                         shutil.move(str(item), str(target_file))
-                        print(f"  ✓ Moved document: {item.name} -> DOCUMENTATION/PROJECT_DOCS")
+                        print(
+                            f"  ✓ Moved document: {item.name} -> DOCUMENTATION/PROJECT_DOCS"
+                        )
                         moved_count += 1
                     except Exception as e:
                         print(f"  ✗ Failed to move document {item.name}: {str(e)}")
@@ -337,7 +366,9 @@ def organize_remaining_content():
 
                     try:
                         shutil.move(str(item), str(target_file))
-                        print(f"  ✓ Moved other file: {item.name} -> DOCUMENTATION/PROJECT_DOCS")
+                        print(
+                            f"  ✓ Moved other file: {item.name} -> DOCUMENTATION/PROJECT_DOCS"
+                        )
                         moved_count += 1
                     except Exception as e:
                         print(f"  ✗ Failed to move other file {item.name}: {str(e)}")
@@ -378,7 +409,11 @@ def organize_remaining_content():
             dir_path = Path(root) / dir_name
             try:
                 # Only remove if directory is empty and not a main organizational directory
-                if not any(dir_path.iterdir()) and dir_name not in organized_dirs and dir_name not in system_dirs:
+                if (
+                    not any(dir_path.iterdir())
+                    and dir_name not in organized_dirs
+                    and dir_name not in system_dirs
+                ):
                     dir_path.rmdir()
                     print(f"  ✓ Removed empty directory: {dir_name}")
             except OSError:
@@ -386,7 +421,9 @@ def organize_remaining_content():
                 pass
 
     # Create final summary
-    summary_path = base_path / "DOCUMENTATION" / "FINAL_ORGANIZATION_COMPLETE_SUMMARY.md"
+    summary_path = (
+        base_path / "DOCUMENTATION" / "FINAL_ORGANIZATION_COMPLETE_SUMMARY.md"
+    )
     summary_path.parent.mkdir(parents=True, exist_ok=True)
 
     with open(summary_path, "w") as f:
@@ -448,7 +485,9 @@ def organize_remaining_content():
         f.write("## Organization Principles Applied\n\n")
         f.write("1. **Thematic Grouping**: Music collections grouped by theme/topic\n")
         f.write("2. **Functional Separation**: Tools separated from content\n")
-        f.write("3. **Content-Driven**: Organization based on actual content analysis\n")
+        f.write(
+            "3. **Content-Driven**: Organization based on actual content analysis\n"
+        )
         f.write("4. **Scalability**: Structure designed to accommodate growth\n")
         f.write("5. **Maintainability**: Clear directory naming conventions\n\n")
 

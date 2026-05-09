@@ -1,0 +1,644 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Deep-dive: tagged artifacts — roles, clusters, and trust model</title>
+  <style>
+    :root {
+      --bg: #f6f1e8;
+      --paper: #fffdf8;
+      --ink: #1f2933;
+      --muted: #5c6773;
+      --line: #e6dcc9;
+      --accent: #0f766e;
+      --accent-soft: #dff5f2;
+      --code: #f4efe5;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at top right, #f4e7cf 0, transparent 28%),
+        linear-gradient(180deg, #fbf7ef 0%, var(--bg) 100%);
+      font-family: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", serif;
+      line-height: 1.65;
+    }
+    .shell {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 32px 20px 80px;
+    }
+    .masthead {
+      margin-bottom: 24px;
+      padding: 24px 28px;
+      background: rgba(255, 253, 248, 0.88);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      backdrop-filter: blur(8px);
+    }
+    .eyebrow {
+      margin: 0 0 10px;
+      color: var(--accent);
+      font: 600 12px/1.2 ui-monospace, "SFMono-Regular", Menlo, monospace;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    h1 {
+      margin: 0;
+      font-size: clamp(2rem, 4vw, 3.4rem);
+      line-height: 1.05;
+    }
+    .meta {
+      margin-top: 14px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+    .meta a {
+      color: var(--accent);
+    }
+    article {
+      padding: 32px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      box-shadow: 0 10px 30px rgba(94, 82, 64, 0.08);
+      overflow-wrap: anywhere;
+    }
+    article > :first-child {
+      margin-top: 0;
+    }
+    h1, h2, h3, h4 {
+      line-height: 1.15;
+      margin-top: 1.4em;
+      margin-bottom: 0.5em;
+    }
+    p, li {
+      font-size: 1.02rem;
+    }
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+    code {
+      padding: 0.15em 0.4em;
+      background: var(--code);
+      border-radius: 6px;
+      font: 0.92em ui-monospace, "SFMono-Regular", Menlo, monospace;
+    }
+    pre {
+      overflow-x: auto;
+      padding: 16px 18px;
+      background: #1f2933;
+      color: #f8fafc;
+      border-radius: 14px;
+    }
+    pre code {
+      background: transparent;
+      padding: 0;
+      color: inherit;
+    }
+    blockquote {
+      margin: 1.25rem 0;
+      padding: 0.75rem 1rem;
+      border-left: 4px solid var(--accent);
+      background: var(--accent-soft);
+      color: #153b39;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1.25rem 0;
+      font-size: 0.97rem;
+    }
+    th, td {
+      padding: 10px 12px;
+      border: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: #f7f0e2;
+    }
+    img {
+      max-width: 100%;
+      height: auto;
+    }
+    ul, ol {
+      padding-left: 1.4rem;
+    }
+    @media (max-width: 700px) {
+      .shell {
+        padding: 16px 12px 56px;
+      }
+      .masthead, article {
+        padding: 20px;
+        border-radius: 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <section class="masthead">
+      <p class="eyebrow">PYTHON MARKETPLACE MASTER</p>
+      <h1>Deep-dive: tagged artifacts — roles, clusters, and trust model</h1>
+      <div class="meta">
+        Source: <a href="DEEPDIVE_ARTIFACTS_CLUSTER_ANALYSIS.md">DOCUMENTATION/DEEPDIVE_ARTIFACTS_CLUSTER_ANALYSIS.md</a><br>
+        Generated: 2026-04-26 14:18:46 EDT<br>
+        <a href="../HTML_EXPORT_INDEX.html">HTML export index</a>
+      </div>
+    </section>
+    <article>
+<h1>Deep-dive: tagged artifacts — roles, clusters, and trust model</h1>
+<p><strong>Scope:</strong> The <code>@</code> list you provided (root scripts, CSVs, HTML/MD guides, comparison reports, dot-directories, and top-level project folders) inside <strong><code>PYTHON_MARKETPLACE_MASTER</code></strong>.</p>
+<p><strong>Goal:</strong> One place to see <strong>what each cluster does</strong>, <strong>what overlaps</strong>, <strong>what Git tracks</strong>, and <strong>what to trust</strong> for selling vs research.</p>
+<hr />
+<h2>1. <code>.gitignore</code> vs large root CSVs</h2>
+<p>These paths are <strong>intentionally untracked</strong> when present (regeneratable scans; keeps clone/push small):</p>
+<table>
+<thead>
+<tr>
+<th>Pattern in <code>.gitignore</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/all-files-inventory.csv</code></td>
+</tr>
+<tr>
+<td><code>/all-directories-inventory.csv</code></td>
+</tr>
+<tr>
+<td><code>/COMPREHENSIVE_CONTENT_SCAN.csv</code></td>
+</tr>
+<tr>
+<td><code>/DISCOVERED_CONTENT.csv</code></td>
+</tr>
+<tr>
+<td><code>/python-source-files.csv</code></td>
+</tr>
+<tr>
+<td><code>/SCRIPT_ANALYSIS_REPORT.csv</code></td>
+</tr>
+<tr>
+<td><code>/marketplace_inventory.csv</code> (+ <code>_CLEANED</code> / <code>_REMOVED</code>)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Implication:</strong> If you <strong>need</strong> them in Git, remove the matching line or use <code>git add -f</code>. CI/teammates may <strong>not</strong> see the same numbers as your laptop without regenerating scans.</p>
+<hr />
+<h2>2. Seven functional clusters (your list mapped)</h2>
+<h3>A. Merge &amp; empire construction</h3>
+<table>
+<thead>
+<tr>
+<th>Artifact</th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>master_merge.py</code></td>
+<td>Merge empire sources; feeds <strong><code>MERGE_REPORT.md</code></strong></td>
+</tr>
+<tr>
+<td><code>rebuild_empire.py</code>, <code>rebuild_empire_v3.py</code></td>
+<td>Layout rebuild (multiple generations — <strong>pick one</strong> canonical flow)</td>
+</tr>
+<tr>
+<td><code>populate_empire_folders.py</code></td>
+<td>Populate category trees from inventory</td>
+</tr>
+<tr>
+<td><code>create_comprehensive_package.py</code>, <code>create_separate_systems.py</code></td>
+<td>Split / package consolidated trees</td>
+</tr>
+<tr>
+<td><code>verify_before_delete.py</code></td>
+<td>Safety before deletes</td>
+</tr>
+<tr>
+<td><code>analyze_empire_versions.py</code></td>
+<td>Compare EMPIRE/V2/V3 — ties to <strong><code>EMPIRE_VERSIONS_ANALYSIS.md</code></strong></td>
+</tr>
+<tr>
+<td><code>EMPIRE_OVERVIEW.md</code>, <code>EMPIRE_VERSIONS_ANALYSIS.md</code></td>
+<td>Human narrative of multi-version empire</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Risk:</strong> Multiple rebuild entrypoints → <strong>drift</strong>. <code>MERGE_REPORT.md</code> is <strong>historical</strong> unless merge is re-run.</p>
+<hr />
+<h3>B. Scans &amp; inventories (data layer — not a SKU)</h3>
+<table>
+<thead>
+<tr>
+<th>Artifact</th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>comprehensive_scan.py</code>, <code>comprehensive_content_scan.py</code>, <code>scan_python_inventory.py</code></td>
+<td>Walk repos/disks → CSVs / summaries</td>
+</tr>
+<tr>
+<td><code>COMPREHENSIVE_SCAN_RESULTS.csv</code>, <code>COMPREHENSIVE_CONTENT_SCAN.csv</code>, <code>DISCOVERED_CONTENT.csv</code></td>
+<td>Large <strong>content</strong> scans</td>
+</tr>
+<tr>
+<td><code>COMPREHENSIVE_SCAN_SUMMARY.md</code>, <code>COMPREHENSIVE_CONTENT_SCAN_RESULTS.md</code>, <code>CONTENT_SCAN_SUMMARY.md</code></td>
+<td>Human summaries of scans</td>
+</tr>
+<tr>
+<td><code>marketplace_inventory*.csv</code>, <code>YOUR_PYTHON_SCRIPTS.csv</code>, <code>pyfiles*.csv</code>, <code>python-source-files.csv</code>, <code>python-portfolio-inventory.csv</code></td>
+<td>Python / marketplace extracts</td>
+</tr>
+<tr>
+<td><code>jupyter-notebooks-inventory.csv</code>, <code>projects.csv</code></td>
+<td>Secondary lists</td>
+</tr>
+<tr>
+<td><code>COPIED_FILES_INDEX.csv</code>, <code>SCRIPT_ANALYSIS_REPORT.csv</code>, <code>MISSED_SCRIPTS.csv</code>, <code>TOP_MARKETABLE_SCRIPTS.csv</code></td>
+<td>Queues and ranked lists</td>
+</tr>
+<tr>
+<td><code>REORGANIZATION_*.csv</code>, <code>REORGANIZATION_PREVIEW.md</code>, <code>ROOT_LEVEL_FILES.csv</code></td>
+<td>Reorg planning</td>
+</tr>
+<tr>
+<td><code>HOME_COMPARISON_REPORT.md</code>, <code>HOME_COMPARISON_REPORT_TIER_A.md</code>, <code>HOME_COMPARISON_REPORT_TIER_B.md</code></td>
+<td><strong>Gap</strong> vs <code>PYTHON_MARKETPLACE_MASTER</code> (from <code>python-marketplace-inventory/compare_master_vs_home.py</code>)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Trust:</strong> For <strong>buyer-facing</strong> claims, prefer <strong><code>FINISHED_PRODUCTS/PRODUCTS_INDEX.csv</code></strong> + verified bundles. Inventory CSVs answer <strong>“what exists?”</strong> and go <strong>stale</strong> when not regenerated together.</p>
+<hr />
+<h3>C. Filters &amp; “missed” ingestion</h3>
+<table>
+<thead>
+<tr>
+<th>Artifact</th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>filter_system_files.py</code></td>
+<td>Strip junk paths from lists</td>
+</tr>
+<tr>
+<td><code>advanced_content_filter.py</code></td>
+<td>Content-level filtering for scans/listings</td>
+</tr>
+<tr>
+<td><code>extract_top_scripts.py</code></td>
+<td>Scores → <strong><code>TOP_MARKETABLE_SCRIPTS.csv</code></strong></td>
+</tr>
+<tr>
+<td><code>add_missed_scripts.py</code></td>
+<td>Ingest paths from missed list into empire structure</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Critical:</strong> <code>add_missed_scripts.py</code> currently sets <strong><code>EMPIRE_BASE = .../PYTHON_MARKETPLACE_EMPIRE</code></strong> and reads <strong><code>MISSED_SCRIPTS.csv</code></strong> from <strong><code>python-marketplace-inventory</code></strong>. That path is <strong>stale</strong> relative to <strong><code>PYTHON_MARKETPLACE_MASTER</code></strong>. <strong>Update</strong> <code>EMPIRE_BASE</code> (or use <code>MARKETPLACE_ROOT</code> env) before relying on this script.</p>
+<hr />
+<h3>D. Commercial &amp; strategy narrative (planning)</h3>
+<table>
+<thead>
+<tr>
+<th>Artifact</th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>deep_commercial_analysis.py</code></td>
+<td>Heuristic demand/value by type/category</td>
+</tr>
+<tr>
+<td><code>COMMERCIAL_ANALYSIS.md</code>, <code>MONETIZATION_PLAN.md</code>, <code>MARKETPLACE_SUMMARY.md</code></td>
+<td>Strategy</td>
+</tr>
+<tr>
+<td><code>COMPLETE_ANALYSIS_SUMMARY.md</code>, <code>MARKETPLACE_SCRIPTS_README.md</code></td>
+<td>Rollups</td>
+</tr>
+<tr>
+<td><code>DEEP_DIVE_ANALYSIS.md</code>, <code>VERIFICATION_REPORT.md</code></td>
+<td>Deep-dive / verification</td>
+</tr>
+<tr>
+<td><code>SEO_OPTIMIZATION_COMPLETE_GUIDE.md</code></td>
+<td>SEO guidance</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Trust:</strong> Dollar ranges are <strong>planning aids</strong>, not audited revenue.</p>
+<hr />
+<h3>E. Indexes &amp; handbooks (navigation)</h3>
+<table>
+<thead>
+<tr>
+<th>Artifact</th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>MASTER_INDEX.md</code>, <code>COMPLETE_INDEX.md</code>, <code>COMPLETE_MARKETPLACE_INDEX.md</code></td>
+<td>Tree / snapshot indexes (<strong>can disagree</strong>)</td>
+</tr>
+<tr>
+<td><code>README.md</code>, <code>QUICK_START.md</code></td>
+<td>Entry</td>
+</tr>
+<tr>
+<td><code>COMPREHENSIVE_MARKETPLACE_GUIDE_v2.html</code>, <code>COMPREHENSIVE_MARKETPLACE_GUIDE.html</code></td>
+<td>Mega-handbook (<strong>prefer v2</strong>)</td>
+</tr>
+<tr>
+<td><code>MARKETPLACE_DEVELOPER_HANDBOOK.html</code></td>
+<td>Code / bash / JSON patterns</td>
+</tr>
+<tr>
+<td><code>LAUNCH_DASHBOARD.html</code></td>
+<td>Launch-oriented UI artifact</td>
+</tr>
+<tr>
+<td><code>MARKETPLACE_IMPROVEMENTS_ROADMAP.md</code>, <code>_v2</code>, <code>_v3</code>, <code>_v4</code></td>
+<td>Phased improvement plans</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3>F. Listing &amp; marketplace automation (revenue plumbing)</h3>
+<table>
+<thead>
+<tr>
+<th>Artifact</th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>AUTOMATED_LISTING_UPLOADER.py</code></td>
+<td>SQLite + JSON listing pipeline</td>
+</tr>
+<tr>
+<td><code>advanced_seo_listings.py</code></td>
+<td>SEO/XEO/AEO listing generator (multi-platform flags)</td>
+</tr>
+<tr>
+<td><code>marketplace_sell_automation.py</code>, <code>run_all_marketplaces.py</code></td>
+<td>Orchestration</td>
+</tr>
+<tr>
+<td><code>gumroad_uploader.py</code>, <code>fiverr_uploader.py</code>, <code>upwork_uploader.py</code>, <code>codester_uploader.py</code></td>
+<td>Per-channel helpers</td>
+</tr>
+<tr>
+<td><code>run_build.sh</code></td>
+<td>Build helper</td>
+</tr>
+<tr>
+<td><code>AUTOMATION_GUIDE.md</code></td>
+<td>How-to (normalize any <strong>EMPIRE</strong> paths to <strong><code>PYTHON_MARKETPLACE_MASTER</code></strong>)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Gap to fix in ops:</strong> <code>AUTO_LISTINGS</code> JSON volume vs <strong><code>PACKAGES</code></strong> — reconcile before trusting “listing complete.”</p>
+<hr />
+<h3>G. Portfolio rebuild (inventory generators)</h3>
+<table>
+<thead>
+<tr>
+<th>Artifact</th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>generate_inventory.py</code>, <code>build_portfolio_inventory.py</code></td>
+<td>Emit inventories</td>
+</tr>
+<tr>
+<td><code>rebuild_marketplace_inventory.py</code>, <code>rebuild_marketplace_inventory_v2.py</code></td>
+<td>Marketplace-oriented regen</td>
+</tr>
+<tr>
+<td><code>build_finished_products.py</code></td>
+<td><strong><code>FINISHED_PRODUCTS/</code></strong> curator</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>3. Product &amp; content folders (sellable or GTM)</h2>
+<table>
+<thead>
+<tr>
+<th>Folder</th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>01_AI_LLM_TOOLS</code> … <code>08_UTILITIES_SCRIPTS</code></td>
+<td><strong>Corpus</strong> — inventory until bundled</td>
+</tr>
+<tr>
+<td><code>GAP_PRODUCTS/</code></td>
+<td>Runnable <strong>gap</strong> micro-products</td>
+</tr>
+<tr>
+<td><code>UNIQUE_PRODUCTS/</code></td>
+<td>Deeper utilities</td>
+</tr>
+<tr>
+<td><code>FINISHED_PRODUCTS/</code></td>
+<td>Curated ZIP-ready slugs + index</td>
+</tr>
+<tr>
+<td><code>ORIGINAL_PRODUCTS_v1/</code>, <code>ORIGINAL_PRODUCTS_v2/</code></td>
+<td>Original product lines (<strong>v2</strong> current for active SKUs)</td>
+</tr>
+<tr>
+<td><code>niche-market/</code></td>
+<td>Personas, listings, SEO, checklists</td>
+</tr>
+<tr>
+<td><code>avatararts_site/</code></td>
+<td>Static site → <code>dist/</code></td>
+</tr>
+<tr>
+<td><code>SELLABLE_HOME_QUEUE/</code></td>
+<td>Tickets for <strong><code>~/</code></strong> packaging</td>
+</tr>
+<tr>
+<td><code>MARKETPLACE_LISTINGS/</code>, <code>SEO_OPTIMIZED_LISTINGS/</code>, <code>AUTO_LISTINGS/</code></td>
+<td>Listing assets / pipeline output</td>
+</tr>
+<tr>
+<td><code>GUMROAD/</code>, <code>FIVERR/</code>, <code>UPWORK/</code>, <code>CODESTER/</code>, <code>SELLFY/</code></td>
+<td>Channel uploaders</td>
+</tr>
+<tr>
+<td><code>review/</code>, <code>backup/</code></td>
+<td>Audit / backup — not buyer-facing</td>
+</tr>
+<tr>
+<td><code>NEWLY_ADDED_SCRIPTS/</code></td>
+<td>Ingest funnel</td>
+</tr>
+<tr>
+<td><code>GIT_REPO/</code></td>
+<td>Git setup notes</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Starter / kit style (also product-shaped):</strong></p>
+<table>
+<thead>
+<tr>
+<th>Folder</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>mcp-server-starter-kit/</code></td>
+<td>MCP server scaffold + docs</td>
+</tr>
+<tr>
+<td><code>multi-agent-skill-pack/</code></td>
+<td>Skills catalog / packs</td>
+</tr>
+<tr>
+<td><code>fabric-prompt-toolkit/</code></td>
+<td>Prompt / fabric tooling</td>
+</tr>
+<tr>
+<td><code>envmanager-pro/</code></td>
+<td>Env / config manager product folder</td>
+</tr>
+<tr>
+<td><code>ai-usage-analytics/</code></td>
+<td><code>hook.py</code> / <code>hook_v2.py</code> + sales copy — <strong>Git AI–style</strong> analytics hooks</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Experimental / test harnesses:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Folder</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>notion-test/</code></td>
+<td>Node <code>node_modules</code>, AGENTS docs — <strong>Notion/integration test</strong>; not core marketplace corpus</td>
+</tr>
+<tr>
+<td><code>NEW_CONTENT_GENERATED/</code></td>
+<td>Placeholder buckets (3D, NFT, etc.) — align with <strong><code>items.txt</code> / <code>ITEMS_TXT_DEEP_ANALYSIS.md</code></strong>; many categories are <strong>low fit</strong> unless intentionally built</td>
+</tr>
+<tr>
+<td><code>products/</code></td>
+<td>If present as single-file helpers (e.g. <code>generate_sales_page.py</code>) — treat as <strong>tooling</strong>, merge story with <code>envmanager-pro</code> / marketing stack</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>4. Dot-directories in repo (<code>.claude</code>, <code>.qodo</code>, <code>.qwen</code>)</h2>
+<p>These are <strong>local agent/config</strong> trees checked into <strong>this</strong> repo (unusual vs keeping them only in <code>~/.claude</code>). They are <strong>not</strong> marketplace SKUs; they affect <strong>how you build</strong>, not what buyers download. Prefer <strong>documenting</strong> “canonical skills live in X” in <code>NOTION_EMPIRE_EXTENDED_MASTER.md</code> or a short <code>AGENTS.md</code> at root if you want contributors aligned.</p>
+<hr />
+<h2>5. Items / missed-products analysis files</h2>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>items.txt</code></td>
+<td>Long brainstorm list of categories</td>
+</tr>
+<tr>
+<td><code>ITEMS_TXT_DEEP_ANALYSIS.md</code></td>
+<td>Prioritization — many lines are <strong>duplicative</strong> marketing variants</td>
+</tr>
+<tr>
+<td><code>MISSED_PRODUCTS_ANALYSIS.md</code></td>
+<td>(If present) sibling analysis — align naming with <strong><code>DOCUMENTATION/HOME_MISSED_PRODUCTS_ANALYSIS.md</code></strong> to avoid confusion</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>6. Consolidated trust model</h2>
+<table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Trust first</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>What ships today?</td>
+<td><code>FINISHED_PRODUCTS/</code>, <code>GAP_PRODUCTS/</code>, <code>UNIQUE_PRODUCTS/</code>, <code>ORIGINAL_PRODUCTS_v2/</code></td>
+</tr>
+<tr>
+<td>What’s the marketing site?</td>
+<td><code>avatararts_site/dist/</code> after <code>build_site.py</code></td>
+</tr>
+<tr>
+<td>What’s queued from home?</td>
+<td><code>DOCUMENTATION/TIER_A_PACKAGE_QUEUE.md</code>, <code>tier_*_scan_paths.json</code>, <code>SELLABLE_HOME_QUEUE/</code></td>
+</tr>
+<tr>
+<td>How big is the empire?</td>
+<td>Treat <strong>root README / manifests</strong> as <strong>narrative</strong> unless regenerated with one script</td>
+</tr>
+<tr>
+<td>What’s safe to publish?</td>
+<td>Not raw <code>AUTO_LISTINGS</code> JSON at volume without matching ZIPs</td>
+</tr>
+<tr>
+<td>What’s git-sized?</td>
+<td>See <strong>section 1</strong> — large CSVs may be missing from remote</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>7. Recommended fixes (priority)</h2>
+<ol>
+<li><strong>Normalize paths</strong> in <code>add_missed_scripts.py</code>, <code>AUTOMATION_GUIDE.md</code>, uploaders → <strong><code>PYTHON_MARKETPLACE_MASTER</code></strong> or <code>MARKETPLACE_ROOT</code>.</li>
+<li><strong>Single regen command</strong> (roadmap v3): one script updates category counts + <code>MASTER_INDEX.md</code> together.</li>
+<li><strong>Reconcile</strong> <code>AUTO_LISTINGS</code> ↔ packages.</li>
+<li><strong>Archive or label</strong> <code>notion-test/</code>, <code>NEW_CONTENT_GENERATED/</code> so they are not confused with <strong><code>FINISHED_PRODUCTS</code></strong>.</li>
+<li><strong>Deduplicate</strong> index files (<code>COMPLETE_*</code> vs <code>MASTER_INDEX</code>) or mark one <strong>canonical</strong>.</li>
+</ol>
+<hr />
+<h2>8. Cross-links</h2>
+<ul>
+<li><a href="REPO_COMPONENTS_REANALYSIS.md.html">REPO_COMPONENTS_REANALYSIS.md</a> — Overlap with this doc (shorter).</li>
+<li><a href="NOTION_EMPIRE_EXTENDED_MASTER.md.html">NOTION_EMPIRE_EXTENDED_MASTER.md</a> — Notion-style rollup.</li>
+<li><a href="USABLE_VERSUS_CATALOG.md.html">USABLE_VERSUS_CATALOG.md</a> — Usable vs inventory.</li>
+<li><a href="HOME_MISSED_PRODUCTS_ANALYSIS.md.html">HOME_MISSED_PRODUCTS_ANALYSIS.md</a> — Home monetization gaps.</li>
+</ul>
+<hr />
+<p><em>Generated as a deep-dive map of the tagged artifact set; adjust filenames if your tree diverges.</em></p>
+
+    </article>
+  </div>
+</body>
+</html>

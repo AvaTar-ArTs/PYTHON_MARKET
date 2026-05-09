@@ -25,7 +25,10 @@ def load_song_metadata():
                 sample = f.read(1024)
                 f.seek(0)
 
-                if any(keyword in sample.lower() for keyword in ["id", "title", "song", "audio_url", "url"]):
+                if any(
+                    keyword in sample.lower()
+                    for keyword in ["id", "title", "song", "audio_url", "url"]
+                ):
                     reader = csv.DictReader(f)
                     for row in reader:
                         if "id" in row and "title" in row:
@@ -129,9 +132,13 @@ def rename_files_with_metadata():
                 # Look for patterns like "Untitled_B56eaca9" where the second part might be a UUID
                 parts = name_part.split("_")
                 if len(parts) >= 2:
-                    potential_uuid_part = parts[-1]  # Take the last part after underscores
+                    potential_uuid_part = parts[
+                        -1
+                    ]  # Take the last part after underscores
                     # Check if it looks like a partial UUID
-                    if len(potential_uuid_part) >= 6 and re.match(r"^[0-9a-f]+$", potential_uuid_part, re.IGNORECASE):
+                    if len(potential_uuid_part) >= 6 and re.match(
+                        r"^[0-9a-f]+$", potential_uuid_part, re.IGNORECASE
+                    ):
                         # Look for this partial UUID in our metadata
                         found_match = False
                         for uuid_key, title in song_metadata.items():
@@ -150,12 +157,16 @@ def rename_files_with_metadata():
 
                                 try:
                                     shutil.move(str(original_path), str(new_path))
-                                    print(f"✓ Renamed (partial UUID match): {mp3_file.name} -> {new_name}")
+                                    print(
+                                        f"✓ Renamed (partial UUID match): {mp3_file.name} -> {new_name}"
+                                    )
                                     renamed_count += 1
                                     found_match = True
                                     break
                                 except Exception as e:
-                                    print(f"✗ Failed to rename {mp3_file.name}: {str(e)}")
+                                    print(
+                                        f"✗ Failed to rename {mp3_file.name}: {str(e)}"
+                                    )
                                     failed_count += 1
                                     break
 
@@ -182,7 +193,9 @@ def rename_files_with_metadata():
         f.write(
             "This script processed MP3 files with UUID-based names and renamed them using metadata from CSV files.\n"
         )
-        f.write("Files were matched based on their UUID portions and renamed to proper song titles.\n\n")
+        f.write(
+            "Files were matched based on their UUID portions and renamed to proper song titles.\n\n"
+        )
         f.write("## Benefits Achieved\n\n")
         f.write("- Replaced cryptic UUID-based filenames with meaningful song titles\n")
         f.write("- Maintained proper organization while improving file naming\n")
@@ -221,7 +234,9 @@ def rename_directories_with_metadata():
                 re.IGNORECASE,
             )
 
-            if uuid_pattern.search(dir_name) or ("Untitled" in dir_name and "_" in dir_name):
+            if uuid_pattern.search(dir_name) or (
+                "Untitled" in dir_name and "_" in dir_name
+            ):
                 uuid_dirs.append(item)
 
     print(f"Found {len(uuid_dirs)} directories with UUID-like names")
@@ -275,7 +290,9 @@ def rename_directories_with_metadata():
             if len(parts) >= 2:
                 potential_uuid_part = parts[-1]  # Take the last part after underscores
                 # Check if it looks like a partial UUID
-                if len(potential_uuid_part) >= 6 and re.match(r"^[0-9a-f]+$", potential_uuid_part, re.IGNORECASE):
+                if len(potential_uuid_part) >= 6 and re.match(
+                    r"^[0-9a-f]+$", potential_uuid_part, re.IGNORECASE
+                ):
                     # Look for this partial UUID in our metadata
                     found_match = False
                     for uuid_key, title in song_metadata.items():
@@ -294,19 +311,27 @@ def rename_directories_with_metadata():
 
                             try:
                                 shutil.move(str(original_path), str(new_path))
-                                print(f"✓ Renamed directory (partial UUID match): {uuid_dir.name} -> {new_name}")
+                                print(
+                                    f"✓ Renamed directory (partial UUID match): {uuid_dir.name} -> {new_name}"
+                                )
                                 renamed_dirs += 1
                                 found_match = True
                                 break
                             except Exception as e:
-                                print(f"✗ Failed to rename directory {uuid_dir.name}: {str(e)}")
+                                print(
+                                    f"✗ Failed to rename directory {uuid_dir.name}: {str(e)}"
+                                )
                                 failed_dirs += 1
                                 break
 
                     if not found_match:
-                        print(f"- No partial metadata match found for directory: {uuid_dir.name}")
+                        print(
+                            f"- No partial metadata match found for directory: {uuid_dir.name}"
+                        )
 
-    print(f"\nDirectory renaming completed: {renamed_dirs} renamed, {failed_dirs} failed")
+    print(
+        f"\nDirectory renaming completed: {renamed_dirs} renamed, {failed_dirs} failed"
+    )
     return renamed_dirs, failed_dirs
 
 

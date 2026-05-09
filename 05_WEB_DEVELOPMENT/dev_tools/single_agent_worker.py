@@ -1,6 +1,8 @@
 import datetime
 from camel.agents.chat_agent import AsyncStreamingChatAgentResponse
-from camel.societies.workforce.single_agent_worker import SingleAgentWorker as BaseSingleAgentWorker
+from camel.societies.workforce.single_agent_worker import (
+    SingleAgentWorker as BaseSingleAgentWorker,
+)
 from camel.tasks.task import Task, TaskState, is_task_result_insufficient
 from utils import traceroot_wrapper as traceroot
 
@@ -26,13 +28,16 @@ class SingleAgentWorker(BaseSingleAgentWorker):
         context_utility: ContextUtility | None = None,
         enable_workflow_memory: bool = False,
     ) -> None:
-        logger.info("Initializing SingleAgentWorker", extra={
-            "description": description,
-            "worker_agent_name": worker.agent_name,
-            "use_agent_pool": use_agent_pool,
-            "pool_max_size": pool_max_size,
-            "enable_workflow_memory": enable_workflow_memory
-        })
+        logger.info(
+            "Initializing SingleAgentWorker",
+            extra={
+                "description": description,
+                "worker_agent_name": worker.agent_name,
+                "use_agent_pool": use_agent_pool,
+                "pool_max_size": pool_max_size,
+                "enable_workflow_memory": enable_workflow_memory,
+            },
+        )
         super().__init__(
             description=description,
             worker=worker,
@@ -68,11 +73,14 @@ class SingleAgentWorker(BaseSingleAgentWorker):
         worker_agent = await self._get_worker_agent()
         worker_agent.process_task_id = task.id  # type: ignore  rewrite line
 
-        logger.info("Starting task processing", extra={
-            "task_id": task.id,
-            "worker_agent_id": worker_agent.agent_id,
-            "dependencies_count": len(dependencies)
-        })
+        logger.info(
+            "Starting task processing",
+            extra={
+                "task_id": task.id,
+                "worker_agent_id": worker_agent.agent_id,
+                "dependencies_count": len(dependencies),
+            },
+        )
 
         response_content = ""
         final_response = None
@@ -153,9 +161,13 @@ class SingleAgentWorker(BaseSingleAgentWorker):
             if isinstance(response, AsyncStreamingChatAgentResponse):
                 # For streaming responses, get the final response info
                 final_response = await response
-                usage_info = final_response.info.get("usage") or final_response.info.get("token_usage")
+                usage_info = final_response.info.get(
+                    "usage"
+                ) or final_response.info.get("token_usage")
             else:
-                usage_info = response.info.get("usage") or response.info.get("token_usage")
+                usage_info = response.info.get("usage") or response.info.get(
+                    "token_usage"
+                )
             total_tokens = usage_info.get("total_tokens", 0) if usage_info else 0
 
             # collect conversation from working agent to
@@ -173,10 +185,14 @@ class SingleAgentWorker(BaseSingleAgentWorker):
                     memory_records = [record.memory_record for record in work_records]
                     accumulator.memory.write_records(memory_records)
 
-                    logger.debug(f"Transferred {len(memory_records)} memory records to accumulator")
+                    logger.debug(
+                        f"Transferred {len(memory_records)} memory records to accumulator"
+                    )
 
                 except Exception as e:
-                    logger.warning(f"Failed to transfer conversation to accumulator: {e}")
+                    logger.warning(
+                        f"Failed to transfer conversation to accumulator: {e}"
+                    )
 
         except Exception as e:
             logger.error(f"Error processing task {task.id}: {type(e).__name__}: {e}")
@@ -196,7 +212,9 @@ class SingleAgentWorker(BaseSingleAgentWorker):
         response_for_info = final_response if final_response is not None else response
         worker_attempt_details = {
             "agent_id": getattr(worker_agent, "agent_id", worker_agent.role_name),
-            "original_worker_id": getattr(self.worker, "agent_id", self.worker.role_name),
+            "original_worker_id": getattr(
+                self.worker, "agent_id", self.worker.role_name
+            ),
             "timestamp": str(datetime.datetime.now()),
             "description": f"Attempt by "
             f"{getattr(worker_agent, 'agent_id', worker_agent.role_name)} "
@@ -204,7 +222,11 @@ class SingleAgentWorker(BaseSingleAgentWorker):
             f"{getattr(self.worker, 'agent_id', self.worker.role_name)}) "
             f"to process task: {task.content}",
             "response_content": response_content[:50],
-            "tool_calls": str(response_for_info.info.get("tool_calls", []) if response_for_info and hasattr(response_for_info, 'info') else [])[:50],
+            "tool_calls": str(
+                response_for_info.info.get("tool_calls", [])
+                if response_for_info and hasattr(response_for_info, "info")
+                else []
+            )[:50],
             "total_tokens": total_tokens,
         }
 
@@ -224,7 +246,9 @@ class SingleAgentWorker(BaseSingleAgentWorker):
             # Handle native structured output parsing
             if task_result is None:
                 logger.error("Error in worker step execution: Invalid task result")
-                print(f"{Fore.RED}Error in worker step execution: Invalid task result{Fore.RESET}")
+                print(
+                    f"{Fore.RED}Error in worker step execution: Invalid task result{Fore.RESET}"
+                )
                 task_result = TaskResult(
                     content="Failed to generate valid task result.",
                     failed=True,
@@ -246,6 +270,8 @@ class SingleAgentWorker(BaseSingleAgentWorker):
             return TaskState.FAILED
 
         if is_task_result_insufficient(task):
-            logger.warning(f"Task {task.id}: Content validation failed - task marked as failed")
+            logger.warning(
+                f"Task {task.id}: Content validation failed - task marked as failed"
+            )
             return TaskState.FAILED
         return TaskState.DONE

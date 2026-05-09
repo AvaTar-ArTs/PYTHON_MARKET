@@ -133,14 +133,20 @@ class SpotifyAPI:
 
         data = {"grant_type": "client_credentials"}
 
-        async with self.session.post(self.auth_base_url, headers=auth_headers, data=data) as response:
+        async with self.session.post(
+            self.auth_base_url, headers=auth_headers, data=data
+        ) as response:
             if response.status == 200:
                 token_data = await response.json()
                 self.access_token = token_data["access_token"]
-                self.token_expires_at = datetime.now() + timedelta(seconds=token_data["expires_in"])
+                self.token_expires_at = datetime.now() + timedelta(
+                    seconds=token_data["expires_in"]
+                )
                 logger.info("Spotify access token refreshed successfully")
             else:
-                logger.error(f"Failed to refresh Spotify access token: {response.status}")
+                logger.error(
+                    f"Failed to refresh Spotify access token: {response.status}"
+                )
                 raise Exception(f"Spotify authentication failed: {response.status}")
 
     def _get_auth_header(self):
@@ -153,7 +159,10 @@ class SpotifyAPI:
 
     def _get_auth_headers(self):
         """Get authorization headers for API requests"""
-        return {"Authorization": f"Bearer {self.access_token}", "Content-Type": "application/json"}
+        return {
+            "Authorization": f"Bearer {self.access_token}",
+            "Content-Type": "application/json",
+        }
 
     async def search_tracks(self, query: str, limit: int = 20) -> List[SpotifyTrack]:
         """Search for tracks on Spotify"""
@@ -163,7 +172,9 @@ class SpotifyAPI:
 
         headers = self._get_auth_headers()
 
-        async with self.session.get(f"{self.base_url}/search", headers=headers, params=params) as response:
+        async with self.session.get(
+            f"{self.base_url}/search", headers=headers, params=params
+        ) as response:
             if response.status == 200:
                 data = await response.json()
                 tracks = []
@@ -172,7 +183,9 @@ class SpotifyAPI:
                     track = SpotifyTrack(
                         id=item["id"],
                         title=item["name"],
-                        artist=", ".join([artist["name"] for artist in item["artists"]]),
+                        artist=", ".join(
+                            [artist["name"] for artist in item["artists"]]
+                        ),
                         album=item["album"]["name"],
                         duration_ms=item["duration_ms"],
                         popularity=item["popularity"],
@@ -183,7 +196,9 @@ class SpotifyAPI:
                     )
 
                     # Add audio features if available
-                    if "id" in item:  # We'd need to make another call to get audio features
+                    if (
+                        "id" in item
+                    ):  # We'd need to make another call to get audio features
                         try:
                             features = await self.get_audio_features(item["id"])
                             if features:
@@ -193,7 +208,9 @@ class SpotifyAPI:
                                 track.energy = features.get("energy")
                                 track.valence = features.get("valence")
                                 track.acousticness = features.get("acousticness")
-                                track.instrumentalness = features.get("instrumentalness")
+                                track.instrumentalness = features.get(
+                                    "instrumentalness"
+                                )
                                 track.liveness = features.get("liveness")
                                 track.speechiness = features.get("speechiness")
                         except:
@@ -212,11 +229,15 @@ class SpotifyAPI:
 
         headers = self._get_auth_headers()
 
-        async with self.session.get(f"{self.base_url}/audio-features/{track_id}", headers=headers) as response:
+        async with self.session.get(
+            f"{self.base_url}/audio-features/{track_id}", headers=headers
+        ) as response:
             if response.status == 200:
                 return await response.json()
             else:
-                logger.error(f"Spotify audio features request failed: {response.status}")
+                logger.error(
+                    f"Spotify audio features request failed: {response.status}"
+                )
                 return None
 
     async def get_artist_by_name(self, artist_name: str) -> Optional[SpotifyArtist]:
@@ -227,7 +248,9 @@ class SpotifyAPI:
 
         headers = self._get_auth_headers()
 
-        async with self.session.get(f"{self.base_url}/search", headers=headers, params=params) as response:
+        async with self.session.get(
+            f"{self.base_url}/search", headers=headers, params=params
+        ) as response:
             if response.status == 200:
                 data = await response.json()
                 artists = data.get("artists", {}).get("items", [])
@@ -276,7 +299,9 @@ class SpotifyAPI:
                 logger.error(f"Spotify playlist creation failed: {response.status}")
                 return None
 
-    async def add_tracks_to_playlist(self, playlist_id: str, track_uris: List[str]) -> bool:
+    async def add_tracks_to_playlist(
+        self, playlist_id: str, track_uris: List[str]
+    ) -> bool:
         """Add tracks to a playlist"""
         await self._refresh_access_token()
 
@@ -295,7 +320,9 @@ class SpotifyIntegrationManager:
         self.config = config
         self.api_client = None
         self.avatararts_analyzer = config.get("avatararts_analyzer")
-        self.local_storage_path = Path(config.get("local_storage_path", "/Users/steven/Music/nocTurneMeLoDieS"))
+        self.local_storage_path = Path(
+            config.get("local_storage_path", "/Users/steven/Music/nocTurneMeLoDieS")
+        )
         self.spotify_exports_dir = self.local_storage_path / "SPOTIFY_EXPORTS"
         self.spotify_exports_dir.mkdir(parents=True, exist_ok=True)
 
@@ -304,13 +331,19 @@ class SpotifyIntegrationManager:
         logger.info("Initializing Spotify integration")
 
         # Create API client
-        client_id = self.config.get("spotify_client_id") or os.getenv("SPOTIFY_CLIENT_ID")
-        client_secret = self.config.get("spotify_client_secret") or os.getenv("SPOTIFY_CLIENT_SECRET")
+        client_id = self.config.get("spotify_client_id") or os.getenv(
+            "SPOTIFY_CLIENT_ID"
+        )
+        client_secret = self.config.get("spotify_client_secret") or os.getenv(
+            "SPOTIFY_CLIENT_SECRET"
+        )
         self.api_client = SpotifyAPI(client_id, client_secret)
 
         logger.info("Spotify integration initialized")
 
-    async def create_thematic_playlist(self, theme: str, track_ids: List[str]) -> Optional[SpotifyPlaylist]:
+    async def create_thematic_playlist(
+        self, theme: str, track_ids: List[str]
+    ) -> Optional[SpotifyPlaylist]:
         """Create a thematic playlist based on AvatarArts themes"""
         logger.info(f"Creating thematic playlist for theme: {theme}")
 
@@ -329,13 +362,18 @@ class SpotifyIntegrationManager:
 
         # Create the playlist
         playlist = await self.api_client.create_playlist(
-            user_id=user_id, name=playlist_name, description=playlist_description, public=True
+            user_id=user_id,
+            name=playlist_name,
+            description=playlist_description,
+            public=True,
         )
 
         if playlist:
             # Add tracks to the playlist
             track_uris = [f"spotify:track:{track_id}" for track_id in track_ids]
-            success = await self.api_client.add_tracks_to_playlist(playlist.id, track_uris)
+            success = await self.api_client.add_tracks_to_playlist(
+                playlist.id, track_uris
+            )
 
             if success:
                 logger.info(f"Created and populated playlist: {playlist.name}")
@@ -366,7 +404,9 @@ class SpotifyIntegrationManager:
             logger.error(f"Failed to create playlist for theme: {theme}")
             return None
 
-    async def search_avatararts_tracks(self, query: str = "AvatarArts") -> List[SpotifyTrack]:
+    async def search_avatararts_tracks(
+        self, query: str = "AvatarArts"
+    ) -> List[SpotifyTrack]:
         """Search for AvatarArts tracks on Spotify"""
         logger.info(f"Searching for AvatarArts tracks with query: {query}")
 
@@ -379,7 +419,9 @@ class SpotifyIntegrationManager:
         logger.info(f"Found {len(tracks)} AvatarArts-related tracks on Spotify")
         return tracks
 
-    async def get_artist_analytics(self, artist_name: str = "AvatarArts") -> Dict[str, Any]:
+    async def get_artist_analytics(
+        self, artist_name: str = "AvatarArts"
+    ) -> Dict[str, Any]:
         """Get analytics for an artist"""
         logger.info(f"Fetching analytics for artist: {artist_name}")
 
@@ -391,7 +433,11 @@ class SpotifyIntegrationManager:
 
         if not artist:
             logger.warning(f"Artist {artist_name} not found on Spotify")
-            return {"artist_name": artist_name, "found": False, "timestamp": datetime.now().isoformat()}
+            return {
+                "artist_name": artist_name,
+                "found": False,
+                "timestamp": datetime.now().isoformat(),
+            }
 
         # Simulate additional analytics data (in a real implementation, this would come from Spotify for Artists API)
         analytics = {
@@ -463,7 +509,9 @@ class SpotifyIntegrationManager:
                 tracks = await self.search_avatararts_tracks(search_query)
 
                 # Extract track IDs for the playlist
-                track_ids = [track.id for track in tracks[:20]]  # Limit to 20 tracks per playlist
+                track_ids = [
+                    track.id for track in tracks[:20]
+                ]  # Limit to 20 tracks per playlist
 
                 if track_ids:
                     playlist = await self.create_thematic_playlist(theme, track_ids)
@@ -504,7 +552,9 @@ class SpotifyIntegrationManager:
             playlists_dir = self.spotify_exports_dir / "PLAYLISTS"
             playlist_count = 0
             if playlists_dir.exists():
-                playlist_count = len([f for f in playlists_dir.iterdir() if f.suffix == ".json"])
+                playlist_count = len(
+                    [f for f in playlists_dir.iterdir() if f.suffix == ".json"]
+                )
 
             # Get recent search results
             recent_tracks = await self.search_avatararts_tracks("AvatarArts latest")
@@ -547,7 +597,9 @@ async def main():
     config = {
         "local_storage_path": "/Users/steven/Music/nocTurneMeLoDieS",
         "spotify_client_id": os.getenv("SPOTIFY_CLIENT_ID"),  # In a real implementation
-        "spotify_client_secret": os.getenv("SPOTIFY_CLIENT_SECRET"),  # In a real implementation
+        "spotify_client_secret": os.getenv(
+            "SPOTIFY_CLIENT_SECRET"
+        ),  # In a real implementation
         "spotify_user_id": "avatararts",
         "avatararts_analyzer": None,  # Placeholder for AvatarArts analyzer
     }

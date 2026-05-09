@@ -39,8 +39,3 @@ Thumbs.db
 # AI tool state
 .git/cursor/
 .git/ai/
-
-# Conversation exports that may contain secrets
-/qwen-code-export-*.html
-/qwen-code-export-*.md
-/gemini-conversation-*.json
