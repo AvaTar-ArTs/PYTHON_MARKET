@@ -38,6 +38,12 @@ htmlcov/
 .qwen/
 .git.broken-worktree-pointer
 
+# Generated HTML / export artifacts
+*.md.html
+/docs-*.csv
+/qwen-code-export-*.html
+/qwen-code-export-*.md
+
 # Large regeneratable root-level scans (remove a line if you need it in Git)
 /all-files-inventory.csv
 /COMPREHENSIVE_CONTENT_SCAN.csv

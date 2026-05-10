@@ -1,0 +1,8 @@
+{
+  "repo_root": "/Users/steven/PYTHON_MARKETPLACE_MASTER",
+  "clean_root": "/Users/steven/PYTHON_MARKETPLACE_MASTER/clean",
+  "stage2_csv": "/Users/steven/PYTHON_MARKETPLACE_MASTER/clean/outputs/python-deep-05-09-19-00.csv",
+  "last_run_at": "2026-05-09T19:00:20",
+  "stage3_duplicates_csv": "/Users/steven/PYTHON_MARKETPLACE_MASTER/clean/outputs/python-duplicates-05-09-19-00.csv",
+  "stage3_collisions_csv": "/Users/steven/PYTHON_MARKETPLACE_MASTER/clean/outputs/python-collisions-05-09-19-00.csv"
+}

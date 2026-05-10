@@ -4,6 +4,7 @@ This folder contains point-in-time change records for major repo maintenance wor
 
 ## 2026-05-09
 
+- [FULL_REPO_REVIEW_2026-05-09.md](FULL_REPO_REVIEW_2026-05-09.md) — **whole-repo synthesis**: metrics, layer map, cross-cutting findings, README truth gap, CI/test note, audit index, roadmap.
 - [CLEANUP_PREVIEW_2026-05-09.md](CLEANUP_PREVIEW_2026-05-09.md)  
   Measured preview of root sprawl, `.DS_Store`, bootstrap/`get-pip` duplicates, and phased cleanup options (**no repo changes** in that pass).
 - [ROOT_FILES_REVIEW_2026-05-09.md](ROOT_FILES_REVIEW_2026-05-09.md) — review of **root-level files only** (counts, buckets, largest files, Python split); companion [ROOT_FILES_INVENTORY_2026-05-09.csv](ROOT_FILES_INVENTORY_2026-05-09.csv).

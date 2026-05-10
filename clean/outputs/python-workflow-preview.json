@@ -1,0 +1,36 @@
+{
+  "create": {
+    "completed_at": null,
+    "created_at": 1778368749,
+    "edited_from_video_id": null,
+    "error": null,
+    "expires_at": null,
+    "extended_from_video_id": null,
+    "id": "video_69ffc0ed0a548190beb2550584e56e9703c4f7aa72f49dd6",
+    "model": "sora-2",
+    "object": "video",
+    "progress": 0,
+    "prompt": "Use case: product preview\nPrimary request: a sleek preview clip for a Python file organization workflow\nScene/background: clean desktop workspace with a modern developer-tool interface and layered file panels\nSubject: staged Python sorting and analysis workflow\nAction: a source path prompt appears, then a fast TOC-style scan, then a deeper metadata and hash analysis, then duplicate and collision review outputs\nCamera: smooth screen-focused motion with subtle zooms and elegant horizontal pans\nLighting/mood: polished, technical, trustworthy\nColor palette: slate, white, teal, soft blue\nStyle/format: modern software product teaser\nTiming/beats: beat 1 prompt for source path, beat 2 category buckets animate in, beat 3 hashes and code stats appear, beat 4 duplicate review dashboard settles\nAudio: subtle ambient tech pulse, no voiceover\nText (verbatim): \"Prompt. Sort. Enrich. Review.\"\nConstraints: no real people, no logos, no copyrighted characters, readable interface blocks only, concise UI text\nAvoid: clutter, shaky motion, unreadable text, photoreal human imagery",
+    "remixed_from_video_id": null,
+    "seconds": "4",
+    "size": "1280x720",
+    "status": "queued"
+  },
+  "final": {
+    "completed_at": 1778368848,
+    "created_at": 1778368749,
+    "edited_from_video_id": null,
+    "error": null,
+    "expires_at": 1778541648,
+    "extended_from_video_id": null,
+    "id": "video_69ffc0ed0a548190beb2550584e56e9703c4f7aa72f49dd6",
+    "model": "sora-2",
+    "object": "video",
+    "progress": 100,
+    "prompt": "Use case: product preview\nPrimary request: a sleek preview clip for a Python file organization workflow\nScene/background: clean desktop workspace with a modern developer-tool interface and layered file panels\nSubject: staged Python sorting and analysis workflow\nAction: a source path prompt appears, then a fast TOC-style scan, then a deeper metadata and hash analysis, then duplicate and collision review outputs\nCamera: smooth screen-focused motion with subtle zooms and elegant horizontal pans\nLighting/mood: polished, technical, trustworthy\nColor palette: slate, white, teal, soft blue\nStyle/format: modern software product teaser\nTiming/beats: beat 1 prompt for source path, beat 2 category buckets animate in, beat 3 hashes and code stats appear, beat 4 duplicate review dashboard settles\nAudio: subtle ambient tech pulse, no voiceover\nText (verbatim): \"Prompt. Sort. Enrich. Review.\"\nConstraints: no real people, no logos, no copyrighted characters, readable interface blocks only, concise UI text\nAvoid: clutter, shaky motion, unreadable text, photoreal human imagery",
+    "remixed_from_video_id": null,
+    "seconds": "4",
+    "size": "1280x720",
+    "status": "completed"
+  }
+}
