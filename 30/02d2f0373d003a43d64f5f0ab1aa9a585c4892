@@ -1,0 +1,35 @@
+DeepTutor-main/How-To.md
+  s_1a2fe21748f975::t_8a26fef4a5de15 54-55,150
+  s_1a2fe21748f975::t_48fc23f46fdfb7 42-47,51,53,68-79,141-149
+  s_1a2fe21748f975::t_c81554f662071f 82-140
+  s_1a2fe21748f975::t_6d3e2d1a5be95d 153-157
+  s_1a2fe21748f975::t_9c25ecfcc161be 246
+  s_1a2fe21748f975::t_c064ba6bb1e8ad 151
+  s_1a2fe21748f975::t_bf611885c7121b 208
+  s_1a2fe21748f975::t_e373f7edd6a8d5 185-189
+  s_1a2fe21748f975::t_860c9f67b7c09e 158
+  s_1a2fe21748f975::t_257300c77b4cd4 48-50,52
+  s_1a2fe21748f975::t_43ef3493d52863 197-207,209-225
+DeepTutor-main/tests/scripts/test_start_tour.py
+  s_1a2fe21748f975::t_7e427d36f009c5 5
+  s_1a2fe21748f975::t_a70f7acc092569 81-90
+DeepTutor-main/README.md
+  s_1a2fe21748f975::t_59d099fd885d34 252-253
+  s_1a2fe21748f975::t_5a5a2dd38931b0 186-187
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.4.4",
+  "base_commit_sha": "3002d2f0373d003a43d64f5f0ab1aa9a585c4892",
+  "prompts": {},
+  "sessions": {
+    "s_1a2fe21748f975": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "fc8f7888-2b13-4765-be9d-3ae3de925ca3",
+        "model": "default"
+      },
+      "human_author": "GPTJunkie <info@gptjunkie.com>"
+    }
+  }
+}
