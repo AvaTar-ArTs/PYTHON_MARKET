@@ -1,0 +1,170 @@
+MY_SETUP/deeptutor-mimic/ENV_KEYS.md
+  s_a3a6894539753b::t_cdcf10be03c709 1-36
+MY_SETUP/FUNDAMENTALS.md
+  s_a3a6894539753b::t_710cea183eebe7 1-19,21-43,46-65,74
+  s_a3a6894539753b::t_2b6084d28b1533 20
+  s_a3a6894539753b::t_7c223ac05d6db2 45
+  s_a3a6894539753b::t_a2181fcbf4595a 44
+  s_a3a6894539753b::t_ce39dfab31bc0b 66-73
+DOCUMENTATION/ECOSYSTEM_DEEP_REVIEW_MULTIROOT_2026-05-09.md
+  s_a3a6894539753b::t_055e2ceea61c4c 1-245
+MY_SETUP/README.md
+  s_a3a6894539753b::t_938c3e841cbda0 10
+  s_a3a6894539753b::t_be13c2755af0af 11
+  s_a3a6894539753b::t_5f7bcd0737bc4d 1-9,12-20
+DOCUMENTATION/MY_DEEP_PROPRIETARY_PLACEMENT_AND_REVIEW_2026-05-09.md
+  s_a3a6894539753b::t_0901cd0ebe6cfc 1-14,16-37,47-53
+  s_a3a6894539753b::t_702f83eaac52ba 38-43,46
+  s_a3a6894539753b::t_752770bfda755a 15
+  s_a3a6894539753b::t_b9d878d669046d 44
+  s_a3a6894539753b::t_77fb4fca5a5786 45
+MY_SETUP/deeptutor-mimic/README.md
+  s_a3a6894539753b::t_373cfad304863b 32-33
+  s_a3a6894539753b::t_6cf6bc2aa9c18c 1-31
+MY_SETUP/deeptutor-mimic/scripts/install-editable.sh
+  s_a3a6894539753b::t_837c8aabd3f4a8 1-8
+MY_SETUP/deeptutor-mimic/scripts/sync-bundled-from-root.sh
+  s_a3a6894539753b::t_77f8335d9774f7 1-15
+clean/outputs/python-deep-05-09-19-00.csv
+  s_78acf97a8d0d1a::t_533bf53f1f573b 1-2029
+clean/sortD.sh
+  s_78acf97a8d0d1a::t_e1b67c71fc0ff1 1-32
+tests/test_clean_python_sorter.py
+  s_78acf97a8d0d1a::t_49df5092485e54 8,74-88
+  s_78acf97a8d0d1a::t_b72310da12e163 6-7,9-11,61-73
+  s_78acf97a8d0d1a::t_9c9135b8f57882 2-4
+  s_78acf97a8d0d1a::t_5031a2bb723bb6 1,5,12-60
+MY_SETUP/deeptutor-mimic/COMPONENT_INVENTORY.md
+  s_a3a6894539753b::t_e86c51484231e4 1-59
+MY_SETUP/deeptutor-mimic/scripts/start-full-stack.sh
+  s_a3a6894539753b::t_8d2d8bbd3e2e79 1-6
+clean/python_workflow.py
+  s_78acf97a8d0d1a::t_410e8d25223c2d 60-64,264-270,319-325
+  s_78acf97a8d0d1a::t_3dfa65136946ce 211-228,367-369
+  s_78acf97a8d0d1a::t_87e0c17b4f492a 1-59,65-210,229-263,271-318,326-366,370-385
+clean/repo_python_run2.py
+  s_78acf97a8d0d1a::t_87e0c17b4f492a 1,7-10
+  s_78acf97a8d0d1a::t_329d5a601e4cd4 2-6
+  s_78acf97a8d0d1a::t_6e429712e39e6a 11
+clean/other.py
+  s_78acf97a8d0d1a::t_64ad4df679781a 1-222
+clean/repo_python_run3.py
+  s_78acf97a8d0d1a::t_329d5a601e4cd4 2-6
+  s_78acf97a8d0d1a::t_6e429712e39e6a 11
+  s_78acf97a8d0d1a::t_87e0c17b4f492a 1,7-10
+DOCUMENTATION/DEEPTUTOR_TREE_FOCUS_UPSTREAM_VS_PROPRIETARY_2026-05-09.md
+  s_a3a6894539753b::t_818b1ecfa54294 1-111
+  s_a3a6894539753b::t_cb2b09bf1cfd9f 112
+clean/docs.py
+  s_78acf97a8d0d1a::t_64ad4df679781a 1-198
+MY_SETUP/deeptutor-mimic/SOURCE_OF_TRUTH.md
+  s_a3a6894539753b::t_7f560a550e15fe 1-30
+Guides/DeepTutor-ARCHITECTURE_MAP_MERMAID_AND_EXPLORATION.md
+  s_a3a6894539753b::t_60c8a4e61943f0 439-453,456-473
+  s_a3a6894539753b::t_669d8adce96def 315-438
+  s_a3a6894539753b::t_f1ac7c63b59838 474-537
+  s_a3a6894539753b::t_60c16166df7fc0 538-603
+  s_a3a6894539753b::t_5017622d198f07 751,753,755-760
+  s_a3a6894539753b::t_9cc318e672c31b 1-314
+  s_a3a6894539753b::t_5c8348fe03786c 454-455
+  s_a3a6894539753b::t_392340c6a1b291 792-803
+  s_a3a6894539753b::t_c1dbc1da0d5712 604-750,752,754,761-791
+clean/__init__.py
+  s_78acf97a8d0d1a::t_8d74544be7df7a 1
+MY_SETUP/deeptutor-mimic/RUNBOOK.md
+  s_a3a6894539753b::t_3d62c7b3c973f1 1-67
+MY_SETUP/deeptutor-mimic/bundled/README.md
+  s_a3a6894539753b::t_1c80505002aedf 1-10
+MY_SETUP/deeptutor-mimic/flows/FLOWS_LOGIC.md
+  s_a3a6894539753b::t_ce53e08c171362 1-74
+DOCUMENTATION/CHANGELOG_INDEX.md
+  s_059b88571120b9::t_4c12911f291d37 7
+MY_SETUP/deeptutor-mimic/scripts/set-root.sh
+  s_a3a6894539753b::t_cd00e3818c8eae 1-11
+clean/repo_python_run1.py
+  s_78acf97a8d0d1a::t_87e0c17b4f492a 1,7-11
+  s_78acf97a8d0d1a::t_329d5a601e4cd4 2-6
+DOCUMENTATION/repo_vs_local_inventory_2026-05-09.csv
+  s_78acf97a8d0d1a::t_9a1906fdbc224e 1-17206
+tests/test_clean_scan_state.py
+  s_78acf97a8d0d1a::t_05002d257db7c3 1-21
+clean/run.sh
+  s_78acf97a8d0d1a::t_e1b67c71fc0ff1 1-40
+DOCUMENTATION/DEEPTUTOR-TECHNICAL-ANALYSIS-EXPANDED.md
+  s_a3a6894539753b::t_c2964d3757ba48 7-9
+MY_SETUP/deeptutor-mimic/INDEX.md
+  s_a3a6894539753b::t_d01d11c179646f 1-23
+MY_SETUP/AGENTIC_LOCAL_VS_TRENDSHIFT.md
+  s_a3a6894539753b::t_f769aaade644d0 1-71
+clean/python_sorter.py
+  s_78acf97a8d0d1a::t_6c87c8209f42af 133-151,210
+  s_78acf97a8d0d1a::t_8cb88ca385c2e7 186-196
+  s_78acf97a8d0d1a::t_8d74544be7df7a 1-132,152-185,197-209,211-256
+clean/img.py
+  s_78acf97a8d0d1a::t_64ad4df679781a 1-208
+.gitignore
+  s_78acf97a8d0d1a::t_0ece488d331143 41-46
+clean/scan_state.py
+  s_78acf97a8d0d1a::t_181da03782162c 1-14
+DOCUMENTATION/DEEPTUTOR-REPOSITORY-INDEX.md
+  s_a3a6894539753b::t_ceee9cbf655371 4-5
+clean/outputs/repo-python-sort.csv
+  s_78acf97a8d0d1a::t_24c828e5cd5af6 1-2029
+tests/test_clean_python_workflow.py
+  s_78acf97a8d0d1a::t_34adb751bec94b 6-9,11,50-63
+  s_78acf97a8d0d1a::t_3bf64dd2ba4aa6 1-5,12-49
+  s_78acf97a8d0d1a::t_b87ae79855672c 10,64-82
+clean/outputs/python-collisions-05-09-19-00.csv
+  s_78acf97a8d0d1a::t_533bf53f1f573b 1-301
+clean/vids.py
+  s_78acf97a8d0d1a::t_64ad4df679781a 1-227
+clean/audio.py
+  s_78acf97a8d0d1a::t_64ad4df679781a 1-233
+Guides/README.md
+  s_a3a6894539753b::t_6be474d2109bc5 10
+  s_a3a6894539753b::t_549e2a2a6b1b33 1-2,4,6,11
+  s_a3a6894539753b::t_5b9b48ff9bdc5d 3,5,7-9,12
+DOCUMENTATION/FULL_REPO_REVIEW_2026-05-09.md
+  s_059b88571120b9::t_e645a6fb78407a 135
+  s_059b88571120b9::t_185fa4d3e4f8a8 1-134,136-221
+My-Deep-Proprietary/AVA-TAR-OVERLAY.md
+  s_a3a6894539753b::t_9134945db65aae 5-6
+clean/outputs/python-workflow-last.json
+  s_78acf97a8d0d1a::t_533bf53f1f573b 1-8
+Guides/QWEN_AND_GEMINI_HOME_REVIEW_2026-05-09.md
+  s_a3a6894539753b::t_8634fd1ff69b45 1-132
+clean/outputs/python-duplicates-05-09-19-00.csv
+  s_78acf97a8d0d1a::t_533bf53f1f573b 1-383
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.4.4",
+  "base_commit_sha": "3b8102542a4c6550e9917c97244302a300e5c5d9",
+  "prompts": {},
+  "sessions": {
+    "s_059b88571120b9": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "bf7f4ea9-b5eb-4f79-8769-2c006801abc6",
+        "model": "default"
+      },
+      "human_author": "GPTJunkie <info@gptjunkie.com>"
+    },
+    "s_78acf97a8d0d1a": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "019e0ed5-c63c-7f22-9359-0457d9c899c5",
+        "model": "gpt-5.4"
+      },
+      "human_author": "GPTJunkie <info@gptjunkie.com>"
+    },
+    "s_a3a6894539753b": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "25c2b9b1-99c1-46e6-9860-5232392a939c",
+        "model": "default"
+      },
+      "human_author": "GPTJunkie <info@gptjunkie.com>"
+    }
+  }
+}
