@@ -1,0 +1,35 @@
+DeepTutor-main/scripts/start_tour.py
+  s_1a2fe21748f975::t_4814b8f6611ed8 1091-1096
+  s_1a2fe21748f975::t_60d5a2f715535a 970-1005
+DeepTutor-main/How-To.md
+  s_1a2fe21748f975::t_a16d11e0034133 88
+DeepTutor-main/Miniforge-Mamba-Micromamba.md
+  s_1a2fe21748f975::t_2fb200e597e2f4 3
+  s_1a2fe21748f975::t_89e02b7bc4c220 38
+  s_1a2fe21748f975::t_6d97d90c08553f 40
+  s_1a2fe21748f975::t_02a97cfc769b94 1-2,4-24,28-31,42-46,48-49,51,53-55,57-153,155-170,173-182
+  s_1a2fe21748f975::t_c9c4ee41c32bdc 32-33,35-37,39,41
+  s_1a2fe21748f975::t_40a2b889e120a5 34
+  s_1a2fe21748f975::t_7cda02958c6377 154
+  s_1a2fe21748f975::t_b88fcf1dbe04f1 171
+  s_1a2fe21748f975::t_7e5114c946ab7f 172
+  s_1a2fe21748f975::t_9a42c7f9522bab 25-27
+  s_1a2fe21748f975::t_5599062101a6da 56
+  s_1a2fe21748f975::t_a3f1a948e21606 47,50,52
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.4.4",
+  "base_commit_sha": "e3c388fe3a3a1024f8ca43648db472d85f40f156",
+  "prompts": {},
+  "sessions": {
+    "s_1a2fe21748f975": {
+      "agent_id": {
+        "tool": "cursor",
+        "id": "fc8f7888-2b13-4765-be9d-3ae3de925ca3",
+        "model": "default"
+      },
+      "human_author": "GPTJunkie <info@gptjunkie.com>"
+    }
+  }
+}
