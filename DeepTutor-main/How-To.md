@@ -85,6 +85,7 @@ python -m pip install -U pip setuptools wheel
 
    ```bash
    conda config --set channel_priority strict
+   conda config --set solver libmamba
    ```
 
 2. Create and activate a **`deeptutor`** env (Python **3.11** or **3.12**):
