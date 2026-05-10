@@ -1,30 +1,24 @@
-# Where the real code lives
+# Source of truth — standalone `deeptutor-mimic`
 
-To **functionally** mimic DeepTutor you need **the full repository tree**, not only docs.
+This folder **is** a complete DeepTutor project root (`pyproject.toml`, `deeptutor/`, `web/`, upstream `scripts/`, etc.). You can run **`python scripts/start_web.py`** here without another checkout.
 
 ```text
-+ DEEPTUTOR_DEFAULT=/Users/steven/PYTHON_MARKETPLACE_MASTER/My-Deep-Proprietary
-+ DEEPTUTOR_UPSTREAM_STYLE=/Users/steven/Downloads/Compressed/DeepTutor-main
-+ MY_SETUP_MIMIC=/Users/steven/PYTHON_MARKETPLACE_MASTER/MY_SETUP/deeptutor-mimic
++ STANDALONE_ROOT=/Users/steven/PYTHON_MARKETPLACE_MASTER/MY_SETUP/deeptutor-mimic
++ UPSTREAM_REFERENCE=/Users/steven/Downloads/Compressed/DeepTutor-main
 ```
 
-| Surface | Path under `DEEPTUTOR_ROOT` |
-|---------|-----------------------------|
-| Core package | `deeptutor/` |
-| CLI | `deeptutor_cli/` |
-| Next.js UI | `web/` |
-| Ops scripts | `scripts/` |
-| Requirements lockfiles | `requirements/*.txt`, `requirements.txt` |
-| Tests | `tests/` |
+| Piece | Location |
+|-------|----------|
+| Editable app | **This directory** (`STANDALONE_ROOT`) |
+| MY_SETUP helpers | `mimic-scripts/*.sh` |
+| Extra prose | `MIMIC_OVERVIEW.md`, `RUNBOOK.md`, `flows/`, `COMPONENT_INVENTORY.md`, … |
+| Optional file duplicates | `bundled/` (refresh via `mimic-scripts/sync-bundled-from-root.sh`) |
 
-**This mimic folder (`MY_SETUP/deeptutor-mimic`)** holds:
-
-- **Bundled mirrors** of files that rarely diverge from product intent (`AGENTS.md`, `SKILL.md`, `.env.example`, `pyproject.toml`, Docker assets).
-- **Your** runbooks and flow descriptions.
-
-When upstream or proprietary changes, refresh bundles:
+Refresh Python/web trees from another disk copy:
 
 ```bash
-source ~/PYTHON_MARKETPLACE_MASTER/MY_SETUP/deeptutor-mimic/scripts/set-root.sh
-~/PYTHON_MARKETPLACE_MASTER/MY_SETUP/deeptutor-mimic/scripts/sync-bundled-from-root.sh
+DEEPTUTOR_MIRROR_SRC=/Users/steven/Downloads/Compressed/DeepTutor-main \
+  ./mimic-scripts/sync-repo-mirror.sh
 ```
+
+Override **`DEEPTUTOR_ROOT`** only when you intentionally want helpers to target **`My-Deep-Proprietary`** or another clone instead of this folder.

@@ -13,12 +13,21 @@
 + DOCUMENTATION=MARKETPLACE_ROOT/DOCUMENTATION
 + DEEPTUTOR_CHECKOUT=/Users/steven/Downloads/Compressed/DeepTutor-main
 + MY_DEEP_PROPRIETARY=MARKETPLACE_ROOT/My-Deep-Proprietary
++ DEEPTUTOR_PRODUCT_WORKTREE=MY_DEEP_PROPRIETARY
 + AVATAR_HUB=/Users/steven/AvaTar-ArTs
 + MY_SUPREMEPOWERS=/Users/steven/my-supremepowers
 + HOME_QWEN=/Users/steven/.qwen
 + HOME_GEMINI=/Users/steven/.gemini
 + DEEPTUTOR_MIMIC=MARKETPLACE_ROOT/MY_SETUP/deeptutor-mimic
++ DEEPTUTOR_STANDALONE=DEEPTUTOR_MIMIC
 ```
+
+**Marketplace focus (`MY_SETUP` vs `My-Deep-Proprietary`):**
+
+- **`My-Deep-Proprietary/`** — **Canonical product tree:** DeepTutor + AvaTar overlay (`docs/private/`, `packages/proprietary/`) + merged mimic extras (`mimic-scripts/`, `bundled/`, `flows/`, hub MD) + `docs/my-setup-hub/` copies of this folder’s root markdown/inventory. Prefer **`cd`** here for implementation and private notes.
+- **`MY_SETUP/deeptutor-mimic/`** — **Standalone layout + mimic helpers** (still a **full second copy** on disk next to proprietary; `pyproject.toml` matches when synced). Use for “mimic-only” workflows (`sync-repo-mirror.sh` from Downloads) or keep as a **refresh staging** area; avoid editing **both** trees for the same feature without syncing.
+
+`~/Guides` copies may symlink to **`My-Deep-Proprietary`**; marketplace **`MY_SETUP`** here is unchanged unless you explicitly symlink or delete the nested mimic.
 
 ---
 
@@ -42,7 +51,8 @@
 | Multi-root ecosystem snapshot | `DOCUMENTATION/ECOSYSTEM_DEEP_REVIEW_MULTIROOT_2026-05-09.md` |
 | Hub symlink table | `AVATAR_HUB/PROJECTS.md` |
 | Trendshift-style agentic mimic map (local parity) | **MY_SETUP/** [`AGENTIC_LOCAL_VS_TRENDSHIFT.md`](./AGENTIC_LOCAL_VS_TRENDSHIFT.md) |
-| DeepTutor flows, inventory, runbook, bundled specs | **MY_SETUP/** [`deeptutor-mimic/README.md`](./deeptutor-mimic/README.md) |
+| DeepTutor standalone tree + mimic helpers | **MY_SETUP/** [`deeptutor-mimic/MIMIC_OVERVIEW.md`](./deeptutor-mimic/MIMIC_OVERVIEW.md) |
+| Generic phased how-to template (any repo) | **MY_SETUP/** [`WALKTHROUGH_PATTERN.md`](./WALKTHROUGH_PATTERN.md) |
 
 ---
 

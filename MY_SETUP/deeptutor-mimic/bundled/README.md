@@ -1,10 +1,10 @@
-# Bundled mirrors
+# Bundled mirrors (optional)
 
-Files copied from **`DEEPTUTOR_ROOT`** so `MY_SETUP/deeptutor-mimic` stays readable without opening the full repo.
+Small copies of a few root files for quick diffing. The **canonical** copies live at the **parent** standalone root (`../AGENTS.md`, `../.env.example`, …).
 
-- **`AGENTS.md`** — agent-native architecture contract (tools, capabilities, key paths).
-- **`SKILL.md`** — CLI/API commands for coding agents.
-- **`env.example`** — upstream `.env.example` (no secrets).
-- **`pyproject.toml`**, **`docker-compose.yml`**, **`Dockerfile`** — packaging and deployment mimic.
+Refresh from whatever **`DEEPTUTOR_ROOT`** points to (defaults to the standalone root):
 
-Refresh: run **`scripts/sync-bundled-from-root.sh`** after pulling proprietary/upstream changes.
+```bash
+source ../mimic-scripts/set-root.sh
+../mimic-scripts/sync-bundled-from-root.sh
+```

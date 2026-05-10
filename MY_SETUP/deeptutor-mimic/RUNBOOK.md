@@ -1,67 +1,145 @@
-# Runbook — reproduce full DeepTutor behavior locally
+# Runbook — DeepTutor locally (structured + mimic shortcuts)
 
-## Preconditions
+**Using-superpowers:** Full **phased walkthrough** below matches upstream **Get Started** ([`README.md`](./README.md) Options **A / B / C**). **`mimic-scripts/set-root.sh`** defaults **`DEEPTUTOR_ROOT`** to **this standalone folder** (override to point elsewhere).
 
-- Python **≥ 3.11**
-- Node toolchain for **`web/`** (see repo `README.md` / `web/package.json` on `DEEPTUTOR_ROOT`)
-- Optional: Docker for compose-based mimic
+Parent hub copy (dual paths, related docs): **[../How-To.md](../How-To.md)**.
 
-## One-time setup
+---
+
+## Phased walkthrough (any checkout)
+
+### 0. Prerequisites (once)
+
+| Check | Requirement |
+|--------|--------------|
+| `python3 --version` | **Python 3.11+** |
+| `node --version` | **Node 20.9+** |
+| `npm --version` | Bundled with Node |
+| Provider | At least one **LLM API key** |
+
+### 1. Go to the project
+
+```bash
+cd "$DEEPTUTOR_ROOT"    # or: cd /Users/steven/Downloads/Compressed/DeepTutor-main
+```
+
+Use **`mimic-scripts`** (defaults `DEEPTUTOR_ROOT` = this directory):
 
 ```bash
 cd ~/PYTHON_MARKETPLACE_MASTER/MY_SETUP/deeptutor-mimic
-source scripts/set-root.sh
-./scripts/install-editable.sh
-test -f "$DEEPTUTOR_ROOT/.env" || cp bundled/env.example "$DEEPTUTOR_ROOT/.env"
-# Edit .env: LLM_*, EMBEDDING_*, ports
+source mimic-scripts/set-root.sh
 ```
 
-Optional guided config:
+(Optional git: `python scripts/update.py`.)
+
+### 2. Python environment
 
 ```bash
-python "$DEEPTUTOR_ROOT/scripts/start_tour.py"
+cd "$DEEPTUTOR_ROOT"
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install --upgrade pip
 ```
 
-## Verify framework contracts
+### 3. Install — **one** path
+
+**A — Setup Tour (recommended)**
 
 ```bash
-source scripts/set-root.sh
+python scripts/start_tour.py
+```
+
+→ pick **Web app (recommended)** → jump to **§5**.
+
+**B — Manual**
+
+```bash
+python -m pip install -e ".[server]"
+# Optional: .[tutorbot], .[tutorbot,matrix], .[math-animator], .[all]
+cd web && npm install && cd ..
+```
+
+**Mimic one-liner** (default extra: `server`):
+
+```bash
+cd ~/PYTHON_MARKETPLACE_MASTER/MY_SETUP/deeptutor-mimic
+source mimic-scripts/set-root.sh
+./mimic-scripts/install-editable.sh          # or: DEEP_EXTRAS=all ./mimic-scripts/install-editable.sh
+```
+
+### 4. Configure `.env`
+
+```bash
+cp .env.example .env
+# edit LLM_* ; for RAG set EMBEDDING_* (EMBEDDING_HOST = full URL, v1.3.0+)
+```
+
+From this standalone root:
+
+```bash
+source mimic-scripts/set-root.sh
+test -f "$DEEPTUTOR_ROOT/.env" || cp "$DEEPTUTOR_ROOT/.env.example" "$DEEPTUTOR_ROOT/.env"
+```
+
+### 5. Start the app (browser UI)
+
+```bash
+cd "$DEEPTUTOR_ROOT"
+python scripts/start_web.py
+```
+
+→ [http://localhost:3782](http://localhost:3782)
+
+Split terminals:
+
+```bash
+python -m deeptutor.api.run_server
+```
+
+```bash
+cd web && npm run dev -- -p 3782
+```
+
+**Mimic helpers:**
+
+```bash
+cd ~/PYTHON_MARKETPLACE_MASTER/MY_SETUP/deeptutor-mimic
+source mimic-scripts/set-root.sh
+./mimic-scripts/start-full-stack.sh
+```
+
+### 6. CLI sanity check (optional)
+
+```bash
 cd "$DEEPTUTOR_ROOT"
 deeptutor run chat "Say OK in one word." --format json
 deeptutor kb list
 ```
 
-If API install is correct, tool/capability drift is caught at server start — fix manifests before shipping changes.
+Agent docs in repo root: `SKILL.md`, `AGENTS.md`.
 
-## Full stack (browser UI + API)
-
-Preferred upstream entry (manages backend + frontend env):
+### 7. Docker (Option C)
 
 ```bash
-source ~/PYTHON_MARKETPLACE_MASTER/MY_SETUP/deeptutor-mimic/scripts/set-root.sh
-python "$DEEPTUTOR_ROOT/scripts/start_web.py"
-```
-
-Or use **`./scripts/start-full-stack.sh`** from this mimic folder.
-
-## API-only
-
-```bash
-source scripts/set-root.sh
 cd "$DEEPTUTOR_ROOT"
-deeptutor serve --port "${BACKEND_PORT:-8001}"
+docker compose -f docker-compose.ghcr.yml up -d
+# or: docker compose up -d
 ```
 
-## Docker mimic
+Use **`docker-compose.yml` from `$DEEPTUTOR_ROOT`** so build context resolves; `bundled/` copies are for offline reference only.
 
-```bash
-source scripts/set-root.sh
-cd "$DEEPTUTOR_ROOT"
-docker compose -f docker-compose.yml up --build
-```
+---
 
-Bundled copies of **`docker-compose.yml`** and **`Dockerfile`** under `bundled/` are mirrors for offline reading; **live** compose should run from **`DEEPTUTOR_ROOT`** so build contexts resolve.
+## Framework note
+
+If API install is correct, capability **tool drift** fails fast at server start — align manifests with `ToolRegistry` before shipping changes.
+
+---
 
 ## TutorBot / channels
 
-Install extras: `pip install -e ".[tutorbot]"` (and `[matrix]` if needed). Configure per repo docs — channel secrets live only in `.env`, never in `MY_SETUP`.
+```bash
+python -m pip install -e ".[tutorbot]"
+```
+
+(Matrix optional; secrets only in `.env`.)
